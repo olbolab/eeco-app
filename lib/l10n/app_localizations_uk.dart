@@ -235,6 +235,21 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
+  String get examPassed => 'Складено';
+
+  @override
+  String get examFailed => 'Не складено';
+
+  @override
+  String get examPending => 'Очікує';
+
+  @override
+  String get examNone => 'Ще не складався';
+
+  @override
+  String get studyExams => 'Іспити та диплом';
+
+  @override
   String get studyTitle => 'Моє навчання';
 
   @override

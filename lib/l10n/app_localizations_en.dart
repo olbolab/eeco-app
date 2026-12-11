@@ -236,6 +236,21 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get examPassed => 'Passed';
+
+  @override
+  String get examFailed => 'Not passed';
+
+  @override
+  String get examPending => 'Pending';
+
+  @override
+  String get examNone => 'Not taken yet';
+
+  @override
+  String get studyExams => 'Exams and diploma';
+
+  @override
   String get studyTitle => 'My studies';
 
   @override

@@ -234,6 +234,21 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
+  String get examPassed => 'Splněno';
+
+  @override
+  String get examFailed => 'Nesplněno';
+
+  @override
+  String get examPending => 'Čeká se';
+
+  @override
+  String get examNone => 'Zatím nevykonáno';
+
+  @override
+  String get studyExams => 'Zkoušky a diplom';
+
+  @override
   String get studyTitle => 'Moje studium';
 
   @override

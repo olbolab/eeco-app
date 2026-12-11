@@ -234,6 +234,21 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get examPassed => 'Сдано';
+
+  @override
+  String get examFailed => 'Не сдано';
+
+  @override
+  String get examPending => 'Ожидает';
+
+  @override
+  String get examNone => 'Ещё не сдавался';
+
+  @override
+  String get studyExams => 'Экзамены и диплом';
+
+  @override
   String get studyTitle => 'Моё обучение';
 
   @override

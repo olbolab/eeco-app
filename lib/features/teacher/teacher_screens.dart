@@ -94,7 +94,8 @@ class _TeacherRosterState extends ConsumerState<TeacherRosterScreen> {
       ref.invalidate(_rosterProvider(widget.id));
     } on ApiException {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.attendanceFailed)));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(l.attendanceFailed)));
       }
     }
   }
@@ -107,6 +108,23 @@ class _TeacherRosterState extends ConsumerState<TeacherRosterScreen> {
       await ref.read(apiProvider).putMap(
         '/teacher/seminars/${widget.id}/attendance-day',
         {'user_id': userId, 'day': day, 'present': next},
+      );
+      ref.invalidate(_rosterProvider(widget.id));
+    } on ApiException {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(l.attendanceFailed)));
+      }
+    }
+  }
+
+  /// Результат экзамена: «сдан / не сдан»; снятие выбора возвращает «ожидает».
+  Future<void> _examResult(int userId, int examId, String status) async {
+    final l = AppLocalizations.of(context);
+    try {
+      await ref.read(apiProvider).putMap(
+        '/teacher/seminars/${widget.id}/exams/$examId/result',
+        {'user_id': userId, 'status': status},
       );
       ref.invalidate(_rosterProvider(widget.id));
     } on ApiException {
@@ -137,6 +155,7 @@ class _TeacherRosterState extends ConsumerState<TeacherRosterScreen> {
               final days = ((d['seminar'] as Map)['days'] as List? ?? const [])
                   .cast<String>();
               final today = (d['seminar'] as Map)['today'] as String? ?? '';
+              final exams = (d['exams'] as List? ?? const []).cast<Map>();
               return ListView(
                 children: [
                   ListTile(
@@ -237,6 +256,31 @@ class _TeacherRosterState extends ConsumerState<TeacherRosterScreen> {
                                   );
                                 },
                               ),
+                          ],
+                        ),
+                      ),
+                    for (final e in exams)
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(e['name'] as String, style: Theme.of(context).textTheme.bodySmall),
+                            SegmentedButton<String>(
+                              key: Key('exam:${r['user_id']}:${e['id']}'),
+                              showSelectedIcon: false,
+                              emptySelectionAllowed: true,
+                              segments: [
+                                ButtonSegment(value: 'passed', label: Text(l.examPassed)),
+                                ButtonSegment(value: 'failed', label: Text(l.examFailed)),
+                              ],
+                              selected: {
+                                if (((r['exam_results'] as Map)['${e['id']}'] as Map?)?['status'] case final String st when st == 'passed' || st == 'failed') st,
+                              },
+                              onSelectionChanged: !canMark
+                                  ? null
+                                  : (v) => _examResult(r['user_id'] as int, e['id'] as int, v.isEmpty ? 'pending' : v.first),
+                            ),
                           ],
                         ),
                       ),

@@ -38,7 +38,35 @@ Map<String, (int, Object?)> multiDay() => {
       'PUT /teacher/seminars/5/attendance-day': (200, {'status': 'wait', 'certificate': null}),
     };
 
+Map<String, (int, Object?)> withExam() => {
+      ...base(),
+      'GET /teacher/seminars/5/roster': (200, {
+        'seminar': {'id': 5, 'title': 'Тестовий семінар', 'can_mark': true},
+        'exams': [{'id': 9, 'kind': 'exam', 'name': 'Іспит з анатомії'}],
+        'data': [
+          {'user_id': 11, 'name': 'Олена Петренко', 'phone_tail': '0001', 'status': 'visited', 'certificate': null, 'exam_results': {}},
+        ],
+      }),
+      'PUT /teacher/seminars/5/exams/9/result': (200, {'status': 'passed', 'score': null}),
+    };
+
 void main() {
+  testWidgets('teacher enters an exam result for a student', (t) async {
+    phone(t);
+    final a = FakeAdapter(withExam());
+    await t.pumpWidget(appWith(a, token: 'tok'));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('tile:/teacher')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('tseminar:5')));
+    await t.pumpAndSettle();
+    expect(find.text('Іспит з анатомії'), findsOneWidget);
+    await t.tap(find.descendant(of: find.byKey(const Key('exam:11:9')), matching: find.text('Складено')));
+    await t.pumpAndSettle();
+    expect(a.bodies['PUT /teacher/seminars/5/exams/9/result'], {'user_id': 11, 'status': 'passed'});
+  });
+
+
   testWidgets('multi-day seminar: day chips cycle the mark, future days are locked', (t) async {
     phone(t);
     final a = FakeAdapter(multiDay());

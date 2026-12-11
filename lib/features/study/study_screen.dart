@@ -226,6 +226,29 @@ class _Card extends StatelessWidget {
                 style: Theme.of(context).textTheme.bodySmall,
               ),
             ],
+            if ((card['exams'] as List? ?? const []).isNotEmpty) ...[
+              const SizedBox(height: 12),
+              Text(l.studyExams, style: Theme.of(context).textTheme.titleSmall),
+              for (final ex in (card['exams'] as List).cast<Map>())
+                ListTile(
+                  key: Key('exam:${ex['id']}'),
+                  dense: true,
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(ex['name'] as String),
+                  subtitle: ex['topic'] == null ? null : Text(ex['topic'] as String),
+                  trailing: Text(
+                    [
+                      switch (ex['status']) {
+                        'passed' => l.examPassed,
+                        'failed' => l.examFailed,
+                        'pending' => l.examPending,
+                        _ => l.examNone,
+                      },
+                      if (ex['score'] != null) fmtHours(ex['score'] as num),
+                    ].join(' · '),
+                  ),
+                ),
+            ],
             const SizedBox(height: 8),
             for (final e in cats.entries)
               if ((e.value['done'] as num) > 0 || e.value['norm'] != null)

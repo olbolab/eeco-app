@@ -235,6 +235,21 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
+  String get examPassed => 'Zaliczony';
+
+  @override
+  String get examFailed => 'Niezaliczony';
+
+  @override
+  String get examPending => 'Oczekuje';
+
+  @override
+  String get examNone => 'Jeszcze nie przystąpiono';
+
+  @override
+  String get studyExams => 'Egzaminy i dyplom';
+
+  @override
   String get studyTitle => 'Moja nauka';
 
   @override

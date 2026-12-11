@@ -136,6 +136,10 @@ void main() {
         'norms': {'total': 1600, 'practice': 900, 'supervision': 300},
       },
       'card': {
+        'exams': [
+          {'id': 1, 'kind': 'exam', 'name': 'Анатомія', 'status': 'passed', 'score': 82, 'topic': null},
+          {'id': 2, 'kind': 'diploma', 'name': 'Дипломна робота', 'status': 'pending', 'score': null, 'topic': 'Тема: тест'},
+        ],
         'hours': {
           'total_done': 8.67,
           'percent': 0.5,
@@ -159,5 +163,8 @@ void main() {
     expect(find.text('3.7 з 900 год'), findsOneWidget);
     expect(find.text('5 год'), findsOneWidget);   // теорія без норми: лише години
     expect(find.byKey(const Key('edu-overall')), findsOneWidget);
+    expect(find.text('Складено · 82'), findsOneWidget);
+    expect(find.text('Очікує'), findsOneWidget);
+    expect(find.text('Тема: тест'), findsOneWidget);
   });
 }

@@ -235,6 +235,21 @@ class AppLocalizationsBg extends AppLocalizations {
   }
 
   @override
+  String get examPassed => 'Издържан';
+
+  @override
+  String get examFailed => 'Неиздържан';
+
+  @override
+  String get examPending => 'Очаква се';
+
+  @override
+  String get examNone => 'Още не е явен';
+
+  @override
+  String get studyExams => 'Изпити и диплом';
+
+  @override
   String get studyTitle => 'Моето обучение';
 
   @override

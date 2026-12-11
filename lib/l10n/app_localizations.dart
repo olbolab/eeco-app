@@ -523,6 +523,36 @@ abstract class AppLocalizations {
   /// **'{done} h'**
   String studyHoursDone(String done);
 
+  /// No description provided for @examPassed.
+  ///
+  /// In en, this message translates to:
+  /// **'Passed'**
+  String get examPassed;
+
+  /// No description provided for @examFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not passed'**
+  String get examFailed;
+
+  /// No description provided for @examPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get examPending;
+
+  /// No description provided for @examNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Not taken yet'**
+  String get examNone;
+
+  /// No description provided for @studyExams.
+  ///
+  /// In en, this message translates to:
+  /// **'Exams and diploma'**
+  String get studyExams;
+
   /// No description provided for @studyTitle.
   ///
   /// In en, this message translates to:
