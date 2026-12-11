@@ -82,6 +82,9 @@ class AppLocalizationsCs extends AppLocalizations {
   String get onWaitlist => 'Jste na seznamu náhradníků';
 
   @override
+  String get cancelClosed => 'Zrušení je uzavřeno';
+
+  @override
   String get registered => 'Jste přihlášeni';
 
   @override

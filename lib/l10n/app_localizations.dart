@@ -247,6 +247,12 @@ abstract class AppLocalizations {
   /// **'You are on the waiting list'**
   String get onWaitlist;
 
+  /// No description provided for @cancelClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancellation is closed'**
+  String get cancelClosed;
+
   /// No description provided for @registered.
   ///
   /// In en, this message translates to:

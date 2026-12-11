@@ -24,6 +24,7 @@
   "cancelRegistration": "Zrušit přihlášku",
   "joinWaitlist": "Zařadit na seznam náhradníků",
   "onWaitlist": "Jste na seznamu náhradníků",
+  "cancelClosed": "Zrušení je uzavřeno",
   "registered": "Jste přihlášeni",
   "seatsLeft": "Volných míst: {count}",
   "noSeats": "Žádná místa",

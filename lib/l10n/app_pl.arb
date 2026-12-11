@@ -24,6 +24,7 @@
   "cancelRegistration": "Anuluj zapis",
   "joinWaitlist": "Zapisz się na listę rezerwową",
   "onWaitlist": "Jesteś na liście rezerwowej",
+  "cancelClosed": "Anulowanie jest zamknięte",
   "registered": "Jesteś zapisany",
   "seatsLeft": "Wolnych miejsc: {count}",
   "noSeats": "Brak miejsc",

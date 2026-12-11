@@ -24,6 +24,7 @@
   "cancelRegistration": "Отменить запись",
   "joinWaitlist": "Встать в резервный список",
   "onWaitlist": "Вы в резервном списке",
+  "cancelClosed": "Отмена закрыта",
   "registered": "Вы записаны",
   "seatsLeft": "Осталось мест: {count}",
   "noSeats": "Мест нет",
