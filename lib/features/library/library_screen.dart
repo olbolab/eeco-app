@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
@@ -11,6 +12,7 @@ import '../../core/offline_materials.dart';
 import '../../core/screen_protector.dart';
 import '../../core/session.dart';
 import '../../l10n/app_localizations.dart';
+import 'interactive_view.dart';
 import 'video_view.dart';
 
 /// Материалы с действующей офлайн-копией.
@@ -39,7 +41,7 @@ class LibraryScreen extends ConsumerWidget {
             : ListView(children: [
                 for (final m in items)
                   ListTile(
-                    leading: Icon(m['locked'] == true ? Icons.lock_outline : switch (m['type']) { 'audio' => Icons.headphones_outlined, 'video' => Icons.play_circle_outline, 'image' || 'gif' => Icons.image_outlined, _ => Icons.description_outlined }),
+                    leading: Icon(m['locked'] == true ? Icons.lock_outline : switch (m['type']) { 'audio' => Icons.headphones_outlined, 'video' => Icons.play_circle_outline, 'image' || 'gif' => Icons.image_outlined, 'interactive' => Icons.touch_app_outlined, _ => Icons.description_outlined }),
                     trailing: offline.contains(m['id']) ? const Icon(Icons.download_done, key: Key('offline-mark')) : null,
                     title: Text(m['title'] as String),
                     subtitle: m['locked'] == true ? Text(_reason(l, m)) : Text(m['type'] as String),
@@ -60,6 +62,9 @@ class LibraryScreen extends ConsumerWidget {
 /// Как показать PDF. В тестах подменяется (pdfrx требует нативную библиотеку).
 typedef PdfViewBuilder = Widget Function(Uint8List bytes, String name);
 /// Как показать видео по подписанной ссылке (подменяется в тестах).
+/// Інтерактивна сторінка (HTML). У тестах підміняється (WebView потребує нативної платформи).
+final interactiveViewBuilderProvider = Provider<Widget Function(String html)>((_) => (html) => InteractiveView(html: html));
+
 final videoViewBuilderProvider = Provider<Widget Function(String url)>((_) => (url) => VideoView(url: url));
 
 final pdfViewBuilderProvider = Provider<PdfViewBuilder>((_) => (bytes, name) => PdfViewer.data(bytes, sourceName: name));
@@ -155,6 +160,7 @@ class _MaterialViewerState extends ConsumerState<MaterialViewer> {
           final body = switch (m['type']) {
             'image' || 'gif' => Center(child: Image.memory(d.bytes)), // сервер уже нанёс знак на изображение
             'pdf' => ref.read(pdfViewBuilderProvider)(d.bytes, 'material-$_id.pdf'),
+            'interactive' => ref.read(interactiveViewBuilderProvider)(utf8.decode(d.bytes)),
             'video' || 'audio' => ref.read(videoViewBuilderProvider)(d.url!),
             _ => Center(child: Text(l.unsupportedType)), // text и прочие типы
           };
