@@ -22,6 +22,8 @@
   "soon": "Скоро",
   "register": "Записаться",
   "cancelRegistration": "Отменить запись",
+  "joinWaitlist": "Встать в резервный список",
+  "onWaitlist": "Вы в резервном списке",
   "registered": "Вы записаны",
   "seatsLeft": "Осталось мест: {count}",
   "noSeats": "Мест нет",

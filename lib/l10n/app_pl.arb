@@ -22,6 +22,8 @@
   "soon": "Wkrótce",
   "register": "Zapisz się",
   "cancelRegistration": "Anuluj zapis",
+  "joinWaitlist": "Zapisz się na listę rezerwową",
+  "onWaitlist": "Jesteś na liście rezerwowej",
   "registered": "Jesteś zapisany",
   "seatsLeft": "Wolnych miejsc: {count}",
   "noSeats": "Brak miejsc",

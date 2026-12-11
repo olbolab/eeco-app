@@ -235,6 +235,18 @@ abstract class AppLocalizations {
   /// **'Cancel registration'**
   String get cancelRegistration;
 
+  /// No description provided for @joinWaitlist.
+  ///
+  /// In en, this message translates to:
+  /// **'Join the waiting list'**
+  String get joinWaitlist;
+
+  /// No description provided for @onWaitlist.
+  ///
+  /// In en, this message translates to:
+  /// **'You are on the waiting list'**
+  String get onWaitlist;
+
   /// No description provided for @registered.
   ///
   /// In en, this message translates to:

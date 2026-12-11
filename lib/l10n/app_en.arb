@@ -22,6 +22,8 @@
   "soon": "Coming soon",
   "register": "Register",
   "cancelRegistration": "Cancel registration",
+  "joinWaitlist": "Join the waiting list",
+  "onWaitlist": "You are on the waiting list",
   "registered": "You are registered",
   "seatsLeft": "{count} seats left",
   "noSeats": "No seats",

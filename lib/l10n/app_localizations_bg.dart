@@ -76,6 +76,12 @@ class AppLocalizationsBg extends AppLocalizations {
   String get cancelRegistration => 'Откажи записването';
 
   @override
+  String get joinWaitlist => 'Запишете се в резервния списък';
+
+  @override
+  String get onWaitlist => 'Вие сте в резервния списък';
+
+  @override
   String get registered => 'Вие сте записани';
 
   @override

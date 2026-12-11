@@ -7,13 +7,15 @@ import '../../core/session.dart';
 import '../../l10n/app_localizations.dart';
 
 class Seminar {
-  Seminar({required this.id, required this.title, this.startsAt, this.city, this.seatsLeft, this.myRegistration});
+  Seminar({required this.id, required this.title, this.startsAt, this.city, this.seatsLeft, this.myRegistration, this.registrationStatus});
   final int id;
   final String title;
   final DateTime? startsAt;
   final String? city;
   final int? seatsLeft;
   final String? myRegistration;
+  final String? registrationStatus; // pending | confirmed | waitlist
+  bool get onWaitlist => registrationStatus == 'waitlist';
   bool get registered => myRegistration != null;
 
   factory Seminar.fromJson(Map<String, dynamic> j) => Seminar(
@@ -23,6 +25,7 @@ class Seminar {
         city: j['city'] as String?,
         seatsLeft: j['seats_left'] as int?,
         myRegistration: j['my_registration'] as String?,
+        registrationStatus: (j['registration'] as Map<String, dynamic>?)?['status'] as String?,
       );
 }
 
@@ -67,13 +70,13 @@ class _SeminarCard extends ConsumerWidget {
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       child: ListTile(
         title: Text(s.title),
-        subtitle: Text([date, s.city, seats].whereType<String>().where((e) => e.isNotEmpty).join(' · ')),
+        subtitle: Text([date, s.city, s.onWaitlist ? l.onWaitlist : seats].whereType<String>().where((e) => e.isNotEmpty).join(' · ')),
         trailing: s.registered
             ? TextButton(key: Key('cancel:${s.id}'), onPressed: () => _act(ref, () => ref.read(apiProvider).delete('/seminars/${s.id}/registration')), child: Text(l.cancelRegistration))
             : FilledButton(
                 key: Key('register:${s.id}'),
-                onPressed: s.seatsLeft == 0 ? null : () => _act(ref, () => ref.read(apiProvider).post('/seminars/${s.id}/registration')),
-                child: Text(l.register)),
+                onPressed: () => _act(ref, () => ref.read(apiProvider).post('/seminars/${s.id}/registration')),
+                child: Text(s.seatsLeft == 0 ? l.joinWaitlist : l.register)),
       ),
     );
   }

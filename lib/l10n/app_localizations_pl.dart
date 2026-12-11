@@ -76,6 +76,12 @@ class AppLocalizationsPl extends AppLocalizations {
   String get cancelRegistration => 'Anuluj zapis';
 
   @override
+  String get joinWaitlist => 'Zapisz się na listę rezerwową';
+
+  @override
+  String get onWaitlist => 'Jesteś na liście rezerwowej';
+
+  @override
   String get registered => 'Jesteś zapisany';
 
   @override

@@ -22,6 +22,8 @@
   "soon": "Již brzy",
   "register": "Přihlásit se",
   "cancelRegistration": "Zrušit přihlášku",
+  "joinWaitlist": "Zařadit na seznam náhradníků",
+  "onWaitlist": "Jste na seznamu náhradníků",
   "registered": "Jste přihlášeni",
   "seatsLeft": "Volných míst: {count}",
   "noSeats": "Žádná místa",

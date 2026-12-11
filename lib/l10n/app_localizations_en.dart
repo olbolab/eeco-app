@@ -76,6 +76,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cancelRegistration => 'Cancel registration';
 
   @override
+  String get joinWaitlist => 'Join the waiting list';
+
+  @override
+  String get onWaitlist => 'You are on the waiting list';
+
+  @override
   String get registered => 'You are registered';
 
   @override

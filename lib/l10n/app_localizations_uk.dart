@@ -76,6 +76,12 @@ class AppLocalizationsUk extends AppLocalizations {
   String get cancelRegistration => 'Скасувати запис';
 
   @override
+  String get joinWaitlist => 'Стати в резервний список';
+
+  @override
+  String get onWaitlist => 'Ви в резервному списку';
+
+  @override
   String get registered => 'Ви записані';
 
   @override
