@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/directions.dart';
 import '../../core/session.dart';
 import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
@@ -15,17 +16,26 @@ class HomeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final unread = ref.watch(unreadCountProvider).asData?.value ?? 0;
     final l = AppLocalizations.of(context);
+    final dir = directionByCode(ref.watch(directionProvider));
+    bool has(String f) => dir == null || dir.features.contains(f);
     final tiles = <_Tile>[
-      _Tile(l.tileSchedule, Icons.event, '/seminars'),
-      _Tile(l.tileLibrary, Icons.menu_book, '/library'),
-      _Tile(l.tileMyStudy, Icons.school, '/study', push: true),
-      _Tile(l.tileAtlas, Icons.hub, '/atlas', push: true),
-      _Tile(l.tileCalculators, Icons.calculate, '/calculators', push: true),
-      _Tile(l.tileBioclock, Icons.schedule, '/calculators/bioclock', push: true),
+      if (has('schedule')) _Tile(l.tileSchedule, Icons.event, '/seminars'),
+      if (has('library')) _Tile(l.tileLibrary, Icons.menu_book, '/library'),
+      if (has('study')) _Tile(l.tileMyStudy, Icons.school, '/study', push: true),
+      if (has('atlas')) _Tile(l.tileAtlas, Icons.hub, '/atlas', push: true),
+      if (has('calculators')) _Tile(l.tileCalculators, Icons.calculate, '/calculators', push: true),
+      if (has('calculators')) _Tile(l.tileBioclock, Icons.schedule, '/calculators/bioclock', push: true),
       if (((ref.watch(sessionProvider).user?['roles'] as List?) ?? const []).contains('teacher')) _Tile(l.tileTeacher, Icons.how_to_reg, '/teacher', push: true),
     ];
     return Scaffold(
       appBar: AppBar(title: Text(l.appTitle), actions: [
+        if (dir != null)
+          IconButton(
+            key: const Key('switch-direction'),
+            tooltip: l.switchDirection,
+            icon: Image.asset(dir.logo, width: 30, height: 30),
+            onPressed: () => context.go('/directions'),
+          ),
         IconButton(
           key: const Key('bell'),
           icon: Badge(isLabelVisible: unread > 0, label: Text('$unread'), child: const Icon(Icons.notifications_none)),

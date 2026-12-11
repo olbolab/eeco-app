@@ -10,6 +10,30 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get splashTap => 'Tap to continue';
+
+  @override
+  String get platformSingle => 'One user, one personal account';
+
+  @override
+  String get chooseDirection => 'Choose a direction';
+
+  @override
+  String get dirOsteopathy => 'Osteopathy';
+
+  @override
+  String get dirAcupuncture => 'Acupuncture and TCM';
+
+  @override
+  String get dirOsteopathyDesc => 'Programs, levels and library';
+
+  @override
+  String get dirAcupunctureDesc => 'Programs, atlas and calculators';
+
+  @override
+  String get switchDirection => 'Switch direction';
+
+  @override
   String get appTitle => 'EECO';
 
   @override

@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../features/atlas/atlas_screen.dart';
 import '../features/auth/login_screen.dart';
+import '../features/directions/directions_screen.dart';
+import '../features/splash/splash_screen.dart';
 import '../features/calculators/calculators_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/library/library_screen.dart';
@@ -16,22 +18,30 @@ import '../features/certificates/certificate_screen.dart';
 import '../features/study/study_screen.dart';
 import '../features/teacher/teacher_screens.dart';
 import '../l10n/app_localizations.dart';
+import 'directions.dart';
 import 'session.dart';
+
+/// Стартовий екран: заставка. Тести підставляють '/home'.
+final initialRouteProvider = Provider<String>((_) => '/splash');
 
 final routerProvider = Provider<GoRouter>((ref) {
   final refresh = ValueNotifier<int>(0);
   ref.listen(sessionProvider, (_, _) => refresh.value++);
   return GoRouter(
-    initialLocation: '/home',
+    initialLocation: ref.read(initialRouteProvider),
     refreshListenable: refresh,
     redirect: (context, state) {
       final s = ref.read(sessionProvider);
       if (s.loading) return null;
-      final onLogin = state.matchedLocation == '/login';
-      if (!s.signedIn) return onLogin ? null : '/login';
-      return onLogin ? '/home' : null;
+      final at = state.matchedLocation;
+      if (at == '/splash') return null;
+      if (!s.signedIn) return at == '/login' ? null : '/login';
+      if (at == '/login') return ref.read(directionProvider) == null ? '/directions' : '/home';
+      return null;
     },
     routes: [
+      GoRoute(path: '/splash', builder: (_, _) => const SplashScreen()),
+      GoRoute(path: '/directions', builder: (_, _) => const DirectionsScreen()),
       GoRoute(path: '/login', builder: (_, _) => const LoginScreen()),
       GoRoute(path: '/notifications', builder: (_, _) => const NotificationsScreen()),
       GoRoute(path: '/my-data', builder: (_, _) => const MyDataScreen()),

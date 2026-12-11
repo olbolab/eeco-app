@@ -10,6 +10,30 @@ class AppLocalizationsCs extends AppLocalizations {
   AppLocalizationsCs([String locale = 'cs']) : super(locale);
 
   @override
+  String get splashTap => 'Klepnutím pokračujte';
+
+  @override
+  String get platformSingle => 'Jeden uživatel, jeden osobní účet';
+
+  @override
+  String get chooseDirection => 'Vyberte obor';
+
+  @override
+  String get dirOsteopathy => 'Osteopatie';
+
+  @override
+  String get dirAcupuncture => 'Akupunktura a KČM';
+
+  @override
+  String get dirOsteopathyDesc => 'Programy, úrovně a knihovna';
+
+  @override
+  String get dirAcupunctureDesc => 'Programy, atlas a kalkulačky';
+
+  @override
+  String get switchDirection => 'Změnit obor';
+
+  @override
   String get appTitle => 'EECO';
 
   @override

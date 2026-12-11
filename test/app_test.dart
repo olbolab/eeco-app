@@ -1,11 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'helpers.dart';
 
 const user = {'id': 1, 'first_name': 'Олена', 'last_name': 'П', 'phone': '+380671112233', 'roles': ['student']};
 final seminar = {'id': 7, 'title': 'Краніосакральна терапія', 'starts_at': '2027-01-20T10:00:00+02:00', 'city': 'Київ', 'seats_left': 3, 'my_registration': null};
 
 void main() {
+  setUp(() => SharedPreferences.setMockInitialValues({}));
   testWidgets('login by phone and code leads to home', (t) async {
     final a = FakeAdapter({
       'POST /auth/otp/request': (202, {'status': 'sent'}),
@@ -23,7 +25,12 @@ void main() {
     await t.pumpAndSettle();
 
     expect(a.calls, containsAll(['POST /auth/otp/request', 'POST /auth/otp/verify']));
+    // після входу — вибір напряму, потім головна саме цього напряму
+    expect(find.byKey(const Key('direction:osteopathy')), findsOneWidget);
+    await t.tap(find.byKey(const Key('direction:osteopathy')));
+    await t.pumpAndSettle();
     expect(find.byKey(const Key('tile:/seminars')), findsOneWidget);
+    expect(find.byKey(const Key('tile:/atlas')), findsNothing);
   });
 
   testWidgets('invalid code shows localized error', (t) async {

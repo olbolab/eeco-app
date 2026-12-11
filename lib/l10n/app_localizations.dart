@@ -103,6 +103,54 @@ abstract class AppLocalizations {
     Locale('pl'),
   ];
 
+  /// No description provided for @splashTap.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to continue'**
+  String get splashTap;
+
+  /// No description provided for @platformSingle.
+  ///
+  /// In en, this message translates to:
+  /// **'One user, one personal account'**
+  String get platformSingle;
+
+  /// No description provided for @chooseDirection.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a direction'**
+  String get chooseDirection;
+
+  /// No description provided for @dirOsteopathy.
+  ///
+  /// In en, this message translates to:
+  /// **'Osteopathy'**
+  String get dirOsteopathy;
+
+  /// No description provided for @dirAcupuncture.
+  ///
+  /// In en, this message translates to:
+  /// **'Acupuncture and TCM'**
+  String get dirAcupuncture;
+
+  /// No description provided for @dirOsteopathyDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Programs, levels and library'**
+  String get dirOsteopathyDesc;
+
+  /// No description provided for @dirAcupunctureDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Programs, atlas and calculators'**
+  String get dirAcupunctureDesc;
+
+  /// No description provided for @switchDirection.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch direction'**
+  String get switchDirection;
+
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:

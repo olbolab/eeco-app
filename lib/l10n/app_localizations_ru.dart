@@ -10,6 +10,30 @@ class AppLocalizationsRu extends AppLocalizations {
   AppLocalizationsRu([String locale = 'ru']) : super(locale);
 
   @override
+  String get splashTap => 'Коснитесь, чтобы продолжить';
+
+  @override
+  String get platformSingle => 'Один пользователь, один личный кабинет';
+
+  @override
+  String get chooseDirection => 'Выберите направление';
+
+  @override
+  String get dirOsteopathy => 'Остеопатия';
+
+  @override
+  String get dirAcupuncture => 'Акупунктура и ККМ';
+
+  @override
+  String get dirOsteopathyDesc => 'Программы, уровни и библиотека';
+
+  @override
+  String get dirAcupunctureDesc => 'Программы, атлас и калькуляторы';
+
+  @override
+  String get switchDirection => 'Сменить направление';
+
+  @override
   String get appTitle => 'EECO';
 
   @override

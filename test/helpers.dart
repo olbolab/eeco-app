@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:dio/dio.dart';
 import 'package:eeco_app/core/api.dart';
+import 'package:eeco_app/core/router.dart';
 import 'package:eeco_app/core/session.dart';
 import 'package:eeco_app/main.dart';
 import 'package:eeco_app/core/screen_protector.dart';
@@ -35,7 +36,7 @@ class FakeAdapter implements HttpClientAdapter {
   void close({bool force = false}) {}
 }
 
-Widget appWith(FakeAdapter a, {String? token, CacheStore? cache, List<Override> extra = const []}) {
+Widget appWith(FakeAdapter a, {String? token, CacheStore? cache, String initial = '/home', List<Override> extra = const []}) {
   cache ??= MemoryCacheStore();
   final store = MemoryTokenStore();
   if (token != null) store.write(token);
@@ -44,6 +45,7 @@ Widget appWith(FakeAdapter a, {String? token, CacheStore? cache, List<Override> 
     tokenStoreProvider.overrideWithValue(store),
     cacheStoreProvider.overrideWithValue(cache),
     apiProvider.overrideWith((ref) => ApiClient(tokens: store, dio: dio, cache: cache, onStale: () => Future.microtask(() => ref.read(offlineFlagProvider.notifier).set(true)), onFresh: () => Future.microtask(() => ref.read(offlineFlagProvider.notifier).set(false)), onUnauthorized: () => ref.read(sessionProvider.notifier).signedOut())),
+    initialRouteProvider.overrideWithValue(initial),
     ...extra,
   ], child: const EecoApp());
 }

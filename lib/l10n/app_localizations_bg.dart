@@ -10,6 +10,30 @@ class AppLocalizationsBg extends AppLocalizations {
   AppLocalizationsBg([String locale = 'bg']) : super(locale);
 
   @override
+  String get splashTap => 'Докоснете, за да продължите';
+
+  @override
+  String get platformSingle => 'Един потребител, един личен профил';
+
+  @override
+  String get chooseDirection => 'Изберете направление';
+
+  @override
+  String get dirOsteopathy => 'Остеопатия';
+
+  @override
+  String get dirAcupuncture => 'Акупунктура и ККМ';
+
+  @override
+  String get dirOsteopathyDesc => 'Програми, нива и библиотека';
+
+  @override
+  String get dirAcupunctureDesc => 'Програми, атлас и калкулатори';
+
+  @override
+  String get switchDirection => 'Смяна на направлението';
+
+  @override
   String get appTitle => 'EECO';
 
   @override

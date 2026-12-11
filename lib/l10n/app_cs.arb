@@ -1,5 +1,13 @@
 {
   "@@locale": "cs",
+  "splashTap": "Klepnutím pokračujte",
+  "platformSingle": "Jeden uživatel, jeden osobní účet",
+  "chooseDirection": "Vyberte obor",
+  "dirOsteopathy": "Osteopatie",
+  "dirAcupuncture": "Akupunktura a KČM",
+  "dirOsteopathyDesc": "Programy, úrovně a knihovna",
+  "dirAcupunctureDesc": "Programy, atlas a kalkulačky",
+  "switchDirection": "Změnit obor",
   "appTitle": "EECO",
   "loginTitle": "Přihlášení",
   "phoneLabel": "Telefonní číslo",

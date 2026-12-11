@@ -1,5 +1,13 @@
 {
   "@@locale": "bg",
+  "splashTap": "Докоснете, за да продължите",
+  "platformSingle": "Един потребител, един личен профил",
+  "chooseDirection": "Изберете направление",
+  "dirOsteopathy": "Остеопатия",
+  "dirAcupuncture": "Акупунктура и ККМ",
+  "dirOsteopathyDesc": "Програми, нива и библиотека",
+  "dirAcupunctureDesc": "Програми, атлас и калкулатори",
+  "switchDirection": "Смяна на направлението",
   "appTitle": "EECO",
   "loginTitle": "Вход",
   "phoneLabel": "Телефонен номер",

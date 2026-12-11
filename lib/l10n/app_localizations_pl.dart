@@ -10,6 +10,30 @@ class AppLocalizationsPl extends AppLocalizations {
   AppLocalizationsPl([String locale = 'pl']) : super(locale);
 
   @override
+  String get splashTap => 'Dotknij, aby kontynuować';
+
+  @override
+  String get platformSingle => 'Jeden użytkownik, jedno konto osobiste';
+
+  @override
+  String get chooseDirection => 'Wybierz kierunek';
+
+  @override
+  String get dirOsteopathy => 'Osteopatia';
+
+  @override
+  String get dirAcupuncture => 'Akupunktura i TMC';
+
+  @override
+  String get dirOsteopathyDesc => 'Programy, poziomy i biblioteka';
+
+  @override
+  String get dirAcupunctureDesc => 'Programy, atlas i kalkulatory';
+
+  @override
+  String get switchDirection => 'Zmień kierunek';
+
+  @override
   String get appTitle => 'EECO';
 
   @override

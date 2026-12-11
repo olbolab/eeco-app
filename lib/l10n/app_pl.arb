@@ -1,5 +1,13 @@
 {
   "@@locale": "pl",
+  "splashTap": "Dotknij, aby kontynuować",
+  "platformSingle": "Jeden użytkownik, jedno konto osobiste",
+  "chooseDirection": "Wybierz kierunek",
+  "dirOsteopathy": "Osteopatia",
+  "dirAcupuncture": "Akupunktura i TMC",
+  "dirOsteopathyDesc": "Programy, poziomy i biblioteka",
+  "dirAcupunctureDesc": "Programy, atlas i kalkulatory",
+  "switchDirection": "Zmień kierunek",
   "appTitle": "EECO",
   "loginTitle": "Logowanie",
   "phoneLabel": "Numer telefonu",

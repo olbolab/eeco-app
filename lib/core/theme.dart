@@ -1,8 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
 class EecoColors {
-  static const bg = Color(0xFF1F2E2A);
-  static const surface = Color(0xFF2A3D37);
+  static const bg = Color(0xFF1B2A3F);
+  static const surface = Color(0xFF263752);
+  static const splash = Color(0xFF212E4E);
   static const gold = Color(0xFFD9C39A);
 }
 

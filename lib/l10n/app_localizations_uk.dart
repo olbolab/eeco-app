@@ -10,6 +10,30 @@ class AppLocalizationsUk extends AppLocalizations {
   AppLocalizationsUk([String locale = 'uk']) : super(locale);
 
   @override
+  String get splashTap => 'Торкніться, щоб продовжити';
+
+  @override
+  String get platformSingle => 'Один користувач, один особистий кабінет';
+
+  @override
+  String get chooseDirection => 'Оберіть напрям';
+
+  @override
+  String get dirOsteopathy => 'Остеопатія';
+
+  @override
+  String get dirAcupuncture => 'Акупунктура і ККМ';
+
+  @override
+  String get dirOsteopathyDesc => 'Програми, рівні та бібліотека';
+
+  @override
+  String get dirAcupunctureDesc => 'Програми, атлас і калькулятори';
+
+  @override
+  String get switchDirection => 'Змінити напрям';
+
+  @override
   String get appTitle => 'EECO';
 
   @override
