@@ -35,7 +35,13 @@ final pointProvider = FutureProvider.autoDispose.family<Map<String, dynamic>, St
 const _disclaimerKey = 'atlas_disclaimer_accepted';
 
 /// Цвет элемента У-Син — временные значения, финальные токены задаёт дизайнер.
-Color elementColor(String? e) => switch (e) {
+/// Колір із сервера (#RRGGBB) має пріоритет: палітру веде коледж.
+Color? parseHexColor(Object? v) {
+  if (v is! String || !RegExp(r'^#[0-9A-Fa-f]{6}$').hasMatch(v)) return null;
+  return Color(0xFF000000 | int.parse(v.substring(1), radix: 16));
+}
+
+Color elementColor(String? e, [Object? serverColor]) => parseHexColor(serverColor) ?? switch (e) {
       'wood' => const Color(0xFF81C784),
       'fire' => const Color(0xFFE57373),
       'earth' => const Color(0xFFFFB74D),
@@ -128,7 +134,7 @@ class _Meridians extends ConsumerWidget {
                   for (final m in items)
                     ListTile(
                       key: Key('meridian:${m['code']}'),
-                      leading: CircleAvatar(backgroundColor: elementColor(m['element'] as String?), radius: 8),
+                      leading: CircleAvatar(backgroundColor: elementColor(m['element'] as String?, m['element_color']), radius: 8),
                       title: Text('${m['code']} · ${m['name']}'),
                       subtitle: Text(l.atlasPointsCount(m['points'] as int? ?? 0)),
                       onTap: () => context.push('/atlas/meridian/${m['code']}'),
