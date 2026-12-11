@@ -122,4 +122,42 @@ void main() {
     expect(find.textContaining('Архів'), findsOneWidget); // старая запись помечена
     expect(find.textContaining('Записаний'), findsOneWidget);
   });
+
+  testWidgets('"My studies": education card shows program, level and hours against the norms; fractional hours do not crash', (t) async {
+    phone(t);
+    final r = routes(def());
+    r['GET /me/study'] = (200, {
+      'level': 2,
+      'hours_total': 8.67,
+      'hours_counting_from': null,
+      'items': [],
+      'program': {
+        'id': 1, 'name': 'Остеопатія', 'level': {'position': 2, 'name': 'Базовий рівень'}, 'next_level': null, 'next_ready': false,
+        'norms': {'total': 1600, 'practice': 900, 'supervision': 300},
+      },
+      'card': {
+        'hours': {
+          'total_done': 8.67,
+          'percent': 0.5,
+          'categories': {
+            'theory': {'done': 5, 'norm': null, 'percent': null},
+            'practice': {'done': 3.67, 'norm': 900, 'percent': 0.4},
+            'supervision': {'done': 0, 'norm': 300, 'percent': 0},
+            'self_practice': {'done': 0, 'norm': null, 'percent': null},
+            'diploma': {'done': 0, 'norm': null, 'percent': null},
+            'unclassified': {'done': 0, 'norm': null, 'percent': null},
+          },
+        },
+      },
+    });
+    await t.pumpWidget(appWith(FakeAdapter(r), token: 'tok'));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('tile:/study')));
+    await t.pumpAndSettle();
+    expect(find.text('Остеопатія · Базовий рівень'), findsOneWidget);
+    expect(find.text('Підтверджені години: 8.7'), findsOneWidget);
+    expect(find.text('3.7 з 900 год'), findsOneWidget);
+    expect(find.text('5 год'), findsOneWidget);   // теорія без норми: лише години
+    expect(find.byKey(const Key('edu-overall')), findsOneWidget);
+  });
 }

@@ -203,6 +203,37 @@ class AppLocalizationsCs extends AppLocalizations {
   String get calcNoSlot => 'Nenalezen odpovídající interval';
 
   @override
+  String get hoursTheory => 'Teorie';
+
+  @override
+  String get hoursPractice => 'Praxe';
+
+  @override
+  String get hoursSupervision => 'Supervize';
+
+  @override
+  String get hoursSelfPractice => 'Samostatná praxe';
+
+  @override
+  String get hoursDiploma => 'Diplomová práce';
+
+  @override
+  String get hoursUnclassified => 'Bez rozdělení';
+
+  @override
+  String get studyProgress => 'Celkový pokrok';
+
+  @override
+  String studyHoursOf(String done, String norm) {
+    return '$done z $norm h';
+  }
+
+  @override
+  String studyHoursDone(String done) {
+    return '$done h';
+  }
+
+  @override
   String get studyTitle => 'Moje studium';
 
   @override
@@ -214,7 +245,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get studyLevelNone => 'Zatím žádná úroveň';
 
   @override
-  String studyHours(int hours) {
+  String studyHours(String hours) {
     return 'Potvrzené hodiny: $hours';
   }
 

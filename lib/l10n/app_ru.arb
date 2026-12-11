@@ -82,6 +82,15 @@
   "calcNow": "Сейчас",
   "calcActive": "Активный меридиан",
   "calcNoSlot": "Подходящий интервал не найден",
+  "hoursTheory": "Теория",
+  "hoursPractice": "Практика",
+  "hoursSupervision": "Супервизия",
+  "hoursSelfPractice": "Самостоятельная практика",
+  "hoursDiploma": "Дипломная работа",
+  "hoursUnclassified": "Без разделения",
+  "studyProgress": "Общий прогресс",
+  "studyHoursOf": "{done} из {norm} ч",
+  "studyHoursDone": "{done} ч",
   "studyTitle": "Моё обучение",
   "studyLevel": "Уровень {level}",
   "studyLevelNone": "Уровня пока нет",
@@ -94,6 +103,8 @@
   "studyStatusMissed": "Пропустил",
   "studyCertificate": "Сертификат {number}",
   "studyEmpty": "Семинаров пока нет",
+  "@studyHoursOf": {"placeholders": {"done": {"type": "String"}, "norm": {"type": "String"}}},
+  "@studyHoursDone": {"placeholders": {"done": {"type": "String"}}},
   "@studyLevel": {
     "placeholders": {
       "level": {
@@ -104,7 +115,7 @@
   "@studyHours": {
     "placeholders": {
       "hours": {
-        "type": "int"
+        "type": "String"
       }
     }
   },

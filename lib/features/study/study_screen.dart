@@ -5,10 +5,17 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/session.dart';
 import '../../core/theme.dart';
 import '../certificates/certificate_screen.dart';
+
 import 'package:go_router/go_router.dart';
+
 import '../../l10n/app_localizations.dart';
 
-final studyProvider = FutureProvider.autoDispose((ref) => ref.watch(apiProvider).getMap('/me/study'));
+String fmtHours(num n) =>
+    n % 1 == 0 ? n.toInt().toString() : n.toStringAsFixed(1);
+
+final studyProvider = FutureProvider.autoDispose(
+  (ref) => ref.watch(apiProvider).getMap('/me/study'),
+);
 
 class StudyScreen extends ConsumerWidget {
   const StudyScreen({super.key});
@@ -19,32 +26,68 @@ class StudyScreen extends ConsumerWidget {
     final loc = Localizations.localeOf(context).toString();
     return Scaffold(
       appBar: AppBar(title: Text(l.studyTitle)),
-      body: ref.watch(studyProvider).when(
+      body: ref
+          .watch(studyProvider)
+          .when(
             loading: () => const Center(child: CircularProgressIndicator()),
-            error: (e, _) => Center(child: FilledButton(onPressed: () => ref.invalidate(studyProvider), child: Text(l.retry))),
+            error: (e, _) => Center(
+              child: FilledButton(
+                onPressed: () => ref.invalidate(studyProvider),
+                child: Text(l.retry),
+              ),
+            ),
             data: (d) {
               final items = (d['items'] as List).cast<Map>();
               final level = d['level'] as int;
               final from = d['hours_counting_from'] as String?;
               return RefreshIndicator(
                 onRefresh: () async => ref.invalidate(studyProvider),
-                child: ListView(padding: const EdgeInsets.all(16), children: [
-                  Card(
-                    child: Padding(
-                      padding: const EdgeInsets.all(16),
-                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text(level > 0 ? l.studyLevel(level) : l.studyLevelNone, key: const Key('study-level'), style: Theme.of(context).textTheme.headlineSmall?.copyWith(color: EecoColors.gold)),
-                        const SizedBox(height: 8),
-                        Text(l.studyHours(d['hours_total'] as int), key: const Key('study-hours')),
-                        if (from != null) Text(l.studyCountingFrom(DateFormat.yMMMd(loc).format(DateTime.parse(from))), style: Theme.of(context).textTheme.bodySmall),
-                      ]),
+                child: ListView(
+                  padding: const EdgeInsets.all(16),
+                  children: [
+                    Card(
+                      child: Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              level > 0
+                                  ? l.studyLevel(level)
+                                  : l.studyLevelNone,
+                              key: const Key('study-level'),
+                              style: Theme.of(context).textTheme.headlineSmall
+                                  ?.copyWith(color: EecoColors.gold),
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              l.studyHours(fmtHours(d['hours_total'] as num)),
+                              key: const Key('study-hours'),
+                            ),
+                            if (from != null)
+                              Text(
+                                l.studyCountingFrom(
+                                  DateFormat.yMMMd(loc)
+                                      .format(DateTime.parse(from)),
+                                ),
+                                style: Theme.of(context).textTheme.bodySmall,
+                              ),
+                          ],
+                        ),
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 8),
-                  ..._certs(context, ref, l),
-                  if (items.isEmpty) Padding(padding: const EdgeInsets.all(24), child: Center(child: Text(l.studyEmpty))),
-                  for (final i in items) _Item(i, loc),
-                ]),
+                    if (d['card'] case final Map card)
+                      _Card(card: card, program: d['program'] as Map?),
+                    const SizedBox(height: 8),
+                    ..._certs(context, ref, l),
+                    if (items.isEmpty)
+                      Padding(
+                        padding: const EdgeInsets.all(24),
+                        child: Center(child: Text(l.studyEmpty)),
+                      ),
+                    for (final i in items) _Item(i, loc),
+                  ],
+                ),
               );
             },
           ),
@@ -56,7 +99,13 @@ List<Widget> _certs(BuildContext context, WidgetRef ref, AppLocalizations l) {
   final certs = ref.watch(myCertificatesProvider).asData?.value ?? const [];
   if (certs.isEmpty) return const [];
   return [
-    Padding(padding: const EdgeInsets.symmetric(vertical: 8), child: Text(l.myCertificates, style: Theme.of(context).textTheme.titleMedium)),
+    Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      child: Text(
+        l.myCertificates,
+        style: Theme.of(context).textTheme.titleMedium,
+      ),
+    ),
     for (final c in certs)
       Card(
         child: ListTile(
@@ -87,19 +136,136 @@ class _Item extends StatelessWidget {
       'missed' => l.studyStatusMissed,
       _ => '${i['status']}',
     };
-    final date = i['starts_at'] == null ? null : DateFormat.yMMMd(loc).format(DateTime.parse(i['starts_at'] as String).toLocal());
+    final date = i['starts_at'] == null
+        ? null
+        : DateFormat.yMMMd(loc)
+              .format(DateTime.parse(i['starts_at'] as String).toLocal());
     final archive = i['archive'] == true;
-    final parts = [status, ?date, if (i['city'] case final String city) city, ?(i['hours'] == null ? null : '${i['hours']} h'), if (archive) l.studyArchive];
+    final parts = [
+      status,
+      ?date,
+      if (i['city'] case final String city) city,
+      ?(i['hours'] == null ? null : '${i['hours']} h'),
+      if (archive) l.studyArchive,
+    ];
     return Opacity(
       opacity: archive ? 0.6 : 1,
       child: Card(
         child: ListTile(
           key: Key('study:${i['seminar_id']}'),
-          leading: Icon(i['status'] == 'visited' ? Icons.check_circle : (i['status'] == 'missed' ? Icons.cancel_outlined : Icons.event)),
+          leading: Icon(
+            i['status'] == 'visited'
+                ? Icons.check_circle
+                : (i['status'] == 'missed'
+                      ? Icons.cancel_outlined
+                      : Icons.event),
+          ),
           title: Text(i['title'] as String),
-          subtitle: Text([parts.join(' · '), if (i['certificate'] != null) l.studyCertificate(i['certificate'] as String)].join('\n')),
+          subtitle: Text(
+            [
+              parts.join(' · '),
+              if (i['certificate'] != null)
+                l.studyCertificate(i['certificate'] as String),
+            ].join('\n'),
+          ),
           isThreeLine: i['certificate'] != null,
         ),
+      ),
+    );
+  }
+}
+
+/// Освітня карта: програма, рівень і години за категоріями проти норм програми.
+class _Card extends StatelessWidget {
+  const _Card({required this.card, required this.program});
+  final Map card;
+  final Map? program;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final hours = card['hours'] as Map;
+    final cats = (hours['categories'] as Map).cast<String, dynamic>();
+    final names = {
+      'theory': l.hoursTheory,
+      'practice': l.hoursPractice,
+      'supervision': l.hoursSupervision,
+      'self_practice': l.hoursSelfPractice,
+      'diploma': l.hoursDiploma,
+      'unclassified': l.hoursUnclassified,
+    };
+    final overall = (hours['percent'] as num?)?.toDouble();
+    final level = (program?['level'] as Map?)?['name'];
+    return Card(
+      key: const Key('edu-card'),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (program != null)
+              Text(
+                [program!['name'], ?level].join(' · '),
+                key: const Key('edu-program'),
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+            if (overall != null) ...[
+              const SizedBox(height: 12),
+              Text(l.studyProgress),
+              const SizedBox(height: 4),
+              LinearProgressIndicator(
+                key: const Key('edu-overall'),
+                value: overall / 100,
+              ),
+              const SizedBox(height: 2),
+              Text(
+                l.studyHoursOf(
+                  fmtHours(hours['total_done'] as num),
+                  fmtHours((program!['norms'] as Map)['total'] as num),
+                ),
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ],
+            const SizedBox(height: 8),
+            for (final e in cats.entries)
+              if ((e.value['done'] as num) > 0 || e.value['norm'] != null)
+                _Row(name: names[e.key] ?? e.key, v: e.value as Map),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _Row extends StatelessWidget {
+  const _Row({required this.name, required this.v});
+  final String name;
+  final Map v;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final norm = v['norm'] as num?;
+    final done = fmtHours(v['done'] as num);
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(child: Text(name)),
+              Text(
+                norm == null
+                    ? l.studyHoursDone(done)
+                    : l.studyHoursOf(done, fmtHours(norm)),
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ],
+          ),
+          if (norm != null)
+            LinearProgressIndicator(value: ((v['percent'] as num?) ?? 0) / 100),
+        ],
       ),
     );
   }

@@ -205,6 +205,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get calcNoSlot => 'No matching interval';
 
   @override
+  String get hoursTheory => 'Theory';
+
+  @override
+  String get hoursPractice => 'Practice';
+
+  @override
+  String get hoursSupervision => 'Supervision';
+
+  @override
+  String get hoursSelfPractice => 'Self-practice';
+
+  @override
+  String get hoursDiploma => 'Diploma work';
+
+  @override
+  String get hoursUnclassified => 'Not categorised';
+
+  @override
+  String get studyProgress => 'Overall progress';
+
+  @override
+  String studyHoursOf(String done, String norm) {
+    return '$done of $norm h';
+  }
+
+  @override
+  String studyHoursDone(String done) {
+    return '$done h';
+  }
+
+  @override
   String get studyTitle => 'My studies';
 
   @override
@@ -216,7 +247,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get studyLevelNone => 'No level yet';
 
   @override
-  String studyHours(int hours) {
+  String studyHours(String hours) {
     return 'Confirmed hours: $hours';
   }
 

@@ -469,6 +469,60 @@ abstract class AppLocalizations {
   /// **'No matching interval'**
   String get calcNoSlot;
 
+  /// No description provided for @hoursTheory.
+  ///
+  /// In en, this message translates to:
+  /// **'Theory'**
+  String get hoursTheory;
+
+  /// No description provided for @hoursPractice.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice'**
+  String get hoursPractice;
+
+  /// No description provided for @hoursSupervision.
+  ///
+  /// In en, this message translates to:
+  /// **'Supervision'**
+  String get hoursSupervision;
+
+  /// No description provided for @hoursSelfPractice.
+  ///
+  /// In en, this message translates to:
+  /// **'Self-practice'**
+  String get hoursSelfPractice;
+
+  /// No description provided for @hoursDiploma.
+  ///
+  /// In en, this message translates to:
+  /// **'Diploma work'**
+  String get hoursDiploma;
+
+  /// No description provided for @hoursUnclassified.
+  ///
+  /// In en, this message translates to:
+  /// **'Not categorised'**
+  String get hoursUnclassified;
+
+  /// No description provided for @studyProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Overall progress'**
+  String get studyProgress;
+
+  /// No description provided for @studyHoursOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {norm} h'**
+  String studyHoursOf(String done, String norm);
+
+  /// No description provided for @studyHoursDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} h'**
+  String studyHoursDone(String done);
+
   /// No description provided for @studyTitle.
   ///
   /// In en, this message translates to:
@@ -491,7 +545,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Confirmed hours: {hours}'**
-  String studyHours(int hours);
+  String studyHours(String hours);
 
   /// No description provided for @studyCountingFrom.
   ///

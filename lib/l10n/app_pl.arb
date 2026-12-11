@@ -82,6 +82,15 @@
   "calcNow": "Teraz",
   "calcActive": "Aktywny meridian",
   "calcNoSlot": "Nie znaleziono pasującego przedziału",
+  "hoursTheory": "Teoria",
+  "hoursPractice": "Praktyka",
+  "hoursSupervision": "Superwizja",
+  "hoursSelfPractice": "Praktyka własna",
+  "hoursDiploma": "Praca dyplomowa",
+  "hoursUnclassified": "Bez podziału",
+  "studyProgress": "Ogólny postęp",
+  "studyHoursOf": "{done} z {norm} godz.",
+  "studyHoursDone": "{done} godz.",
   "studyTitle": "Moja nauka",
   "studyLevel": "Poziom {level}",
   "studyLevelNone": "Brak poziomu",
@@ -94,6 +103,8 @@
   "studyStatusMissed": "Nieobecność",
   "studyCertificate": "Certyfikat {number}",
   "studyEmpty": "Brak seminariów",
+  "@studyHoursOf": {"placeholders": {"done": {"type": "String"}, "norm": {"type": "String"}}},
+  "@studyHoursDone": {"placeholders": {"done": {"type": "String"}}},
   "@studyLevel": {
     "placeholders": {
       "level": {
@@ -104,7 +115,7 @@
   "@studyHours": {
     "placeholders": {
       "hours": {
-        "type": "int"
+        "type": "String"
       }
     }
   },

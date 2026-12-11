@@ -204,6 +204,37 @@ class AppLocalizationsPl extends AppLocalizations {
   String get calcNoSlot => 'Nie znaleziono pasującego przedziału';
 
   @override
+  String get hoursTheory => 'Teoria';
+
+  @override
+  String get hoursPractice => 'Praktyka';
+
+  @override
+  String get hoursSupervision => 'Superwizja';
+
+  @override
+  String get hoursSelfPractice => 'Praktyka własna';
+
+  @override
+  String get hoursDiploma => 'Praca dyplomowa';
+
+  @override
+  String get hoursUnclassified => 'Bez podziału';
+
+  @override
+  String get studyProgress => 'Ogólny postęp';
+
+  @override
+  String studyHoursOf(String done, String norm) {
+    return '$done z $norm godz.';
+  }
+
+  @override
+  String studyHoursDone(String done) {
+    return '$done godz.';
+  }
+
+  @override
   String get studyTitle => 'Moja nauka';
 
   @override
@@ -215,7 +246,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get studyLevelNone => 'Brak poziomu';
 
   @override
-  String studyHours(int hours) {
+  String studyHours(String hours) {
     return 'Potwierdzone godziny: $hours';
   }
 

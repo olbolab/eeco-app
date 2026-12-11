@@ -204,6 +204,37 @@ class AppLocalizationsUk extends AppLocalizations {
   String get calcNoSlot => 'Відповідного інтервалу не знайдено';
 
   @override
+  String get hoursTheory => 'Теорія';
+
+  @override
+  String get hoursPractice => 'Практика';
+
+  @override
+  String get hoursSupervision => 'Супервізія';
+
+  @override
+  String get hoursSelfPractice => 'Самостійна практика';
+
+  @override
+  String get hoursDiploma => 'Дипломна робота';
+
+  @override
+  String get hoursUnclassified => 'Без поділу';
+
+  @override
+  String get studyProgress => 'Загальний прогрес';
+
+  @override
+  String studyHoursOf(String done, String norm) {
+    return '$done з $norm год';
+  }
+
+  @override
+  String studyHoursDone(String done) {
+    return '$done год';
+  }
+
+  @override
   String get studyTitle => 'Моє навчання';
 
   @override
@@ -215,7 +246,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get studyLevelNone => 'Рівня поки немає';
 
   @override
-  String studyHours(int hours) {
+  String studyHours(String hours) {
     return 'Підтверджені години: $hours';
   }
 

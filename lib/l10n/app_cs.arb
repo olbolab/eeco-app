@@ -82,6 +82,15 @@
   "calcNow": "Nyní",
   "calcActive": "Aktivní meridián",
   "calcNoSlot": "Nenalezen odpovídající interval",
+  "hoursTheory": "Teorie",
+  "hoursPractice": "Praxe",
+  "hoursSupervision": "Supervize",
+  "hoursSelfPractice": "Samostatná praxe",
+  "hoursDiploma": "Diplomová práce",
+  "hoursUnclassified": "Bez rozdělení",
+  "studyProgress": "Celkový pokrok",
+  "studyHoursOf": "{done} z {norm} h",
+  "studyHoursDone": "{done} h",
   "studyTitle": "Moje studium",
   "studyLevel": "Úroveň {level}",
   "studyLevelNone": "Zatím žádná úroveň",
@@ -94,6 +103,8 @@
   "studyStatusMissed": "Zameškáno",
   "studyCertificate": "Certifikát {number}",
   "studyEmpty": "Zatím žádné semináře",
+  "@studyHoursOf": {"placeholders": {"done": {"type": "String"}, "norm": {"type": "String"}}},
+  "@studyHoursDone": {"placeholders": {"done": {"type": "String"}}},
   "@studyLevel": {
     "placeholders": {
       "level": {
@@ -104,7 +115,7 @@
   "@studyHours": {
     "placeholders": {
       "hours": {
-        "type": "int"
+        "type": "String"
       }
     }
   },

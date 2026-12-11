@@ -82,6 +82,15 @@
   "calcNow": "Зараз",
   "calcActive": "Активний меридіан",
   "calcNoSlot": "Відповідного інтервалу не знайдено",
+  "hoursTheory": "Теорія",
+  "hoursPractice": "Практика",
+  "hoursSupervision": "Супервізія",
+  "hoursSelfPractice": "Самостійна практика",
+  "hoursDiploma": "Дипломна робота",
+  "hoursUnclassified": "Без поділу",
+  "studyProgress": "Загальний прогрес",
+  "studyHoursOf": "{done} з {norm} год",
+  "studyHoursDone": "{done} год",
   "studyTitle": "Моє навчання",
   "studyLevel": "Рівень {level}",
   "studyLevelNone": "Рівня поки немає",
@@ -94,6 +103,8 @@
   "studyStatusMissed": "Пропустив",
   "studyCertificate": "Сертифікат {number}",
   "studyEmpty": "Семінарів поки немає",
+  "@studyHoursOf": {"placeholders": {"done": {"type": "String"}, "norm": {"type": "String"}}},
+  "@studyHoursDone": {"placeholders": {"done": {"type": "String"}}},
   "@studyLevel": {
     "placeholders": {
       "level": {
@@ -104,7 +115,7 @@
   "@studyHours": {
     "placeholders": {
       "hours": {
-        "type": "int"
+        "type": "String"
       }
     }
   },
