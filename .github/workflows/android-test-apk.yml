@@ -1,0 +1,24 @@
+name: Android test APK
+# Тестова збірка без секретів: підписана debug-ключем, адреса сервера задається вручну (для магазину не годиться).
+on:
+  workflow_dispatch:
+    inputs:
+      api_base_url:
+        description: 'Адреса API (https://.../api/v1)'
+        required: false
+        default: 'http://10.0.2.2:8000/api/v1'
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, cache: true }
+      - run: flutter pub get
+      - run: flutter build apk --release --dart-define=API_BASE_URL=${{ inputs.api_base_url }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eeco-test-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
