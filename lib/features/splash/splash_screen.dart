@@ -56,7 +56,8 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
         key: const Key('splash'),
         behavior: HitTestBehavior.opaque,
         onTap: _leave,
-        child: SafeArea(
+        child: SizedBox.expand(
+          child: SafeArea(
           child: Column(children: [
             const Spacer(flex: 2),
             Image.asset('assets/brand/logo_osteopathy.png', height: 190),
@@ -68,7 +69,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
             Text(l.splashTap, style: TextStyle(color: Colors.white.withValues(alpha: 0.55), fontSize: 13)),
             const SizedBox(height: 28),
           ]),
-        ),
+        )),
       ),
     );
   }
