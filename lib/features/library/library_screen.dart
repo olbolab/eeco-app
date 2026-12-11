@@ -36,7 +36,7 @@ class LibraryScreen extends ConsumerWidget {
             : ListView(children: [
                 for (final m in items)
                   ListTile(
-                    leading: Icon(m['locked'] == true ? Icons.lock_outline : Icons.description_outlined),
+                    leading: Icon(m['locked'] == true ? Icons.lock_outline : switch (m['type']) { 'audio' => Icons.headphones_outlined, 'video' => Icons.play_circle_outline, 'image' || 'gif' => Icons.image_outlined, _ => Icons.description_outlined }),
                     trailing: offline.contains(m['id']) ? const Icon(Icons.download_done, key: Key('offline-mark')) : null,
                     title: Text(m['title'] as String),
                     subtitle: m['locked'] == true ? Text(_reason(l, m)) : Text(m['type'] as String),
@@ -103,7 +103,7 @@ class _MaterialViewerState extends ConsumerState<MaterialViewer> {
 
   Future<_Loaded> _load() async {
     final off = ref.read(offlineMaterialsProvider);
-    final isVideo = widget.material['type'] == 'video';
+    final isVideo = widget.material['type'] == 'video' || widget.material['type'] == 'audio';
     try {
       final g = await _api.post('/library/materials/$_id/access');
       final wm = g['watermark'] as Map;
@@ -150,9 +150,9 @@ class _MaterialViewerState extends ConsumerState<MaterialViewer> {
           final d = snap.data!;
           if (_hidden) return Center(child: Padding(padding: const EdgeInsets.all(24), child: Text(l.captureBlocked, textAlign: TextAlign.center)));
           final body = switch (m['type']) {
-            'image' => Center(child: Image.memory(d.bytes)), // сервер уже нанёс знак на изображение
+            'image' || 'gif' => Center(child: Image.memory(d.bytes)), // сервер уже нанёс знак на изображение
             'pdf' => ref.read(pdfViewBuilderProvider)(d.bytes, 'material-$_id.pdf'),
-            'video' => ref.read(videoViewBuilderProvider)(d.url!),
+            'video' || 'audio' => ref.read(videoViewBuilderProvider)(d.url!),
             _ => Center(child: Text(l.unsupportedType)), // text и прочие типы
           };
           return Stack(children: [
