@@ -553,6 +553,96 @@ abstract class AppLocalizations {
   /// **'Exams and diploma'**
   String get studyExams;
 
+  /// No description provided for @contactTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone and e-mail'**
+  String get contactTitle;
+
+  /// No description provided for @contactChangePhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Change phone number'**
+  String get contactChangePhone;
+
+  /// No description provided for @contactAddEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Add or change e-mail'**
+  String get contactAddEmail;
+
+  /// No description provided for @contactPhoneNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New phone number'**
+  String get contactPhoneNew;
+
+  /// No description provided for @contactEmailNew.
+  ///
+  /// In en, this message translates to:
+  /// **'E-mail address'**
+  String get contactEmailNew;
+
+  /// No description provided for @contactCodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmation code'**
+  String get contactCodeLabel;
+
+  /// No description provided for @contactConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get contactConfirm;
+
+  /// No description provided for @contactPhoneAwaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Code accepted. The college administrator will confirm your identity and switch the number. After that, sign in again with the new number.'**
+  String get contactPhoneAwaiting;
+
+  /// No description provided for @contactEmailSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'E-mail saved'**
+  String get contactEmailSaved;
+
+  /// No description provided for @contactInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the value and try again'**
+  String get contactInvalid;
+
+  /// No description provided for @contactUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This value cannot be used'**
+  String get contactUnavailable;
+
+  /// No description provided for @contactCodeWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong or expired code'**
+  String get contactCodeWrong;
+
+  /// No description provided for @contactTooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts, try again later'**
+  String get contactTooMany;
+
+  /// No description provided for @contactPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone change is awaiting approval: {phone}'**
+  String contactPending(String phone);
+
+  /// No description provided for @contactRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'The phone change was declined'**
+  String get contactRejected;
+
   /// No description provided for @studyTitle.
   ///
   /// In en, this message translates to:

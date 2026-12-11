@@ -250,6 +250,54 @@ class AppLocalizationsPl extends AppLocalizations {
   String get studyExams => 'Egzaminy i dyplom';
 
   @override
+  String get contactTitle => 'Telefon i e-mail';
+
+  @override
+  String get contactChangePhone => 'Zmień numer telefonu';
+
+  @override
+  String get contactAddEmail => 'Dodaj lub zmień e-mail';
+
+  @override
+  String get contactPhoneNew => 'Nowy numer telefonu';
+
+  @override
+  String get contactEmailNew => 'Adres e-mail';
+
+  @override
+  String get contactCodeLabel => 'Kod potwierdzający';
+
+  @override
+  String get contactConfirm => 'Potwierdź';
+
+  @override
+  String get contactPhoneAwaiting =>
+      'Kod przyjęty. Administrator kolegium potwierdzi Twoją tożsamość i zmieni numer. Następnie zaloguj się ponownie nowym numerem.';
+
+  @override
+  String get contactEmailSaved => 'E-mail zapisany';
+
+  @override
+  String get contactInvalid => 'Sprawdź wartość i spróbuj ponownie';
+
+  @override
+  String get contactUnavailable => 'Tej wartości nie można użyć';
+
+  @override
+  String get contactCodeWrong => 'Nieprawidłowy lub wygasły kod';
+
+  @override
+  String get contactTooMany => 'Zbyt wiele prób, spróbuj później';
+
+  @override
+  String contactPending(String phone) {
+    return 'Zmiana telefonu czeka na zatwierdzenie: $phone';
+  }
+
+  @override
+  String get contactRejected => 'Zmiana telefonu została odrzucona';
+
+  @override
   String get studyTitle => 'Moja nauka';
 
   @override

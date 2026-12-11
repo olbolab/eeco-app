@@ -250,6 +250,54 @@ class AppLocalizationsUk extends AppLocalizations {
   String get studyExams => 'Іспити та диплом';
 
   @override
+  String get contactTitle => 'Телефон і e-mail';
+
+  @override
+  String get contactChangePhone => 'Змінити номер телефону';
+
+  @override
+  String get contactAddEmail => 'Додати або змінити e-mail';
+
+  @override
+  String get contactPhoneNew => 'Новий номер телефону';
+
+  @override
+  String get contactEmailNew => 'Адреса e-mail';
+
+  @override
+  String get contactCodeLabel => 'Код підтвердження';
+
+  @override
+  String get contactConfirm => 'Підтвердити';
+
+  @override
+  String get contactPhoneAwaiting =>
+      'Код прийнято. Адміністратор коледжу підтвердить вашу особу й змінить номер. Після цього увійдіть знову з новим номером.';
+
+  @override
+  String get contactEmailSaved => 'E-mail збережено';
+
+  @override
+  String get contactInvalid => 'Перевірте значення й спробуйте ще раз';
+
+  @override
+  String get contactUnavailable => 'Це значення не можна використати';
+
+  @override
+  String get contactCodeWrong => 'Невірний або прострочений код';
+
+  @override
+  String get contactTooMany => 'Забагато спроб, спробуйте пізніше';
+
+  @override
+  String contactPending(String phone) {
+    return 'Зміна телефону чекає схвалення: $phone';
+  }
+
+  @override
+  String get contactRejected => 'Зміну телефону відхилено';
+
+  @override
   String get studyTitle => 'Моє навчання';
 
   @override

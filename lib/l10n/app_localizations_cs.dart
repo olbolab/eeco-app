@@ -249,6 +249,54 @@ class AppLocalizationsCs extends AppLocalizations {
   String get studyExams => 'Zkoušky a diplom';
 
   @override
+  String get contactTitle => 'Telefon a e-mail';
+
+  @override
+  String get contactChangePhone => 'Změnit telefonní číslo';
+
+  @override
+  String get contactAddEmail => 'Přidat nebo změnit e-mail';
+
+  @override
+  String get contactPhoneNew => 'Nové telefonní číslo';
+
+  @override
+  String get contactEmailNew => 'E-mailová adresa';
+
+  @override
+  String get contactCodeLabel => 'Potvrzovací kód';
+
+  @override
+  String get contactConfirm => 'Potvrdit';
+
+  @override
+  String get contactPhoneAwaiting =>
+      'Kód přijat. Administrátor koleje ověří vaši totožnost a číslo změní. Poté se přihlaste znovu s novým číslem.';
+
+  @override
+  String get contactEmailSaved => 'E-mail uložen';
+
+  @override
+  String get contactInvalid => 'Zkontrolujte hodnotu a zkuste to znovu';
+
+  @override
+  String get contactUnavailable => 'Tuto hodnotu nelze použít';
+
+  @override
+  String get contactCodeWrong => 'Nesprávný nebo prošlý kód';
+
+  @override
+  String get contactTooMany => 'Příliš mnoho pokusů, zkuste to později';
+
+  @override
+  String contactPending(String phone) {
+    return 'Změna telefonu čeká na schválení: $phone';
+  }
+
+  @override
+  String get contactRejected => 'Změna telefonu byla zamítnuta';
+
+  @override
   String get studyTitle => 'Moje studium';
 
   @override

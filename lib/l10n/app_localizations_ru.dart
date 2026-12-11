@@ -249,6 +249,54 @@ class AppLocalizationsRu extends AppLocalizations {
   String get studyExams => 'Экзамены и диплом';
 
   @override
+  String get contactTitle => 'Телефон и e-mail';
+
+  @override
+  String get contactChangePhone => 'Изменить номер телефона';
+
+  @override
+  String get contactAddEmail => 'Добавить или изменить e-mail';
+
+  @override
+  String get contactPhoneNew => 'Новый номер телефона';
+
+  @override
+  String get contactEmailNew => 'Адрес e-mail';
+
+  @override
+  String get contactCodeLabel => 'Код подтверждения';
+
+  @override
+  String get contactConfirm => 'Подтвердить';
+
+  @override
+  String get contactPhoneAwaiting =>
+      'Код принят. Администратор колледжа подтвердит вашу личность и сменит номер. После этого войдите снова с новым номером.';
+
+  @override
+  String get contactEmailSaved => 'E-mail сохранён';
+
+  @override
+  String get contactInvalid => 'Проверьте значение и попробуйте ещё раз';
+
+  @override
+  String get contactUnavailable => 'Это значение нельзя использовать';
+
+  @override
+  String get contactCodeWrong => 'Неверный или просроченный код';
+
+  @override
+  String get contactTooMany => 'Слишком много попыток, попробуйте позже';
+
+  @override
+  String contactPending(String phone) {
+    return 'Смена телефона ожидает одобрения: $phone';
+  }
+
+  @override
+  String get contactRejected => 'Смена телефона отклонена';
+
+  @override
   String get studyTitle => 'Моё обучение';
 
   @override
