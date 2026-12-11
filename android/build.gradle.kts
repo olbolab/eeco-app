@@ -22,8 +22,3 @@ subprojects {
 tasks.register<Delete>("clean") {
     delete(rootProject.layout.buildDirectory)
 }
-
-// Lint «vital» для релізу падає всередині плагінів (помилка самого lint); Flutter-аналіз виконується окремо в CI.
-subprojects {
-    tasks.matching { it.name.startsWith("lintVital") || it.name == "lintAnalyzeRelease" }.configureEach { enabled = false }
-}

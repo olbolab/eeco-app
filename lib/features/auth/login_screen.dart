@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/api.dart';
+import '../../core/demo.dart';
 import '../../core/session.dart';
 import '../../l10n/app_localizations.dart';
 
@@ -48,6 +49,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 Text('EECO', textAlign: TextAlign.center, style: Theme.of(context).textTheme.displaySmall?.copyWith(color: Theme.of(context).colorScheme.primary)),
                 const SizedBox(height: 8),
                 Text(l.loginTitle, textAlign: TextAlign.center),
+                if (kDemo) const Padding(padding: EdgeInsets.only(top: 8), child: Text('ДЕМО-збірка: вигадані дані. Введіть будь-який номер і будь-який код.', key: Key('demo-hint'), textAlign: TextAlign.center, style: TextStyle(color: Colors.amber))),
                 const SizedBox(height: 24),
                 TextField(
                   key: const Key('phone'),

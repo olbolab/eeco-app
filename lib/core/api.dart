@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import 'config.dart';
+import 'demo.dart';
 import 'secure_cache.dart';
 
 /// Ошибка API в формате problem+json (поле `code` стабильно, текст для пользователя берётся из l10n по коду).
@@ -47,6 +48,7 @@ class MemoryTokenStore implements TokenStore {
 class ApiClient {
   ApiClient({required this.tokens, Dio? dio, this.onUnauthorized, this.deviceId = 'unknown', this.cache, this.onStale, this.onFresh})
       : dio = dio ?? Dio(BaseOptions(baseUrl: AppConfig.apiBaseUrl, connectTimeout: const Duration(seconds: 10), receiveTimeout: const Duration(seconds: 20))) {
+    if (kDemo) this.dio.httpClientAdapter = DemoAdapter();
     this.dio.interceptors.add(InterceptorsWrapper(onRequest: (o, h) async {
       final t = await tokens.read();
       if (t != null) o.headers['Authorization'] = 'Bearer $t';
