@@ -208,7 +208,7 @@ class PointScreen extends ConsumerWidget {
                 if ((p['categories'] as List?)?.isNotEmpty ?? false)
                   Padding(padding: const EdgeInsets.only(top: 8), child: Wrap(spacing: 6, children: [for (final c in (p['categories'] as List).cast<Map>()) Chip(key: Key('pcat:${c['code']}'), label: Text('${c['name'] ?? c['code']}'))])),
                 const SizedBox(height: 12),
-                for (final img in ((p['images'] as List?) ?? const []).cast<Map>()) _PointImage(url: img['url'] as String, caption: img['caption'] as String?),
+                for (final img in ((p['images'] as List?) ?? const []).cast<Map>()) _PointImage(url: img['url'] as String, caption: img['caption'] as String?, credit: _credit(img)),
                 if (p['favorite'] != null) _NoteCard(note: (p['favorite'] as Map)['note'] as String?, onEdit: () => _editNote(context, ref, (p['favorite'] as Map)['note'] as String?)),
                 for (final s in sections)
                   if (s.$2 != null && s.$2!.isNotEmpty) ...[
@@ -280,10 +280,17 @@ class _NoteCard extends StatelessWidget {
   }
 }
 
+/// «Автор · джерело · права» під зображенням.
+String? _credit(Map m) {
+  final t = [m['author'], m['source'], m['rights']].whereType<String>().where((e) => e.trim().isNotEmpty).join(' · ');
+  return t.isEmpty ? null : t;
+}
+
 class _PointImage extends ConsumerWidget {
-  const _PointImage({required this.url, this.caption});
+  const _PointImage({required this.url, this.caption, this.credit});
   final String url;
   final String? caption;
+  final String? credit;
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Padding(
@@ -295,6 +302,7 @@ class _PointImage extends ConsumerWidget {
               data: (b) => ClipRRect(borderRadius: BorderRadius.circular(8), child: Image.memory(b, key: Key('img:$url'), fit: BoxFit.contain, errorBuilder: (_, _, _) => const Icon(Icons.broken_image_outlined))),
             ),
         if (caption != null && caption!.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 4), child: Text(caption!, style: Theme.of(context).textTheme.bodySmall)),
+        if (credit != null) Text(credit!, key: const Key('img-credit'), style: Theme.of(context).textTheme.labelSmall),
       ]),
     );
   }

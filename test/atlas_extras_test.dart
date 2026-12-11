@@ -17,7 +17,7 @@ Map<String, (int, Object?)> routes() => {
       'GET /atlas/points/XX-1?lang=uk': (200, {
         'code': 'XX-1', 'name': 'Перша тестова', 'pinyin': 'yi', 'location': 'Текст-заглушка',
         'categories': [{'code': 'cat_a', 'name': 'Категорія А'}],
-        'images': [{'id': 5, 'caption': 'Вигаданий підпис', 'url': '/atlas/points/XX-1/images/5'}],
+        'images': [{'id': 5, 'caption': 'Вигаданий підпис', 'author': 'Тест-автор', 'source': 'Архів', 'rights': 'Авторське право коледжу', 'url': '/atlas/points/XX-1/images/5'}],
         'favorite': null,
         'translation': 'Умовне значення', 'landmarks': 'Текст-заглушка орієнтирів', 'indications': 'Текст-заглушка показань',
         'videos': [{'url': 'https://example.test/v', 'caption': 'Вигадане відео'}],
@@ -57,6 +57,7 @@ void main() {
     expect(find.text('Текст-заглушка показань'), findsOneWidget);
     expect(find.byKey(const Key('pvideo:https://example.test/v')), findsOneWidget);
     expect(find.byKey(const Key('img:/atlas/points/XX-1/images/5')), findsOneWidget);
+    expect(find.text('Тест-автор · Архів · Авторське право коледжу'), findsOneWidget);
   });
 
   testWidgets('favorite: star adds, note is edited and saved, favorites list shows it', (t) async {
