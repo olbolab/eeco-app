@@ -27,7 +27,37 @@ Map<String, (int, Object?)> base({bool teacher = true, bool canMark = true, List
       'GET /me/certificates/3/pdf': (200, {}),
     };
 
+Map<String, (int, Object?)> multiDay() => {
+      ...base(),
+      'GET /teacher/seminars/5/roster': (200, {
+        'seminar': {'id': 5, 'title': 'Тестовий семінар', 'can_mark': true, 'days': ['2026-12-09', '2026-12-10', '2026-12-11'], 'today': '2026-12-10'},
+        'data': [
+          {'user_id': 11, 'name': 'Олена Петренко', 'phone_tail': '0001', 'status': 'wait', 'certificate': null, 'days': [{'date': '2026-12-09', 'present': true}]},
+        ],
+      }),
+      'PUT /teacher/seminars/5/attendance-day': (200, {'status': 'wait', 'certificate': null}),
+    };
+
 void main() {
+  testWidgets('multi-day seminar: day chips cycle the mark, future days are locked', (t) async {
+    phone(t);
+    final a = FakeAdapter(multiDay());
+    await t.pumpWidget(appWith(a, token: 'tok'));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('tile:/teacher')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('tseminar:5')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('day:11:2026-12-10')));
+    await t.pumpAndSettle();
+    expect(a.bodies['PUT /teacher/seminars/5/attendance-day'], {'user_id': 11, 'day': '2026-12-10', 'present': true});
+    await t.tap(find.byKey(const Key('day:11:2026-12-09')));
+    await t.pumpAndSettle();
+    expect(a.bodies['PUT /teacher/seminars/5/attendance-day'], {'user_id': 11, 'day': '2026-12-09', 'present': false});
+    final future = t.widget<ActionChip>(find.byKey(const Key('day:11:2026-12-11')));
+    expect(future.onPressed, isNull);
+  });
+
   testWidgets('teacher tile only for teachers', (t) async {
     phone(t);
     await t.pumpWidget(appWith(FakeAdapter(base(teacher: false)), token: 'tok'));

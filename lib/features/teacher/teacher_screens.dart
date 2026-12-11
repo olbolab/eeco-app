@@ -7,8 +7,14 @@ import '../../core/api.dart';
 import '../../core/session.dart';
 import '../../l10n/app_localizations.dart';
 
-final teacherSeminarsProvider = FutureProvider.autoDispose((ref) => ref.watch(apiProvider).getList('/teacher/seminars'));
-final _rosterProvider = FutureProvider.autoDispose.family<Map<String, dynamic>, int>((ref, id) => ref.watch(apiProvider).getMap('/teacher/seminars/$id/roster'));
+final teacherSeminarsProvider = FutureProvider.autoDispose(
+  (ref) => ref.watch(apiProvider).getList('/teacher/seminars'),
+);
+final _rosterProvider = FutureProvider.autoDispose
+    .family<Map<String, dynamic>, int>(
+      (ref, id) =>
+          ref.watch(apiProvider).getMap('/teacher/seminars/$id/roster'),
+    );
 
 /// Кабинет преподавателя: список собственных семинаров.
 class TeacherSeminarsScreen extends ConsumerWidget {
@@ -20,25 +26,49 @@ class TeacherSeminarsScreen extends ConsumerWidget {
     final loc = Localizations.localeOf(context).toString();
     return Scaffold(
       appBar: AppBar(title: Text(l.teacherTitle)),
-      body: ref.watch(teacherSeminarsProvider).when(
+      body: ref
+          .watch(teacherSeminarsProvider)
+          .when(
             loading: () => const Center(child: CircularProgressIndicator()),
-            error: (e, _) => Center(child: FilledButton(onPressed: () => ref.invalidate(teacherSeminarsProvider), child: Text(l.retry))),
+            error: (e, _) => Center(
+              child: FilledButton(
+                onPressed: () => ref.invalidate(teacherSeminarsProvider),
+                child: Text(l.retry),
+              ),
+            ),
             data: (items) => items.isEmpty
-                ? Center(child: Text(l.teacherEmpty, key: const Key('teacher-empty')))
-                : ListView(children: [
-                    for (final s in items)
-                      ListTile(
-                        key: Key('tseminar:${s['id']}'),
-                        title: Text(s['title'] as String),
-                        subtitle: Text([
-                          if (s['starts_at'] != null) DateFormat.yMMMd(loc).format(DateTime.parse(s['starts_at'] as String).toLocal()),
-                          if (s['city'] != null) s['city'] as String,
-                          '${l.teacherRegistered}: ${s['registered']}, ${l.teacherVisited}: ${s['visited']}',
-                        ].join(' · ')),
-                        trailing: const Icon(Icons.chevron_right),
-                        onTap: () => context.push('/teacher/seminar/${s['id']}').then((_) => ref.invalidate(teacherSeminarsProvider)),
-                      ),
-                  ]),
+                ? Center(
+                    child: Text(
+                      l.teacherEmpty,
+                      key: const Key('teacher-empty'),
+                    ),
+                  )
+                : ListView(
+                    children: [
+                      for (final s in items)
+                        ListTile(
+                          key: Key('tseminar:${s['id']}'),
+                          title: Text(s['title'] as String),
+                          subtitle: Text(
+                            [
+                              if (s['starts_at'] != null)
+                                DateFormat.yMMMd(loc).format(
+                                  DateTime.parse(s['starts_at'] as String)
+                                      .toLocal(),
+                                ),
+                              if (s['city'] != null) s['city'] as String,
+                              '${l.teacherRegistered}: ${s['registered']}, ${l.teacherVisited}: ${s['visited']}',
+                            ].join(' · '),
+                          ),
+                          trailing: const Icon(Icons.chevron_right),
+                          onTap: () => context
+                              .push('/teacher/seminar/${s['id']}')
+                              .then(
+                                (_) => ref.invalidate(teacherSeminarsProvider),
+                              ),
+                        ),
+                    ],
+                  ),
           ),
     );
   }
@@ -57,10 +87,32 @@ class _TeacherRosterState extends ConsumerState<TeacherRosterScreen> {
   Future<void> _mark(int userId, String status) async {
     final l = AppLocalizations.of(context);
     try {
-      await ref.read(apiProvider).putMap('/teacher/seminars/${widget.id}/attendance', {'user_id': userId, 'status': status});
+      await ref.read(apiProvider).putMap(
+        '/teacher/seminars/${widget.id}/attendance',
+        {'user_id': userId, 'status': status},
+      );
       ref.invalidate(_rosterProvider(widget.id));
     } on ApiException {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.attendanceFailed)));
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.attendanceFailed)));
+      }
+    }
+  }
+
+  /// Отметка одного дня многодневного семинара: нет отметки → был → не был → нет отметки.
+  Future<void> _markDay(int userId, String day, bool? current) async {
+    final l = AppLocalizations.of(context);
+    final next = current == null ? true : (current ? false : null);
+    try {
+      await ref.read(apiProvider).putMap(
+        '/teacher/seminars/${widget.id}/attendance-day',
+        {'user_id': userId, 'day': day, 'present': next},
+      );
+      ref.invalidate(_rosterProvider(widget.id));
+    } on ApiException {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.attendanceFailed)));
+      }
     }
   }
 
@@ -69,37 +121,128 @@ class _TeacherRosterState extends ConsumerState<TeacherRosterScreen> {
     final l = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(title: Text(l.teacherTitle)),
-      body: ref.watch(_rosterProvider(widget.id)).when(
+      body: ref
+          .watch(_rosterProvider(widget.id))
+          .when(
             loading: () => const Center(child: CircularProgressIndicator()),
-            error: (e, _) => Center(child: FilledButton(onPressed: () => ref.invalidate(_rosterProvider(widget.id)), child: Text(l.retry))),
+            error: (e, _) => Center(
+              child: FilledButton(
+                onPressed: () => ref.invalidate(_rosterProvider(widget.id)),
+                child: Text(l.retry),
+              ),
+            ),
             data: (d) {
               final canMark = (d['seminar'] as Map)['can_mark'] == true;
               final rows = (d['data'] as List).cast<Map>();
-              return ListView(children: [
-                ListTile(title: Text((d['seminar'] as Map)['title'] as String, style: Theme.of(context).textTheme.titleMedium)),
-                if (!canMark) Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: Text(l.teacherMarkLocked, key: const Key('mark-locked'))),
-                for (final r in rows)
+              final days = ((d['seminar'] as Map)['days'] as List? ?? const [])
+                  .cast<String>();
+              final today = (d['seminar'] as Map)['today'] as String? ?? '';
+              return ListView(
+                children: [
                   ListTile(
-                    key: Key('student:${r['user_id']}'),
-                    title: Text(r['name'] as String),
-                    subtitle: Text([
-                      '…${r['phone_tail']}',
-                      switch (r['certificate']) { 'issued' => l.certIssued, 'missing_number' => l.certMissingNumber, _ => null } ?? '',
-                    ].where((e) => e.isNotEmpty).join(' · ')),
-                    trailing: SegmentedButton<String>(
-                      showSelectedIcon: false,
-                      emptySelectionAllowed: true,
-                      segments: [
-                        ButtonSegment(value: 'visited', icon: const Icon(Icons.check, key: Key('v')), tooltip: l.attendanceVisited),
-                        ButtonSegment(value: 'missed', icon: const Icon(Icons.close), tooltip: l.attendanceMissed),
-                      ],
-                      selected: {if (r['status'] == 'visited' || r['status'] == 'missed') r['status'] as String},
-                      onSelectionChanged: !canMark || r['status'] == 'repeatedly'
-                          ? null
-                          : (v) => _mark(r['user_id'] as int, v.isEmpty ? 'wait' : v.first),
+                    title: Text(
+                      (d['seminar'] as Map)['title'] as String,
+                      style: Theme.of(context).textTheme.titleMedium,
                     ),
                   ),
-              ]);
+                  if (!canMark)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      child: Text(
+                        l.teacherMarkLocked,
+                        key: const Key('mark-locked'),
+                      ),
+                    ),
+                  for (final r in rows) ...[
+                    ListTile(
+                      key: Key('student:${r['user_id']}'),
+                      title: Text(r['name'] as String),
+                      subtitle: Text(
+                        [
+                          '…${r['phone_tail']}',
+                          switch (r['certificate']) {
+                                'issued' => l.certIssued,
+                                'missing_number' => l.certMissingNumber,
+                                _ => null,
+                              } ??
+                              '',
+                        ].where((e) => e.isNotEmpty).join(' · '),
+                      ),
+                      trailing: SegmentedButton<String>(
+                        showSelectedIcon: false,
+                        emptySelectionAllowed: true,
+                        segments: [
+                          ButtonSegment(
+                            value: 'visited',
+                            icon: const Icon(Icons.check, key: Key('v')),
+                            tooltip: l.attendanceVisited,
+                          ),
+                          ButtonSegment(
+                            value: 'missed',
+                            icon: const Icon(Icons.close),
+                            tooltip: l.attendanceMissed,
+                          ),
+                        ],
+                        selected: {
+                          if (r['status'] == 'visited' ||
+                              r['status'] == 'missed')
+                            r['status'] as String,
+                        },
+                        onSelectionChanged:
+                            !canMark || r['status'] == 'repeatedly'
+                            ? null
+                            : (v) => _mark(
+                                r['user_id'] as int,
+                                v.isEmpty ? 'wait' : v.first,
+                              ),
+                      ),
+                    ),
+                    if (days.length > 1)
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                        child: Wrap(
+                          spacing: 6,
+                          children: [
+                            for (final day in days)
+                              Builder(
+                                builder: (context) {
+                                  final marks = {
+                                    for (final m
+                                        in (r['days'] as List).cast<Map>())
+                                      m['date'] as String: m['present'] as bool,
+                                  };
+                                  final current = marks[day];
+                                  return ActionChip(
+                                    key: Key('day:${r['user_id']}:$day'),
+                                    avatar: Icon(
+                                      current == null
+                                          ? Icons.remove
+                                          : (current
+                                                ? Icons.check
+                                                : Icons.close),
+                                      size: 16,
+                                    ),
+                                    label: Text(
+                                      DateFormat('dd.MM')
+                                          .format(DateTime.parse(day)),
+                                    ),
+                                    onPressed:
+                                        !canMark || day.compareTo(today) > 0
+                                        ? null
+                                        : () => _markDay(
+                                            r['user_id'] as int,
+                                            day,
+                                            current,
+                                          ),
+                                  );
+                                },
+                              ),
+                          ],
+                        ),
+                      ),
+                  ],
+                ],
+              );
             },
           ),
     );
