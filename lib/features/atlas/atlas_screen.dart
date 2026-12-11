@@ -1,0 +1,306 @@
+import 'dart:typed_data';
+
+import 'package:dio/dio.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../core/locale.dart';
+import '../../core/session.dart';
+import '../../l10n/app_localizations.dart';
+
+String _lang(Ref ref) => ref.watch(localeProvider).languageCode;
+
+final meridiansProvider = FutureProvider.autoDispose((ref) => ref.watch(apiProvider).getList('/atlas/meridians?lang=${_lang(ref)}'));
+
+/// Точки меридиана или результат поиска (пустой запрос и меридиан — пустой список не запрашивается).
+final categoriesProvider = FutureProvider.autoDispose((ref) => ref.watch(apiProvider).getList('/atlas/categories?lang=${_lang(ref)}'));
+final favoritesProvider = FutureProvider.autoDispose((ref) => ref.watch(apiProvider).getList('/me/atlas/favorites?lang=${_lang(ref)}'));
+
+/// Картинка точки: байты с авторизацией (публичных ссылок нет), на диск не сохраняются.
+final pointImageProvider = FutureProvider.autoDispose.family<Uint8List, String>((ref, url) async {
+  final r = await ref.watch(apiProvider).dio.get<List<int>>(url, options: Options(responseType: ResponseType.bytes));
+  return Uint8List.fromList(r.data!);
+});
+
+final pointsProvider = FutureProvider.autoDispose.family<List<Map<String, dynamic>>, ({String? meridian, String q, String? category})>((ref, f) {
+  final params = <String, String>{'lang': _lang(ref), if (f.meridian != null) 'meridian': f.meridian!, if (f.q.trim().isNotEmpty) 'q': f.q.trim(), if (f.category != null) 'category': f.category!};
+  return ref.watch(apiProvider).getList('/atlas/points?${Uri(queryParameters: params).query}');
+});
+
+final pointProvider = FutureProvider.autoDispose.family<Map<String, dynamic>, String>(
+    (ref, code) => ref.watch(apiProvider).getMap('/atlas/points/${Uri.encodeComponent(code)}?lang=${_lang(ref)}'));
+
+const _disclaimerKey = 'atlas_disclaimer_accepted';
+
+/// Цвет элемента У-Син — временные значения, финальные токены задаёт дизайнер.
+Color elementColor(String? e) => switch (e) {
+      'wood' => const Color(0xFF81C784),
+      'fire' => const Color(0xFFE57373),
+      'earth' => const Color(0xFFFFB74D),
+      'metal' => const Color(0xFFB0BEC5),
+      'water' => const Color(0xFF64B5F6),
+      _ => const Color(0xFF9E9E9E),
+    };
+
+class AtlasScreen extends ConsumerStatefulWidget {
+  const AtlasScreen({super.key, this.meridian});
+  final String? meridian;
+  @override
+  ConsumerState<AtlasScreen> createState() => _AtlasScreenState();
+}
+
+class _AtlasScreenState extends ConsumerState<AtlasScreen> {
+  final _q = TextEditingController();
+  String _query = '';
+  String? _category;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _disclaimer());
+  }
+
+  /// Учебный дисклеймер показывается один раз (M0-9); повторно доступен через профиль позже.
+  Future<void> _disclaimer() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (prefs.getBool(_disclaimerKey) == true || !mounted) return;
+    final l = AppLocalizations.of(context);
+    await showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (c) => AlertDialog(
+        title: Text(l.disclaimerTitle),
+        content: Text(l.disclaimerText),
+        actions: [FilledButton(key: const Key('disclaimer-accept'), onPressed: () => Navigator.of(c).pop(), child: Text(l.disclaimerAccept))],
+      ),
+    );
+    await prefs.setBool(_disclaimerKey, true);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final showPoints = widget.meridian != null || _query.trim().isNotEmpty || _category != null;
+    final cats = ref.watch(categoriesProvider).asData?.value ?? const <Map<String, dynamic>>[];
+    return Scaffold(
+      appBar: AppBar(title: Text(widget.meridian ?? l.atlasTitle), actions: [IconButton(key: const Key('atlas-favorites'), tooltip: l.atlasFavorites, icon: const Icon(Icons.star_outline), onPressed: () => context.push('/atlas/favorites'))]),
+      body: Column(children: [
+        Padding(
+          padding: const EdgeInsets.all(12),
+          child: TextField(
+            key: const Key('atlas-search'),
+            controller: _q,
+            decoration: InputDecoration(prefixIcon: const Icon(Icons.search), hintText: l.atlasSearchHint),
+            onChanged: (v) => setState(() => _query = v),
+          ),
+        ),
+        if (cats.isNotEmpty)
+          SizedBox(
+            height: 48,
+            child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.symmetric(horizontal: 12), children: [
+              Padding(padding: const EdgeInsets.only(right: 8), child: ChoiceChip(key: const Key('cat:all'), label: Text(l.atlasAllCategories), selected: _category == null, onSelected: (_) => setState(() => _category = null))),
+              for (final c in cats)
+                Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: ChoiceChip(key: Key('cat:${c['code']}'), label: Text('${c['name'] ?? c['code']}'), selected: _category == c['code'], onSelected: (v) => setState(() => _category = v ? c['code'] as String : null)),
+                ),
+            ]),
+          ),
+        Expanded(child: showPoints ? _Points(meridian: widget.meridian, q: _query, category: _category) : const _Meridians()),
+      ]),
+    );
+  }
+}
+
+class _Meridians extends ConsumerWidget {
+  const _Meridians();
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    return ref.watch(meridiansProvider).when(
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (e, _) => Center(child: FilledButton(onPressed: () => ref.invalidate(meridiansProvider), child: Text(l.retry))),
+          data: (items) => items.isEmpty
+              ? Center(child: Padding(padding: const EdgeInsets.all(24), child: Text(l.atlasEmpty, key: const Key('atlas-empty'), textAlign: TextAlign.center)))
+              : ListView(children: [
+                  for (final m in items)
+                    ListTile(
+                      key: Key('meridian:${m['code']}'),
+                      leading: CircleAvatar(backgroundColor: elementColor(m['element'] as String?), radius: 8),
+                      title: Text('${m['code']} · ${m['name']}'),
+                      subtitle: Text(l.atlasPointsCount(m['points'] as int? ?? 0)),
+                      onTap: () => context.push('/atlas/meridian/${m['code']}'),
+                    ),
+                ]),
+        );
+  }
+}
+
+class _Points extends ConsumerWidget {
+  const _Points({required this.meridian, required this.q, this.category});
+  final String? meridian;
+  final String q;
+  final String? category;
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    return ref.watch(pointsProvider((meridian: meridian, q: q, category: category))).when(
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (e, _) => Center(child: Text(l.networkError)),
+          data: (items) => items.isEmpty
+              ? Center(child: Text(l.atlasNoResults))
+              : ListView(children: [
+                  for (final p in items)
+                    ListTile(
+                      key: Key('point:${p['code']}'),
+                      title: Text('${p['code']}  ${p['name'] ?? p['pinyin'] ?? ''}'),
+                      subtitle: Text([p['pinyin'], p['hanzi']].whereType<String>().join(' · ')),
+                      onTap: () => context.push('/atlas/point/${p['code']}'),
+                    ),
+                ]),
+        );
+  }
+}
+
+class PointScreen extends ConsumerWidget {
+  const PointScreen({super.key, required this.code});
+  final String code;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final fav = ref.watch(pointProvider(code)).asData?.value['favorite'] as Map?;
+    return Scaffold(
+      appBar: AppBar(title: Text(code), actions: [
+        if (ref.watch(pointProvider(code)).hasValue)
+          IconButton(
+            key: const Key('fav-toggle'),
+            tooltip: fav == null ? l.favoriteAdd : l.favoriteRemove,
+            icon: Icon(fav == null ? Icons.star_outline : Icons.star, color: fav == null ? null : Colors.amber),
+            onPressed: () => _toggle(context, ref, fav != null),
+          ),
+      ]),
+      body: ref.watch(pointProvider(code)).when(
+            loading: () => const Center(child: CircularProgressIndicator()),
+            error: (e, _) => Center(child: Text(l.networkError)),
+            data: (p) {
+              final sections = <(String, String?)>[
+                (l.pointLocation, p['location'] as String?),
+                (l.pointMethod, p['method'] as String?),
+                (l.pointFunctions, p['functions'] as String?),
+                (l.pointCautions, p['cautions'] as String?),
+              ];
+              return ListView(padding: const EdgeInsets.all(16), children: [
+                Text('${p['name'] ?? ''}', style: Theme.of(context).textTheme.headlineSmall),
+                Text([p['pinyin'], p['hanzi']].whereType<String>().join(' · ')),
+                if ((p['categories'] as List?)?.isNotEmpty ?? false)
+                  Padding(padding: const EdgeInsets.only(top: 8), child: Wrap(spacing: 6, children: [for (final c in (p['categories'] as List).cast<Map>()) Chip(key: Key('pcat:${c['code']}'), label: Text('${c['name'] ?? c['code']}'))])),
+                const SizedBox(height: 12),
+                for (final img in ((p['images'] as List?) ?? const []).cast<Map>()) _PointImage(url: img['url'] as String, caption: img['caption'] as String?),
+                if (p['favorite'] != null) _NoteCard(note: (p['favorite'] as Map)['note'] as String?, onEdit: () => _editNote(context, ref, (p['favorite'] as Map)['note'] as String?)),
+                for (final s in sections)
+                  if (s.$2 != null && s.$2!.isNotEmpty) ...[
+                    Text(s.$1, style: Theme.of(context).textTheme.titleSmall?.copyWith(color: Theme.of(context).colorScheme.primary)),
+                    Padding(padding: const EdgeInsets.only(bottom: 12, top: 4), child: Text(s.$2!)),
+                  ],
+              ]);
+            },
+          ),
+    );
+  }
+}
+
+extension on PointScreen {
+  Future<void> _toggle(BuildContext context, WidgetRef ref, bool isFav) async {
+    final api = ref.read(apiProvider);
+    final path = '/me/atlas/favorites/${Uri.encodeComponent(code)}';
+    if (isFav) {
+      await api.delete(path);
+    } else {
+      await api.putMap(path, {});
+    }
+    ref.invalidate(pointProvider(code));
+    ref.invalidate(favoritesProvider);
+  }
+
+  Future<void> _editNote(BuildContext context, WidgetRef ref, String? current) async {
+    final l = AppLocalizations.of(context);
+    final ctrl = TextEditingController(text: current ?? '');
+    final saved = await showDialog<String>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: Text(l.favoriteNote),
+        content: TextField(key: const Key('note-field'), controller: ctrl, maxLines: 6, maxLength: 2000, decoration: InputDecoration(helperText: l.favoriteNoteHint)),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(c), child: Text(l.cancel)),
+          FilledButton(key: const Key('note-save'), onPressed: () => Navigator.pop(c, ctrl.text), child: Text(l.save)),
+        ],
+      ),
+    );
+    if (saved == null) return;
+    await ref.read(apiProvider).putMap('/me/atlas/favorites/${Uri.encodeComponent(code)}', {'note': saved});
+    ref.invalidate(pointProvider(code));
+    ref.invalidate(favoritesProvider);
+  }
+}
+
+class _NoteCard extends StatelessWidget {
+  const _NoteCard({required this.note, required this.onEdit});
+  final String? note;
+  final VoidCallback onEdit;
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return Card(
+      child: ListTile(key: const Key('note-card'), leading: const Icon(Icons.edit_note), title: Text(l.favoriteNote), subtitle: note == null || note!.isEmpty ? null : Text(note!), onTap: onEdit),
+    );
+  }
+}
+
+class _PointImage extends ConsumerWidget {
+  const _PointImage({required this.url, this.caption});
+  final String url;
+  final String? caption;
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        ref.watch(pointImageProvider(url)).when(
+              loading: () => const SizedBox(height: 120, child: Center(child: CircularProgressIndicator())),
+              error: (_, _) => const SizedBox(height: 60, child: Center(child: Icon(Icons.broken_image_outlined))),
+              data: (b) => ClipRRect(borderRadius: BorderRadius.circular(8), child: Image.memory(b, key: Key('img:$url'), fit: BoxFit.contain, errorBuilder: (_, _, _) => const Icon(Icons.broken_image_outlined))),
+            ),
+        if (caption != null && caption!.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 4), child: Text(caption!, style: Theme.of(context).textTheme.bodySmall)),
+      ]),
+    );
+  }
+}
+
+class FavoritesScreen extends ConsumerWidget {
+  const FavoritesScreen({super.key});
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    return Scaffold(
+      appBar: AppBar(title: Text(l.atlasFavorites)),
+      body: ref.watch(favoritesProvider).when(
+            loading: () => const Center(child: CircularProgressIndicator()),
+            error: (e, _) => Center(child: FilledButton(onPressed: () => ref.invalidate(favoritesProvider), child: Text(l.retry))),
+            data: (items) => items.isEmpty
+                ? Center(child: Padding(padding: const EdgeInsets.all(24), child: Text(l.atlasFavoritesEmpty, key: const Key('fav-empty'), textAlign: TextAlign.center)))
+                : ListView(children: [
+                    for (final p in items)
+                      ListTile(
+                        key: Key('fav:${p['code']}'),
+                        title: Text('${p['code']}  ${p['name'] ?? p['pinyin'] ?? ''}'),
+                        subtitle: (p['note'] as String?) == null ? null : Text(p['note'] as String, maxLines: 2, overflow: TextOverflow.ellipsis),
+                        onTap: () => context.push('/atlas/point/${p['code']}').then((_) => ref.invalidate(favoritesProvider)),
+                      ),
+                  ]),
+          ),
+    );
+  }
+}

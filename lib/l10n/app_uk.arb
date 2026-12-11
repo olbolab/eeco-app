@@ -1,0 +1,154 @@
+{
+  "@@locale": "uk",
+  "appTitle": "EECO",
+  "loginTitle": "Вхід",
+  "phoneLabel": "Номер телефону",
+  "phoneHint": "+380...",
+  "sendCode": "Отримати код",
+  "codeLabel": "Код із SMS",
+  "confirm": "Підтвердити",
+  "invalidCode": "Невірний або прострочений код",
+  "networkError": "Немає з'єднання. Спробуйте ще раз.",
+  "tabHome": "Головна",
+  "tabSeminars": "Семінари",
+  "tabMaterials": "Матеріали",
+  "tabProfile": "Профіль",
+  "tileSchedule": "Розклад",
+  "tileLibrary": "Бібліотека",
+  "tileMyStudy": "Моє навчання",
+  "tileAtlas": "Атлас точок",
+  "tileCalculators": "Калькулятори",
+  "tileBioclock": "Біологічний годинник",
+  "soon": "Скоро",
+  "register": "Записатися",
+  "cancelRegistration": "Скасувати запис",
+  "registered": "Ви записані",
+  "seatsLeft": "Залишилось місць: {count}",
+  "noSeats": "Місць немає",
+  "empty": "Поки порожньо",
+  "retry": "Повторити",
+  "notifications": "Сповіщення",
+  "markAllRead": "Прочитати всі",
+  "locked": "Недоступно",
+  "lockedLevel": "Доступно з рівня {level}",
+  "openMaterial": "Відкрити",
+  "language": "Мова",
+  "logout": "Вийти",
+  "@seatsLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@lockedLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "captureBlocked": "Вміст приховано, поки триває запис екрана.",
+  "unsupportedType": "Цей тип файлу поки не можна відкрити в застосунку.",
+  "offlineBanner": "Немає мережі: показано збережені дані",
+  "atlasTitle": "Атлас точок",
+  "atlasSearchHint": "Код, піньїнь або назва",
+  "atlasMeridians": "Меридіани",
+  "atlasPointsCount": "Точок: {count}",
+  "atlasEmpty": "Вміст атласу готується",
+  "atlasNoResults": "Нічого не знайдено",
+  "pointLocation": "Локалізація",
+  "pointMethod": "Як знайти",
+  "pointFunctions": "Функції",
+  "pointCautions": "Застереження",
+  "disclaimerTitle": "Навчальний матеріал",
+  "disclaimerText": "Атлас і калькулятори — навчальні матеріали. Вони не замінюють професійну підготовку, діагностику й рішення щодо лікування.",
+  "disclaimerAccept": "Зрозуміло",
+  "@atlasPointsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "calcTitle": "Калькулятори",
+  "calcEmpty": "Калькулятори з'являться після затвердження коледжем",
+  "calcPlaceholderBanner": "Чернетка: алгоритм не затверджено коледжем. Результати потрібні лише для перевірки макета.",
+  "calcUpdateApp": "Для цього калькулятора потрібна нова версія застосунку",
+  "calcTime": "Час",
+  "calcNow": "Зараз",
+  "calcActive": "Активний меридіан",
+  "calcNoSlot": "Відповідного інтервалу не знайдено",
+  "studyTitle": "Моє навчання",
+  "studyLevel": "Рівень {level}",
+  "studyLevelNone": "Рівня поки немає",
+  "studyHours": "Підтверджені години: {hours}",
+  "studyCountingFrom": "Години рахуються з {date}",
+  "studyArchive": "Архів",
+  "studyStatusVisited": "Відвідав",
+  "studyStatusWait": "Записаний",
+  "studyStatusRepeatedly": "Повторне відвідування",
+  "studyStatusMissed": "Пропустив",
+  "studyCertificate": "Сертифікат {number}",
+  "studyEmpty": "Семінарів поки немає",
+  "@studyLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "@studyHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "@studyCountingFrom": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@studyCertificate": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "myData": "Мої дані",
+  "myDataIntro": "Ви можете отримати копію своїх даних або подати запит на їх видалення. Адміністратор колледжу опрацює запит; деякі навчальні записи ми зобов’язані зберігати за законом.",
+  "myDataCopy": "Скопіювати мої дані (JSON)",
+  "myDataCopied": "Дані скопійовано в буфер обміну",
+  "myDataDelete": "Запросити видалення даних",
+  "myDataDeleteConfirm": "Подати запит на видалення ваших даних? Після виконання доступ до застосунку може бути закрито.",
+  "myDataDeleteSent": "Запит подано. Ми повідомимо про результат.",
+  "myDataDeletePending": "Запит на видалення даних очікує розгляду",
+  "cancel": "Скасувати",
+  "tileTeacher": "Кабінет викладача",
+  "teacherTitle": "Мої семінари (викладач)",
+  "teacherEmpty": "У вас немає семінарів у цей період",
+  "teacherRegistered": "Записано",
+  "teacherVisited": "Відвідали",
+  "teacherMarkLocked": "Відмітка відкривається з дня початку семінару й діє обмежений час",
+  "attendanceVisited": "Відвідав",
+  "attendanceMissed": "Пропустив",
+  "attendanceWait": "Очікує",
+  "certIssued": "Сертифікат видано",
+  "certMissingNumber": "Немає номера сертифіката — зверніться до адміністратора",
+  "myCertificates": "Мої сертифікати",
+  "openCertificate": "Відкрити сертифікат",
+  "certificateTitle": "Сертифікат",
+  "attendanceFailed": "Не вдалося зберегти відмітку",
+  "atlasAllCategories": "Усі",
+  "atlasFavorites": "Обране",
+  "atlasFavoritesEmpty": "Обраних точок поки немає. Натисніть зірочку на сторінці точки.",
+  "favoriteAdd": "Додати в обране",
+  "favoriteRemove": "Прибрати з обраного",
+  "favoriteNote": "Моя нотатка",
+  "favoriteNoteHint": "Нотатку бачите лише ви",
+  "save": "Зберегти"
+}

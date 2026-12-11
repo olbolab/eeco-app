@@ -1,0 +1,87 @@
+import 'package:eeco_app/features/library/library_screen.dart' show pdfViewBuilderProvider;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'helpers.dart';
+
+void phone(WidgetTester t) {
+  t.view.physicalSize = const Size(390, 844);
+  t.view.devicePixelRatio = 1;
+  addTearDown(t.view.reset);
+}
+
+Map<String, (int, Object?)> base({bool teacher = true, bool canMark = true, List<Object?> certs = const []}) => {
+      'GET /me': (200, {'id': 1, 'first_name': 'Т', 'last_name': 'В', 'phone': '+380670000001', 'roles': teacher ? ['teacher'] : ['student']}),
+      'GET /notifications/unread-count': (200, {'count': 0}),
+      'GET /teacher/seminars': (200, {'data': [{'id': 5, 'title': 'Тестовий семінар', 'starts_at': '2026-12-10T10:00:00+02:00', 'city': 'Київ', 'registered': 2, 'visited': 0, 'can_mark': canMark}]}),
+      'GET /teacher/seminars/5/roster': (200, {
+        'seminar': {'id': 5, 'title': 'Тестовий семінар', 'can_mark': canMark},
+        'data': [
+          {'user_id': 11, 'name': 'Олена Петренко', 'phone_tail': '0001', 'status': 'wait', 'certificate': null},
+          {'user_id': 12, 'name': 'Іван Мельник', 'phone_tail': '0002', 'status': 'visited', 'certificate': 'issued'},
+        ],
+      }),
+      'PUT /teacher/seminars/5/attendance': (200, {'status': 'visited', 'certificate': 'issued'}),
+      'GET /me/study': (200, {'level': 0, 'hours_total': 0, 'hours_counting_from': null, 'items': []}),
+      'GET /me/certificates': (200, {'data': certs}),
+      'GET /me/certificates/3/pdf': (200, {}),
+    };
+
+void main() {
+  testWidgets('teacher tile only for teachers', (t) async {
+    phone(t);
+    await t.pumpWidget(appWith(FakeAdapter(base(teacher: false)), token: 'tok'));
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('tile:/teacher')), findsNothing);
+  });
+
+  testWidgets('teacher marks a student as attended; locked state disables marking', (t) async {
+    phone(t);
+    final a = FakeAdapter(base());
+    await t.pumpWidget(appWith(a, token: 'tok'));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('tile:/teacher')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('tseminar:5')));
+    await t.pumpAndSettle();
+    expect(find.text('Олена Петренко'), findsOneWidget);
+    expect(find.textContaining('…0001'), findsOneWidget);
+    // отмечаем «посетил» у первой студентки
+    await t.tap(find.descendant(of: find.byKey(const Key('student:11')), matching: find.byIcon(Icons.check)));
+    await t.pumpAndSettle();
+    expect(a.calls, contains('PUT /teacher/seminars/5/attendance'));
+    expect(a.bodies['PUT /teacher/seminars/5/attendance'], {'user_id': 11, 'status': 'visited'});
+  });
+
+  testWidgets('roster is read-only when the server says marking is not open', (t) async {
+    phone(t);
+    final a = FakeAdapter(base(canMark: false));
+    await t.pumpWidget(appWith(a, token: 'tok'));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('tile:/teacher')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('tseminar:5')));
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('mark-locked')), findsOneWidget);
+    await t.tap(find.descendant(of: find.byKey(const Key('student:11')), matching: find.byIcon(Icons.check)), warnIfMissed: false);
+    await t.pumpAndSettle();
+    expect(a.calls, isNot(contains('PUT /teacher/seminars/5/attendance')));
+  });
+
+  testWidgets('student sees issued certificates in My study and opens the PDF through the viewer', (t) async {
+    phone(t);
+    final a = FakeAdapter(base(teacher: false, certs: [
+      {'id': 3, 'number': 'C-3', 'title': 'Тестовий семінар', 'hours': 24, 'date': '2026-12-10', 'verify_code': 'ABC', 'verify_url': 'http://x/v/ABC'}
+    ]));
+    a.raw['GET /me/certificates/3/pdf'] = [37, 80, 68, 70]; // «%PDF»
+    await t.pumpWidget(appWith(a, token: 'tok', extra: [pdfViewBuilderProvider.overrideWithValue((bytes, name) => Text('pdf:${bytes.length}:$name'))]));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('tile:/study')));
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('cert:3')), findsOneWidget);
+    await t.tap(find.byKey(const Key('cert:3')));
+    await t.pumpAndSettle();
+    expect(a.calls, contains('GET /me/certificates/3/pdf'));
+    expect(find.text('pdf:4:certificate-3.pdf'), findsOneWidget);
+  });
+}

@@ -1,0 +1,154 @@
+{
+  "@@locale": "pl",
+  "appTitle": "EECO",
+  "loginTitle": "Logowanie",
+  "phoneLabel": "Numer telefonu",
+  "phoneHint": "+48...",
+  "sendCode": "Wyślij kod",
+  "codeLabel": "Kod z SMS",
+  "confirm": "Potwierdź",
+  "invalidCode": "Nieprawidłowy lub wygasły kod",
+  "networkError": "Brak połączenia. Spróbuj ponownie.",
+  "tabHome": "Start",
+  "tabSeminars": "Seminaria",
+  "tabMaterials": "Materiały",
+  "tabProfile": "Profil",
+  "tileSchedule": "Harmonogram",
+  "tileLibrary": "Biblioteka",
+  "tileMyStudy": "Moja nauka",
+  "tileAtlas": "Atlas punktów",
+  "tileCalculators": "Kalkulatory",
+  "tileBioclock": "Zegar biologiczny",
+  "soon": "Wkrótce",
+  "register": "Zapisz się",
+  "cancelRegistration": "Anuluj zapis",
+  "registered": "Jesteś zapisany",
+  "seatsLeft": "Wolnych miejsc: {count}",
+  "noSeats": "Brak miejsc",
+  "empty": "Na razie pusto",
+  "retry": "Spróbuj ponownie",
+  "notifications": "Powiadomienia",
+  "markAllRead": "Oznacz wszystkie jako przeczytane",
+  "locked": "Niedostępne",
+  "lockedLevel": "Dostępne od poziomu {level}",
+  "openMaterial": "Otwórz",
+  "language": "Język",
+  "logout": "Wyloguj się",
+  "captureBlocked": "Treść jest ukryta, dopóki trwa nagrywanie ekranu.",
+  "unsupportedType": "Tego typu pliku nie można jeszcze otworzyć w aplikacji.",
+  "offlineBanner": "Brak sieci: wyświetlono zapisane dane",
+  "atlasTitle": "Atlas punktów",
+  "atlasSearchHint": "Kod, pinyin lub nazwa",
+  "atlasMeridians": "Meridiany",
+  "atlasPointsCount": "Punktów: {count}",
+  "atlasEmpty": "Zawartość atlasu jest w przygotowaniu",
+  "atlasNoResults": "Nic nie znaleziono",
+  "pointLocation": "Lokalizacja",
+  "pointMethod": "Jak znaleźć",
+  "pointFunctions": "Funkcje",
+  "pointCautions": "Przeciwwskazania i ostrzeżenia",
+  "disclaimerTitle": "Materiał edukacyjny",
+  "disclaimerText": "Atlas i kalkulatory są materiałami edukacyjnymi. Nie zastępują profesjonalnego szkolenia, diagnostyki ani decyzji o leczeniu.",
+  "disclaimerAccept": "Rozumiem",
+  "@seatsLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@lockedLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "@atlasPointsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "calcTitle": "Kalkulatory",
+  "calcEmpty": "Kalkulatory pojawią się po zatwierdzeniu przez uczelnię",
+  "calcPlaceholderBanner": "Wersja robocza: algorytm nie został zatwierdzony przez uczelnię. Wyniki służą tylko do sprawdzenia układu.",
+  "calcUpdateApp": "Ten kalkulator wymaga nowszej wersji aplikacji",
+  "calcTime": "Godzina",
+  "calcNow": "Teraz",
+  "calcActive": "Aktywny meridian",
+  "calcNoSlot": "Nie znaleziono pasującego przedziału",
+  "studyTitle": "Moja nauka",
+  "studyLevel": "Poziom {level}",
+  "studyLevelNone": "Brak poziomu",
+  "studyHours": "Potwierdzone godziny: {hours}",
+  "studyCountingFrom": "Godziny liczone od {date}",
+  "studyArchive": "Archiwum",
+  "studyStatusVisited": "Uczestniczył",
+  "studyStatusWait": "Zapisany",
+  "studyStatusRepeatedly": "Powtórny udział",
+  "studyStatusMissed": "Nieobecność",
+  "studyCertificate": "Certyfikat {number}",
+  "studyEmpty": "Brak seminariów",
+  "@studyLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "@studyHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "@studyCountingFrom": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@studyCertificate": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "myData": "Moje dane",
+  "myDataIntro": "Możesz otrzymać kopię swoich danych lub poprosić o ich usunięcie. Wniosek rozpatrzy administrator szkoły; niektóre zapisy dotyczące nauki musimy przechowywać z mocy prawa.",
+  "myDataCopy": "Skopiuj moje dane (JSON)",
+  "myDataCopied": "Dane skopiowano do schowka",
+  "myDataDelete": "Poproś o usunięcie danych",
+  "myDataDeleteConfirm": "Złożyć wniosek o usunięcie Twoich danych? Po jego realizacji dostęp do aplikacji może zostać zamknięty.",
+  "myDataDeleteSent": "Wniosek złożony. Poinformujemy o wyniku.",
+  "myDataDeletePending": "Wniosek o usunięcie danych oczekuje na rozpatrzenie",
+  "cancel": "Anuluj",
+  "tileTeacher": "Panel wykładowcy",
+  "teacherTitle": "Moje seminaria (wykładowca)",
+  "teacherEmpty": "Brak seminariów w tym okresie",
+  "teacherRegistered": "Zapisani",
+  "teacherVisited": "Obecni",
+  "teacherMarkLocked": "Obecność można zaznaczać od dnia rozpoczęcia seminarium przez ograniczony czas",
+  "attendanceVisited": "Obecny",
+  "attendanceMissed": "Nieobecny",
+  "attendanceWait": "Oczekuje",
+  "certIssued": "Certyfikat wydany",
+  "certMissingNumber": "Brak numeru certyfikatu — skontaktuj się z administratorem",
+  "myCertificates": "Moje certyfikaty",
+  "openCertificate": "Otwórz certyfikat",
+  "certificateTitle": "Certyfikat",
+  "attendanceFailed": "Nie udało się zapisać obecności",
+  "atlasAllCategories": "Wszystkie",
+  "atlasFavorites": "Ulubione",
+  "atlasFavoritesEmpty": "Brak ulubionych punktów. Dotknij gwiazdki na stronie punktu.",
+  "favoriteAdd": "Dodaj do ulubionych",
+  "favoriteRemove": "Usuń z ulubionych",
+  "favoriteNote": "Moja notatka",
+  "favoriteNoteHint": "Notatkę widzisz tylko ty",
+  "save": "Zapisz"
+}

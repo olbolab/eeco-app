@@ -1,0 +1,765 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_bg.dart';
+import 'app_localizations_cs.dart';
+import 'app_localizations_en.dart';
+import 'app_localizations_pl.dart';
+import 'app_localizations_ru.dart';
+import 'app_localizations_uk.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegates.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('uk'),
+    Locale('ru'),
+    Locale('bg'),
+    Locale('en'),
+    Locale('cs'),
+    Locale('pl'),
+  ];
+
+  /// No description provided for @appTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'EECO'**
+  String get appTitle;
+
+  /// No description provided for @loginTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get loginTitle;
+
+  /// No description provided for @phoneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number'**
+  String get phoneLabel;
+
+  /// No description provided for @phoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'+380...'**
+  String get phoneHint;
+
+  /// No description provided for @sendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Send code'**
+  String get sendCode;
+
+  /// No description provided for @codeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Code from SMS'**
+  String get codeLabel;
+
+  /// No description provided for @confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get confirm;
+
+  /// No description provided for @invalidCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid or expired code'**
+  String get invalidCode;
+
+  /// No description provided for @networkError.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Try again.'**
+  String get networkError;
+
+  /// No description provided for @tabHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get tabHome;
+
+  /// No description provided for @tabSeminars.
+  ///
+  /// In en, this message translates to:
+  /// **'Seminars'**
+  String get tabSeminars;
+
+  /// No description provided for @tabMaterials.
+  ///
+  /// In en, this message translates to:
+  /// **'Materials'**
+  String get tabMaterials;
+
+  /// No description provided for @tabProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get tabProfile;
+
+  /// No description provided for @tileSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule'**
+  String get tileSchedule;
+
+  /// No description provided for @tileLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Library'**
+  String get tileLibrary;
+
+  /// No description provided for @tileMyStudy.
+  ///
+  /// In en, this message translates to:
+  /// **'My studies'**
+  String get tileMyStudy;
+
+  /// No description provided for @tileAtlas.
+  ///
+  /// In en, this message translates to:
+  /// **'Point atlas'**
+  String get tileAtlas;
+
+  /// No description provided for @tileCalculators.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculators'**
+  String get tileCalculators;
+
+  /// No description provided for @tileBioclock.
+  ///
+  /// In en, this message translates to:
+  /// **'Biological clock'**
+  String get tileBioclock;
+
+  /// No description provided for @soon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get soon;
+
+  /// No description provided for @register.
+  ///
+  /// In en, this message translates to:
+  /// **'Register'**
+  String get register;
+
+  /// No description provided for @cancelRegistration.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel registration'**
+  String get cancelRegistration;
+
+  /// No description provided for @registered.
+  ///
+  /// In en, this message translates to:
+  /// **'You are registered'**
+  String get registered;
+
+  /// No description provided for @seatsLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} seats left'**
+  String seatsLeft(int count);
+
+  /// No description provided for @noSeats.
+  ///
+  /// In en, this message translates to:
+  /// **'No seats'**
+  String get noSeats;
+
+  /// No description provided for @empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet'**
+  String get empty;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get retry;
+
+  /// No description provided for @notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notifications;
+
+  /// No description provided for @markAllRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all as read'**
+  String get markAllRead;
+
+  /// No description provided for @locked.
+  ///
+  /// In en, this message translates to:
+  /// **'Locked'**
+  String get locked;
+
+  /// No description provided for @lockedLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Available from level {level}'**
+  String lockedLevel(int level);
+
+  /// No description provided for @openMaterial.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get openMaterial;
+
+  /// No description provided for @language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language;
+
+  /// No description provided for @logout.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get logout;
+
+  /// No description provided for @captureBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Content is hidden while the screen is being recorded.'**
+  String get captureBlocked;
+
+  /// No description provided for @unsupportedType.
+  ///
+  /// In en, this message translates to:
+  /// **'This file type cannot be viewed in the app yet.'**
+  String get unsupportedType;
+
+  /// No description provided for @offlineBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline: showing saved data'**
+  String get offlineBanner;
+
+  /// No description provided for @atlasTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Point atlas'**
+  String get atlasTitle;
+
+  /// No description provided for @atlasSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Code, pinyin or name'**
+  String get atlasSearchHint;
+
+  /// No description provided for @atlasMeridians.
+  ///
+  /// In en, this message translates to:
+  /// **'Meridians'**
+  String get atlasMeridians;
+
+  /// No description provided for @atlasPointsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} points'**
+  String atlasPointsCount(int count);
+
+  /// No description provided for @atlasEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'The atlas content is being prepared'**
+  String get atlasEmpty;
+
+  /// No description provided for @atlasNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found'**
+  String get atlasNoResults;
+
+  /// No description provided for @pointLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get pointLocation;
+
+  /// No description provided for @pointMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'How to find'**
+  String get pointMethod;
+
+  /// No description provided for @pointFunctions.
+  ///
+  /// In en, this message translates to:
+  /// **'Functions'**
+  String get pointFunctions;
+
+  /// No description provided for @pointCautions.
+  ///
+  /// In en, this message translates to:
+  /// **'Cautions'**
+  String get pointCautions;
+
+  /// No description provided for @disclaimerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Educational material'**
+  String get disclaimerTitle;
+
+  /// No description provided for @disclaimerText.
+  ///
+  /// In en, this message translates to:
+  /// **'The atlas and calculators are educational materials. They do not replace professional training, diagnosis or treatment decisions.'**
+  String get disclaimerText;
+
+  /// No description provided for @disclaimerAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'I understand'**
+  String get disclaimerAccept;
+
+  /// No description provided for @calcTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculators'**
+  String get calcTitle;
+
+  /// No description provided for @calcEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculators will appear after approval by the college'**
+  String get calcEmpty;
+
+  /// No description provided for @calcPlaceholderBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft: the algorithm is not approved by the college. Results are for checking the layout only.'**
+  String get calcPlaceholderBanner;
+
+  /// No description provided for @calcUpdateApp.
+  ///
+  /// In en, this message translates to:
+  /// **'This calculator needs a newer version of the app'**
+  String get calcUpdateApp;
+
+  /// No description provided for @calcTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get calcTime;
+
+  /// No description provided for @calcNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get calcNow;
+
+  /// No description provided for @calcActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active meridian'**
+  String get calcActive;
+
+  /// No description provided for @calcNoSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching interval'**
+  String get calcNoSlot;
+
+  /// No description provided for @studyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My studies'**
+  String get studyTitle;
+
+  /// No description provided for @studyLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}'**
+  String studyLevel(int level);
+
+  /// No description provided for @studyLevelNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No level yet'**
+  String get studyLevelNone;
+
+  /// No description provided for @studyHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed hours: {hours}'**
+  String studyHours(int hours);
+
+  /// No description provided for @studyCountingFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Hours are counted since {date}'**
+  String studyCountingFrom(String date);
+
+  /// No description provided for @studyArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get studyArchive;
+
+  /// No description provided for @studyStatusVisited.
+  ///
+  /// In en, this message translates to:
+  /// **'Attended'**
+  String get studyStatusVisited;
+
+  /// No description provided for @studyStatusWait.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered'**
+  String get studyStatusWait;
+
+  /// No description provided for @studyStatusRepeatedly.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat attendance'**
+  String get studyStatusRepeatedly;
+
+  /// No description provided for @studyStatusMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed'**
+  String get studyStatusMissed;
+
+  /// No description provided for @studyCertificate.
+  ///
+  /// In en, this message translates to:
+  /// **'Certificate {number}'**
+  String studyCertificate(String number);
+
+  /// No description provided for @studyEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No seminars yet'**
+  String get studyEmpty;
+
+  /// No description provided for @myData.
+  ///
+  /// In en, this message translates to:
+  /// **'My data'**
+  String get myData;
+
+  /// No description provided for @myDataIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'You can get a copy of your data or request its deletion. A college administrator will process the request; some study records we are required to keep by law.'**
+  String get myDataIntro;
+
+  /// No description provided for @myDataCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy my data (JSON)'**
+  String get myDataCopy;
+
+  /// No description provided for @myDataCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Data copied to the clipboard'**
+  String get myDataCopied;
+
+  /// No description provided for @myDataDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Request data deletion'**
+  String get myDataDelete;
+
+  /// No description provided for @myDataDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit a request to delete your data? Once it is processed, access to the app may be closed.'**
+  String get myDataDeleteConfirm;
+
+  /// No description provided for @myDataDeleteSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Request submitted. We will let you know the result.'**
+  String get myDataDeleteSent;
+
+  /// No description provided for @myDataDeletePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data deletion request is pending'**
+  String get myDataDeletePending;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @tileTeacher.
+  ///
+  /// In en, this message translates to:
+  /// **'Teacher area'**
+  String get tileTeacher;
+
+  /// No description provided for @teacherTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My seminars (teacher)'**
+  String get teacherTitle;
+
+  /// No description provided for @teacherEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no seminars in this period'**
+  String get teacherEmpty;
+
+  /// No description provided for @teacherRegistered.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered'**
+  String get teacherRegistered;
+
+  /// No description provided for @teacherVisited.
+  ///
+  /// In en, this message translates to:
+  /// **'Attended'**
+  String get teacherVisited;
+
+  /// No description provided for @teacherMarkLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance opens on the seminar\'s start day and stays open for a limited time'**
+  String get teacherMarkLocked;
+
+  /// No description provided for @attendanceVisited.
+  ///
+  /// In en, this message translates to:
+  /// **'Attended'**
+  String get attendanceVisited;
+
+  /// No description provided for @attendanceMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed'**
+  String get attendanceMissed;
+
+  /// No description provided for @attendanceWait.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get attendanceWait;
+
+  /// No description provided for @certIssued.
+  ///
+  /// In en, this message translates to:
+  /// **'Certificate issued'**
+  String get certIssued;
+
+  /// No description provided for @certMissingNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'No certificate number — please contact the administrator'**
+  String get certMissingNumber;
+
+  /// No description provided for @myCertificates.
+  ///
+  /// In en, this message translates to:
+  /// **'My certificates'**
+  String get myCertificates;
+
+  /// No description provided for @openCertificate.
+  ///
+  /// In en, this message translates to:
+  /// **'Open certificate'**
+  String get openCertificate;
+
+  /// No description provided for @certificateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Certificate'**
+  String get certificateTitle;
+
+  /// No description provided for @attendanceFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the attendance mark'**
+  String get attendanceFailed;
+
+  /// No description provided for @atlasAllCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get atlasAllCategories;
+
+  /// No description provided for @atlasFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites'**
+  String get atlasFavorites;
+
+  /// No description provided for @atlasFavoritesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No favorite points yet. Tap the star on a point page.'**
+  String get atlasFavoritesEmpty;
+
+  /// No description provided for @favoriteAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to favorites'**
+  String get favoriteAdd;
+
+  /// No description provided for @favoriteRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from favorites'**
+  String get favoriteRemove;
+
+  /// No description provided for @favoriteNote.
+  ///
+  /// In en, this message translates to:
+  /// **'My note'**
+  String get favoriteNote;
+
+  /// No description provided for @favoriteNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you can see this note'**
+  String get favoriteNoteHint;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) => <String>[
+    'bg',
+    'cs',
+    'en',
+    'pl',
+    'ru',
+    'uk',
+  ].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'bg':
+      return AppLocalizationsBg();
+    case 'cs':
+      return AppLocalizationsCs();
+    case 'en':
+      return AppLocalizationsEn();
+    case 'pl':
+      return AppLocalizationsPl();
+    case 'ru':
+      return AppLocalizationsRu();
+    case 'uk':
+      return AppLocalizationsUk();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

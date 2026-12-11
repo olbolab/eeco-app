@@ -1,0 +1,154 @@
+{
+  "@@locale": "en",
+  "appTitle": "EECO",
+  "loginTitle": "Sign in",
+  "phoneLabel": "Phone number",
+  "phoneHint": "+380...",
+  "sendCode": "Send code",
+  "codeLabel": "Code from SMS",
+  "confirm": "Confirm",
+  "invalidCode": "Invalid or expired code",
+  "networkError": "No connection. Try again.",
+  "tabHome": "Home",
+  "tabSeminars": "Seminars",
+  "tabMaterials": "Materials",
+  "tabProfile": "Profile",
+  "tileSchedule": "Schedule",
+  "tileLibrary": "Library",
+  "tileMyStudy": "My studies",
+  "tileAtlas": "Point atlas",
+  "tileCalculators": "Calculators",
+  "tileBioclock": "Biological clock",
+  "soon": "Coming soon",
+  "register": "Register",
+  "cancelRegistration": "Cancel registration",
+  "registered": "You are registered",
+  "seatsLeft": "{count} seats left",
+  "noSeats": "No seats",
+  "empty": "Nothing here yet",
+  "retry": "Retry",
+  "notifications": "Notifications",
+  "markAllRead": "Mark all as read",
+  "locked": "Locked",
+  "lockedLevel": "Available from level {level}",
+  "openMaterial": "Open",
+  "language": "Language",
+  "logout": "Sign out",
+  "@seatsLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@lockedLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "captureBlocked": "Content is hidden while the screen is being recorded.",
+  "unsupportedType": "This file type cannot be viewed in the app yet.",
+  "offlineBanner": "Offline: showing saved data",
+  "atlasTitle": "Point atlas",
+  "atlasSearchHint": "Code, pinyin or name",
+  "atlasMeridians": "Meridians",
+  "atlasPointsCount": "{count} points",
+  "atlasEmpty": "The atlas content is being prepared",
+  "atlasNoResults": "Nothing found",
+  "pointLocation": "Location",
+  "pointMethod": "How to find",
+  "pointFunctions": "Functions",
+  "pointCautions": "Cautions",
+  "disclaimerTitle": "Educational material",
+  "disclaimerText": "The atlas and calculators are educational materials. They do not replace professional training, diagnosis or treatment decisions.",
+  "disclaimerAccept": "I understand",
+  "@atlasPointsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "calcTitle": "Calculators",
+  "calcEmpty": "Calculators will appear after approval by the college",
+  "calcPlaceholderBanner": "Draft: the algorithm is not approved by the college. Results are for checking the layout only.",
+  "calcUpdateApp": "This calculator needs a newer version of the app",
+  "calcTime": "Time",
+  "calcNow": "Now",
+  "calcActive": "Active meridian",
+  "calcNoSlot": "No matching interval",
+  "studyTitle": "My studies",
+  "studyLevel": "Level {level}",
+  "studyLevelNone": "No level yet",
+  "studyHours": "Confirmed hours: {hours}",
+  "studyCountingFrom": "Hours are counted since {date}",
+  "studyArchive": "Archive",
+  "studyStatusVisited": "Attended",
+  "studyStatusWait": "Registered",
+  "studyStatusRepeatedly": "Repeat attendance",
+  "studyStatusMissed": "Missed",
+  "studyCertificate": "Certificate {number}",
+  "studyEmpty": "No seminars yet",
+  "@studyLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "@studyHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "@studyCountingFrom": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@studyCertificate": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "myData": "My data",
+  "myDataIntro": "You can get a copy of your data or request its deletion. A college administrator will process the request; some study records we are required to keep by law.",
+  "myDataCopy": "Copy my data (JSON)",
+  "myDataCopied": "Data copied to the clipboard",
+  "myDataDelete": "Request data deletion",
+  "myDataDeleteConfirm": "Submit a request to delete your data? Once it is processed, access to the app may be closed.",
+  "myDataDeleteSent": "Request submitted. We will let you know the result.",
+  "myDataDeletePending": "Your data deletion request is pending",
+  "cancel": "Cancel",
+  "tileTeacher": "Teacher area",
+  "teacherTitle": "My seminars (teacher)",
+  "teacherEmpty": "You have no seminars in this period",
+  "teacherRegistered": "Registered",
+  "teacherVisited": "Attended",
+  "teacherMarkLocked": "Attendance opens on the seminar's start day and stays open for a limited time",
+  "attendanceVisited": "Attended",
+  "attendanceMissed": "Missed",
+  "attendanceWait": "Pending",
+  "certIssued": "Certificate issued",
+  "certMissingNumber": "No certificate number — please contact the administrator",
+  "myCertificates": "My certificates",
+  "openCertificate": "Open certificate",
+  "certificateTitle": "Certificate",
+  "attendanceFailed": "Could not save the attendance mark",
+  "atlasAllCategories": "All",
+  "atlasFavorites": "Favorites",
+  "atlasFavoritesEmpty": "No favorite points yet. Tap the star on a point page.",
+  "favoriteAdd": "Add to favorites",
+  "favoriteRemove": "Remove from favorites",
+  "favoriteNote": "My note",
+  "favoriteNoteHint": "Only you can see this note",
+  "save": "Save"
+}

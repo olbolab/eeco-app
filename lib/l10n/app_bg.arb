@@ -1,0 +1,154 @@
+{
+  "@@locale": "bg",
+  "appTitle": "EECO",
+  "loginTitle": "Вход",
+  "phoneLabel": "Телефонен номер",
+  "phoneHint": "+359...",
+  "sendCode": "Изпрати код",
+  "codeLabel": "Код от SMS",
+  "confirm": "Потвърди",
+  "invalidCode": "Невалиден или изтекъл код",
+  "networkError": "Няма връзка. Опитайте отново.",
+  "tabHome": "Начало",
+  "tabSeminars": "Семинари",
+  "tabMaterials": "Материали",
+  "tabProfile": "Профил",
+  "tileSchedule": "Разписание",
+  "tileLibrary": "Библиотека",
+  "tileMyStudy": "Моето обучение",
+  "tileAtlas": "Атлас на точките",
+  "tileCalculators": "Калкулатори",
+  "tileBioclock": "Биологичен часовник",
+  "soon": "Скоро",
+  "register": "Запиши се",
+  "cancelRegistration": "Откажи записването",
+  "registered": "Вие сте записани",
+  "seatsLeft": "Свободни места: {count}",
+  "noSeats": "Няма места",
+  "empty": "Все още е празно",
+  "retry": "Опитай отново",
+  "notifications": "Известия",
+  "markAllRead": "Маркирай всички като прочетени",
+  "locked": "Недостъпно",
+  "lockedLevel": "Достъпно от ниво {level}",
+  "openMaterial": "Отвори",
+  "language": "Език",
+  "logout": "Изход",
+  "captureBlocked": "Съдържанието е скрито, докато екранът се записва.",
+  "unsupportedType": "Този тип файл още не може да се отвори в приложението.",
+  "offlineBanner": "Няма мрежа: показани са запазени данни",
+  "atlasTitle": "Атлас на точките",
+  "atlasSearchHint": "Код, пинин или име",
+  "atlasMeridians": "Меридиани",
+  "atlasPointsCount": "Точки: {count}",
+  "atlasEmpty": "Съдържанието на атласа се подготвя",
+  "atlasNoResults": "Не е намерено нищо",
+  "pointLocation": "Локализация",
+  "pointMethod": "Как се намира",
+  "pointFunctions": "Функции",
+  "pointCautions": "Предупреждения",
+  "disclaimerTitle": "Учебен материал",
+  "disclaimerText": "Атласът и калкулаторите са учебни материали. Те не заместват професионалното обучение, диагностиката и решенията за лечение.",
+  "disclaimerAccept": "Разбирам",
+  "@seatsLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@lockedLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "@atlasPointsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "calcTitle": "Калкулатори",
+  "calcEmpty": "Калкулаторите ще се появят след одобрение от колежа",
+  "calcPlaceholderBanner": "Чернова: алгоритъмът не е одобрен от колежа. Резултатите са само за проверка на оформлението.",
+  "calcUpdateApp": "За този калкулатор е нужна по-нова версия на приложението",
+  "calcTime": "Час",
+  "calcNow": "Сега",
+  "calcActive": "Активен меридиан",
+  "calcNoSlot": "Не е намерен подходящ интервал",
+  "studyTitle": "Моето обучение",
+  "studyLevel": "Ниво {level}",
+  "studyLevelNone": "Още няма ниво",
+  "studyHours": "Потвърдени часове: {hours}",
+  "studyCountingFrom": "Часовете се броят от {date}",
+  "studyArchive": "Архив",
+  "studyStatusVisited": "Присъствал",
+  "studyStatusWait": "Записан",
+  "studyStatusRepeatedly": "Повторно посещение",
+  "studyStatusMissed": "Пропуснат",
+  "studyCertificate": "Сертификат {number}",
+  "studyEmpty": "Още няма семинари",
+  "@studyLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "@studyHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "@studyCountingFrom": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@studyCertificate": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "myData": "Моите данни",
+  "myDataIntro": "Можете да получите копие на данните си или да поискате тяхното изтриване. Заявката се обработва от администратор на колежа; някои учебни записи сме длъжни да съхраняваме по закон.",
+  "myDataCopy": "Копирай моите данни (JSON)",
+  "myDataCopied": "Данните са копирани в клипборда",
+  "myDataDelete": "Поискай изтриване на данни",
+  "myDataDeleteConfirm": "Да подадем ли заявка за изтриване на вашите данни? След обработката достъпът до приложението може да бъде закрит.",
+  "myDataDeleteSent": "Заявката е подадена. Ще ви уведомим за резултата.",
+  "myDataDeletePending": "Заявката за изтриване на данни очаква разглеждане",
+  "cancel": "Отказ",
+  "tileTeacher": "Кабинет на преподавателя",
+  "teacherTitle": "Моите семинари (преподавател)",
+  "teacherEmpty": "Нямате семинари за този период",
+  "teacherRegistered": "Записани",
+  "teacherVisited": "Присъствали",
+  "teacherMarkLocked": "Отбелязването се отваря от деня на началото на семинара и важи ограничено време",
+  "attendanceVisited": "Присъства",
+  "attendanceMissed": "Отсъства",
+  "attendanceWait": "Очаква се",
+  "certIssued": "Сертификатът е издаден",
+  "certMissingNumber": "Няма номер на сертификат — обърнете се към администратор",
+  "myCertificates": "Моите сертификати",
+  "openCertificate": "Отвори сертификата",
+  "certificateTitle": "Сертификат",
+  "attendanceFailed": "Отбелязването не бе запазено",
+  "atlasAllCategories": "Всички",
+  "atlasFavorites": "Любими",
+  "atlasFavoritesEmpty": "Все още няма любими точки. Натиснете звездичката на страницата на точката.",
+  "favoriteAdd": "Добави в любими",
+  "favoriteRemove": "Премахни от любими",
+  "favoriteNote": "Моята бележка",
+  "favoriteNoteHint": "Бележката се вижда само от вас",
+  "save": "Запази"
+}

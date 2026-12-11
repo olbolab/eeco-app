@@ -1,0 +1,342 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Polish (`pl`).
+class AppLocalizationsPl extends AppLocalizations {
+  AppLocalizationsPl([String locale = 'pl']) : super(locale);
+
+  @override
+  String get appTitle => 'EECO';
+
+  @override
+  String get loginTitle => 'Logowanie';
+
+  @override
+  String get phoneLabel => 'Numer telefonu';
+
+  @override
+  String get phoneHint => '+48...';
+
+  @override
+  String get sendCode => 'Wyślij kod';
+
+  @override
+  String get codeLabel => 'Kod z SMS';
+
+  @override
+  String get confirm => 'Potwierdź';
+
+  @override
+  String get invalidCode => 'Nieprawidłowy lub wygasły kod';
+
+  @override
+  String get networkError => 'Brak połączenia. Spróbuj ponownie.';
+
+  @override
+  String get tabHome => 'Start';
+
+  @override
+  String get tabSeminars => 'Seminaria';
+
+  @override
+  String get tabMaterials => 'Materiały';
+
+  @override
+  String get tabProfile => 'Profil';
+
+  @override
+  String get tileSchedule => 'Harmonogram';
+
+  @override
+  String get tileLibrary => 'Biblioteka';
+
+  @override
+  String get tileMyStudy => 'Moja nauka';
+
+  @override
+  String get tileAtlas => 'Atlas punktów';
+
+  @override
+  String get tileCalculators => 'Kalkulatory';
+
+  @override
+  String get tileBioclock => 'Zegar biologiczny';
+
+  @override
+  String get soon => 'Wkrótce';
+
+  @override
+  String get register => 'Zapisz się';
+
+  @override
+  String get cancelRegistration => 'Anuluj zapis';
+
+  @override
+  String get registered => 'Jesteś zapisany';
+
+  @override
+  String seatsLeft(int count) {
+    return 'Wolnych miejsc: $count';
+  }
+
+  @override
+  String get noSeats => 'Brak miejsc';
+
+  @override
+  String get empty => 'Na razie pusto';
+
+  @override
+  String get retry => 'Spróbuj ponownie';
+
+  @override
+  String get notifications => 'Powiadomienia';
+
+  @override
+  String get markAllRead => 'Oznacz wszystkie jako przeczytane';
+
+  @override
+  String get locked => 'Niedostępne';
+
+  @override
+  String lockedLevel(int level) {
+    return 'Dostępne od poziomu $level';
+  }
+
+  @override
+  String get openMaterial => 'Otwórz';
+
+  @override
+  String get language => 'Język';
+
+  @override
+  String get logout => 'Wyloguj się';
+
+  @override
+  String get captureBlocked =>
+      'Treść jest ukryta, dopóki trwa nagrywanie ekranu.';
+
+  @override
+  String get unsupportedType =>
+      'Tego typu pliku nie można jeszcze otworzyć w aplikacji.';
+
+  @override
+  String get offlineBanner => 'Brak sieci: wyświetlono zapisane dane';
+
+  @override
+  String get atlasTitle => 'Atlas punktów';
+
+  @override
+  String get atlasSearchHint => 'Kod, pinyin lub nazwa';
+
+  @override
+  String get atlasMeridians => 'Meridiany';
+
+  @override
+  String atlasPointsCount(int count) {
+    return 'Punktów: $count';
+  }
+
+  @override
+  String get atlasEmpty => 'Zawartość atlasu jest w przygotowaniu';
+
+  @override
+  String get atlasNoResults => 'Nic nie znaleziono';
+
+  @override
+  String get pointLocation => 'Lokalizacja';
+
+  @override
+  String get pointMethod => 'Jak znaleźć';
+
+  @override
+  String get pointFunctions => 'Funkcje';
+
+  @override
+  String get pointCautions => 'Przeciwwskazania i ostrzeżenia';
+
+  @override
+  String get disclaimerTitle => 'Materiał edukacyjny';
+
+  @override
+  String get disclaimerText =>
+      'Atlas i kalkulatory są materiałami edukacyjnymi. Nie zastępują profesjonalnego szkolenia, diagnostyki ani decyzji o leczeniu.';
+
+  @override
+  String get disclaimerAccept => 'Rozumiem';
+
+  @override
+  String get calcTitle => 'Kalkulatory';
+
+  @override
+  String get calcEmpty =>
+      'Kalkulatory pojawią się po zatwierdzeniu przez uczelnię';
+
+  @override
+  String get calcPlaceholderBanner =>
+      'Wersja robocza: algorytm nie został zatwierdzony przez uczelnię. Wyniki służą tylko do sprawdzenia układu.';
+
+  @override
+  String get calcUpdateApp => 'Ten kalkulator wymaga nowszej wersji aplikacji';
+
+  @override
+  String get calcTime => 'Godzina';
+
+  @override
+  String get calcNow => 'Teraz';
+
+  @override
+  String get calcActive => 'Aktywny meridian';
+
+  @override
+  String get calcNoSlot => 'Nie znaleziono pasującego przedziału';
+
+  @override
+  String get studyTitle => 'Moja nauka';
+
+  @override
+  String studyLevel(int level) {
+    return 'Poziom $level';
+  }
+
+  @override
+  String get studyLevelNone => 'Brak poziomu';
+
+  @override
+  String studyHours(int hours) {
+    return 'Potwierdzone godziny: $hours';
+  }
+
+  @override
+  String studyCountingFrom(String date) {
+    return 'Godziny liczone od $date';
+  }
+
+  @override
+  String get studyArchive => 'Archiwum';
+
+  @override
+  String get studyStatusVisited => 'Uczestniczył';
+
+  @override
+  String get studyStatusWait => 'Zapisany';
+
+  @override
+  String get studyStatusRepeatedly => 'Powtórny udział';
+
+  @override
+  String get studyStatusMissed => 'Nieobecność';
+
+  @override
+  String studyCertificate(String number) {
+    return 'Certyfikat $number';
+  }
+
+  @override
+  String get studyEmpty => 'Brak seminariów';
+
+  @override
+  String get myData => 'Moje dane';
+
+  @override
+  String get myDataIntro =>
+      'Możesz otrzymać kopię swoich danych lub poprosić o ich usunięcie. Wniosek rozpatrzy administrator szkoły; niektóre zapisy dotyczące nauki musimy przechowywać z mocy prawa.';
+
+  @override
+  String get myDataCopy => 'Skopiuj moje dane (JSON)';
+
+  @override
+  String get myDataCopied => 'Dane skopiowano do schowka';
+
+  @override
+  String get myDataDelete => 'Poproś o usunięcie danych';
+
+  @override
+  String get myDataDeleteConfirm =>
+      'Złożyć wniosek o usunięcie Twoich danych? Po jego realizacji dostęp do aplikacji może zostać zamknięty.';
+
+  @override
+  String get myDataDeleteSent => 'Wniosek złożony. Poinformujemy o wyniku.';
+
+  @override
+  String get myDataDeletePending =>
+      'Wniosek o usunięcie danych oczekuje na rozpatrzenie';
+
+  @override
+  String get cancel => 'Anuluj';
+
+  @override
+  String get tileTeacher => 'Panel wykładowcy';
+
+  @override
+  String get teacherTitle => 'Moje seminaria (wykładowca)';
+
+  @override
+  String get teacherEmpty => 'Brak seminariów w tym okresie';
+
+  @override
+  String get teacherRegistered => 'Zapisani';
+
+  @override
+  String get teacherVisited => 'Obecni';
+
+  @override
+  String get teacherMarkLocked =>
+      'Obecność można zaznaczać od dnia rozpoczęcia seminarium przez ograniczony czas';
+
+  @override
+  String get attendanceVisited => 'Obecny';
+
+  @override
+  String get attendanceMissed => 'Nieobecny';
+
+  @override
+  String get attendanceWait => 'Oczekuje';
+
+  @override
+  String get certIssued => 'Certyfikat wydany';
+
+  @override
+  String get certMissingNumber =>
+      'Brak numeru certyfikatu — skontaktuj się z administratorem';
+
+  @override
+  String get myCertificates => 'Moje certyfikaty';
+
+  @override
+  String get openCertificate => 'Otwórz certyfikat';
+
+  @override
+  String get certificateTitle => 'Certyfikat';
+
+  @override
+  String get attendanceFailed => 'Nie udało się zapisać obecności';
+
+  @override
+  String get atlasAllCategories => 'Wszystkie';
+
+  @override
+  String get atlasFavorites => 'Ulubione';
+
+  @override
+  String get atlasFavoritesEmpty =>
+      'Brak ulubionych punktów. Dotknij gwiazdki na stronie punktu.';
+
+  @override
+  String get favoriteAdd => 'Dodaj do ulubionych';
+
+  @override
+  String get favoriteRemove => 'Usuń z ulubionych';
+
+  @override
+  String get favoriteNote => 'Moja notatka';
+
+  @override
+  String get favoriteNoteHint => 'Notatkę widzisz tylko ty';
+
+  @override
+  String get save => 'Zapisz';
+}

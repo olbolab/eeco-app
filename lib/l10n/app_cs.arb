@@ -1,0 +1,154 @@
+{
+  "@@locale": "cs",
+  "appTitle": "EECO",
+  "loginTitle": "Přihlášení",
+  "phoneLabel": "Telefonní číslo",
+  "phoneHint": "+420...",
+  "sendCode": "Poslat kód",
+  "codeLabel": "Kód z SMS",
+  "confirm": "Potvrdit",
+  "invalidCode": "Neplatný nebo prošlý kód",
+  "networkError": "Bez připojení. Zkuste to znovu.",
+  "tabHome": "Domů",
+  "tabSeminars": "Semináře",
+  "tabMaterials": "Materiály",
+  "tabProfile": "Profil",
+  "tileSchedule": "Rozvrh",
+  "tileLibrary": "Knihovna",
+  "tileMyStudy": "Moje studium",
+  "tileAtlas": "Atlas bodů",
+  "tileCalculators": "Kalkulačky",
+  "tileBioclock": "Biologické hodiny",
+  "soon": "Již brzy",
+  "register": "Přihlásit se",
+  "cancelRegistration": "Zrušit přihlášku",
+  "registered": "Jste přihlášeni",
+  "seatsLeft": "Volných míst: {count}",
+  "noSeats": "Žádná místa",
+  "empty": "Zatím prázdné",
+  "retry": "Zkusit znovu",
+  "notifications": "Oznámení",
+  "markAllRead": "Označit vše jako přečtené",
+  "locked": "Nedostupné",
+  "lockedLevel": "Dostupné od úrovně {level}",
+  "openMaterial": "Otevřít",
+  "language": "Jazyk",
+  "logout": "Odhlásit se",
+  "captureBlocked": "Obsah je skrytý, dokud se nahrává obrazovka.",
+  "unsupportedType": "Tento typ souboru zatím nelze v aplikaci otevřít.",
+  "offlineBanner": "Bez sítě: zobrazena uložená data",
+  "atlasTitle": "Atlas bodů",
+  "atlasSearchHint": "Kód, pinyin nebo název",
+  "atlasMeridians": "Meridiány",
+  "atlasPointsCount": "Bodů: {count}",
+  "atlasEmpty": "Obsah atlasu se připravuje",
+  "atlasNoResults": "Nic nenalezeno",
+  "pointLocation": "Lokalizace",
+  "pointMethod": "Jak najít",
+  "pointFunctions": "Funkce",
+  "pointCautions": "Upozornění",
+  "disclaimerTitle": "Studijní materiál",
+  "disclaimerText": "Atlas a kalkulačky jsou studijní materiály. Nenahrazují odbornou přípravu, diagnostiku ani rozhodnutí o léčbě.",
+  "disclaimerAccept": "Rozumím",
+  "@seatsLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@lockedLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "@atlasPointsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "calcTitle": "Kalkulačky",
+  "calcEmpty": "Kalkulačky se objeví po schválení školou",
+  "calcPlaceholderBanner": "Koncept: algoritmus není schválen školou. Výsledky slouží jen ke kontrole rozvržení.",
+  "calcUpdateApp": "Pro tuto kalkulačku je potřeba novější verze aplikace",
+  "calcTime": "Čas",
+  "calcNow": "Nyní",
+  "calcActive": "Aktivní meridián",
+  "calcNoSlot": "Nenalezen odpovídající interval",
+  "studyTitle": "Moje studium",
+  "studyLevel": "Úroveň {level}",
+  "studyLevelNone": "Zatím žádná úroveň",
+  "studyHours": "Potvrzené hodiny: {hours}",
+  "studyCountingFrom": "Hodiny se počítají od {date}",
+  "studyArchive": "Archiv",
+  "studyStatusVisited": "Zúčastnil se",
+  "studyStatusWait": "Přihlášen",
+  "studyStatusRepeatedly": "Opakovaná účast",
+  "studyStatusMissed": "Zameškáno",
+  "studyCertificate": "Certifikát {number}",
+  "studyEmpty": "Zatím žádné semináře",
+  "@studyLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "@studyHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "@studyCountingFrom": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@studyCertificate": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "myData": "Moje údaje",
+  "myDataIntro": "Můžete získat kopii svých údajů nebo požádat o jejich výmaz. Žádost vyřídí správce školy; některé studijní záznamy jsme ze zákona povinni uchovávat.",
+  "myDataCopy": "Zkopírovat moje údaje (JSON)",
+  "myDataCopied": "Údaje byly zkopírovány do schránky",
+  "myDataDelete": "Požádat o výmaz údajů",
+  "myDataDeleteConfirm": "Odeslat žádost o výmaz vašich údajů? Po vyřízení může být přístup do aplikace uzavřen.",
+  "myDataDeleteSent": "Žádost byla odeslána. O výsledku vás budeme informovat.",
+  "myDataDeletePending": "Žádost o výmaz údajů čeká na vyřízení",
+  "cancel": "Zrušit",
+  "tileTeacher": "Kabinet lektora",
+  "teacherTitle": "Moje semináře (lektor)",
+  "teacherEmpty": "V tomto období nemáte žádné semináře",
+  "teacherRegistered": "Přihlášeno",
+  "teacherVisited": "Zúčastnili se",
+  "teacherMarkLocked": "Docházku lze zapisovat od prvního dne semináře a jen omezenou dobu",
+  "attendanceVisited": "Zúčastnil se",
+  "attendanceMissed": "Chyběl",
+  "attendanceWait": "Čeká se",
+  "certIssued": "Certifikát vydán",
+  "certMissingNumber": "Chybí číslo certifikátu — obraťte se na správce",
+  "myCertificates": "Moje certifikáty",
+  "openCertificate": "Otevřít certifikát",
+  "certificateTitle": "Certifikát",
+  "attendanceFailed": "Docházku se nepodařilo uložit",
+  "atlasAllCategories": "Vše",
+  "atlasFavorites": "Oblíbené",
+  "atlasFavoritesEmpty": "Zatím žádné oblíbené body. Klepněte na hvězdičku na stránce bodu.",
+  "favoriteAdd": "Přidat do oblíbených",
+  "favoriteRemove": "Odebrat z oblíbených",
+  "favoriteNote": "Moje poznámka",
+  "favoriteNoteHint": "Poznámku vidíte jen vy",
+  "save": "Uložit"
+}

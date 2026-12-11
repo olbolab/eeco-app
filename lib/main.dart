@@ -1,0 +1,27 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'core/locale.dart';
+import 'core/push.dart';
+import 'core/router.dart';
+import 'core/theme.dart';
+import 'l10n/app_localizations.dart';
+
+void main() => runApp(const ProviderScope(child: EecoApp()));
+
+class EecoApp extends ConsumerWidget {
+  const EecoApp({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    ref.watch(pushControllerProvider);
+    return MaterialApp.router(
+      title: 'EECO',
+      theme: eecoTheme(),
+      locale: ref.watch(localeProvider),
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      routerConfig: ref.watch(routerProvider),
+    );
+  }
+}

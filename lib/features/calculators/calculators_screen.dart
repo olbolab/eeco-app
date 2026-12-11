@@ -1,0 +1,205 @@
+import 'dart:math' as math;
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/calc_engine.dart';
+import '../../core/locale.dart';
+import '../../core/session.dart';
+import '../../core/theme.dart';
+import '../../l10n/app_localizations.dart';
+
+final calculatorsProvider = FutureProvider.autoDispose((ref) => ref.watch(apiProvider).getList('/calculators'));
+final calculatorProvider = FutureProvider.autoDispose.family<Map<String, dynamic>, String>((ref, code) => ref.watch(apiProvider).getMap('/calculators/$code'));
+
+class CalculatorsScreen extends ConsumerWidget {
+  const CalculatorsScreen({super.key});
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    return Scaffold(
+      appBar: AppBar(title: Text(l.calcTitle)),
+      body: ref.watch(calculatorsProvider).when(
+            loading: () => const Center(child: CircularProgressIndicator()),
+            error: (e, _) => Center(child: FilledButton(onPressed: () => ref.invalidate(calculatorsProvider), child: Text(l.retry))),
+            data: (items) => items.isEmpty
+                ? Center(child: Padding(padding: const EdgeInsets.all(24), child: Text(l.calcEmpty, key: const Key('calc-empty'), textAlign: TextAlign.center)))
+                : ListView(children: [
+                    for (final c in items)
+                      ListTile(
+                        key: Key('calc:${c['code']}'),
+                        leading: const Icon(Icons.calculate),
+                        title: Text((c['title'] as String?) ?? c['code'] as String),
+                        subtitle: Text('v${c['version']}'),
+                        onTap: () => context.push('/calculators/${c['code']}'),
+                      ),
+                  ]),
+          ),
+    );
+  }
+}
+
+String _nowHm() {
+  final n = DateTime.now();
+  return '${n.hour.toString().padLeft(2, '0')}:${n.minute.toString().padLeft(2, '0')}';
+}
+
+class CalculatorScreen extends ConsumerStatefulWidget {
+  const CalculatorScreen({super.key, required this.code});
+  final String code;
+  @override
+  ConsumerState<CalculatorScreen> createState() => _CalculatorScreenState();
+}
+
+class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
+  final Map<String, dynamic> _input = {};
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final async = ref.watch(calculatorProvider(widget.code));
+    return Scaffold(
+      appBar: AppBar(title: Text(async.asData?.value['title'] as String? ?? widget.code)),
+      body: async.when(
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (e, _) => Center(child: Text(l.networkError)),
+        data: (c) => _body(context, l, c),
+      ),
+    );
+  }
+
+  Widget _body(BuildContext context, AppLocalizations l, Map<String, dynamic> c) {
+    final def = Map<String, dynamic>.from(c['definition'] as Map);
+    final inputs = (def['inputs'] as List? ?? []).cast<Map>();
+    for (final i in inputs) {
+      _input.putIfAbsent(i['id'] as String, () => i['default'] == 'now' ? _nowHm() : null);
+    }
+    CalcRun? run;
+    var unsupported = false;
+    try {
+      run = CalcEngine.run(def, _input);
+    } on UnsupportedCalcOp {
+      unsupported = true;
+    }
+    final lang = ref.watch(localeProvider).languageCode;
+    final texts = (def['texts'] as Map?) ?? {};
+    String? say(String key, Map<String, dynamic> args) {
+      final t = (texts[key] as Map?)?[lang] ?? (texts[key] as Map?)?['en'];
+      if (t is! String) return null;
+      return args.entries.fold<String>(t, (s, e) => s.replaceAll('{${e.key}}', '${e.value}'));
+    }
+
+    final outputs = (def['outputs'] as List? ?? []).cast<Map>();
+    final clock = outputs.where((o) => o['display'] == 'clock_highlight').firstOrNull;
+    final slotTable = (def['tables'] as Map?)?.values.cast<dynamic>().where((t) => t is Map && (t['rows'] as List?)?.isNotEmpty == true && (t['rows'] as List).first is Map && ((t['rows'] as List).first as Map).containsKey('from')).firstOrNull;
+
+    return ListView(padding: const EdgeInsets.all(16), children: [
+      if (c['status'] != 'published')
+        Container(
+          key: const Key('calc-banner'),
+          padding: const EdgeInsets.all(10),
+          margin: const EdgeInsets.only(bottom: 12),
+          decoration: BoxDecoration(color: Colors.amber.shade800, borderRadius: BorderRadius.circular(8)),
+          child: Text(l.calcPlaceholderBanner, style: const TextStyle(color: Colors.black)),
+        ),
+      for (final i in inputs)
+        if (i['type'] == 'time')
+          ListTile(
+            key: Key('input:${i['id']}'),
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.schedule),
+            title: Text(l.calcTime),
+            trailing: Text(_input[i['id']] as String? ?? '--:--', style: Theme.of(context).textTheme.titleLarge),
+            onTap: () async {
+              final cur = (_input[i['id']] as String? ?? _nowHm()).split(':');
+              final t = await showTimePicker(context: context, initialTime: TimeOfDay(hour: int.parse(cur[0]), minute: int.parse(cur[1])));
+              if (t != null) setState(() => _input[i['id'] as String] = '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}');
+            },
+          ),
+      if (unsupported) Padding(padding: const EdgeInsets.all(12), child: Text(l.calcUpdateApp, key: const Key('calc-update'))),
+      if (run != null) ...[
+        if (clock != null && slotTable != null)
+          Center(
+            child: SizedBox(
+              width: 260,
+              height: 260,
+              child: CustomPaint(
+                key: const Key('dial'),
+                painter: DialPainter(rows: ((slotTable as Map)['rows'] as List).cast<Map>(), activeFrom: (run.ctx[(clock['id'] as String).split('.').first] as Map?)?['from'] as String?, time: _input.values.whereType<String>().firstOrNull),
+              ),
+            ),
+          ),
+        const SizedBox(height: 12),
+        for (final o in outputs.where((o) => o['display'] != 'clock_highlight')) _OutputTile(output: o, run: run),
+        if (clock != null)
+          Builder(builder: (_) {
+            final v = run!.at(clock['id'] as String);
+            return Text(v is Map ? '${l.calcActive}: ${v['meridian'] ?? '—'}' : l.calcNoSlot, key: const Key('calc-active'), style: Theme.of(context).textTheme.titleMedium);
+          }),
+        for (final e in run.explain)
+          if (say(e.key, e.args) != null) Padding(padding: const EdgeInsets.only(top: 8), child: Text(say(e.key, e.args)!)),
+      ],
+    ]);
+  }
+}
+
+class _OutputTile extends StatelessWidget {
+  const _OutputTile({required this.output, required this.run});
+  final Map output;
+  final CalcRun run;
+  @override
+  Widget build(BuildContext context) {
+    final id = output['id'] as String;
+    final v = run.at(id);
+    final isPoint = output['type'] == 'point' && output['link'] == 'atlas' && v is String && v.isNotEmpty;
+    return ListTile(
+      key: Key('out:$id'),
+      contentPadding: EdgeInsets.zero,
+      title: Text(id.split('.').last),
+      subtitle: Text('${v ?? '—'}'),
+      trailing: isPoint ? const Icon(Icons.chevron_right) : null,
+      onTap: isPoint ? () => context.push('/atlas/point/${Uri.encodeComponent(v)}') : null,
+    );
+  }
+}
+
+/// Циферблат 24 часа: сектора из таблицы определения, активный подсвечен, стрелка — выбранное время.
+class DialPainter extends CustomPainter {
+  DialPainter({required this.rows, this.activeFrom, this.time});
+  final List<Map> rows;
+  final String? activeFrom;
+  final String? time;
+
+  double _angle(String hm) {
+    final p = hm.split(':');
+    final m = int.parse(p[0]) * 60 + int.parse(p[1]);
+    return -math.pi / 2 + m / 1440 * 2 * math.pi; // 00:00 сверху, по часовой
+  }
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final c = size.center(Offset.zero);
+    final r = size.shortestSide / 2 - 4;
+    final rect = Rect.fromCircle(center: c, radius: r);
+    for (final row in rows) {
+      final a0 = _angle(row['from'] as String);
+      var a1 = _angle(row['to'] as String);
+      if (a1 <= a0) a1 += 2 * math.pi;
+      final active = row['from'] == activeFrom;
+      canvas.drawArc(rect, a0, a1 - a0, true, Paint()..color = active ? EecoColors.gold : EecoColors.surface);
+      canvas.drawArc(rect, a0, a1 - a0, true, Paint()..style = PaintingStyle.stroke..color = EecoColors.bg..strokeWidth = 2);
+      final mid = (a0 + a1) / 2;
+      final tp = TextPainter(text: TextSpan(text: '${row['meridian'] ?? ''}', style: TextStyle(color: active ? EecoColors.bg : Colors.white70, fontSize: 12)), textDirection: TextDirection.ltr)..layout();
+      tp.paint(canvas, c + Offset(math.cos(mid), math.sin(mid)) * r * 0.72 - Offset(tp.width / 2, tp.height / 2));
+    }
+    if (time != null && RegExp(r'^\d{1,2}:\d{2}$').hasMatch(time!)) {
+      final a = _angle(time!);
+      canvas.drawLine(c, c + Offset(math.cos(a), math.sin(a)) * r, Paint()..color = Colors.white..strokeWidth = 3);
+    }
+    canvas.drawCircle(c, 5, Paint()..color = Colors.white);
+  }
+
+  @override
+  bool shouldRepaint(covariant DialPainter old) => old.activeFrom != activeFrom || old.time != time || old.rows != rows;
+}

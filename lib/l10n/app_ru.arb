@@ -1,0 +1,154 @@
+{
+  "@@locale": "ru",
+  "appTitle": "EECO",
+  "loginTitle": "Вход",
+  "phoneLabel": "Номер телефона",
+  "phoneHint": "+380...",
+  "sendCode": "Получить код",
+  "codeLabel": "Код из SMS",
+  "confirm": "Подтвердить",
+  "invalidCode": "Неверный или просроченный код",
+  "networkError": "Нет соединения. Попробуйте ещё раз.",
+  "tabHome": "Главная",
+  "tabSeminars": "Семинары",
+  "tabMaterials": "Материалы",
+  "tabProfile": "Профиль",
+  "tileSchedule": "Расписание",
+  "tileLibrary": "Библиотека",
+  "tileMyStudy": "Моё обучение",
+  "tileAtlas": "Атлас точек",
+  "tileCalculators": "Калькуляторы",
+  "tileBioclock": "Биологические часы",
+  "soon": "Скоро",
+  "register": "Записаться",
+  "cancelRegistration": "Отменить запись",
+  "registered": "Вы записаны",
+  "seatsLeft": "Осталось мест: {count}",
+  "noSeats": "Мест нет",
+  "empty": "Пока пусто",
+  "retry": "Повторить",
+  "notifications": "Уведомления",
+  "markAllRead": "Прочитать все",
+  "locked": "Недоступно",
+  "lockedLevel": "Доступно с уровня {level}",
+  "openMaterial": "Открыть",
+  "language": "Язык",
+  "logout": "Выйти",
+  "@seatsLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@lockedLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "captureBlocked": "Содержимое скрыто, пока идёт запись экрана.",
+  "unsupportedType": "Этот тип файла пока нельзя открыть в приложении.",
+  "offlineBanner": "Нет сети: показаны сохранённые данные",
+  "atlasTitle": "Атлас точек",
+  "atlasSearchHint": "Код, пиньинь или название",
+  "atlasMeridians": "Меридианы",
+  "atlasPointsCount": "Точек: {count}",
+  "atlasEmpty": "Содержимое атласа готовится",
+  "atlasNoResults": "Ничего не найдено",
+  "pointLocation": "Локализация",
+  "pointMethod": "Как найти",
+  "pointFunctions": "Функции",
+  "pointCautions": "Предостережения",
+  "disclaimerTitle": "Учебный материал",
+  "disclaimerText": "Атлас и калькуляторы — учебные материалы. Они не заменяют профессиональную подготовку, диагностику и решения о лечении.",
+  "disclaimerAccept": "Понятно",
+  "@atlasPointsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "calcTitle": "Калькуляторы",
+  "calcEmpty": "Калькуляторы появятся после утверждения колледжем",
+  "calcPlaceholderBanner": "Черновик: алгоритм не утверждён колледжем. Результаты нужны только для проверки макета.",
+  "calcUpdateApp": "Для этого калькулятора нужна новая версия приложения",
+  "calcTime": "Время",
+  "calcNow": "Сейчас",
+  "calcActive": "Активный меридиан",
+  "calcNoSlot": "Подходящий интервал не найден",
+  "studyTitle": "Моё обучение",
+  "studyLevel": "Уровень {level}",
+  "studyLevelNone": "Уровня пока нет",
+  "studyHours": "Подтверждённые часы: {hours}",
+  "studyCountingFrom": "Часы считаются с {date}",
+  "studyArchive": "Архив",
+  "studyStatusVisited": "Посетил",
+  "studyStatusWait": "Записан",
+  "studyStatusRepeatedly": "Повторное посещение",
+  "studyStatusMissed": "Пропустил",
+  "studyCertificate": "Сертификат {number}",
+  "studyEmpty": "Семинаров пока нет",
+  "@studyLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "@studyHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "@studyCountingFrom": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@studyCertificate": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "myData": "Мои данные",
+  "myDataIntro": "Вы можете получить копию своих данных или подать запрос на их удаление. Запрос обработает администратор колледжа; некоторые учебные записи мы обязаны хранить по закону.",
+  "myDataCopy": "Скопировать мои данные (JSON)",
+  "myDataCopied": "Данные скопированы в буфер обмена",
+  "myDataDelete": "Запросить удаление данных",
+  "myDataDeleteConfirm": "Подать запрос на удаление ваших данных? После выполнения доступ к приложению может быть закрыт.",
+  "myDataDeleteSent": "Запрос подан. Мы сообщим о результате.",
+  "myDataDeletePending": "Запрос на удаление данных ожидает рассмотрения",
+  "cancel": "Отмена",
+  "tileTeacher": "Кабинет преподавателя",
+  "teacherTitle": "Мои семинары (преподаватель)",
+  "teacherEmpty": "У вас нет семинаров в этот период",
+  "teacherRegistered": "Записано",
+  "teacherVisited": "Посетили",
+  "teacherMarkLocked": "Отметка открывается со дня начала семинара и действует ограниченное время",
+  "attendanceVisited": "Посетил",
+  "attendanceMissed": "Пропустил",
+  "attendanceWait": "Ожидает",
+  "certIssued": "Сертификат выдан",
+  "certMissingNumber": "Нет номера сертификата — обратитесь к администратору",
+  "myCertificates": "Мои сертификаты",
+  "openCertificate": "Открыть сертификат",
+  "certificateTitle": "Сертификат",
+  "attendanceFailed": "Не удалось сохранить отметку",
+  "atlasAllCategories": "Все",
+  "atlasFavorites": "Избранное",
+  "atlasFavoritesEmpty": "Избранных точек пока нет. Нажмите на звёздочку на странице точки.",
+  "favoriteAdd": "Добавить в избранное",
+  "favoriteRemove": "Убрать из избранного",
+  "favoriteNote": "Моя заметка",
+  "favoriteNoteHint": "Заметку видите только вы",
+  "save": "Сохранить"
+}

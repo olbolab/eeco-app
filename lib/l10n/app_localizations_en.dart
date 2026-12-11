@@ -1,0 +1,343 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appTitle => 'EECO';
+
+  @override
+  String get loginTitle => 'Sign in';
+
+  @override
+  String get phoneLabel => 'Phone number';
+
+  @override
+  String get phoneHint => '+380...';
+
+  @override
+  String get sendCode => 'Send code';
+
+  @override
+  String get codeLabel => 'Code from SMS';
+
+  @override
+  String get confirm => 'Confirm';
+
+  @override
+  String get invalidCode => 'Invalid or expired code';
+
+  @override
+  String get networkError => 'No connection. Try again.';
+
+  @override
+  String get tabHome => 'Home';
+
+  @override
+  String get tabSeminars => 'Seminars';
+
+  @override
+  String get tabMaterials => 'Materials';
+
+  @override
+  String get tabProfile => 'Profile';
+
+  @override
+  String get tileSchedule => 'Schedule';
+
+  @override
+  String get tileLibrary => 'Library';
+
+  @override
+  String get tileMyStudy => 'My studies';
+
+  @override
+  String get tileAtlas => 'Point atlas';
+
+  @override
+  String get tileCalculators => 'Calculators';
+
+  @override
+  String get tileBioclock => 'Biological clock';
+
+  @override
+  String get soon => 'Coming soon';
+
+  @override
+  String get register => 'Register';
+
+  @override
+  String get cancelRegistration => 'Cancel registration';
+
+  @override
+  String get registered => 'You are registered';
+
+  @override
+  String seatsLeft(int count) {
+    return '$count seats left';
+  }
+
+  @override
+  String get noSeats => 'No seats';
+
+  @override
+  String get empty => 'Nothing here yet';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get notifications => 'Notifications';
+
+  @override
+  String get markAllRead => 'Mark all as read';
+
+  @override
+  String get locked => 'Locked';
+
+  @override
+  String lockedLevel(int level) {
+    return 'Available from level $level';
+  }
+
+  @override
+  String get openMaterial => 'Open';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get logout => 'Sign out';
+
+  @override
+  String get captureBlocked =>
+      'Content is hidden while the screen is being recorded.';
+
+  @override
+  String get unsupportedType =>
+      'This file type cannot be viewed in the app yet.';
+
+  @override
+  String get offlineBanner => 'Offline: showing saved data';
+
+  @override
+  String get atlasTitle => 'Point atlas';
+
+  @override
+  String get atlasSearchHint => 'Code, pinyin or name';
+
+  @override
+  String get atlasMeridians => 'Meridians';
+
+  @override
+  String atlasPointsCount(int count) {
+    return '$count points';
+  }
+
+  @override
+  String get atlasEmpty => 'The atlas content is being prepared';
+
+  @override
+  String get atlasNoResults => 'Nothing found';
+
+  @override
+  String get pointLocation => 'Location';
+
+  @override
+  String get pointMethod => 'How to find';
+
+  @override
+  String get pointFunctions => 'Functions';
+
+  @override
+  String get pointCautions => 'Cautions';
+
+  @override
+  String get disclaimerTitle => 'Educational material';
+
+  @override
+  String get disclaimerText =>
+      'The atlas and calculators are educational materials. They do not replace professional training, diagnosis or treatment decisions.';
+
+  @override
+  String get disclaimerAccept => 'I understand';
+
+  @override
+  String get calcTitle => 'Calculators';
+
+  @override
+  String get calcEmpty =>
+      'Calculators will appear after approval by the college';
+
+  @override
+  String get calcPlaceholderBanner =>
+      'Draft: the algorithm is not approved by the college. Results are for checking the layout only.';
+
+  @override
+  String get calcUpdateApp =>
+      'This calculator needs a newer version of the app';
+
+  @override
+  String get calcTime => 'Time';
+
+  @override
+  String get calcNow => 'Now';
+
+  @override
+  String get calcActive => 'Active meridian';
+
+  @override
+  String get calcNoSlot => 'No matching interval';
+
+  @override
+  String get studyTitle => 'My studies';
+
+  @override
+  String studyLevel(int level) {
+    return 'Level $level';
+  }
+
+  @override
+  String get studyLevelNone => 'No level yet';
+
+  @override
+  String studyHours(int hours) {
+    return 'Confirmed hours: $hours';
+  }
+
+  @override
+  String studyCountingFrom(String date) {
+    return 'Hours are counted since $date';
+  }
+
+  @override
+  String get studyArchive => 'Archive';
+
+  @override
+  String get studyStatusVisited => 'Attended';
+
+  @override
+  String get studyStatusWait => 'Registered';
+
+  @override
+  String get studyStatusRepeatedly => 'Repeat attendance';
+
+  @override
+  String get studyStatusMissed => 'Missed';
+
+  @override
+  String studyCertificate(String number) {
+    return 'Certificate $number';
+  }
+
+  @override
+  String get studyEmpty => 'No seminars yet';
+
+  @override
+  String get myData => 'My data';
+
+  @override
+  String get myDataIntro =>
+      'You can get a copy of your data or request its deletion. A college administrator will process the request; some study records we are required to keep by law.';
+
+  @override
+  String get myDataCopy => 'Copy my data (JSON)';
+
+  @override
+  String get myDataCopied => 'Data copied to the clipboard';
+
+  @override
+  String get myDataDelete => 'Request data deletion';
+
+  @override
+  String get myDataDeleteConfirm =>
+      'Submit a request to delete your data? Once it is processed, access to the app may be closed.';
+
+  @override
+  String get myDataDeleteSent =>
+      'Request submitted. We will let you know the result.';
+
+  @override
+  String get myDataDeletePending => 'Your data deletion request is pending';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get tileTeacher => 'Teacher area';
+
+  @override
+  String get teacherTitle => 'My seminars (teacher)';
+
+  @override
+  String get teacherEmpty => 'You have no seminars in this period';
+
+  @override
+  String get teacherRegistered => 'Registered';
+
+  @override
+  String get teacherVisited => 'Attended';
+
+  @override
+  String get teacherMarkLocked =>
+      'Attendance opens on the seminar\'s start day and stays open for a limited time';
+
+  @override
+  String get attendanceVisited => 'Attended';
+
+  @override
+  String get attendanceMissed => 'Missed';
+
+  @override
+  String get attendanceWait => 'Pending';
+
+  @override
+  String get certIssued => 'Certificate issued';
+
+  @override
+  String get certMissingNumber =>
+      'No certificate number — please contact the administrator';
+
+  @override
+  String get myCertificates => 'My certificates';
+
+  @override
+  String get openCertificate => 'Open certificate';
+
+  @override
+  String get certificateTitle => 'Certificate';
+
+  @override
+  String get attendanceFailed => 'Could not save the attendance mark';
+
+  @override
+  String get atlasAllCategories => 'All';
+
+  @override
+  String get atlasFavorites => 'Favorites';
+
+  @override
+  String get atlasFavoritesEmpty =>
+      'No favorite points yet. Tap the star on a point page.';
+
+  @override
+  String get favoriteAdd => 'Add to favorites';
+
+  @override
+  String get favoriteRemove => 'Remove from favorites';
+
+  @override
+  String get favoriteNote => 'My note';
+
+  @override
+  String get favoriteNoteHint => 'Only you can see this note';
+
+  @override
+  String get save => 'Save';
+}

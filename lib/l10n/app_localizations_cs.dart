@@ -1,0 +1,341 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Czech (`cs`).
+class AppLocalizationsCs extends AppLocalizations {
+  AppLocalizationsCs([String locale = 'cs']) : super(locale);
+
+  @override
+  String get appTitle => 'EECO';
+
+  @override
+  String get loginTitle => 'Přihlášení';
+
+  @override
+  String get phoneLabel => 'Telefonní číslo';
+
+  @override
+  String get phoneHint => '+420...';
+
+  @override
+  String get sendCode => 'Poslat kód';
+
+  @override
+  String get codeLabel => 'Kód z SMS';
+
+  @override
+  String get confirm => 'Potvrdit';
+
+  @override
+  String get invalidCode => 'Neplatný nebo prošlý kód';
+
+  @override
+  String get networkError => 'Bez připojení. Zkuste to znovu.';
+
+  @override
+  String get tabHome => 'Domů';
+
+  @override
+  String get tabSeminars => 'Semináře';
+
+  @override
+  String get tabMaterials => 'Materiály';
+
+  @override
+  String get tabProfile => 'Profil';
+
+  @override
+  String get tileSchedule => 'Rozvrh';
+
+  @override
+  String get tileLibrary => 'Knihovna';
+
+  @override
+  String get tileMyStudy => 'Moje studium';
+
+  @override
+  String get tileAtlas => 'Atlas bodů';
+
+  @override
+  String get tileCalculators => 'Kalkulačky';
+
+  @override
+  String get tileBioclock => 'Biologické hodiny';
+
+  @override
+  String get soon => 'Již brzy';
+
+  @override
+  String get register => 'Přihlásit se';
+
+  @override
+  String get cancelRegistration => 'Zrušit přihlášku';
+
+  @override
+  String get registered => 'Jste přihlášeni';
+
+  @override
+  String seatsLeft(int count) {
+    return 'Volných míst: $count';
+  }
+
+  @override
+  String get noSeats => 'Žádná místa';
+
+  @override
+  String get empty => 'Zatím prázdné';
+
+  @override
+  String get retry => 'Zkusit znovu';
+
+  @override
+  String get notifications => 'Oznámení';
+
+  @override
+  String get markAllRead => 'Označit vše jako přečtené';
+
+  @override
+  String get locked => 'Nedostupné';
+
+  @override
+  String lockedLevel(int level) {
+    return 'Dostupné od úrovně $level';
+  }
+
+  @override
+  String get openMaterial => 'Otevřít';
+
+  @override
+  String get language => 'Jazyk';
+
+  @override
+  String get logout => 'Odhlásit se';
+
+  @override
+  String get captureBlocked => 'Obsah je skrytý, dokud se nahrává obrazovka.';
+
+  @override
+  String get unsupportedType =>
+      'Tento typ souboru zatím nelze v aplikaci otevřít.';
+
+  @override
+  String get offlineBanner => 'Bez sítě: zobrazena uložená data';
+
+  @override
+  String get atlasTitle => 'Atlas bodů';
+
+  @override
+  String get atlasSearchHint => 'Kód, pinyin nebo název';
+
+  @override
+  String get atlasMeridians => 'Meridiány';
+
+  @override
+  String atlasPointsCount(int count) {
+    return 'Bodů: $count';
+  }
+
+  @override
+  String get atlasEmpty => 'Obsah atlasu se připravuje';
+
+  @override
+  String get atlasNoResults => 'Nic nenalezeno';
+
+  @override
+  String get pointLocation => 'Lokalizace';
+
+  @override
+  String get pointMethod => 'Jak najít';
+
+  @override
+  String get pointFunctions => 'Funkce';
+
+  @override
+  String get pointCautions => 'Upozornění';
+
+  @override
+  String get disclaimerTitle => 'Studijní materiál';
+
+  @override
+  String get disclaimerText =>
+      'Atlas a kalkulačky jsou studijní materiály. Nenahrazují odbornou přípravu, diagnostiku ani rozhodnutí o léčbě.';
+
+  @override
+  String get disclaimerAccept => 'Rozumím';
+
+  @override
+  String get calcTitle => 'Kalkulačky';
+
+  @override
+  String get calcEmpty => 'Kalkulačky se objeví po schválení školou';
+
+  @override
+  String get calcPlaceholderBanner =>
+      'Koncept: algoritmus není schválen školou. Výsledky slouží jen ke kontrole rozvržení.';
+
+  @override
+  String get calcUpdateApp =>
+      'Pro tuto kalkulačku je potřeba novější verze aplikace';
+
+  @override
+  String get calcTime => 'Čas';
+
+  @override
+  String get calcNow => 'Nyní';
+
+  @override
+  String get calcActive => 'Aktivní meridián';
+
+  @override
+  String get calcNoSlot => 'Nenalezen odpovídající interval';
+
+  @override
+  String get studyTitle => 'Moje studium';
+
+  @override
+  String studyLevel(int level) {
+    return 'Úroveň $level';
+  }
+
+  @override
+  String get studyLevelNone => 'Zatím žádná úroveň';
+
+  @override
+  String studyHours(int hours) {
+    return 'Potvrzené hodiny: $hours';
+  }
+
+  @override
+  String studyCountingFrom(String date) {
+    return 'Hodiny se počítají od $date';
+  }
+
+  @override
+  String get studyArchive => 'Archiv';
+
+  @override
+  String get studyStatusVisited => 'Zúčastnil se';
+
+  @override
+  String get studyStatusWait => 'Přihlášen';
+
+  @override
+  String get studyStatusRepeatedly => 'Opakovaná účast';
+
+  @override
+  String get studyStatusMissed => 'Zameškáno';
+
+  @override
+  String studyCertificate(String number) {
+    return 'Certifikát $number';
+  }
+
+  @override
+  String get studyEmpty => 'Zatím žádné semináře';
+
+  @override
+  String get myData => 'Moje údaje';
+
+  @override
+  String get myDataIntro =>
+      'Můžete získat kopii svých údajů nebo požádat o jejich výmaz. Žádost vyřídí správce školy; některé studijní záznamy jsme ze zákona povinni uchovávat.';
+
+  @override
+  String get myDataCopy => 'Zkopírovat moje údaje (JSON)';
+
+  @override
+  String get myDataCopied => 'Údaje byly zkopírovány do schránky';
+
+  @override
+  String get myDataDelete => 'Požádat o výmaz údajů';
+
+  @override
+  String get myDataDeleteConfirm =>
+      'Odeslat žádost o výmaz vašich údajů? Po vyřízení může být přístup do aplikace uzavřen.';
+
+  @override
+  String get myDataDeleteSent =>
+      'Žádost byla odeslána. O výsledku vás budeme informovat.';
+
+  @override
+  String get myDataDeletePending => 'Žádost o výmaz údajů čeká na vyřízení';
+
+  @override
+  String get cancel => 'Zrušit';
+
+  @override
+  String get tileTeacher => 'Kabinet lektora';
+
+  @override
+  String get teacherTitle => 'Moje semináře (lektor)';
+
+  @override
+  String get teacherEmpty => 'V tomto období nemáte žádné semináře';
+
+  @override
+  String get teacherRegistered => 'Přihlášeno';
+
+  @override
+  String get teacherVisited => 'Zúčastnili se';
+
+  @override
+  String get teacherMarkLocked =>
+      'Docházku lze zapisovat od prvního dne semináře a jen omezenou dobu';
+
+  @override
+  String get attendanceVisited => 'Zúčastnil se';
+
+  @override
+  String get attendanceMissed => 'Chyběl';
+
+  @override
+  String get attendanceWait => 'Čeká se';
+
+  @override
+  String get certIssued => 'Certifikát vydán';
+
+  @override
+  String get certMissingNumber =>
+      'Chybí číslo certifikátu — obraťte se na správce';
+
+  @override
+  String get myCertificates => 'Moje certifikáty';
+
+  @override
+  String get openCertificate => 'Otevřít certifikát';
+
+  @override
+  String get certificateTitle => 'Certifikát';
+
+  @override
+  String get attendanceFailed => 'Docházku se nepodařilo uložit';
+
+  @override
+  String get atlasAllCategories => 'Vše';
+
+  @override
+  String get atlasFavorites => 'Oblíbené';
+
+  @override
+  String get atlasFavoritesEmpty =>
+      'Zatím žádné oblíbené body. Klepněte na hvězdičku na stránce bodu.';
+
+  @override
+  String get favoriteAdd => 'Přidat do oblíbených';
+
+  @override
+  String get favoriteRemove => 'Odebrat z oblíbených';
+
+  @override
+  String get favoriteNote => 'Moje poznámka';
+
+  @override
+  String get favoriteNoteHint => 'Poznámku vidíte jen vy';
+
+  @override
+  String get save => 'Uložit';
+}

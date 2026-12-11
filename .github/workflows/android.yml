@@ -1,0 +1,46 @@
+name: Android build
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, cache: true }
+      - run: flutter pub get
+      - run: flutter test
+
+      # Секрети задаються в Settings → Secrets and variables → Actions (див. docs/26-ci-cd.md)
+      - name: Підпис релізу (якщо секрети задані)
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > android/app/upload.jks
+            printf 'storeFile=app/upload.jks\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' "$KS_PASS" "$KEY_ALIAS" "$KEY_PASS" > android/key.properties
+          else
+            echo "::warning::Ключ підпису не задано: збірка підписана debug-ключем, для магазину непридатна."
+          fi
+      - name: Firebase (якщо задано)
+        env: { GS: '${{ secrets.GOOGLE_SERVICES_JSON }}' }
+        run: '[ -z "$GS" ] || echo "$GS" > android/app/google-services.json'
+      - name: Файл конфігурації
+        env: { PROD: '${{ secrets.ENV_PROD_JSON }}' }
+        run: '[ -z "$PROD" ] || echo "$PROD" > env.prod.json'
+
+      - run: flutter build apk --release --dart-define-from-file=env.prod.json
+      - run: flutter build appbundle --release --dart-define-from-file=env.prod.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eeco-android
+          path: |
+            build/app/outputs/flutter-apk/app-release.apk
+            build/app/outputs/bundle/release/app-release.aab

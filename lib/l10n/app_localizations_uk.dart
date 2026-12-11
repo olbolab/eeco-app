@@ -1,0 +1,341 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Ukrainian (`uk`).
+class AppLocalizationsUk extends AppLocalizations {
+  AppLocalizationsUk([String locale = 'uk']) : super(locale);
+
+  @override
+  String get appTitle => 'EECO';
+
+  @override
+  String get loginTitle => 'Вхід';
+
+  @override
+  String get phoneLabel => 'Номер телефону';
+
+  @override
+  String get phoneHint => '+380...';
+
+  @override
+  String get sendCode => 'Отримати код';
+
+  @override
+  String get codeLabel => 'Код із SMS';
+
+  @override
+  String get confirm => 'Підтвердити';
+
+  @override
+  String get invalidCode => 'Невірний або прострочений код';
+
+  @override
+  String get networkError => 'Немає з\'єднання. Спробуйте ще раз.';
+
+  @override
+  String get tabHome => 'Головна';
+
+  @override
+  String get tabSeminars => 'Семінари';
+
+  @override
+  String get tabMaterials => 'Матеріали';
+
+  @override
+  String get tabProfile => 'Профіль';
+
+  @override
+  String get tileSchedule => 'Розклад';
+
+  @override
+  String get tileLibrary => 'Бібліотека';
+
+  @override
+  String get tileMyStudy => 'Моє навчання';
+
+  @override
+  String get tileAtlas => 'Атлас точок';
+
+  @override
+  String get tileCalculators => 'Калькулятори';
+
+  @override
+  String get tileBioclock => 'Біологічний годинник';
+
+  @override
+  String get soon => 'Скоро';
+
+  @override
+  String get register => 'Записатися';
+
+  @override
+  String get cancelRegistration => 'Скасувати запис';
+
+  @override
+  String get registered => 'Ви записані';
+
+  @override
+  String seatsLeft(int count) {
+    return 'Залишилось місць: $count';
+  }
+
+  @override
+  String get noSeats => 'Місць немає';
+
+  @override
+  String get empty => 'Поки порожньо';
+
+  @override
+  String get retry => 'Повторити';
+
+  @override
+  String get notifications => 'Сповіщення';
+
+  @override
+  String get markAllRead => 'Прочитати всі';
+
+  @override
+  String get locked => 'Недоступно';
+
+  @override
+  String lockedLevel(int level) {
+    return 'Доступно з рівня $level';
+  }
+
+  @override
+  String get openMaterial => 'Відкрити';
+
+  @override
+  String get language => 'Мова';
+
+  @override
+  String get logout => 'Вийти';
+
+  @override
+  String get captureBlocked => 'Вміст приховано, поки триває запис екрана.';
+
+  @override
+  String get unsupportedType =>
+      'Цей тип файлу поки не можна відкрити в застосунку.';
+
+  @override
+  String get offlineBanner => 'Немає мережі: показано збережені дані';
+
+  @override
+  String get atlasTitle => 'Атлас точок';
+
+  @override
+  String get atlasSearchHint => 'Код, піньїнь або назва';
+
+  @override
+  String get atlasMeridians => 'Меридіани';
+
+  @override
+  String atlasPointsCount(int count) {
+    return 'Точок: $count';
+  }
+
+  @override
+  String get atlasEmpty => 'Вміст атласу готується';
+
+  @override
+  String get atlasNoResults => 'Нічого не знайдено';
+
+  @override
+  String get pointLocation => 'Локалізація';
+
+  @override
+  String get pointMethod => 'Як знайти';
+
+  @override
+  String get pointFunctions => 'Функції';
+
+  @override
+  String get pointCautions => 'Застереження';
+
+  @override
+  String get disclaimerTitle => 'Навчальний матеріал';
+
+  @override
+  String get disclaimerText =>
+      'Атлас і калькулятори — навчальні матеріали. Вони не замінюють професійну підготовку, діагностику й рішення щодо лікування.';
+
+  @override
+  String get disclaimerAccept => 'Зрозуміло';
+
+  @override
+  String get calcTitle => 'Калькулятори';
+
+  @override
+  String get calcEmpty =>
+      'Калькулятори з\'являться після затвердження коледжем';
+
+  @override
+  String get calcPlaceholderBanner =>
+      'Чернетка: алгоритм не затверджено коледжем. Результати потрібні лише для перевірки макета.';
+
+  @override
+  String get calcUpdateApp =>
+      'Для цього калькулятора потрібна нова версія застосунку';
+
+  @override
+  String get calcTime => 'Час';
+
+  @override
+  String get calcNow => 'Зараз';
+
+  @override
+  String get calcActive => 'Активний меридіан';
+
+  @override
+  String get calcNoSlot => 'Відповідного інтервалу не знайдено';
+
+  @override
+  String get studyTitle => 'Моє навчання';
+
+  @override
+  String studyLevel(int level) {
+    return 'Рівень $level';
+  }
+
+  @override
+  String get studyLevelNone => 'Рівня поки немає';
+
+  @override
+  String studyHours(int hours) {
+    return 'Підтверджені години: $hours';
+  }
+
+  @override
+  String studyCountingFrom(String date) {
+    return 'Години рахуються з $date';
+  }
+
+  @override
+  String get studyArchive => 'Архів';
+
+  @override
+  String get studyStatusVisited => 'Відвідав';
+
+  @override
+  String get studyStatusWait => 'Записаний';
+
+  @override
+  String get studyStatusRepeatedly => 'Повторне відвідування';
+
+  @override
+  String get studyStatusMissed => 'Пропустив';
+
+  @override
+  String studyCertificate(String number) {
+    return 'Сертифікат $number';
+  }
+
+  @override
+  String get studyEmpty => 'Семінарів поки немає';
+
+  @override
+  String get myData => 'Мої дані';
+
+  @override
+  String get myDataIntro =>
+      'Ви можете отримати копію своїх даних або подати запит на їх видалення. Адміністратор колледжу опрацює запит; деякі навчальні записи ми зобов’язані зберігати за законом.';
+
+  @override
+  String get myDataCopy => 'Скопіювати мої дані (JSON)';
+
+  @override
+  String get myDataCopied => 'Дані скопійовано в буфер обміну';
+
+  @override
+  String get myDataDelete => 'Запросити видалення даних';
+
+  @override
+  String get myDataDeleteConfirm =>
+      'Подати запит на видалення ваших даних? Після виконання доступ до застосунку може бути закрито.';
+
+  @override
+  String get myDataDeleteSent => 'Запит подано. Ми повідомимо про результат.';
+
+  @override
+  String get myDataDeletePending => 'Запит на видалення даних очікує розгляду';
+
+  @override
+  String get cancel => 'Скасувати';
+
+  @override
+  String get tileTeacher => 'Кабінет викладача';
+
+  @override
+  String get teacherTitle => 'Мої семінари (викладач)';
+
+  @override
+  String get teacherEmpty => 'У вас немає семінарів у цей період';
+
+  @override
+  String get teacherRegistered => 'Записано';
+
+  @override
+  String get teacherVisited => 'Відвідали';
+
+  @override
+  String get teacherMarkLocked =>
+      'Відмітка відкривається з дня початку семінару й діє обмежений час';
+
+  @override
+  String get attendanceVisited => 'Відвідав';
+
+  @override
+  String get attendanceMissed => 'Пропустив';
+
+  @override
+  String get attendanceWait => 'Очікує';
+
+  @override
+  String get certIssued => 'Сертифікат видано';
+
+  @override
+  String get certMissingNumber =>
+      'Немає номера сертифіката — зверніться до адміністратора';
+
+  @override
+  String get myCertificates => 'Мої сертифікати';
+
+  @override
+  String get openCertificate => 'Відкрити сертифікат';
+
+  @override
+  String get certificateTitle => 'Сертифікат';
+
+  @override
+  String get attendanceFailed => 'Не вдалося зберегти відмітку';
+
+  @override
+  String get atlasAllCategories => 'Усі';
+
+  @override
+  String get atlasFavorites => 'Обране';
+
+  @override
+  String get atlasFavoritesEmpty =>
+      'Обраних точок поки немає. Натисніть зірочку на сторінці точки.';
+
+  @override
+  String get favoriteAdd => 'Додати в обране';
+
+  @override
+  String get favoriteRemove => 'Прибрати з обраного';
+
+  @override
+  String get favoriteNote => 'Моя нотатка';
+
+  @override
+  String get favoriteNoteHint => 'Нотатку бачите лише ви';
+
+  @override
+  String get save => 'Зберегти';
+}

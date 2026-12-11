@@ -1,0 +1,86 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../features/atlas/atlas_screen.dart';
+import '../features/auth/login_screen.dart';
+import '../features/calculators/calculators_screen.dart';
+import '../features/home/home_screen.dart';
+import '../features/library/library_screen.dart';
+import '../features/notifications/notifications_screen.dart';
+import '../features/profile/profile_screen.dart';
+import '../features/seminars/seminars.dart';
+import '../features/profile/my_data_screen.dart';
+import '../features/certificates/certificate_screen.dart';
+import '../features/study/study_screen.dart';
+import '../features/teacher/teacher_screens.dart';
+import '../l10n/app_localizations.dart';
+import 'session.dart';
+
+final routerProvider = Provider<GoRouter>((ref) {
+  final refresh = ValueNotifier<int>(0);
+  ref.listen(sessionProvider, (_, _) => refresh.value++);
+  return GoRouter(
+    initialLocation: '/home',
+    refreshListenable: refresh,
+    redirect: (context, state) {
+      final s = ref.read(sessionProvider);
+      if (s.loading) return null;
+      final onLogin = state.matchedLocation == '/login';
+      if (!s.signedIn) return onLogin ? null : '/login';
+      return onLogin ? '/home' : null;
+    },
+    routes: [
+      GoRoute(path: '/login', builder: (_, _) => const LoginScreen()),
+      GoRoute(path: '/notifications', builder: (_, _) => const NotificationsScreen()),
+      GoRoute(path: '/my-data', builder: (_, _) => const MyDataScreen()),
+      GoRoute(path: '/teacher', builder: (_, _) => const TeacherSeminarsScreen()),
+      GoRoute(path: '/teacher/seminar/:id', builder: (_, st) => TeacherRosterScreen(id: int.parse(st.pathParameters['id']!))),
+      GoRoute(path: '/certificate/:id', builder: (_, st) => CertificateScreen(id: int.parse(st.pathParameters['id']!))),
+      GoRoute(path: '/study', builder: (_, _) => const StudyScreen()),
+      GoRoute(path: '/calculators', builder: (_, _) => const CalculatorsScreen()),
+      GoRoute(path: '/calculators/:code', builder: (_, st) => CalculatorScreen(code: st.pathParameters['code']!)),
+      GoRoute(path: '/atlas', builder: (_, _) => const AtlasScreen()),
+      GoRoute(path: '/atlas/favorites', builder: (_, _) => const FavoritesScreen()),
+      GoRoute(path: '/atlas/meridian/:code', builder: (_, st) => AtlasScreen(meridian: st.pathParameters['code'])),
+      GoRoute(path: '/atlas/point/:code', builder: (_, st) => PointScreen(code: st.pathParameters['code']!)),
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, shell) => _Shell(shell),
+        branches: [
+          StatefulShellBranch(routes: [GoRoute(path: '/home', builder: (_, _) => const HomeScreen())]),
+          StatefulShellBranch(routes: [GoRoute(path: '/seminars', builder: (_, _) => const SeminarsScreen())]),
+          StatefulShellBranch(routes: [GoRoute(path: '/library', builder: (_, _) => const LibraryScreen())]),
+          StatefulShellBranch(routes: [GoRoute(path: '/profile', builder: (_, _) => const ProfileScreen())]),
+        ],
+      ),
+    ],
+  );
+});
+
+class _Shell extends ConsumerWidget {
+  const _Shell(this.shell);
+  final StatefulNavigationShell shell;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final offline = ref.watch(offlineFlagProvider);
+    return Scaffold(
+      body: Column(children: [
+        if (offline)
+          Container(key: const Key('offline-banner'), width: double.infinity, color: Colors.amber.shade800, padding: const EdgeInsets.all(6), child: Text(l.offlineBanner, textAlign: TextAlign.center, style: const TextStyle(color: Colors.black))),
+        Expanded(child: shell),
+      ]),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: shell.currentIndex,
+        onDestinationSelected: (i) => shell.goBranch(i, initialLocation: i == shell.currentIndex),
+        destinations: [
+          NavigationDestination(icon: const Icon(Icons.home_outlined), label: l.tabHome),
+          NavigationDestination(icon: const Icon(Icons.event), label: l.tabSeminars),
+          NavigationDestination(icon: const Icon(Icons.menu_book), label: l.tabMaterials),
+          NavigationDestination(icon: const Icon(Icons.person_outline), label: l.tabProfile),
+        ],
+      ),
+    );
+  }
+}

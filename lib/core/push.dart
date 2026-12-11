@@ -1,0 +1,135 @@
+import 'dart:async';
+
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../features/notifications/notifications_screen.dart';
+import 'api.dart';
+import 'router.dart';
+import 'session.dart';
+
+/// Сообщение push, приведённое к простому виду (не зависит от Firebase — удобно подменять в тестах).
+class PushMessage {
+  const PushMessage({this.title, this.body, this.deeplink, this.category});
+  final String? title, body, deeplink, category;
+}
+
+abstract class PushGateway {
+  /// Запрашивает разрешение и возвращает токен устройства; null — push недоступен (нет Firebase-конфигурации или отказ).
+  Future<String?> start();
+  Stream<String> get tokenRefreshed;
+  Stream<PushMessage> get foreground;
+  Stream<PushMessage> get opened; // нажатие на уведомление (в фоне или из закрытого состояния)
+}
+
+PushMessage _map(RemoteMessage m) => PushMessage(
+      title: m.notification?.title,
+      body: m.notification?.body,
+      deeplink: m.data['deeplink'] as String?,
+      category: m.data['category'] as String?,
+    );
+
+class FirebasePushGateway implements PushGateway {
+  FirebaseMessaging? _fm;
+  final _opened = StreamController<PushMessage>.broadcast();
+
+  @override
+  Future<String?> start() async {
+    try {
+      // Нужны google-services.json / GoogleService-Info.plist проекта Firebase; без них запуск пропускается.
+      await Firebase.initializeApp();
+    } catch (_) {
+      return null;
+    }
+    final fm = _fm = FirebaseMessaging.instance;
+    final perm = await fm.requestPermission();
+    if (perm.authorizationStatus == AuthorizationStatus.denied) return null;
+    final initial = await fm.getInitialMessage();
+    if (initial != null) Future.microtask(() => _opened.add(_map(initial)));
+    FirebaseMessaging.onMessageOpenedApp.listen((m) => _opened.add(_map(m)));
+
+    // getToken/onTokenRefresh помечены устаревшими в пользу FID (onRegistered), но бэкенд шлёт через FCM v1 по registration token.
+    // Переход на FID — только после проверки на реальном Firebase-проекте.
+    // ignore: deprecated_member_use
+    return fm.getToken();
+  }
+
+  @override
+  // ignore: deprecated_member_use
+  Stream<String> get tokenRefreshed => _fm?.onTokenRefresh ?? const Stream.empty();
+  @override
+  Stream<PushMessage> get foreground => FirebaseMessaging.onMessage.map(_map);
+  @override
+  Stream<PushMessage> get opened => _opened.stream;
+}
+
+final pushGatewayProvider = Provider<PushGateway>((_) => FirebasePushGateway());
+
+/// `eeco://seminar/7` → экран приложения. Неизвестные ссылки открывают центр уведомлений.
+String locationForDeeplink(String? link) {
+  final u = link == null ? null : Uri.tryParse(link);
+  if (u != null && u.scheme == 'eeco') {
+    switch (u.host) {
+      case 'seminar':
+        return '/seminars';
+      case 'library':
+        return '/library';
+    }
+  }
+  return '/notifications';
+}
+
+/// Подключает push, пока пользователь вошёл: токен → сервер, свежие сообщения → список, нажатие → нужный экран.
+final pushControllerProvider = Provider<void>((ref) {
+  final gw = ref.watch(pushGatewayProvider);
+  final subs = <StreamSubscription<dynamic>>[];
+  ref.onDispose(() {
+    for (final s in subs) {
+      s.cancel();
+    }
+  });
+
+  Future<void> sendToken(String token) async {
+    try {
+      await ref.read(apiProvider).put('/devices/current/push-token', {'token': token});
+    } on ApiException {
+      // повторится при следующем запуске или обновлении токена
+    }
+  }
+
+  Future<void> begin() async {
+    final token = await gw.start();
+    if (token == null) return;
+    await sendToken(token);
+    subs
+      ..add(gw.tokenRefreshed.listen(sendToken))
+      ..add(gw.foreground.listen((_) {
+        ref.invalidate(notificationsProvider);
+        ref.invalidate(unreadCountProvider);
+      }))
+      ..add(gw.opened.listen((m) {
+        ref.invalidate(notificationsProvider);
+        ref.invalidate(unreadCountProvider);
+        ref.read(routerProvider).go(locationForDeeplink(m.deeplink));
+      }));
+  }
+
+  var started = false;
+  void check(Session s) {
+    if (s.signedIn && !started) {
+      started = true;
+      begin();
+    }
+    if (!s.signedIn) {
+      started = false;
+      for (final x in subs) {
+        x.cancel();
+      }
+      subs.clear();
+    }
+  }
+
+  check(ref.read(sessionProvider));
+  ref.listen(sessionProvider, (_, s) => check(s));
+});

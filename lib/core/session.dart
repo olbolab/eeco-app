@@ -1,0 +1,85 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import 'api.dart';
+import 'offline_materials.dart';
+import 'secure_cache.dart';
+
+class Session {
+  const Session({this.loading = true, this.user});
+  final bool loading;
+  final Map<String, dynamic>? user;
+  bool get signedIn => user != null;
+}
+
+final tokenStoreProvider = Provider<TokenStore>((_) => SecureTokenStore());
+
+/// true — последний ответ взят из кеша (нет сети): интерфейс показывает плашку «офлайн».
+class OfflineFlag extends Notifier<bool> {
+  @override
+  bool build() => false;
+  void set(bool v) {
+    if (state != v) state = v;
+  }
+}
+
+final offlineFlagProvider = NotifierProvider<OfflineFlag, bool>(OfflineFlag.new);
+
+final offlineMaterialsProvider = Provider<OfflineMaterials>((ref) => OfflineMaterials(ref.watch(cacheStoreProvider)));
+
+final apiProvider = Provider<ApiClient>((ref) => ApiClient(
+      tokens: ref.watch(tokenStoreProvider),
+      cache: ref.watch(cacheStoreProvider),
+      onStale: () => Future.microtask(() => ref.read(offlineFlagProvider.notifier).set(true)),
+      onFresh: () => Future.microtask(() => ref.read(offlineFlagProvider.notifier).set(false)),
+      onUnauthorized: () => ref.read(sessionProvider.notifier).signedOut(),
+    ));
+
+class SessionNotifier extends Notifier<Session> {
+  @override
+  Session build() {
+    Future.microtask(restore);
+    return const Session();
+  }
+
+  Future<void> restore() async {
+    final api = ref.read(apiProvider);
+    if (await api.tokens.read() == null) {
+      state = const Session(loading: false);
+      return;
+    }
+    try {
+      state = Session(loading: false, user: await api.getMap('/me'));
+    } on ApiException catch (e) {
+      // Сеть недоступна — токен не трогаем; 401 обработает onUnauthorized.
+      if (e.isNetwork) state = const Session(loading: false);
+    }
+  }
+
+  Future<void> requestCode(String phone) => ref.read(apiProvider).post('/auth/otp/request', {'phone': phone});
+
+  Future<void> verify(String phone, String code, {String deviceId = 'app', String platform = 'android'}) async {
+    final api = ref.read(apiProvider);
+    final r = await api.post('/auth/otp/verify', {'phone': phone, 'code': code, 'device': {'id': deviceId, 'platform': platform}});
+    await api.tokens.write(r['access_token'] as String);
+    state = Session(loading: false, user: Map<String, dynamic>.from(r['user'] as Map));
+  }
+
+  Future<void> logout() async {
+    final api = ref.read(apiProvider);
+    try {
+      await api.post('/auth/logout');
+    } on ApiException {
+      // токен всё равно удаляем локально
+    }
+    await signedOut();
+  }
+
+  Future<void> signedOut() async {
+    await ref.read(apiProvider).tokens.clear();
+    // Кеш и офлайн-материалы принадлежат вошедшему пользователю — при выходе стираются полностью.
+    await ref.read(cacheStoreProvider).clear();
+    state = const Session(loading: false);
+  }
+}
+
+final sessionProvider = NotifierProvider<SessionNotifier, Session>(SessionNotifier.new);

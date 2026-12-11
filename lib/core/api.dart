@@ -1,0 +1,107 @@
+import 'dart:convert';
+
+import 'package:dio/dio.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+
+import 'config.dart';
+import 'secure_cache.dart';
+
+/// Ошибка API в формате problem+json (поле `code` стабильно, текст для пользователя берётся из l10n по коду).
+class ApiException implements Exception {
+  ApiException(this.status, this.code, [this.message]);
+  final int status;
+  final String code;
+  final String? message;
+  bool get isNetwork => status == 0;
+  @override
+  String toString() => 'ApiException($status, $code)';
+}
+
+abstract class TokenStore {
+  Future<String?> read();
+  Future<void> write(String token);
+  Future<void> clear();
+}
+
+class SecureTokenStore implements TokenStore {
+  static const _k = 'access_token';
+  final _s = const FlutterSecureStorage();
+  @override
+  Future<String?> read() => _s.read(key: _k);
+  @override
+  Future<void> write(String token) => _s.write(key: _k, value: token);
+  @override
+  Future<void> clear() => _s.delete(key: _k);
+}
+
+class MemoryTokenStore implements TokenStore {
+  String? _t;
+  @override
+  Future<String?> read() async => _t;
+  @override
+  Future<void> write(String token) async => _t = token;
+  @override
+  Future<void> clear() async => _t = null;
+}
+
+class ApiClient {
+  ApiClient({required this.tokens, Dio? dio, this.onUnauthorized, this.deviceId = 'unknown', this.cache, this.onStale, this.onFresh})
+      : dio = dio ?? Dio(BaseOptions(baseUrl: AppConfig.apiBaseUrl, connectTimeout: const Duration(seconds: 10), receiveTimeout: const Duration(seconds: 20))) {
+    this.dio.interceptors.add(InterceptorsWrapper(onRequest: (o, h) async {
+      final t = await tokens.read();
+      if (t != null) o.headers['Authorization'] = 'Bearer $t';
+      o.headers['X-Device-Id'] = deviceId;
+      o.headers['Accept'] = 'application/json';
+      h.next(o);
+    }));
+  }
+
+  final Dio dio;
+  final TokenStore tokens;
+  final String deviceId;
+  final void Function()? onUnauthorized;
+  final CacheStore? cache;
+  /// Ответ взят из локального кеша (нет сети) / получен с сервера — для индикатора «офлайн».
+  final void Function()? onStale;
+  final void Function()? onFresh;
+
+  Future<T> _call<T>(Future<Response<dynamic>> Function() f, T Function(dynamic) map) async {
+    try {
+      final r = await f();
+      return map(r.data);
+    } on DioException catch (e) {
+      final status = e.response?.statusCode ?? 0;
+      if (status == 401) onUnauthorized?.call();
+      final d = e.response?.data;
+      final code = d is Map && d['code'] is String ? d['code'] as String : (status == 0 ? 'network' : 'http_$status');
+      throw ApiException(status, code, d is Map ? d['title']?.toString() : null);
+    }
+  }
+
+  /// GET с запасным режимом: при успехе ответ шифруется в кеш, без сети отдаётся последний сохранённый.
+  Future<T> _cachedGet<T>(String p, T Function(dynamic) map) async {
+    final key = 'get:$p';
+    try {
+      final r = await _call(() => dio.get(p), (d) => d);
+      onFresh?.call();
+      await cache?.write(key, utf8.encode(jsonEncode(r)));
+      return map(r);
+    } on ApiException catch (e) {
+      if (!e.isNetwork) rethrow;
+      final b = await cache?.read(key);
+      if (b == null) rethrow;
+      onStale?.call();
+      return map(jsonDecode(utf8.decode(b)));
+    }
+  }
+
+  Future<Map<String, dynamic>> getMap(String p) => _cachedGet(p, (d) => Map<String, dynamic>.from(d as Map));
+  Future<List<Map<String, dynamic>>> getList(String p) =>
+      _cachedGet(p, (d) => (d['data'] as List).map((e) => Map<String, dynamic>.from(e as Map)).toList());
+  Future<Map<String, dynamic>> post(String p, [Object? body]) =>
+      _call(() => dio.post(p, data: body), (d) => d is Map ? Map<String, dynamic>.from(d) : <String, dynamic>{});
+  Future<void> delete(String p) => _call(() => dio.delete(p), (_) {});
+  Future<Map<String, dynamic>> putMap(String p, Object body) =>
+      _call(() => dio.put(p, data: body), (d) => d is Map ? Map<String, dynamic>.from(d) : <String, dynamic>{});
+  Future<void> put(String p, Object body) => _call(() => dio.put(p, data: body), (_) {});
+}
