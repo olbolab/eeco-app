@@ -165,6 +165,18 @@ class AppLocalizationsPl extends AppLocalizations {
   String get pointFunctions => 'Funkcje';
 
   @override
+  String get pointLandmarks => 'Punkty orientacyjne';
+
+  @override
+  String get pointIndications => 'Wskazania';
+
+  @override
+  String get pointVideos => 'Wideo';
+
+  @override
+  String get vesselExtraordinary => 'Naczynie cudowne';
+
+  @override
   String get pointCautions => 'Przeciwwskazania i ostrzeżenia';
 
   @override

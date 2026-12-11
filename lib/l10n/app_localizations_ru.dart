@@ -164,6 +164,18 @@ class AppLocalizationsRu extends AppLocalizations {
   String get pointFunctions => 'Функции';
 
   @override
+  String get pointLandmarks => 'Ориентиры';
+
+  @override
+  String get pointIndications => 'Показания';
+
+  @override
+  String get pointVideos => 'Видео';
+
+  @override
+  String get vesselExtraordinary => 'Чудесный сосуд';
+
+  @override
   String get pointCautions => 'Предостережения';
 
   @override

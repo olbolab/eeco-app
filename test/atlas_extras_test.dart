@@ -19,6 +19,8 @@ Map<String, (int, Object?)> routes() => {
         'categories': [{'code': 'cat_a', 'name': 'Категорія А'}],
         'images': [{'id': 5, 'caption': 'Вигаданий підпис', 'url': '/atlas/points/XX-1/images/5'}],
         'favorite': null,
+        'translation': 'Умовне значення', 'landmarks': 'Текст-заглушка орієнтирів', 'indications': 'Текст-заглушка показань',
+        'videos': [{'url': 'https://example.test/v', 'caption': 'Вигадане відео'}],
       }),
       'PUT /me/atlas/favorites/XX-1': (200, {'favorite': true, 'note': null}),
       'DELETE /me/atlas/favorites/XX-1': (204, null),
@@ -50,6 +52,10 @@ void main() {
     expect(find.byKey(const Key('pcat:cat_a')), findsOneWidget);
     expect(a.calls, contains('GET /atlas/points/XX-1/images/5'));
     expect(find.text('Вигаданий підпис'), findsOneWidget);
+    expect(find.byKey(const Key('point-translation')), findsOneWidget);
+    expect(find.text('Текст-заглушка орієнтирів'), findsOneWidget);
+    expect(find.text('Текст-заглушка показань'), findsOneWidget);
+    expect(find.byKey(const Key('pvideo:https://example.test/v')), findsOneWidget);
     expect(find.byKey(const Key('img:/atlas/points/XX-1/images/5')), findsOneWidget);
   });
 

@@ -165,6 +165,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pointFunctions => 'Functions';
 
   @override
+  String get pointLandmarks => 'Landmarks';
+
+  @override
+  String get pointIndications => 'Indications';
+
+  @override
+  String get pointVideos => 'Videos';
+
+  @override
+  String get vesselExtraordinary => 'Extraordinary vessel';
+
+  @override
   String get pointCautions => 'Cautions';
 
   @override

@@ -397,6 +397,30 @@ abstract class AppLocalizations {
   /// **'Functions'**
   String get pointFunctions;
 
+  /// No description provided for @pointLandmarks.
+  ///
+  /// In en, this message translates to:
+  /// **'Landmarks'**
+  String get pointLandmarks;
+
+  /// No description provided for @pointIndications.
+  ///
+  /// In en, this message translates to:
+  /// **'Indications'**
+  String get pointIndications;
+
+  /// No description provided for @pointVideos.
+  ///
+  /// In en, this message translates to:
+  /// **'Videos'**
+  String get pointVideos;
+
+  /// No description provided for @vesselExtraordinary.
+  ///
+  /// In en, this message translates to:
+  /// **'Extraordinary vessel'**
+  String get vesselExtraordinary;
+
   /// No description provided for @pointCautions.
   ///
   /// In en, this message translates to:

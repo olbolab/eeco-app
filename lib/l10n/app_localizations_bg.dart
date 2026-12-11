@@ -165,6 +165,18 @@ class AppLocalizationsBg extends AppLocalizations {
   String get pointFunctions => 'Функции';
 
   @override
+  String get pointLandmarks => 'Ориентири';
+
+  @override
+  String get pointIndications => 'Показания';
+
+  @override
+  String get pointVideos => 'Видеа';
+
+  @override
+  String get vesselExtraordinary => 'Чудесен съд';
+
+  @override
   String get pointCautions => 'Предупреждения';
 
   @override

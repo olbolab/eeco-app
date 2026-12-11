@@ -164,6 +164,18 @@ class AppLocalizationsUk extends AppLocalizations {
   String get pointFunctions => 'Функції';
 
   @override
+  String get pointLandmarks => 'Орієнтири';
+
+  @override
+  String get pointIndications => 'Показання';
+
+  @override
+  String get pointVideos => 'Відео';
+
+  @override
+  String get vesselExtraordinary => 'Чудесна судина';
+
+  @override
   String get pointCautions => 'Застереження';
 
   @override

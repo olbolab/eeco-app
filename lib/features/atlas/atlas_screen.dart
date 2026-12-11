@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/locale.dart';
 import '../../core/session.dart';
@@ -136,7 +137,7 @@ class _Meridians extends ConsumerWidget {
                       key: Key('meridian:${m['code']}'),
                       leading: CircleAvatar(backgroundColor: elementColor(m['element'] as String?, m['element_color']), radius: 8),
                       title: Text('${m['code']} · ${m['name']}'),
-                      subtitle: Text(l.atlasPointsCount(m['points'] as int? ?? 0)),
+                      subtitle: Text([if (m['kind'] == 'extraordinary') l.vesselExtraordinary, l.atlasPointsCount(m['points'] as int? ?? 0)].join(' · ')),
                       onTap: () => context.push('/atlas/meridian/${m['code']}'),
                     ),
                 ]),
@@ -194,13 +195,16 @@ class PointScreen extends ConsumerWidget {
             data: (p) {
               final sections = <(String, String?)>[
                 (l.pointLocation, p['location'] as String?),
+                (l.pointLandmarks, p['landmarks'] as String?),
                 (l.pointMethod, p['method'] as String?),
                 (l.pointFunctions, p['functions'] as String?),
+                (l.pointIndications, p['indications'] as String?),
                 (l.pointCautions, p['cautions'] as String?),
               ];
               return ListView(padding: const EdgeInsets.all(16), children: [
                 Text('${p['name'] ?? ''}', style: Theme.of(context).textTheme.headlineSmall),
                 Text([p['pinyin'], p['hanzi']].whereType<String>().join(' · ')),
+                if ((p['translation'] as String?)?.isNotEmpty ?? false) Text(p['translation'] as String, key: const Key('point-translation'), style: const TextStyle(fontStyle: FontStyle.italic)),
                 if ((p['categories'] as List?)?.isNotEmpty ?? false)
                   Padding(padding: const EdgeInsets.only(top: 8), child: Wrap(spacing: 6, children: [for (final c in (p['categories'] as List).cast<Map>()) Chip(key: Key('pcat:${c['code']}'), label: Text('${c['name'] ?? c['code']}'))])),
                 const SizedBox(height: 12),
@@ -211,6 +215,17 @@ class PointScreen extends ConsumerWidget {
                     Text(s.$1, style: Theme.of(context).textTheme.titleSmall?.copyWith(color: Theme.of(context).colorScheme.primary)),
                     Padding(padding: const EdgeInsets.only(bottom: 12, top: 4), child: Text(s.$2!)),
                   ],
+                if ((p['videos'] as List?)?.isNotEmpty ?? false) ...[
+                  Text(l.pointVideos, style: Theme.of(context).textTheme.titleSmall?.copyWith(color: Theme.of(context).colorScheme.primary)),
+                  for (final v in (p['videos'] as List).cast<Map>())
+                    ListTile(
+                      key: Key('pvideo:${v['url']}'),
+                      contentPadding: EdgeInsets.zero,
+                      leading: const Icon(Icons.play_circle_outline),
+                      title: Text((v['caption'] as String?) ?? (v['url'] as String)),
+                      onTap: () => launchUrl(Uri.parse(v['url'] as String), mode: LaunchMode.externalApplication),
+                    ),
+                ],
               ]);
             },
           ),

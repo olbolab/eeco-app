@@ -164,6 +164,18 @@ class AppLocalizationsCs extends AppLocalizations {
   String get pointFunctions => 'Funkce';
 
   @override
+  String get pointLandmarks => 'Orientační body';
+
+  @override
+  String get pointIndications => 'Indikace';
+
+  @override
+  String get pointVideos => 'Videa';
+
+  @override
+  String get vesselExtraordinary => 'Mimořádná dráha';
+
+  @override
   String get pointCautions => 'Upozornění';
 
   @override
