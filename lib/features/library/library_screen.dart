@@ -16,21 +16,24 @@ import 'video_view.dart';
 /// Материалы с действующей офлайн-копией.
 final offlineIdsProvider = FutureProvider.autoDispose<Set<int>>((ref) => ref.watch(offlineMaterialsProvider).available());
 
-final libraryProvider = FutureProvider.autoDispose((ref) => ref.watch(apiProvider).getList('/library/materials'));
+final libraryProvider = FutureProvider.autoDispose.family<List<Map<String, dynamic>>, String?>(
+    (ref, category) => ref.watch(apiProvider).getList(category == null ? '/library/materials' : '/library/materials?category=$category'));
 
 class LibraryScreen extends ConsumerWidget {
-  const LibraryScreen({super.key});
+  const LibraryScreen({super.key, this.category, this.title});
+  final String? category;
+  final String? title;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    final async = ref.watch(libraryProvider);
+    final async = ref.watch(libraryProvider(category));
     final offline = ref.watch(offlineIdsProvider).asData?.value ?? const <int>{};
     return Scaffold(
-      appBar: AppBar(title: Text(l.tabMaterials)),
+      appBar: AppBar(title: Text(title ?? l.tabMaterials)),
       body: async.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: FilledButton(onPressed: () => ref.invalidate(libraryProvider), child: Text(l.retry))),
+        error: (e, _) => Center(child: FilledButton(onPressed: () => ref.invalidate(libraryProvider(category)), child: Text(l.retry))),
         data: (items) => items.isEmpty
             ? Center(child: Text(l.empty))
             : ListView(children: [

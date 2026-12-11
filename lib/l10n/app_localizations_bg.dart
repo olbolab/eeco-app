@@ -388,6 +388,21 @@ class AppLocalizationsBg extends AppLocalizations {
   String get tileTeacher => 'Кабинет на преподавателя';
 
   @override
+  String get teacherPresentations => 'База с презентации';
+
+  @override
+  String get teacherHoursTitle => 'Моите часове преподаване';
+
+  @override
+  String teacherHoursTotal(String hours) {
+    return 'Общо: $hours ч';
+  }
+
+  @override
+  String get teacherHoursEmpty =>
+      'Още няма часове. Те се появяват след края на семинара.';
+
+  @override
   String get teacherTitle => 'Моите семинари (преподавател)';
 
   @override

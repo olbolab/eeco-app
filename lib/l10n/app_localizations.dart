@@ -799,6 +799,30 @@ abstract class AppLocalizations {
   /// **'Teacher area'**
   String get tileTeacher;
 
+  /// No description provided for @teacherPresentations.
+  ///
+  /// In en, this message translates to:
+  /// **'Presentation base'**
+  String get teacherPresentations;
+
+  /// No description provided for @teacherHoursTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My teaching hours'**
+  String get teacherHoursTitle;
+
+  /// No description provided for @teacherHoursTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total: {hours} h'**
+  String teacherHoursTotal(String hours);
+
+  /// No description provided for @teacherHoursEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No hours recorded yet. They appear after a seminar ends.'**
+  String get teacherHoursEmpty;
+
   /// No description provided for @teacherTitle.
   ///
   /// In en, this message translates to:

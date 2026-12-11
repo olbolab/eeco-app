@@ -386,6 +386,21 @@ class AppLocalizationsCs extends AppLocalizations {
   String get tileTeacher => 'Kabinet lektora';
 
   @override
+  String get teacherPresentations => 'Databáze prezentací';
+
+  @override
+  String get teacherHoursTitle => 'Moje výukové hodiny';
+
+  @override
+  String teacherHoursTotal(String hours) {
+    return 'Celkem: $hours h';
+  }
+
+  @override
+  String get teacherHoursEmpty =>
+      'Zatím žádné hodiny. Objeví se po skončení semináře.';
+
+  @override
   String get teacherTitle => 'Moje semináře (lektor)';
 
   @override

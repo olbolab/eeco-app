@@ -142,4 +142,29 @@ void main() {
     expect(a.calls, contains('GET /me/certificates/3/pdf'));
     expect(find.text('pdf:4:certificate-3.pdf'), findsOneWidget);
   });
+
+  testWidgets('teacher opens presentation base and teaching hours', (t) async {
+    phone(t);
+    final a = FakeAdapter({
+      ...base(),
+      'GET /library/materials?category=teacher_presentations': (200, {'data': [{'id': 7, 'title': 'Вигадана презентація', 'type': 'pdf', 'locked': false}]}),
+      'GET /teacher/hours': (200, {'total': 14.5, 'by_year': {'2026': 14.5}, 'items': [{'seminar_id': 5, 'title': 'Тестовий семінар', 'city': 'Київ', 'date': '2026-12-10', 'hours': 12, 'source': 'auto', 'note': null}]}),
+    });
+    await t.pumpWidget(appWith(a, token: 'tok'));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('tile:/teacher')));
+    await t.pumpAndSettle();
+
+    await t.tap(find.byKey(const Key('t-presentations')));
+    await t.pumpAndSettle();
+    expect(find.text('Вигадана презентація'), findsOneWidget);
+    await t.tap(find.byType(BackButton));
+    await t.pumpAndSettle();
+
+    await t.tap(find.byKey(const Key('t-hours')));
+    await t.pumpAndSettle();
+    expect(a.calls, contains('GET /teacher/hours'));
+    expect(find.byKey(const Key('hours-total')), findsOneWidget);
+    expect(find.text('Тестовий семінар'), findsOneWidget);
+  });
 }

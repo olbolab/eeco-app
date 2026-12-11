@@ -388,6 +388,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tileTeacher => 'Teacher area';
 
   @override
+  String get teacherPresentations => 'Presentation base';
+
+  @override
+  String get teacherHoursTitle => 'My teaching hours';
+
+  @override
+  String teacherHoursTotal(String hours) {
+    return 'Total: $hours h';
+  }
+
+  @override
+  String get teacherHoursEmpty =>
+      'No hours recorded yet. They appear after a seminar ends.';
+
+  @override
   String get teacherTitle => 'My seminars (teacher)';
 
   @override

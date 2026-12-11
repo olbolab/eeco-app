@@ -6,6 +6,38 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/api.dart';
 import '../../core/session.dart';
 import '../../l10n/app_localizations.dart';
+import '../study/study_screen.dart' show fmtHours;
+
+final teacherHoursProvider = FutureProvider.autoDispose((ref) => ref.watch(apiProvider).getMap('/teacher/hours'));
+
+class TeacherHoursScreen extends ConsumerWidget {
+  const TeacherHoursScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    return Scaffold(
+      appBar: AppBar(title: Text(l.teacherHoursTitle)),
+      body: ref.watch(teacherHoursProvider).when(
+            loading: () => const Center(child: CircularProgressIndicator()),
+            error: (e, _) => Center(child: FilledButton(onPressed: () => ref.invalidate(teacherHoursProvider), child: Text(l.retry))),
+            data: (d) {
+              final items = (d['items'] as List).cast<Map>();
+              if (items.isEmpty) return Center(child: Text(l.teacherHoursEmpty, key: const Key('hours-empty')));
+              return ListView(children: [
+                Padding(padding: const EdgeInsets.all(16), child: Text(l.teacherHoursTotal(fmtHours(d['total'] as num)), key: const Key('hours-total'), style: Theme.of(context).textTheme.titleMedium)),
+                for (final i in items)
+                  ListTile(
+                    title: Text((i['title'] as String?) ?? '—'),
+                    subtitle: Text([i['date'], if (i['city'] != null) i['city']].join(' · ')),
+                    trailing: Text(fmtHours(i['hours'] as num)),
+                  ),
+              ]);
+            },
+          ),
+    );
+  }
+}
 
 final teacherSeminarsProvider = FutureProvider.autoDispose(
   (ref) => ref.watch(apiProvider).getList('/teacher/seminars'),
@@ -25,7 +57,10 @@ class TeacherSeminarsScreen extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final loc = Localizations.localeOf(context).toString();
     return Scaffold(
-      appBar: AppBar(title: Text(l.teacherTitle)),
+      appBar: AppBar(title: Text(l.teacherTitle), actions: [
+        IconButton(key: const Key('t-presentations'), tooltip: l.teacherPresentations, icon: const Icon(Icons.slideshow), onPressed: () => context.push('/teacher/presentations', extra: l.teacherPresentations)),
+        IconButton(key: const Key('t-hours'), tooltip: l.teacherHoursTitle, icon: const Icon(Icons.schedule), onPressed: () => context.push('/teacher/hours')),
+      ]),
       body: ref
           .watch(teacherSeminarsProvider)
           .when(

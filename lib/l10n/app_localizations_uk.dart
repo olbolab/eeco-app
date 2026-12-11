@@ -386,6 +386,21 @@ class AppLocalizationsUk extends AppLocalizations {
   String get tileTeacher => 'Кабінет викладача';
 
   @override
+  String get teacherPresentations => 'База презентацій';
+
+  @override
+  String get teacherHoursTitle => 'Мої години викладання';
+
+  @override
+  String teacherHoursTotal(String hours) {
+    return 'Разом: $hours год';
+  }
+
+  @override
+  String get teacherHoursEmpty =>
+      'Годин ще немає. Вони з’являться після завершення семінару.';
+
+  @override
   String get teacherTitle => 'Мої семінари (викладач)';
 
   @override

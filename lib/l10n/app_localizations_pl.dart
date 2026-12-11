@@ -387,6 +387,21 @@ class AppLocalizationsPl extends AppLocalizations {
   String get tileTeacher => 'Panel wykładowcy';
 
   @override
+  String get teacherPresentations => 'Baza prezentacji';
+
+  @override
+  String get teacherHoursTitle => 'Moje godziny dydaktyczne';
+
+  @override
+  String teacherHoursTotal(String hours) {
+    return 'Razem: $hours godz.';
+  }
+
+  @override
+  String get teacherHoursEmpty =>
+      'Brak godzin. Pojawią się po zakończeniu seminarium.';
+
+  @override
   String get teacherTitle => 'Moje seminaria (wykładowca)';
 
   @override
