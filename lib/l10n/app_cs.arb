@@ -8,7 +8,7 @@
   "dirOsteopathyDesc": "Programy, úrovně a knihovna",
   "dirAcupunctureDesc": "Programy, atlas a kalkulačky",
   "switchDirection": "Změnit obor",
-  "appTitle": "EECO",
+  "appTitle": "EECO Academy",
   "loginTitle": "Přihlášení",
   "phoneLabel": "Telefonní číslo",
   "phoneHint": "+420...",
@@ -123,7 +123,13 @@
   "contactTooMany": "Příliš mnoho pokusů, zkuste to později",
   "contactPending": "Změna telefonu čeká na schválení: {phone}",
   "contactRejected": "Změna telefonu byla zamítnuta",
-  "@contactPending": {"placeholders": {"phone": {"type": "String"}}},
+  "@contactPending": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
   "studyTitle": "Moje studium",
   "studyLevel": "Úroveň {level}",
   "studyLevelNone": "Zatím žádná úroveň",
@@ -136,8 +142,23 @@
   "studyStatusMissed": "Zameškáno",
   "studyCertificate": "Certifikát {number}",
   "studyEmpty": "Zatím žádné semináře",
-  "@studyHoursOf": {"placeholders": {"done": {"type": "String"}, "norm": {"type": "String"}}},
-  "@studyHoursDone": {"placeholders": {"done": {"type": "String"}}},
+  "@studyHoursOf": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "norm": {
+        "type": "String"
+      }
+    }
+  },
+  "@studyHoursDone": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      }
+    }
+  },
   "@studyLevel": {
     "placeholders": {
       "level": {
@@ -180,7 +201,13 @@
   "teacherHoursTitle": "Moje výukové hodiny",
   "teacherHoursTotal": "Celkem: {hours} h",
   "teacherHoursEmpty": "Zatím žádné hodiny. Objeví se po skončení semináře.",
-  "@teacherHoursTotal": {"placeholders": {"hours": {"type": "String"}}},
+  "@teacherHoursTotal": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
   "teacherTitle": "Moje semináře (lektor)",
   "teacherEmpty": "V tomto období nemáte žádné semináře",
   "teacherRegistered": "Přihlášeno",
@@ -202,5 +229,10 @@
   "favoriteRemove": "Odebrat z oblíbených",
   "favoriteNote": "Moje poznámka",
   "favoriteNoteHint": "Poznámku vidíte jen vy",
-  "save": "Uložit"
+  "save": "Uložit",
+  "elementWood": "Dřevo",
+  "elementFire": "Oheň",
+  "elementEarth": "Země",
+  "elementMetal": "Kov",
+  "elementWater": "Voda"
 }

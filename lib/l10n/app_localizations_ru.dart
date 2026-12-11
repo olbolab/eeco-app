@@ -34,7 +34,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get switchDirection => 'Сменить направление';
 
   @override
-  String get appTitle => 'EECO';
+  String get appTitle => 'EECO Academy';
 
   @override
   String get loginTitle => 'Вход';
@@ -492,4 +492,19 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get save => 'Сохранить';
+
+  @override
+  String get elementWood => 'Дерево';
+
+  @override
+  String get elementFire => 'Огонь';
+
+  @override
+  String get elementEarth => 'Земля';
+
+  @override
+  String get elementMetal => 'Металл';
+
+  @override
+  String get elementWater => 'Вода';
 }

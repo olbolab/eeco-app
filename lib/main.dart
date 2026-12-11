@@ -16,7 +16,7 @@ class EecoApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     ref.watch(pushControllerProvider);
     return MaterialApp.router(
-      title: 'EECO',
+      title: 'EECO Academy',
       theme: eecoTheme(),
       locale: ref.watch(localeProvider),
       supportedLocales: AppLocalizations.supportedLocales,

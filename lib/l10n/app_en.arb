@@ -8,7 +8,7 @@
   "dirOsteopathyDesc": "Programs, levels and library",
   "dirAcupunctureDesc": "Programs, atlas and calculators",
   "switchDirection": "Switch direction",
-  "appTitle": "EECO",
+  "appTitle": "EECO Academy",
   "loginTitle": "Sign in",
   "phoneLabel": "Phone number",
   "phoneHint": "+380...",
@@ -123,7 +123,13 @@
   "contactTooMany": "Too many attempts, try again later",
   "contactPending": "Phone change is awaiting approval: {phone}",
   "contactRejected": "The phone change was declined",
-  "@contactPending": {"placeholders": {"phone": {"type": "String"}}},
+  "@contactPending": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
   "studyTitle": "My studies",
   "studyLevel": "Level {level}",
   "studyLevelNone": "No level yet",
@@ -136,8 +142,23 @@
   "studyStatusMissed": "Missed",
   "studyCertificate": "Certificate {number}",
   "studyEmpty": "No seminars yet",
-  "@studyHoursOf": {"placeholders": {"done": {"type": "String"}, "norm": {"type": "String"}}},
-  "@studyHoursDone": {"placeholders": {"done": {"type": "String"}}},
+  "@studyHoursOf": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "norm": {
+        "type": "String"
+      }
+    }
+  },
+  "@studyHoursDone": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      }
+    }
+  },
   "@studyLevel": {
     "placeholders": {
       "level": {
@@ -180,7 +201,13 @@
   "teacherHoursTitle": "My teaching hours",
   "teacherHoursTotal": "Total: {hours} h",
   "teacherHoursEmpty": "No hours recorded yet. They appear after a seminar ends.",
-  "@teacherHoursTotal": {"placeholders": {"hours": {"type": "String"}}},
+  "@teacherHoursTotal": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
   "teacherTitle": "My seminars (teacher)",
   "teacherEmpty": "You have no seminars in this period",
   "teacherRegistered": "Registered",
@@ -202,5 +229,10 @@
   "favoriteRemove": "Remove from favorites",
   "favoriteNote": "My note",
   "favoriteNoteHint": "Only you can see this note",
-  "save": "Save"
+  "save": "Save",
+  "elementWood": "Wood",
+  "elementFire": "Fire",
+  "elementEarth": "Earth",
+  "elementMetal": "Metal",
+  "elementWater": "Water"
 }

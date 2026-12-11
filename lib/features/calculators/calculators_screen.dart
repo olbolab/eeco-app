@@ -96,13 +96,7 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
 
     return ListView(padding: const EdgeInsets.all(16), children: [
       if (c['status'] != 'published')
-        Container(
-          key: const Key('calc-banner'),
-          padding: const EdgeInsets.all(10),
-          margin: const EdgeInsets.only(bottom: 12),
-          decoration: BoxDecoration(color: Colors.amber.shade800, borderRadius: BorderRadius.circular(8)),
-          child: Text(l.calcPlaceholderBanner, style: const TextStyle(color: Colors.black)),
-        ),
+        EecoNotice(key: const Key('calc-banner'), text: l.calcPlaceholderBanner, margin: const EdgeInsets.only(bottom: 12)),
       for (final i in inputs)
         if (i['type'] == 'time')
           ListTile(
@@ -164,6 +158,18 @@ class _OutputTile extends StatelessWidget {
   }
 }
 
+/// Колір сектора: якщо рядок таблиці має елемент (element / element_color) — колір первоелемента,
+/// неактивні сектори приглушені; без елемента — нейтральні фірмові поверхні.
+Color dialSectorColor(Map row, bool active) {
+  final e = row['element'];
+  final server = parseHexColor(row['element_color']);
+  if (e is String || server != null) {
+    final c = server ?? ElementColors.standard.byCode(e as String?);
+    return active ? c : Color.alphaBlend(c.withValues(alpha: 0.35), Colors.white);
+  }
+  return active ? EecoColors.blue : EecoColors.sageSoft;
+}
+
 /// Циферблат 24 часа: сектора из таблицы определения, активный подсвечен, стрелка — выбранное время.
 class DialPainter extends CustomPainter {
   DialPainter({required this.rows, this.activeFrom, this.time});
@@ -187,17 +193,25 @@ class DialPainter extends CustomPainter {
       var a1 = _angle(row['to'] as String);
       if (a1 <= a0) a1 += 2 * math.pi;
       final active = row['from'] == activeFrom;
-      canvas.drawArc(rect, a0, a1 - a0, true, Paint()..color = active ? EecoColors.blue : EecoColors.sage);
-      canvas.drawArc(rect, a0, a1 - a0, true, Paint()..style = PaintingStyle.stroke..color = EecoColors.bg..strokeWidth = 2);
+      final fill = dialSectorColor(row, active);
+      canvas.drawArc(rect, a0, a1 - a0, true, Paint()..color = fill);
+      canvas.drawArc(rect, a0, a1 - a0, true, Paint()..style = PaintingStyle.stroke..color = Colors.white..strokeWidth = 2);
       final mid = (a0 + a1) / 2;
-      final tp = TextPainter(text: TextSpan(text: '${row['meridian'] ?? ''}', style: TextStyle(color: active ? Colors.white : const Color(0xFF16324A), fontSize: 12)), textDirection: TextDirection.ltr)..layout();
+      final tp = TextPainter(text: TextSpan(text: '${row['meridian'] ?? ''}', style: TextStyle(color: active ? ElementColors.onColor(fill) : EecoColors.ink, fontSize: 12, fontWeight: active ? FontWeight.w700 : FontWeight.w500)), textDirection: TextDirection.ltr)..layout();
       tp.paint(canvas, c + Offset(math.cos(mid), math.sin(mid)) * r * 0.72 - Offset(tp.width / 2, tp.height / 2));
+    }
+    final act = rows.where((r) => r['from'] == activeFrom).firstOrNull;
+    if (act != null) {
+      final a0 = _angle(act['from'] as String);
+      var a1 = _angle(act['to'] as String);
+      if (a1 <= a0) a1 += 2 * math.pi;
+      canvas.drawArc(rect.deflate(2), a0, a1 - a0, true, Paint()..style = PaintingStyle.stroke..color = EecoColors.blue..strokeWidth = 4);
     }
     if (time != null && RegExp(r'^\d{1,2}:\d{2}$').hasMatch(time!)) {
       final a = _angle(time!);
-      canvas.drawLine(c, c + Offset(math.cos(a), math.sin(a)) * r, Paint()..color = EecoColors.splash..strokeWidth = 3);
+      canvas.drawLine(c, c + Offset(math.cos(a), math.sin(a)) * r, Paint()..color = EecoColors.blueDeep..strokeWidth = 3);
     }
-    canvas.drawCircle(c, 5, Paint()..color = EecoColors.splash);
+    canvas.drawCircle(c, 5, Paint()..color = EecoColors.blueDeep);
   }
 
   @override
