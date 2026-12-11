@@ -12,7 +12,7 @@ import '../../l10n/app_localizations.dart';
 /// Заставка з двома логотипами. Дотик (або кілька секунд) прибирає її: незалогінений бачить вхід,
 /// залогінений без обраного напряму — вибір напряму, з обраним — головну.
 class SplashScreen extends ConsumerStatefulWidget {
-  const SplashScreen({super.key, this.autoAfter = const Duration(seconds: 4)});
+  const SplashScreen({super.key, this.autoAfter = const Duration(seconds: 2)});
   final Duration? autoAfter;
 
   @override

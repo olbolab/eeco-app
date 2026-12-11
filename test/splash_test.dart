@@ -34,7 +34,7 @@ void main() {
 
   testWidgets('splash goes on by itself after a few seconds', (t) async {
     await t.pumpWidget(appWith(FakeAdapter({}), initial: '/splash'));
-    await t.pump(const Duration(seconds: 5));
+    await t.pump(const Duration(seconds: 3));
     await t.pumpAndSettle();
     expect(find.byKey(const Key('phone')), findsOneWidget);
   });
