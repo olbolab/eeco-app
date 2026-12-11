@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/directions.dart';
 import '../../core/session.dart';
-import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../notifications/notifications_screen.dart';
 
@@ -54,7 +53,7 @@ class HomeScreen extends ConsumerWidget {
                 key: Key('tile:${t.route ?? t.title}'),
                 onTap: t.route == null ? () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.soon))) : () => t.push ? context.push(t.route!) : context.go(t.route!),
                 child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                  Icon(t.icon, size: 40, color: EecoColors.gold),
+                  Icon(t.icon, size: 40, color: Theme.of(context).colorScheme.primary),
                   const SizedBox(height: 8),
                   Text(t.title, textAlign: TextAlign.center),
                 ]),

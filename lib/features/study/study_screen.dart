@@ -3,7 +3,6 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/session.dart';
-import '../../core/theme.dart';
 import '../certificates/certificate_screen.dart';
 
 import 'package:go_router/go_router.dart';
@@ -57,7 +56,7 @@ class StudyScreen extends ConsumerWidget {
                                   : l.studyLevelNone,
                               key: const Key('study-level'),
                               style: Theme.of(context).textTheme.headlineSmall
-                                  ?.copyWith(color: EecoColors.gold),
+                                  ?.copyWith(color: Theme.of(context).colorScheme.primary),
                             ),
                             const SizedBox(height: 8),
                             Text(
@@ -110,7 +109,7 @@ List<Widget> _certs(BuildContext context, WidgetRef ref, AppLocalizations l) {
       Card(
         child: ListTile(
           key: Key('cert:${c['id']}'),
-          leading: const Icon(Icons.workspace_premium, color: EecoColors.gold),
+          leading: Icon(Icons.workspace_premium, color: Theme.of(context).colorScheme.primary),
           title: Text(c['title'] as String),
           subtitle: Text(l.studyCertificate(c['number'] as String)),
           trailing: const Icon(Icons.chevron_right),

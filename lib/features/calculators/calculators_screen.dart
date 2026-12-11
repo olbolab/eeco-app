@@ -187,17 +187,17 @@ class DialPainter extends CustomPainter {
       var a1 = _angle(row['to'] as String);
       if (a1 <= a0) a1 += 2 * math.pi;
       final active = row['from'] == activeFrom;
-      canvas.drawArc(rect, a0, a1 - a0, true, Paint()..color = active ? EecoColors.gold : EecoColors.surface);
+      canvas.drawArc(rect, a0, a1 - a0, true, Paint()..color = active ? EecoColors.blue : EecoColors.sage);
       canvas.drawArc(rect, a0, a1 - a0, true, Paint()..style = PaintingStyle.stroke..color = EecoColors.bg..strokeWidth = 2);
       final mid = (a0 + a1) / 2;
-      final tp = TextPainter(text: TextSpan(text: '${row['meridian'] ?? ''}', style: TextStyle(color: active ? EecoColors.bg : Colors.white70, fontSize: 12)), textDirection: TextDirection.ltr)..layout();
+      final tp = TextPainter(text: TextSpan(text: '${row['meridian'] ?? ''}', style: TextStyle(color: active ? Colors.white : const Color(0xFF16324A), fontSize: 12)), textDirection: TextDirection.ltr)..layout();
       tp.paint(canvas, c + Offset(math.cos(mid), math.sin(mid)) * r * 0.72 - Offset(tp.width / 2, tp.height / 2));
     }
     if (time != null && RegExp(r'^\d{1,2}:\d{2}$').hasMatch(time!)) {
       final a = _angle(time!);
-      canvas.drawLine(c, c + Offset(math.cos(a), math.sin(a)) * r, Paint()..color = Colors.white..strokeWidth = 3);
+      canvas.drawLine(c, c + Offset(math.cos(a), math.sin(a)) * r, Paint()..color = EecoColors.splash..strokeWidth = 3);
     }
-    canvas.drawCircle(c, 5, Paint()..color = Colors.white);
+    canvas.drawCircle(c, 5, Paint()..color = EecoColors.splash);
   }
 
   @override
