@@ -9,7 +9,10 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/locale.dart';
 import '../../core/session.dart';
+import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
+
+export '../../core/theme.dart' show elementColor, parseHexColor;
 
 String _lang(Ref ref) => ref.watch(localeProvider).languageCode;
 
@@ -35,21 +38,6 @@ final pointProvider = FutureProvider.autoDispose.family<Map<String, dynamic>, St
 
 const _disclaimerKey = 'atlas_disclaimer_accepted';
 
-/// Цвет элемента У-Син — временные значения, финальные токены задаёт дизайнер.
-/// Колір із сервера (#RRGGBB) має пріоритет: палітру веде коледж.
-Color? parseHexColor(Object? v) {
-  if (v is! String || !RegExp(r'^#[0-9A-Fa-f]{6}$').hasMatch(v)) return null;
-  return Color(0xFF000000 | int.parse(v.substring(1), radix: 16));
-}
-
-Color elementColor(String? e, [Object? serverColor]) => parseHexColor(serverColor) ?? switch (e) {
-      'wood' => const Color(0xFF81C784),
-      'fire' => const Color(0xFFE57373),
-      'earth' => const Color(0xFFFFB74D),
-      'metal' => const Color(0xFFB0BEC5),
-      'water' => const Color(0xFF64B5F6),
-      _ => const Color(0xFF9E9E9E),
-    };
 
 class AtlasScreen extends ConsumerStatefulWidget {
   const AtlasScreen({super.key, this.meridian});
@@ -135,7 +123,7 @@ class _Meridians extends ConsumerWidget {
                   for (final m in items)
                     ListTile(
                       key: Key('meridian:${m['code']}'),
-                      leading: CircleAvatar(backgroundColor: elementColor(m['element'] as String?, m['element_color']), radius: 8),
+                      leading: ElementDot(key: Key('el:${m['code']}'), color: elementColor(m['element'] as String?, m['element_color'])),
                       title: Text('${m['code']} · ${m['name']}'),
                       subtitle: Text([if (m['kind'] == 'extraordinary') l.vesselExtraordinary, l.atlasPointsCount(m['points'] as int? ?? 0)].join(' · ')),
                       onTap: () => context.push('/atlas/meridian/${m['code']}'),
@@ -185,7 +173,7 @@ class PointScreen extends ConsumerWidget {
           IconButton(
             key: const Key('fav-toggle'),
             tooltip: fav == null ? l.favoriteAdd : l.favoriteRemove,
-            icon: Icon(fav == null ? Icons.star_outline : Icons.star, color: fav == null ? null : Colors.amber),
+            icon: Icon(fav == null ? Icons.star_outline : Icons.star, color: fav == null ? null : Theme.of(context).colorScheme.primary),
             onPressed: () => _toggle(context, ref, fav != null),
           ),
       ]),
@@ -204,6 +192,7 @@ class PointScreen extends ConsumerWidget {
               return ListView(padding: const EdgeInsets.all(16), children: [
                 Text('${p['name'] ?? ''}', style: Theme.of(context).textTheme.headlineSmall),
                 Text([p['pinyin'], p['hanzi']].whereType<String>().join(' · ')),
+                if (p['element'] is String) Padding(padding: const EdgeInsets.only(top: 8), child: Align(alignment: Alignment.centerLeft, child: ElementChip(element: p['element'] as String, serverColor: p['element_color']))),
                 if ((p['translation'] as String?)?.isNotEmpty ?? false) Text(p['translation'] as String, key: const Key('point-translation'), style: const TextStyle(fontStyle: FontStyle.italic)),
                 if ((p['categories'] as List?)?.isNotEmpty ?? false)
                   Padding(padding: const EdgeInsets.only(top: 8), child: Wrap(spacing: 6, children: [for (final c in (p['categories'] as List).cast<Map>()) Chip(key: Key('pcat:${c['code']}'), label: Text('${c['name'] ?? c['code']}'))])),
@@ -330,6 +319,34 @@ class FavoritesScreen extends ConsumerWidget {
                       ),
                   ]),
           ),
+    );
+  }
+}
+
+/// Назва елемента мовою інтерфейсу.
+String elementName(AppLocalizations l, String e) => switch (e) {
+      'wood' => l.elementWood,
+      'fire' => l.elementFire,
+      'earth' => l.elementEarth,
+      'metal' => l.elementMetal,
+      'water' => l.elementWater,
+      _ => e,
+    };
+
+/// Чіп елемента в кольорах п'яти первоелементів (не бренду).
+class ElementChip extends StatelessWidget {
+  const ElementChip({super.key, required this.element, this.serverColor});
+  final String element;
+  final Object? serverColor;
+  @override
+  Widget build(BuildContext context) {
+    final c = parseHexColor(serverColor) ?? ElementColors.of(context).byCode(element);
+    final edge = ElementColors.edgeFor(c);
+    return Container(
+      key: Key('element-chip:$element'),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+      decoration: BoxDecoration(color: c, borderRadius: BorderRadius.circular(14), border: edge == null ? null : Border.all(color: edge, width: 1.5)),
+      child: Text(elementName(AppLocalizations.of(context), element), style: TextStyle(color: ElementColors.onColor(c), fontWeight: FontWeight.w600, fontSize: 12)),
     );
   }
 }

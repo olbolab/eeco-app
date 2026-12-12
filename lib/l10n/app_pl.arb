@@ -8,7 +8,7 @@
   "dirOsteopathyDesc": "Programy, poziomy i biblioteka",
   "dirAcupunctureDesc": "Programy, atlas i kalkulatory",
   "switchDirection": "Zmień kierunek",
-  "appTitle": "EECO",
+  "appTitle": "EECO Academy",
   "loginTitle": "Logowanie",
   "phoneLabel": "Numer telefonu",
   "phoneHint": "+48...",
@@ -123,7 +123,13 @@
   "contactTooMany": "Zbyt wiele prób, spróbuj później",
   "contactPending": "Zmiana telefonu czeka na zatwierdzenie: {phone}",
   "contactRejected": "Zmiana telefonu została odrzucona",
-  "@contactPending": {"placeholders": {"phone": {"type": "String"}}},
+  "@contactPending": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
   "studyTitle": "Moja nauka",
   "studyLevel": "Poziom {level}",
   "studyLevelNone": "Brak poziomu",
@@ -136,8 +142,23 @@
   "studyStatusMissed": "Nieobecność",
   "studyCertificate": "Certyfikat {number}",
   "studyEmpty": "Brak seminariów",
-  "@studyHoursOf": {"placeholders": {"done": {"type": "String"}, "norm": {"type": "String"}}},
-  "@studyHoursDone": {"placeholders": {"done": {"type": "String"}}},
+  "@studyHoursOf": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "norm": {
+        "type": "String"
+      }
+    }
+  },
+  "@studyHoursDone": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      }
+    }
+  },
   "@studyLevel": {
     "placeholders": {
       "level": {
@@ -180,7 +201,13 @@
   "teacherHoursTitle": "Moje godziny dydaktyczne",
   "teacherHoursTotal": "Razem: {hours} godz.",
   "teacherHoursEmpty": "Brak godzin. Pojawią się po zakończeniu seminarium.",
-  "@teacherHoursTotal": {"placeholders": {"hours": {"type": "String"}}},
+  "@teacherHoursTotal": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
   "teacherTitle": "Moje seminaria (wykładowca)",
   "teacherEmpty": "Brak seminariów w tym okresie",
   "teacherRegistered": "Zapisani",
@@ -202,5 +229,10 @@
   "favoriteRemove": "Usuń z ulubionych",
   "favoriteNote": "Moja notatka",
   "favoriteNoteHint": "Notatkę widzisz tylko ty",
-  "save": "Zapisz"
+  "save": "Zapisz",
+  "elementWood": "Drewno",
+  "elementFire": "Ogień",
+  "elementEarth": "Ziemia",
+  "elementMetal": "Metal",
+  "elementWater": "Woda"
 }

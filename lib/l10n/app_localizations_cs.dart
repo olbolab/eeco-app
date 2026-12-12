@@ -34,7 +34,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get switchDirection => 'Změnit obor';
 
   @override
-  String get appTitle => 'EECO';
+  String get appTitle => 'EECO Academy';
 
   @override
   String get loginTitle => 'Přihlášení';
@@ -492,4 +492,19 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get save => 'Uložit';
+
+  @override
+  String get elementWood => 'Dřevo';
+
+  @override
+  String get elementFire => 'Oheň';
+
+  @override
+  String get elementEarth => 'Země';
+
+  @override
+  String get elementMetal => 'Kov';
+
+  @override
+  String get elementWater => 'Voda';
 }

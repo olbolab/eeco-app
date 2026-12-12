@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/directions.dart';
 import '../../core/session.dart';
+import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../notifications/notifications_screen.dart';
 
@@ -44,19 +45,29 @@ class HomeScreen extends ConsumerWidget {
       body: GridView.count(
         padding: const EdgeInsets.all(16),
         crossAxisCount: 2,
+        childAspectRatio: 1.45,
         mainAxisSpacing: 12,
         crossAxisSpacing: 12,
         children: [
           for (final t in tiles)
             Card(
+              clipBehavior: Clip.antiAlias,
               child: InkWell(
                 key: Key('tile:${t.route ?? t.title}'),
                 onTap: t.route == null ? () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.soon))) : () => t.push ? context.push(t.route!) : context.go(t.route!),
-                child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                  Icon(t.icon, size: 40, color: Theme.of(context).colorScheme.primary),
-                  const SizedBox(height: 8),
-                  Text(t.title, textAlign: TextAlign.center),
-                ]),
+                child: Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                    // Плашка іконки: розбілений салатовий + фірмовий синій (6,1:1).
+                    Container(
+                      width: 48,
+                      height: 48,
+                      decoration: const BoxDecoration(color: EecoColors.sageSoft, borderRadius: BorderRadius.all(Radius.circular(14))),
+                      child: Icon(t.icon, size: 26, color: EecoColors.blue),
+                    ),
+                    Text(t.title, style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600)),
+                  ]),
+                ),
               ),
             ),
         ],

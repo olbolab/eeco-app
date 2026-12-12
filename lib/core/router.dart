@@ -20,6 +20,7 @@ import '../features/teacher/teacher_screens.dart';
 import '../l10n/app_localizations.dart';
 import 'directions.dart';
 import 'session.dart';
+import 'theme.dart';
 
 /// Стартовий екран: заставка. Тести підставляють '/home'.
 final initialRouteProvider = Provider<String>((_) => '/splash');
@@ -82,7 +83,7 @@ class _Shell extends ConsumerWidget {
     return Scaffold(
       body: Column(children: [
         if (offline)
-          Container(key: const Key('offline-banner'), width: double.infinity, color: Colors.amber.shade800, padding: const EdgeInsets.all(6), child: Text(l.offlineBanner, textAlign: TextAlign.center, style: const TextStyle(color: Colors.black))),
+          Container(key: const Key('offline-banner'), width: double.infinity, color: EecoColors.yellow, padding: const EdgeInsets.all(6), child: Text(l.offlineBanner, textAlign: TextAlign.center, style: const TextStyle(color: EecoColors.ink, fontWeight: FontWeight.w500))),
         Expanded(child: shell),
       ]),
       bottomNavigationBar: NavigationBar(

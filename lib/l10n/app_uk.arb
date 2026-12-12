@@ -8,7 +8,7 @@
   "dirOsteopathyDesc": "Програми, рівні та бібліотека",
   "dirAcupunctureDesc": "Програми, атлас і калькулятори",
   "switchDirection": "Змінити напрям",
-  "appTitle": "EECO",
+  "appTitle": "EECO Academy",
   "loginTitle": "Вхід",
   "phoneLabel": "Номер телефону",
   "phoneHint": "+380...",
@@ -123,7 +123,13 @@
   "contactTooMany": "Забагато спроб, спробуйте пізніше",
   "contactPending": "Зміна телефону чекає схвалення: {phone}",
   "contactRejected": "Зміну телефону відхилено",
-  "@contactPending": {"placeholders": {"phone": {"type": "String"}}},
+  "@contactPending": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
   "studyTitle": "Моє навчання",
   "studyLevel": "Рівень {level}",
   "studyLevelNone": "Рівня поки немає",
@@ -136,8 +142,23 @@
   "studyStatusMissed": "Пропустив",
   "studyCertificate": "Сертифікат {number}",
   "studyEmpty": "Семінарів поки немає",
-  "@studyHoursOf": {"placeholders": {"done": {"type": "String"}, "norm": {"type": "String"}}},
-  "@studyHoursDone": {"placeholders": {"done": {"type": "String"}}},
+  "@studyHoursOf": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "norm": {
+        "type": "String"
+      }
+    }
+  },
+  "@studyHoursDone": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      }
+    }
+  },
   "@studyLevel": {
     "placeholders": {
       "level": {
@@ -180,7 +201,13 @@
   "teacherHoursTitle": "Мої години викладання",
   "teacherHoursTotal": "Разом: {hours} год",
   "teacherHoursEmpty": "Годин ще немає. Вони з’являться після завершення семінару.",
-  "@teacherHoursTotal": {"placeholders": {"hours": {"type": "String"}}},
+  "@teacherHoursTotal": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
   "teacherTitle": "Мої семінари (викладач)",
   "teacherEmpty": "У вас немає семінарів у цей період",
   "teacherRegistered": "Записано",
@@ -202,5 +229,10 @@
   "favoriteRemove": "Прибрати з обраного",
   "favoriteNote": "Моя нотатка",
   "favoriteNoteHint": "Нотатку бачите лише ви",
-  "save": "Зберегти"
+  "save": "Зберегти",
+  "elementWood": "Дерево",
+  "elementFire": "Вогонь",
+  "elementEarth": "Земля",
+  "elementMetal": "Метал",
+  "elementWater": "Вода"
 }

@@ -15,7 +15,7 @@ Map<String, (int, Object?)> routes({bool empty = false}) => {
       'GET /atlas/points?lang=uk&meridian=XX': (200, {'data': [{'code': 'XX-7', 'name': 'Сьома тестова', 'pinyin': 'ceshi qi', 'hanzi': '测七'}]}),
       'GET /atlas/points?lang=uk&q=ceshi': (200, {'data': [{'code': 'XX-7', 'name': 'Сьома тестова', 'pinyin': 'ceshi qi'}]}),
       'GET /atlas/points?lang=uk&q=zzz': (200, {'data': []}),
-      'GET /atlas/points/XX-7?lang=uk': (200, {'code': 'XX-7', 'name': 'Сьома тестова', 'pinyin': 'ceshi qi', 'location': 'Текст-заглушка локалізації', 'method': null}),
+      'GET /atlas/points/XX-7?lang=uk': (200, {'code': 'XX-7', 'name': 'Сьома тестова', 'pinyin': 'ceshi qi', 'location': 'Текст-заглушка локалізації', 'method': null, 'element': 'wood'}),
     };
 
 Future<void> openAtlas(WidgetTester t, FakeAdapter a) async {
@@ -50,12 +50,15 @@ void main() {
     SharedPreferences.setMockInitialValues({'atlas_disclaimer_accepted': true});
     final a = FakeAdapter(routes());
     await openAtlas(t, a);
+    expect(find.byKey(const Key('el:XX')), findsOneWidget); // кружок кольору елемента
     await t.tap(find.byKey(const Key('meridian:XX')));
     await t.pumpAndSettle();
     await t.tap(find.byKey(const Key('point:XX-7')));
     await t.pumpAndSettle();
     expect(find.text('Текст-заглушка локалізації'), findsOneWidget);
     expect(find.text('Як знайти'), findsNothing); // пустые разделы не выводятся
+    expect(find.byKey(const Key('element-chip:wood')), findsOneWidget);
+    expect(find.text('Дерево'), findsOneWidget);
 
     await t.tap(find.byType(BackButton));
     await t.pumpAndSettle();

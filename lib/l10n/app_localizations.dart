@@ -154,7 +154,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'EECO'**
+  /// **'EECO Academy'**
   String get appTitle;
 
   /// No description provided for @loginTitle.
@@ -1002,6 +1002,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save'**
   String get save;
+
+  /// No description provided for @elementWood.
+  ///
+  /// In en, this message translates to:
+  /// **'Wood'**
+  String get elementWood;
+
+  /// No description provided for @elementFire.
+  ///
+  /// In en, this message translates to:
+  /// **'Fire'**
+  String get elementFire;
+
+  /// No description provided for @elementEarth.
+  ///
+  /// In en, this message translates to:
+  /// **'Earth'**
+  String get elementEarth;
+
+  /// No description provided for @elementMetal.
+  ///
+  /// In en, this message translates to:
+  /// **'Metal'**
+  String get elementMetal;
+
+  /// No description provided for @elementWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Water'**
+  String get elementWater;
 }
 
 class _AppLocalizationsDelegate
