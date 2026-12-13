@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/api.dart';
 import '../../core/calc_engine.dart';
 import '../../core/locale.dart';
 import '../../core/session.dart';
@@ -63,7 +64,8 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
       appBar: AppBar(title: Text(async.asData?.value['title'] as String? ?? widget.code)),
       body: async.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text(l.networkError)),
+        // 404: калькулятора з таким кодом ще немає (контент надає коледж): це не проблема мережі.
+        error: (e, _) => Center(child: Text(e is ApiException && !e.isNetwork ? l.soon : l.networkError)),
         data: (c) => _body(context, l, c),
       ),
     );
