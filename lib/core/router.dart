@@ -13,6 +13,7 @@ import '../features/notifications/notifications_screen.dart';
 import '../features/profile/profile_screen.dart';
 import '../features/seminars/seminars.dart';
 import '../features/profile/contact_screen.dart';
+import '../features/profile/name_screen.dart';
 import '../features/profile/my_data_screen.dart';
 import '../features/certificates/certificate_screen.dart';
 import '../features/study/study_screen.dart';
@@ -47,6 +48,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/notifications', builder: (_, _) => const NotificationsScreen()),
       GoRoute(path: '/my-data', builder: (_, _) => const MyDataScreen()),
       GoRoute(path: '/contact', builder: (_, _) => const ContactScreen()),
+      GoRoute(path: '/name', builder: (_, _) => const NameScreen()),
       GoRoute(path: '/teacher/presentations', builder: (_, st) => LibraryScreen(category: 'teacher_presentations', title: st.extra as String?)),
       GoRoute(path: '/teacher/hours', builder: (_, _) => const TeacherHoursScreen()),
       GoRoute(path: '/teacher', builder: (_, _) => const TeacherSeminarsScreen()),
@@ -80,11 +82,17 @@ class _Shell extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final offline = ref.watch(offlineFlagProvider);
-    return Scaffold(
+    // «Назад» з будь-якої вкладки, окрім «Головної», веде на «Головну»; закриває застосунок лише вона.
+    return PopScope(
+      canPop: shell.currentIndex == 0,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) shell.goBranch(0);
+      },
+      child: Scaffold(
       body: Column(children: [
+        Expanded(child: shell),
         if (offline)
           Container(key: const Key('offline-banner'), width: double.infinity, color: EecoColors.yellow, padding: const EdgeInsets.all(6), child: Text(l.offlineBanner, textAlign: TextAlign.center, style: const TextStyle(color: EecoColors.ink, fontWeight: FontWeight.w500))),
-        Expanded(child: shell),
       ]),
       bottomNavigationBar: NavigationBar(
         selectedIndex: shell.currentIndex,
@@ -95,6 +103,7 @@ class _Shell extends ConsumerWidget {
           NavigationDestination(icon: const Icon(Icons.menu_book), label: l.tabMaterials),
           NavigationDestination(icon: const Icon(Icons.person_outline), label: l.tabProfile),
         ],
+      ),
       ),
     );
   }

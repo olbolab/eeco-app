@@ -29,10 +29,19 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     try {
       await f();
     } on ApiException catch (e) {
-      setState(() => _error = e.isNetwork ? l.networkError : (e.code == 'auth.invalid_code' ? l.invalidCode : e.message ?? e.code));
+      setState(() => _error = _message(e, l));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
+  }
+
+  /// Людський текст замість технічного `http_422`: 422 на кроці коду = код хибний
+  /// (у т.ч. неповний), на кроці номера = номер не схожий на телефон.
+  String _message(ApiException e, AppLocalizations l) {
+    if (e.isNetwork) return l.networkError;
+    if (e.code == 'auth.invalid_code' || (e.status == 422 && _codeSent)) return l.invalidCode;
+    if (e.status == 422) return l.phoneHint;
+    return e.code.startsWith('http_') ? l.networkError : (e.message ?? l.networkError);
   }
 
   @override

@@ -234,5 +234,22 @@
   "elementFire": "Огонь",
   "elementEarth": "Земля",
   "elementMetal": "Металл",
-  "elementWater": "Вода"
+  "elementWater": "Вода",
+  "nameChangeTitle": "Исправить моё имя",
+  "nameFirstLabel": "Имя",
+  "nameLastLabel": "Фамилия",
+  "nameSend": "Отправить заявку",
+  "nameSent": "Заявка отправлена. Администратор проверит и обновит ваше имя.",
+  "namePending": "Ожидает одобрения: {name}",
+  "nameRejected": "Исправление имени отклонено",
+  "nameSame": "Это уже ваше имя",
+  "nameHint": "Имя печатается в сертификатах (на английском). Укажите его так, как в ваших документах.",
+  "@namePending": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "materialUnavailable": "Этот материал сейчас недоступен"
 }

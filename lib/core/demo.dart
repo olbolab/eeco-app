@@ -24,6 +24,10 @@ class DemoAdapter implements HttpClientAdapter {
         return (200, {'access_token': 'demo', 'expires_at': '2099-01-01T00:00:00Z', 'user': _user});
       case 'GET /me':
         return (200, _user);
+      case 'GET /me/name':
+        return (200, {'request': null});
+      case 'POST /me/name':
+        return (202, {'first_name': 'Демо', 'last_name': null, 'status': 'awaiting_approval', 'note': null});
       case 'GET /me/contact':
         return (200, {'phone': null, 'email': null});
       case 'GET /notifications/unread-count':

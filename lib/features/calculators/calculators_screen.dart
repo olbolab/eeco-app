@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/api.dart';
 import '../../core/calc_engine.dart';
 import '../../core/locale.dart';
 import '../../core/session.dart';
@@ -40,6 +41,16 @@ class CalculatorsScreen extends ConsumerWidget {
   }
 }
 
+/// Текст із визначення калькулятора: рядок або {uk,en,...} (мова користувача, потім en, потім будь-яка).
+String? locText(dynamic v, String lang) {
+  if (v is String) return v;
+  if (v is Map) {
+    final t = v[lang] ?? v['en'] ?? v.values.whereType<String>().firstOrNull;
+    return t is String ? t : null;
+  }
+  return null;
+}
+
 String _nowHm() {
   final n = DateTime.now();
   return '${n.hour.toString().padLeft(2, '0')}:${n.minute.toString().padLeft(2, '0')}';
@@ -63,7 +74,8 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
       appBar: AppBar(title: Text(async.asData?.value['title'] as String? ?? widget.code)),
       body: async.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text(l.networkError)),
+        // 404: калькулятора з таким кодом ще немає (контент надає коледж): це не проблема мережі.
+        error: (e, _) => Center(child: Text(e is ApiException && !e.isNetwork ? l.soon : l.networkError)),
         data: (c) => _body(context, l, c),
       ),
     );
@@ -73,7 +85,7 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
     final def = Map<String, dynamic>.from(c['definition'] as Map);
     final inputs = (def['inputs'] as List? ?? []).cast<Map>();
     for (final i in inputs) {
-      _input.putIfAbsent(i['id'] as String, () => i['default'] == 'now' ? _nowHm() : null);
+      _input.putIfAbsent(i['id'] as String, () => i['default'] == 'now' ? _nowHm() : (i['type'] == 'enum' ? i['default'] : null));
     }
     CalcRun? run;
     var unsupported = false;
@@ -98,7 +110,24 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
       if (c['status'] != 'published')
         EecoNotice(key: const Key('calc-banner'), text: l.calcPlaceholderBanner, margin: const EdgeInsets.only(bottom: 12)),
       for (final i in inputs)
-        if (i['type'] == 'time')
+        if (i['type'] == 'enum')
+          Padding(
+            key: Key('input:${i['id']}'),
+            padding: const EdgeInsets.only(bottom: 12),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              if (locText(i['label'], lang) != null) Padding(padding: const EdgeInsets.only(bottom: 8), child: Text(locText(i['label'], lang)!, style: Theme.of(context).textTheme.titleSmall)),
+              Wrap(spacing: 8, runSpacing: 4, children: [
+                for (final o in (i['options'] as List? ?? []).cast<Map>())
+                  ChoiceChip(
+                    key: Key('opt:${i['id']}:${o['value']}'),
+                    label: Text(locText(o['label'], lang) ?? '${o['value']}'),
+                    selected: _input[i['id']] == o['value'],
+                    onSelected: (_) => setState(() => _input[i['id'] as String] = o['value']),
+                  ),
+              ]),
+            ]),
+          )
+        else if (i['type'] == 'time')
           ListTile(
             key: Key('input:${i['id']}'),
             contentPadding: EdgeInsets.zero,
@@ -125,7 +154,7 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
             ),
           ),
         const SizedBox(height: 12),
-        for (final o in outputs.where((o) => o['display'] != 'clock_highlight')) _OutputTile(output: o, run: run),
+        for (final o in outputs.where((o) => o['display'] != 'clock_highlight')) _OutputTile(output: o, run: run, lang: lang, elementLabels: _elementLabels(inputs, lang)),
         if (clock != null)
           Builder(builder: (_) {
             final v = run!.at(clock['id'] as String);
@@ -138,20 +167,31 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
   }
 }
 
+/// Підписи значень перерахування (value → назва мовою користувача) з усіх enum-входів.
+Map<String, String> _elementLabels(List<Map> inputs, String lang) => {
+      for (final i in inputs.where((i) => i['type'] == 'enum'))
+        for (final o in (i['options'] as List? ?? []).cast<Map>())
+          '${o['value']}': locText(o['label'], lang) ?? '${o['value']}',
+    };
+
 class _OutputTile extends StatelessWidget {
-  const _OutputTile({required this.output, required this.run});
+  const _OutputTile({required this.output, required this.run, required this.lang, this.elementLabels = const {}});
   final Map output;
   final CalcRun run;
+  final String lang;
+  final Map<String, String> elementLabels;
   @override
   Widget build(BuildContext context) {
     final id = output['id'] as String;
     final v = run.at(id);
     final isPoint = output['type'] == 'point' && output['link'] == 'atlas' && v is String && v.isNotEmpty;
+    final isElement = output['type'] == 'element' && v is String && v.isNotEmpty;
     return ListTile(
       key: Key('out:$id'),
       contentPadding: EdgeInsets.zero,
-      title: Text(id.split('.').last),
-      subtitle: Text('${v ?? '—'}'),
+      leading: isElement ? CircleAvatar(radius: 10, backgroundColor: ElementColors.standard.byCode(v)) : null,
+      title: Text(locText(output['label'], lang) ?? id.split('.').last),
+      subtitle: Text(isElement ? (elementLabels[v] ?? v) : '${v ?? '—'}'),
       trailing: isPoint ? const Icon(Icons.chevron_right) : null,
       onTap: isPoint ? () => context.push('/atlas/point/${Uri.encodeComponent(v)}') : null,
     );

@@ -234,5 +234,22 @@
   "elementFire": "Fire",
   "elementEarth": "Earth",
   "elementMetal": "Metal",
-  "elementWater": "Water"
+  "elementWater": "Water",
+  "nameChangeTitle": "Correct my name",
+  "nameFirstLabel": "First name",
+  "nameLastLabel": "Last name",
+  "nameSend": "Send request",
+  "nameSent": "Request sent. The administrator will confirm it and update your name.",
+  "namePending": "Awaiting approval: {name}",
+  "nameRejected": "The name correction was declined",
+  "nameSame": "This is already your name",
+  "nameHint": "Your name is printed on certificates (in English). Enter it exactly as in your documents.",
+  "@namePending": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "materialUnavailable": "This material is currently unavailable"
 }

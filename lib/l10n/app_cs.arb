@@ -234,5 +234,22 @@
   "elementFire": "Oheň",
   "elementEarth": "Země",
   "elementMetal": "Kov",
-  "elementWater": "Voda"
+  "elementWater": "Voda",
+  "nameChangeTitle": "Opravit mé jméno",
+  "nameFirstLabel": "Jméno",
+  "nameLastLabel": "Příjmení",
+  "nameSend": "Odeslat žádost",
+  "nameSent": "Žádost odeslána. Administrátor ji ověří a jméno aktualizuje.",
+  "namePending": "Čeká na schválení: {name}",
+  "nameRejected": "Oprava jména byla zamítnuta",
+  "nameSame": "Toto už je vaše jméno",
+  "nameHint": "Jméno se tiskne na certifikátech (anglicky). Zadejte ho přesně podle svých dokladů.",
+  "@namePending": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "materialUnavailable": "Tento materiál momentálně není dostupný"
 }

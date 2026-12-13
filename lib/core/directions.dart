@@ -12,7 +12,7 @@ class Direction {
 }
 
 const kDirections = [
-  Direction('osteopathy', 'assets/brand/logo_osteopathy.png', {'schedule', 'library', 'study'}),
+  Direction('osteopathy', 'assets/brand/logo_osteopathy.png', {'schedule', 'library', 'study', 'atlas', 'calculators'}),
   Direction('acupuncture', 'assets/brand/logo_acupuncture.png', {'schedule', 'library', 'study', 'atlas', 'calculators'}),
 ];
 

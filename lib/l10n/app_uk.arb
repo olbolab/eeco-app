@@ -234,5 +234,22 @@
   "elementFire": "Вогонь",
   "elementEarth": "Земля",
   "elementMetal": "Метал",
-  "elementWater": "Вода"
+  "elementWater": "Вода",
+  "nameChangeTitle": "Виправити моє ім'я",
+  "nameFirstLabel": "Ім'я",
+  "nameLastLabel": "Прізвище",
+  "nameSend": "Надіслати заявку",
+  "nameSent": "Заявку надіслано. Адміністратор перевірить і оновить ваше ім'я.",
+  "namePending": "Очікує схвалення: {name}",
+  "nameRejected": "Виправлення імені відхилено",
+  "nameSame": "Це вже ваше ім'я",
+  "nameHint": "Ім'я друкується в сертифікатах (англійською). Вкажіть його так, як у ваших документах.",
+  "@namePending": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "materialUnavailable": "Цей матеріал зараз недоступний"
 }
