@@ -42,12 +42,16 @@ class HomeScreen extends ConsumerWidget {
           onPressed: () => context.push('/notifications').then((_) => ref.invalidate(unreadCountProvider)),
         ),
       ]),
-      body: GridView.count(
+      // Фіксована висота плитки (росте разом зі шрифтом), кількість колонок залежить від ширини екрана:
+      // у горизонтальній орієнтації плитки не розтягуються на пів екрана.
+      body: GridView(
         padding: const EdgeInsets.all(16),
-        crossAxisCount: 2,
-        childAspectRatio: 1.45,
-        mainAxisSpacing: 12,
-        crossAxisSpacing: 12,
+        gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+          maxCrossAxisExtent: 200,
+          mainAxisExtent: 112 * MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 2.0),
+          mainAxisSpacing: 12,
+          crossAxisSpacing: 12,
+        ),
         children: [
           for (final t in tiles)
             Card(
