@@ -95,6 +95,49 @@ void main() {
     expect(find.byKey(const Key('input:time')), findsOneWidget);
   });
 
+  testWidgets('enum input renders as chips; element outputs show localized names', (t) async {
+    phone(t);
+    final d = {
+      'code': 'demo',
+      'title': 'Demo',
+      'inputs': [
+        {
+          'id': 'element',
+          'type': 'enum',
+          'default': 'wood',
+          'label': {'uk': 'Елемент', 'en': 'Element'},
+          'options': [
+            {'value': 'wood', 'label': {'uk': 'Дерево', 'en': 'Wood'}},
+            {'value': 'fire', 'label': {'uk': 'Вогонь', 'en': 'Fire'}},
+          ],
+        },
+      ],
+      'tables': {
+        'w': {'rows': [{'element': 'wood', 'generates': 'fire'}, {'element': 'fire', 'generates': 'earth'}]},
+      },
+      'steps': [
+        {'op': 'lookup', 'table': 'w', 'key': {'element': r'$element'}, 'out': 'rel'},
+        {'op': 'collect', 'out': 'result', 'fields': {'generates': r'$rel.generates'}},
+      ],
+      'outputs': [
+        {'id': 'result.generates', 'type': 'element', 'label': {'uk': 'Породжує', 'en': 'Generates'}},
+      ],
+    };
+    final a = FakeAdapter(routes(d, status: 'draft'));
+    await t.pumpWidget(appWith(a, token: 'tok'));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('tile:/calculators')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('calc:demo')));
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('opt:element:wood')), findsOneWidget);
+    expect(find.text('Породжує'), findsOneWidget);
+    expect(find.text('Вогонь'), findsNWidgets(2)); // чип і значення результату
+    await t.tap(find.byKey(const Key('opt:element:fire')));
+    await t.pumpAndSettle();
+    expect(find.text('earth'), findsOneWidget); // немає такої опції: показується код як є
+  });
+
   testWidgets('published calculator has no draft banner; unsupported op asks to update the app', (t) async {
     phone(t);
     final a = FakeAdapter(routes(def(steps: [{'op': 'eval'}])));
