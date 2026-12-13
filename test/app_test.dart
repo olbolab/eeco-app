@@ -30,7 +30,7 @@ void main() {
     await t.tap(find.byKey(const Key('direction:osteopathy')));
     await t.pumpAndSettle();
     expect(find.byKey(const Key('tile:/seminars')), findsOneWidget);
-    expect(find.byKey(const Key('tile:/atlas')), findsNothing);
+    expect(find.byKey(const Key('tile:/atlas')), findsOneWidget); // атлас і калькулятори є в обох напрямах
   });
 
   testWidgets('invalid code shows localized error', (t) async {
