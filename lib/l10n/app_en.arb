@@ -250,5 +250,6 @@
         "type": "String"
       }
     }
-  }
+  },
+  "materialUnavailable": "This material is currently unavailable"
 }

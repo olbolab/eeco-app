@@ -250,5 +250,6 @@
         "type": "String"
       }
     }
-  }
+  },
+  "materialUnavailable": "Tento materiál momentálně není dostupný"
 }

@@ -250,5 +250,6 @@
         "type": "String"
       }
     }
-  }
+  },
+  "materialUnavailable": "Цей матеріал зараз недоступний"
 }

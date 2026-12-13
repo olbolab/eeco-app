@@ -133,7 +133,10 @@ class _MaterialViewerState extends ConsumerState<MaterialViewer> {
         rethrow;
       }
       return _fromOffline(off);
-    } on DioException {
+    } on DioException catch (e) {
+      // Сервер відповів (напр. 404: файлу немає), це не «немає зʼєднання».
+      final st = e.response?.statusCode;
+      if (st != null) throw ApiException(st, 'file.unavailable');
       return _fromOffline(off);
     }
   }
@@ -154,7 +157,11 @@ class _MaterialViewerState extends ConsumerState<MaterialViewer> {
         future: _future,
         builder: (c, snap) {
           if (snap.connectionState != ConnectionState.done) return const Center(child: CircularProgressIndicator());
-          if (snap.hasError) return Center(child: Text(l.networkError));
+          if (snap.hasError) {
+            final err = snap.error;
+            final offline = err is! ApiException || err.isNetwork;
+            return Center(child: Text(offline ? l.networkError : l.materialUnavailable));
+          }
           final d = snap.data!;
           if (_hidden) return Center(child: Padding(padding: const EdgeInsets.all(24), child: Text(l.captureBlocked, textAlign: TextAlign.center)));
           final body = switch (m['type']) {
