@@ -84,9 +84,9 @@ class _Shell extends ConsumerWidget {
     final offline = ref.watch(offlineFlagProvider);
     return Scaffold(
       body: Column(children: [
+        Expanded(child: shell),
         if (offline)
           Container(key: const Key('offline-banner'), width: double.infinity, color: EecoColors.yellow, padding: const EdgeInsets.all(6), child: Text(l.offlineBanner, textAlign: TextAlign.center, style: const TextStyle(color: EecoColors.ink, fontWeight: FontWeight.w500))),
-        Expanded(child: shell),
       ]),
       bottomNavigationBar: NavigationBar(
         selectedIndex: shell.currentIndex,
