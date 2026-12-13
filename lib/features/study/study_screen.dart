@@ -195,6 +195,16 @@ class _Card extends StatelessWidget {
     };
     final overall = (hours['percent'] as num?)?.toDouble();
     final level = (program?['level'] as Map?)?['name'];
+    // Нічого показувати (немає програми, прогресу, іспитів і годин за категоріями) — не малюємо порожню картку.
+    final hasRows = cats.values.any(
+      (v) => ((v as Map)['done'] as num) > 0 || v['norm'] != null,
+    );
+    if (program == null &&
+        overall == null &&
+        (card['exams'] as List? ?? const []).isEmpty &&
+        !hasRows) {
+      return const SizedBox.shrink();
+    }
     return Card(
       key: const Key('edu-card'),
       child: Padding(
