@@ -82,7 +82,13 @@ class _Shell extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final offline = ref.watch(offlineFlagProvider);
-    return Scaffold(
+    // «Назад» з будь-якої вкладки, окрім «Головної», веде на «Головну»; закриває застосунок лише вона.
+    return PopScope(
+      canPop: shell.currentIndex == 0,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) shell.goBranch(0);
+      },
+      child: Scaffold(
       body: Column(children: [
         Expanded(child: shell),
         if (offline)
@@ -97,6 +103,7 @@ class _Shell extends ConsumerWidget {
           NavigationDestination(icon: const Icon(Icons.menu_book), label: l.tabMaterials),
           NavigationDestination(icon: const Icon(Icons.person_outline), label: l.tabProfile),
         ],
+      ),
       ),
     );
   }
