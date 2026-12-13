@@ -75,8 +75,10 @@ class StudyScreen extends ConsumerWidget {
                         ),
                       ),
                     ),
-                    if (d['card'] case final Map card)
+                    if (d['card'] case final Map card) ...[
+                      const SizedBox(height: 12),
                       _Card(card: card, program: d['program'] as Map?),
+                    ],
                     const SizedBox(height: 8),
                     ..._certs(context, ref, l),
                     if (items.isEmpty)
@@ -144,7 +146,9 @@ class _Item extends StatelessWidget {
       status,
       ?date,
       if (i['city'] case final String city) city,
-      ?(i['hours'] == null ? null : '${i['hours']} h'),
+      ?(i['hours'] == null
+          ? null
+          : l.studyHoursDone(fmtHours(num.tryParse('${i['hours']}') ?? 0))),
       if (archive) l.studyArchive,
     ];
     return Opacity(
