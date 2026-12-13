@@ -13,6 +13,7 @@ import '../features/notifications/notifications_screen.dart';
 import '../features/profile/profile_screen.dart';
 import '../features/seminars/seminars.dart';
 import '../features/profile/contact_screen.dart';
+import '../features/profile/name_screen.dart';
 import '../features/profile/my_data_screen.dart';
 import '../features/certificates/certificate_screen.dart';
 import '../features/study/study_screen.dart';
@@ -47,6 +48,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/notifications', builder: (_, _) => const NotificationsScreen()),
       GoRoute(path: '/my-data', builder: (_, _) => const MyDataScreen()),
       GoRoute(path: '/contact', builder: (_, _) => const ContactScreen()),
+      GoRoute(path: '/name', builder: (_, _) => const NameScreen()),
       GoRoute(path: '/teacher/presentations', builder: (_, st) => LibraryScreen(category: 'teacher_presentations', title: st.extra as String?)),
       GoRoute(path: '/teacher/hours', builder: (_, _) => const TeacherHoursScreen()),
       GoRoute(path: '/teacher', builder: (_, _) => const TeacherSeminarsScreen()),

@@ -234,5 +234,21 @@
   "elementFire": "Ogień",
   "elementEarth": "Ziemia",
   "elementMetal": "Metal",
-  "elementWater": "Woda"
+  "elementWater": "Woda",
+  "nameChangeTitle": "Popraw moje imię",
+  "nameFirstLabel": "Imię",
+  "nameLastLabel": "Nazwisko",
+  "nameSend": "Wyślij wniosek",
+  "nameSent": "Wniosek wysłany. Administrator sprawdzi go i zaktualizuje imię.",
+  "namePending": "Oczekuje na zatwierdzenie: {name}",
+  "nameRejected": "Poprawa imienia została odrzucona",
+  "nameSame": "To już jest twoje imię",
+  "nameHint": "Imię jest drukowane na certyfikatach (po angielsku). Wpisz je dokładnie jak w dokumentach.",
+  "@namePending": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }
