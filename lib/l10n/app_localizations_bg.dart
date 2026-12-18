@@ -454,8 +454,7 @@ class AppLocalizationsBg extends AppLocalizations {
   String get teacherAnnounceFailed => 'Съобщението не можа да бъде изпратено';
 
   @override
-  String get teacherAnnounceLimit =>
-      'Достигнат е дневният лимит на съобщения за този семинар';
+  String get teacherAnnounceLimit => 'Достигнат е дневният лимит на съобщения за този семинар';
 
   @override
   String get assignmentsTitle => 'Задачи';
@@ -506,8 +505,7 @@ class AppLocalizationsBg extends AppLocalizations {
   String get teacherMaterialTitle => 'Заглавие на материала';
 
   @override
-  String get teacherMaterialHint =>
-      'PDF или изображение до 25 МБ. Преди да попадне в базата с презентации, материалът се проверява от администратор.';
+  String get teacherMaterialHint => 'PDF или изображение до 25 МБ. Преди да попадне в базата с презентации, материалът се проверява от администратор.';
 
   @override
   String get teacherMaterialSent => 'Изпратено за проверка';
@@ -531,8 +529,7 @@ class AppLocalizationsBg extends AppLocalizations {
   String get attendanceCodeTitle => 'Код за отбелязване';
 
   @override
-  String get attendanceCodeHint =>
-      'Покажете този код на участниците. Сменя се всяка минута.';
+  String get attendanceCodeHint => 'Покажете този код на участниците. Сменя се всяка минута.';
 
   @override
   String attendanceCodeExpires(int s) {
@@ -540,15 +537,13 @@ class AppLocalizationsBg extends AppLocalizations {
   }
 
   @override
-  String get attendanceCodeNotToday =>
-      'Кодът е наличен само в деня на семинара';
+  String get attendanceCodeNotToday => 'Кодът е наличен само в деня на семинара';
 
   @override
   String get attendanceCheckIn => 'Отбелязване на присъствие';
 
   @override
-  String get attendanceCheckInHint =>
-      'Въведете кода, който показва преподавателят';
+  String get attendanceCheckInHint => 'Въведете кода, който показва преподавателят';
 
   @override
   String get attendanceCodeField => 'Код';
@@ -560,8 +555,7 @@ class AppLocalizationsBg extends AppLocalizations {
   String get attendanceCodeInvalid => 'Грешен или изтекъл код';
 
   @override
-  String get attendanceCodeAlready =>
-      'Преподавателят вече е отбелязал отсъствието ви днес';
+  String get attendanceCodeAlready => 'Преподавателят вече е отбелязал отсъствието ви днес';
 
   @override
   String get attendanceCodeFailed => 'Присъствието не можа да бъде отбелязано';
@@ -576,8 +570,7 @@ class AppLocalizationsBg extends AppLocalizations {
   String get profilePhotoRemove => 'Премахване на снимката';
 
   @override
-  String get profilePhotoHint =>
-      'Снимката ви се вижда само от преподавателите на семинарите, за които сте записани.';
+  String get profilePhotoHint => 'Снимката ви се вижда само от преподавателите на семинарите, за които сте записани.';
 
   @override
   String get profilePhotoSaved => 'Снимката е запазена';
@@ -662,103 +655,4 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get elementWater => 'Вода';
-
-  @override
-  String get nameChangeTitle => 'Коригирай името ми';
-
-  @override
-  String get nameFirstLabel => 'Име';
-
-  @override
-  String get nameLastLabel => 'Фамилия';
-
-  @override
-  String get nameSend => 'Изпрати заявка';
-
-  @override
-  String get nameSent =>
-      'Заявката е изпратена. Администраторът ще я провери и ще обнови името ви.';
-
-  @override
-  String namePending(String name) {
-    return 'Чака одобрение: $name';
-  }
-
-  @override
-  String get nameRejected => 'Корекцията на името е отхвърлена';
-
-  @override
-  String get nameSame => 'Това вече е вашето име';
-
-  @override
-  String get nameHint =>
-      'Името се отпечатва в сертификатите (на английски). Въведете го точно както е в документите ви.';
-
-  @override
-  String get materialUnavailable => 'Този материал в момента не е достъпен';
-
-  @override
-  String get notificationSettings => 'Настройки за известията';
-
-  @override
-  String get notificationSettingsNote =>
-      'Промените в разписанието и служебните съобщения не могат да се изключат.';
-
-  @override
-  String get catReminder => 'Напомняния за семинари';
-
-  @override
-  String get catAnnouncement => 'Съобщения';
-
-  @override
-  String get catAssignment => 'Задачи';
-
-  @override
-  String get catMaterialUpdated => 'Обновени материали';
-
-  @override
-  String get catExamResult => 'Резултати от изпити';
-
-  @override
-  String get catCertificate => 'Сертификати';
-
-  @override
-  String get catScheduleChange => 'Промени в разписанието';
-
-  @override
-  String get catSeminarCancelled => 'Семинарът е отменен';
-
-  @override
-  String get catWaitlistPromoted => 'Място от списъка на чакащите';
-
-  @override
-  String get catSystem => 'Служебни съобщения';
-
-  @override
-  String get alwaysOn => 'Винаги включено';
-
-  @override
-  String get devicesTitle => 'Моите устройства';
-
-  @override
-  String get deviceThisDevice => 'Това устройство';
-
-  @override
-  String get deviceUnknown => 'Неизвестно устройство';
-
-  @override
-  String deviceLastActive(String date) {
-    return 'Последна активност: $date';
-  }
-
-  @override
-  String get deviceEnd => 'Изход';
-
-  @override
-  String get deviceEndConfirm =>
-      'Изход на това устройство? Ще трябва да влезете отново.';
-
-  @override
-  String get devicesNote =>
-      'Можете да сте влезли на до 3 устройства. Прекратяването на сесията изважда устройството от профила.';
 }

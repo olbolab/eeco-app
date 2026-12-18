@@ -452,8 +452,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get teacherAnnounceFailed => 'Oznámení se nepodařilo odeslat';
 
   @override
-  String get teacherAnnounceLimit =>
-      'Byl dosažen denní limit oznámení pro tento seminář';
+  String get teacherAnnounceLimit => 'Byl dosažen denní limit oznámení pro tento seminář';
 
   @override
   String get assignmentsTitle => 'Úkoly';
@@ -504,8 +503,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get teacherMaterialTitle => 'Název materiálu';
 
   @override
-  String get teacherMaterialHint =>
-      'PDF nebo obrázek do 25 MB. Než se materiál objeví v databázi prezentací, zkontroluje ho administrátor.';
+  String get teacherMaterialHint => 'PDF nebo obrázek do 25 MB. Než se materiál objeví v databázi prezentací, zkontroluje ho administrátor.';
 
   @override
   String get teacherMaterialSent => 'Odesláno ke kontrole';
@@ -529,8 +527,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get attendanceCodeTitle => 'Kód docházky';
 
   @override
-  String get attendanceCodeHint =>
-      'Ukažte tento kód účastníkům. Mění se každou minutu.';
+  String get attendanceCodeHint => 'Ukažte tento kód účastníkům. Mění se každou minutu.';
 
   @override
   String attendanceCodeExpires(int s) {
@@ -556,8 +553,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get attendanceCodeInvalid => 'Chybný nebo prošlý kód';
 
   @override
-  String get attendanceCodeAlready =>
-      'Lektor vás dnes již označil jako nepřítomného';
+  String get attendanceCodeAlready => 'Lektor vás dnes již označil jako nepřítomného';
 
   @override
   String get attendanceCodeFailed => 'Přítomnost se nepodařilo označit';
@@ -572,8 +568,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get profilePhotoRemove => 'Odstranit fotku';
 
   @override
-  String get profilePhotoHint =>
-      'Vaši fotku vidí jen lektoři seminářů, na které jste přihlášeni.';
+  String get profilePhotoHint => 'Vaši fotku vidí jen lektoři seminářů, na které jste přihlášeni.';
 
   @override
   String get profilePhotoSaved => 'Fotka uložena';
@@ -658,103 +653,4 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get elementWater => 'Voda';
-
-  @override
-  String get nameChangeTitle => 'Opravit mé jméno';
-
-  @override
-  String get nameFirstLabel => 'Jméno';
-
-  @override
-  String get nameLastLabel => 'Příjmení';
-
-  @override
-  String get nameSend => 'Odeslat žádost';
-
-  @override
-  String get nameSent =>
-      'Žádost odeslána. Administrátor ji ověří a jméno aktualizuje.';
-
-  @override
-  String namePending(String name) {
-    return 'Čeká na schválení: $name';
-  }
-
-  @override
-  String get nameRejected => 'Oprava jména byla zamítnuta';
-
-  @override
-  String get nameSame => 'Toto už je vaše jméno';
-
-  @override
-  String get nameHint =>
-      'Jméno se tiskne na certifikátech (anglicky). Zadejte ho přesně podle svých dokladů.';
-
-  @override
-  String get materialUnavailable => 'Tento materiál momentálně není dostupný';
-
-  @override
-  String get notificationSettings => 'Nastavení oznámení';
-
-  @override
-  String get notificationSettingsNote =>
-      'Změny rozvrhu a servisní zprávy nelze vypnout.';
-
-  @override
-  String get catReminder => 'Připomínky seminářů';
-
-  @override
-  String get catAnnouncement => 'Oznámení';
-
-  @override
-  String get catAssignment => 'Úkoly';
-
-  @override
-  String get catMaterialUpdated => 'Aktualizované materiály';
-
-  @override
-  String get catExamResult => 'Výsledky zkoušek';
-
-  @override
-  String get catCertificate => 'Certifikáty';
-
-  @override
-  String get catScheduleChange => 'Změny rozvrhu';
-
-  @override
-  String get catSeminarCancelled => 'Seminář zrušen';
-
-  @override
-  String get catWaitlistPromoted => 'Místo ze seznamu čekajících';
-
-  @override
-  String get catSystem => 'Servisní zprávy';
-
-  @override
-  String get alwaysOn => 'Vždy zapnuto';
-
-  @override
-  String get devicesTitle => 'Moje zařízení';
-
-  @override
-  String get deviceThisDevice => 'Toto zařízení';
-
-  @override
-  String get deviceUnknown => 'Neznámé zařízení';
-
-  @override
-  String deviceLastActive(String date) {
-    return 'Naposledy aktivní: $date';
-  }
-
-  @override
-  String get deviceEnd => 'Odhlásit';
-
-  @override
-  String get deviceEndConfirm =>
-      'Odhlásit na tomto zařízení? Bude nutné se znovu přihlásit.';
-
-  @override
-  String get devicesNote =>
-      'Přihlášeni můžete být až na 3 zařízeních. Ukončení relace zařízení odhlásí.';
 }
