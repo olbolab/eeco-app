@@ -71,6 +71,27 @@ void main() {
     expect(find.byKey(const Key('seminar-title')), findsOneWidget);
   });
 
+  testWidgets('foreground push reports delivered, tapping it reports opened; push without id sends nothing', (t) async {
+    final a = adapter();
+    a.routes['POST /notifications/42/event'] = (204, null);
+    final gw = FakeGateway('fcm-1');
+    await t.pumpWidget(appWith(a, token: 'tok', extra: [pushGatewayProvider.overrideWithValue(gw)]));
+    await t.pumpAndSettle();
+
+    gw.fg.add(const PushMessage(title: 'x', notificationId: 42));
+    await t.pumpAndSettle();
+    expect(a.bodies['POST /notifications/42/event'], {'event': 'delivered'});
+
+    gw.op.add(const PushMessage(deeplink: 'eeco://library', notificationId: 42));
+    await t.pumpAndSettle();
+    expect(a.bodies['POST /notifications/42/event'], {'event': 'opened'});
+
+    final before = a.calls.where((c) => c.contains('/event')).length;
+    gw.fg.add(const PushMessage(title: 'no id'));
+    await t.pumpAndSettle();
+    expect(a.calls.where((c) => c.contains('/event')).length, before);
+  });
+
   testWidgets('without Firebase configuration (no token) the app still works and sends nothing', (t) async {
     final a = adapter();
     await t.pumpWidget(appWith(a, token: 'tok', extra: [pushGatewayProvider.overrideWithValue(FakeGateway(null))]));
