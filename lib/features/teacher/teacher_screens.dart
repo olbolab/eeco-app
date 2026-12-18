@@ -443,7 +443,7 @@ class TeacherAssignmentsScreen extends ConsumerWidget {
     final b = body.text.trim();
     if (ok != true || t.isEmpty || !context.mounted) return;
     try {
-      await ref.read(apiProvider).post('/teacher/seminars/$id/assignments', {'title': t, if (b.isNotEmpty) 'body': b, if (due != null) 'due_on': due});
+      await ref.read(apiProvider).post('/teacher/seminars/$id/assignments', {'title': t, if (b.isNotEmpty) 'body': b, 'due_on': ?due});
       ref.invalidate(_teacherAssignmentsProvider(id));
     } on ApiException {
       if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.assignmentsFailed)));
