@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'api.dart';
 import 'locale.dart';
 import 'session.dart';
 
