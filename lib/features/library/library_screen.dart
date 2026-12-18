@@ -11,6 +11,7 @@ import '../../core/api.dart';
 import '../../core/offline_materials.dart';
 import '../../core/screen_protector.dart';
 import '../../core/session.dart';
+import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
 import 'interactive_view.dart';
 import 'video_view.dart';
@@ -18,37 +19,161 @@ import 'video_view.dart';
 /// Материалы с действующей офлайн-копией.
 final offlineIdsProvider = FutureProvider.autoDispose<Set<int>>((ref) => ref.watch(offlineMaterialsProvider).available());
 
-final libraryProvider = FutureProvider.autoDispose.family<List<Map<String, dynamic>>, String?>(
-    (ref, category) => ref.watch(apiProvider).getList(category == null ? '/library/materials' : '/library/materials?category=$category'));
+/// Що показувати: усе, вибране чи нещодавно відкрите.
+enum LibraryMode { all, favorites, recent }
 
-class LibraryScreen extends ConsumerWidget {
+/// Запит до списку: категорія, рядок пошуку й режим. Record має порівняння за значенням, тож годиться як ключ family.
+typedef LibraryQuery = ({String? category, String q, LibraryMode mode});
+
+String libraryPath(LibraryQuery k) {
+  final p = <String>[
+    if (k.category != null) 'category=${Uri.encodeQueryComponent(k.category!)}',
+    if (k.q.trim().isNotEmpty) 'q=${Uri.encodeQueryComponent(k.q.trim())}',
+    if (k.mode == LibraryMode.favorites) 'favorite=1',
+    if (k.mode == LibraryMode.recent) 'recent=1',
+  ];
+  return p.isEmpty ? '/library/materials' : '/library/materials?${p.join('&')}';
+}
+
+final libraryProvider = FutureProvider.autoDispose.family<List<Map<String, dynamic>>, LibraryQuery>((ref, k) => ref.watch(apiProvider).getList(libraryPath(k)));
+
+class LibraryScreen extends ConsumerStatefulWidget {
   const LibraryScreen({super.key, this.category, this.title});
   final String? category;
   final String? title;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<LibraryScreen> createState() => _LibraryScreenState();
+}
+
+class _LibraryScreenState extends ConsumerState<LibraryScreen> {
+  final _search = TextEditingController();
+  Timer? _debounce;
+  String _q = '';
+  LibraryMode _mode = LibraryMode.all;
+
+  LibraryQuery get _key => (category: widget.category, q: _q, mode: _mode);
+
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    _search.dispose();
+    super.dispose();
+  }
+
+  void _onQuery(String v) {
+    _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 350), () {
+      if (mounted) setState(() => _q = v.trim());
+    });
+  }
+
+  Future<void> _toggleFavorite(Map<String, dynamic> m) async {
     final l = AppLocalizations.of(context);
-    final async = ref.watch(libraryProvider(category));
+    final api = ref.read(apiProvider);
+    final path = '/library/materials/${m['id']}/favorite';
+    try {
+      if (m['favorite'] == true) {
+        await api.delete(path);
+      } else {
+        await api.put(path, <String, dynamic>{});
+      }
+      ref.invalidate(libraryProvider);
+    } on ApiException {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.networkError)));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final async = ref.watch(libraryProvider(_key));
     final offline = ref.watch(offlineIdsProvider).asData?.value ?? const <int>{};
     return Scaffold(
-      appBar: AppBar(title: Text(title ?? l.tabMaterials)),
-      body: async.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: FilledButton(onPressed: () => ref.invalidate(libraryProvider(category)), child: Text(l.retry))),
-        data: (items) => items.isEmpty
-            ? Center(child: Text(l.empty))
-            : ListView(children: [
-                for (final m in items)
-                  ListTile(
-                    leading: Icon(m['locked'] == true ? Icons.lock_outline : switch (m['type']) { 'audio' => Icons.headphones_outlined, 'video' => Icons.play_circle_outline, 'image' || 'gif' => Icons.image_outlined, 'interactive' => Icons.touch_app_outlined, _ => Icons.description_outlined }),
-                    trailing: offline.contains(m['id']) ? const Icon(Icons.download_done, key: Key('offline-mark')) : null,
-                    title: Text(m['title'] as String),
-                    subtitle: m['locked'] == true ? Text(_reason(l, m)) : Text(m['type'] as String),
-                    onTap: m['locked'] == true ? null : () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => MaterialViewer(material: m))),
-                  ),
-              ]),
-      ),
+      appBar: AppBar(title: Text(widget.title ?? l.tabMaterials)),
+      body: Column(children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+          child: TextField(
+            key: const Key('library-search'),
+            controller: _search,
+            textInputAction: TextInputAction.search,
+            decoration: InputDecoration(
+              hintText: l.librarySearchHint,
+              prefixIcon: const Icon(Icons.search),
+              suffixIcon: _search.text.isEmpty
+                  ? null
+                  : IconButton(
+                      key: const Key('library-search-clear'),
+                      icon: const Icon(Icons.close),
+                      onPressed: () {
+                        _search.clear();
+                        _debounce?.cancel();
+                        setState(() => _q = '');
+                      },
+                    ),
+            ),
+            onChanged: (v) {
+              setState(() {}); // показати або сховати «хрестик»
+              _onQuery(v);
+            },
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          child: Wrap(spacing: 8, children: [
+            for (final (mode, label) in [(LibraryMode.all, l.libraryAll), (LibraryMode.favorites, l.libraryFavorites), (LibraryMode.recent, l.libraryRecent)])
+              ChoiceChip(key: Key('library-mode-${mode.name}'), label: Text(label), selected: _mode == mode, onSelected: (_) => setState(() => _mode = mode)),
+          ]),
+        ),
+        Expanded(
+          child: async.when(
+            loading: () => const Center(child: CircularProgressIndicator()),
+            error: (e, _) => Center(child: FilledButton(onPressed: () => ref.invalidate(libraryProvider(_key)), child: Text(l.retry))),
+            data: (items) => items.isEmpty
+                ? Center(child: Padding(padding: const EdgeInsets.all(24), child: Text(_emptyText(l), key: const Key('library-empty'), textAlign: TextAlign.center)))
+                : ListView(children: [for (final m in items) _tile(context, l, m, offline)]),
+          ),
+        ),
+      ]),
+    );
+  }
+
+  String _emptyText(AppLocalizations l) {
+    if (_q.isNotEmpty) return l.libraryNothingFound;
+    return switch (_mode) { LibraryMode.favorites => l.libraryNoFavorites, LibraryMode.recent => l.libraryNoRecent, LibraryMode.all => l.empty };
+  }
+
+  Widget _tile(BuildContext context, AppLocalizations l, Map<String, dynamic> m, Set<int> offline) {
+    final locked = m['locked'] == true;
+    return ListTile(
+      key: Key('material-${m['id']}'),
+      leading: Icon(locked ? Icons.lock_outline : switch (m['type']) { 'audio' => Icons.headphones_outlined, 'video' => Icons.play_circle_outline, 'image' || 'gif' => Icons.image_outlined, 'interactive' => Icons.touch_app_outlined, _ => Icons.description_outlined }),
+      title: Row(children: [
+        Flexible(child: Text(m['title'] as String)),
+        if (m['is_new'] == true) ...[
+          const SizedBox(width: 8),
+          Container(
+            key: const Key('new-badge'),
+            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+            decoration: BoxDecoration(color: EecoColors.yellow, borderRadius: BorderRadius.circular(8)),
+            child: Text(l.libraryNew, style: const TextStyle(color: EecoColors.ink, fontSize: 11, fontWeight: FontWeight.w600)),
+          ),
+        ],
+      ]),
+      subtitle: locked ? Text(_reason(l, m)) : Text(m['type'] as String),
+      trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+        if (offline.contains(m['id'])) const Icon(Icons.download_done, key: Key('offline-mark')),
+        if (!locked)
+          IconButton(
+            key: Key('favorite-${m['id']}'),
+            tooltip: m['favorite'] == true ? l.libraryRemoveFavorite : l.libraryAddFavorite,
+            icon: Icon(m['favorite'] == true ? Icons.star : Icons.star_border),
+            onPressed: () => _toggleFavorite(m),
+          ),
+      ]),
+      // Після перегляду список оновлюється: зникає «Нове», матеріал потрапляє до «Нещодавніх».
+      onTap: locked ? null : () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => MaterialViewer(material: m))).then((_) => ref.invalidate(libraryProvider)),
     );
   }
 
