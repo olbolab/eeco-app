@@ -7,6 +7,7 @@ import 'core/locale.dart';
 import 'core/push.dart';
 import 'core/router.dart';
 import 'core/theme.dart';
+import 'core/web_test.dart';
 import 'features/auth/lock_screen.dart';
 import 'l10n/app_localizations.dart';
 
@@ -25,7 +26,9 @@ class EecoApp extends ConsumerWidget {
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       routerConfig: ref.watch(routerProvider),
-      builder: (context, child) => UpdateGate(child: AppLockGate(lockScreen: (_) => const LockScreen(), child: child ?? const SizedBox.shrink())),
+      builder: (context, child) => WebTestBanner(
+        child: UpdateGate(child: AppLockGate(lockScreen: (_) => const LockScreen(), child: child ?? const SizedBox.shrink())),
+      ),
     );
   }
 }

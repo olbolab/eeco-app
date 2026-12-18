@@ -1,0 +1,45 @@
+name: Web test build
+# Браузерна збірка для тестування на iPhone, поки немає облікового запису Apple. Лише тестовий стенд, не для магазинів.
+on:
+  workflow_dispatch:
+    inputs:
+      api_base_url:
+        description: 'Адреса API (за замовчуванням той самий домен, що й застосунок)'
+        default: '/api/v1'
+      base_href:
+        description: 'Підкаталог, у якому лежатиме застосунок (починається й закінчується на /)'
+        default: '/app/'
+      demo:
+        description: 'Демо-режим без сервера (вигадані дані)'
+        type: boolean
+        default: false
+  pull_request:
+    paths: ['lib/**', 'web/**', 'pubspec.*', '.github/workflows/web.yml']
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, cache: true }
+      - run: flutter pub get
+      - run: flutter gen-l10n
+      - name: Збірка
+        env:
+          API: ${{ inputs.api_base_url || '/api/v1' }}
+          BASE: ${{ inputs.base_href || '/app/' }}
+          DEMO: ${{ inputs.demo && 'true' || 'false' }}
+        run: |
+          flutter build web --release --no-web-resources-cdn --base-href "$BASE" \
+            --dart-define=WEB_TEST=true --dart-define=DEMO="$DEMO" --dart-define=API_BASE_URL="$API"
+      - name: 'Перевірка: noindex і службові файли на місці'
+        run: |
+          grep -q 'noindex' build/web/index.html
+          test -f build/web/robots.txt
+          test -f build/web/.htaccess
+      - name: Пакет для сервера
+        run: cd build/web && zip -qr ../../eeco-web-test.zip . -x '*.map'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eeco-web-test
+          path: eeco-web-test.zip

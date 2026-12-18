@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -36,6 +37,7 @@ class FirebasePushGateway implements PushGateway {
 
   @override
   Future<String?> start() async {
+    if (kIsWeb) return null; // push у веб-версії (тест) не підтримується
     try {
       // Нужны google-services.json / GoogleService-Info.plist проекта Firebase; без них запуск пропускается.
       await Firebase.initializeApp();
