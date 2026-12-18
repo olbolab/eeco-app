@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../features/atlas/atlas_screen.dart';
 import '../features/auth/login_screen.dart';
 import '../features/directions/directions_screen.dart';
+import '../features/onboarding/onboarding_screen.dart';
 import '../features/splash/splash_screen.dart';
 import '../features/calculators/calculators_screen.dart';
 import '../features/home/home_screen.dart';
@@ -38,13 +39,14 @@ final routerProvider = Provider<GoRouter>((ref) {
       if (s.loading) return null;
       final at = state.matchedLocation;
       if (at == '/splash') return null;
-      if (!s.signedIn) return at == '/login' ? null : '/login';
+      if (!s.signedIn) return at == '/login' || at == '/onboarding' ? null : '/login';
       if (at == '/login') return ref.read(directionProvider) == null ? '/directions' : '/home';
       return null;
     },
     routes: [
       GoRoute(path: '/splash', builder: (_, _) => const SplashScreen()),
       GoRoute(path: '/directions', builder: (_, _) => const DirectionsScreen()),
+      GoRoute(path: '/onboarding', builder: (_, _) => const OnboardingScreen()),
       GoRoute(path: '/login', builder: (_, _) => const LoginScreen()),
       GoRoute(path: '/notifications', builder: (_, _) => const NotificationsScreen()),
       GoRoute(path: '/my-data', builder: (_, _) => const MyDataScreen()),
