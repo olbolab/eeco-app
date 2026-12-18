@@ -300,5 +300,25 @@
       }
     }
   },
-  "materialUnavailable": "This material is currently unavailable"
+  "materialUnavailable": "This material is currently unavailable",
+  "filters": "Filters",
+  "filterCountry": "Country",
+  "filterCity": "City",
+  "filterType": "Type",
+  "filterTeacher": "Teacher",
+  "filterMine": "Only my seminars",
+  "filterAll": "All",
+  "filterApply": "Apply",
+  "filterReset": "Reset",
+  "viewList": "List",
+  "viewMonth": "Month",
+  "addToCalendar": "Add to calendar",
+  "calendarFailed": "Could not open the calendar. Please try again.",
+  "typeBasic": "Basic",
+  "typePractitioner": "Practitioner",
+  "typeSpecialist": "Specialist",
+  "typeAdditional": "Additional",
+  "noSeminarsDay": "No seminars on this day",
+  "previousMonth": "Previous month",
+  "nextMonth": "Next month"
 }

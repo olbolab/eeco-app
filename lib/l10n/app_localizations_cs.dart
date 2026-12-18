@@ -452,7 +452,8 @@ class AppLocalizationsCs extends AppLocalizations {
   String get teacherAnnounceFailed => 'Oznámení se nepodařilo odeslat';
 
   @override
-  String get teacherAnnounceLimit => 'Byl dosažen denní limit oznámení pro tento seminář';
+  String get teacherAnnounceLimit =>
+      'Byl dosažen denní limit oznámení pro tento seminář';
 
   @override
   String get assignmentsTitle => 'Úkoly';
@@ -503,7 +504,8 @@ class AppLocalizationsCs extends AppLocalizations {
   String get teacherMaterialTitle => 'Název materiálu';
 
   @override
-  String get teacherMaterialHint => 'PDF nebo obrázek do 25 MB. Než se materiál objeví v databázi prezentací, zkontroluje ho administrátor.';
+  String get teacherMaterialHint =>
+      'PDF nebo obrázek do 25 MB. Než se materiál objeví v databázi prezentací, zkontroluje ho administrátor.';
 
   @override
   String get teacherMaterialSent => 'Odesláno ke kontrole';
@@ -527,7 +529,8 @@ class AppLocalizationsCs extends AppLocalizations {
   String get attendanceCodeTitle => 'Kód docházky';
 
   @override
-  String get attendanceCodeHint => 'Ukažte tento kód účastníkům. Mění se každou minutu.';
+  String get attendanceCodeHint =>
+      'Ukažte tento kód účastníkům. Mění se každou minutu.';
 
   @override
   String attendanceCodeExpires(int s) {
@@ -553,7 +556,8 @@ class AppLocalizationsCs extends AppLocalizations {
   String get attendanceCodeInvalid => 'Chybný nebo prošlý kód';
 
   @override
-  String get attendanceCodeAlready => 'Lektor vás dnes již označil jako nepřítomného';
+  String get attendanceCodeAlready =>
+      'Lektor vás dnes již označil jako nepřítomného';
 
   @override
   String get attendanceCodeFailed => 'Přítomnost se nepodařilo označit';
@@ -568,7 +572,8 @@ class AppLocalizationsCs extends AppLocalizations {
   String get profilePhotoRemove => 'Odstranit fotku';
 
   @override
-  String get profilePhotoHint => 'Vaši fotku vidí jen lektoři seminářů, na které jste přihlášeni.';
+  String get profilePhotoHint =>
+      'Vaši fotku vidí jen lektoři seminářů, na které jste přihlášeni.';
 
   @override
   String get profilePhotoSaved => 'Fotka uložena';
@@ -653,4 +658,99 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get elementWater => 'Voda';
+
+  @override
+  String get nameChangeTitle => 'Opravit mé jméno';
+
+  @override
+  String get nameFirstLabel => 'Jméno';
+
+  @override
+  String get nameLastLabel => 'Příjmení';
+
+  @override
+  String get nameSend => 'Odeslat žádost';
+
+  @override
+  String get nameSent =>
+      'Žádost odeslána. Administrátor ji ověří a jméno aktualizuje.';
+
+  @override
+  String namePending(String name) {
+    return 'Čeká na schválení: $name';
+  }
+
+  @override
+  String get nameRejected => 'Oprava jména byla zamítnuta';
+
+  @override
+  String get nameSame => 'Toto už je vaše jméno';
+
+  @override
+  String get nameHint =>
+      'Jméno se tiskne na certifikátech (anglicky). Zadejte ho přesně podle svých dokladů.';
+
+  @override
+  String get materialUnavailable => 'Tento materiál momentálně není dostupný';
+
+  @override
+  String get filters => 'Filtry';
+
+  @override
+  String get filterCountry => 'Země';
+
+  @override
+  String get filterCity => 'Město';
+
+  @override
+  String get filterType => 'Typ';
+
+  @override
+  String get filterTeacher => 'Lektor';
+
+  @override
+  String get filterMine => 'Jen moje semináře';
+
+  @override
+  String get filterAll => 'Vše';
+
+  @override
+  String get filterApply => 'Použít';
+
+  @override
+  String get filterReset => 'Obnovit';
+
+  @override
+  String get viewList => 'Seznam';
+
+  @override
+  String get viewMonth => 'Měsíc';
+
+  @override
+  String get addToCalendar => 'Přidat do kalendáře';
+
+  @override
+  String get calendarFailed =>
+      'Kalendář se nepodařilo otevřít. Zkuste to znovu.';
+
+  @override
+  String get typeBasic => 'Základní';
+
+  @override
+  String get typePractitioner => 'Praktik';
+
+  @override
+  String get typeSpecialist => 'Specialista';
+
+  @override
+  String get typeAdditional => 'Doplňkový';
+
+  @override
+  String get noSeminarsDay => 'V tento den nejsou žádné semináře';
+
+  @override
+  String get previousMonth => 'Předchozí měsíc';
+
+  @override
+  String get nextMonth => 'Další měsíc';
 }

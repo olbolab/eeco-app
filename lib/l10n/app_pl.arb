@@ -299,5 +299,25 @@
       }
     }
   },
-  "materialUnavailable": "Ten materiał jest obecnie niedostępny"
+  "materialUnavailable": "Ten materiał jest obecnie niedostępny",
+  "filters": "Filtry",
+  "filterCountry": "Kraj",
+  "filterCity": "Miasto",
+  "filterType": "Typ",
+  "filterTeacher": "Wykładowca",
+  "filterMine": "Tylko moje seminaria",
+  "filterAll": "Wszystkie",
+  "filterApply": "Zastosuj",
+  "filterReset": "Resetuj",
+  "viewList": "Lista",
+  "viewMonth": "Miesiąc",
+  "addToCalendar": "Dodaj do kalendarza",
+  "calendarFailed": "Nie udało się otworzyć kalendarza. Spróbuj ponownie.",
+  "typeBasic": "Podstawowy",
+  "typePractitioner": "Praktyk",
+  "typeSpecialist": "Specjalista",
+  "typeAdditional": "Dodatkowy",
+  "noSeminarsDay": "Tego dnia nie ma seminariów",
+  "previousMonth": "Poprzedni miesiąc",
+  "nextMonth": "Następny miesiąc"
 }

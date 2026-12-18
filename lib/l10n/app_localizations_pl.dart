@@ -453,7 +453,8 @@ class AppLocalizationsPl extends AppLocalizations {
   String get teacherAnnounceFailed => 'Nie udało się wysłać ogłoszenia';
 
   @override
-  String get teacherAnnounceLimit => 'Osiągnięto dzienny limit ogłoszeń dla tego seminaru';
+  String get teacherAnnounceLimit =>
+      'Osiągnięto dzienny limit ogłoszeń dla tego seminaru';
 
   @override
   String get assignmentsTitle => 'Zadania';
@@ -504,7 +505,8 @@ class AppLocalizationsPl extends AppLocalizations {
   String get teacherMaterialTitle => 'Tytuł materiału';
 
   @override
-  String get teacherMaterialHint => 'PDF lub obraz do 25 MB. Zanim materiał trafi do bazy prezentacji, sprawdza go administrator.';
+  String get teacherMaterialHint =>
+      'PDF lub obraz do 25 MB. Zanim materiał trafi do bazy prezentacji, sprawdza go administrator.';
 
   @override
   String get teacherMaterialSent => 'Wysłano do sprawdzenia';
@@ -528,7 +530,8 @@ class AppLocalizationsPl extends AppLocalizations {
   String get attendanceCodeTitle => 'Kod obecności';
 
   @override
-  String get attendanceCodeHint => 'Pokaż ten kod uczestnikom. Zmienia się co minutę.';
+  String get attendanceCodeHint =>
+      'Pokaż ten kod uczestnikom. Zmienia się co minutę.';
 
   @override
   String attendanceCodeExpires(int s) {
@@ -536,7 +539,8 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get attendanceCodeNotToday => 'Kod jest dostępny tylko w dniu seminarium';
+  String get attendanceCodeNotToday =>
+      'Kod jest dostępny tylko w dniu seminarium';
 
   @override
   String get attendanceCheckIn => 'Zaznacz moją obecność';
@@ -554,7 +558,8 @@ class AppLocalizationsPl extends AppLocalizations {
   String get attendanceCodeInvalid => 'Błędny lub wygasły kod';
 
   @override
-  String get attendanceCodeAlready => 'Wykładowca zaznaczył już dziś Twoją nieobecność';
+  String get attendanceCodeAlready =>
+      'Wykładowca zaznaczył już dziś Twoją nieobecność';
 
   @override
   String get attendanceCodeFailed => 'Nie udało się zaznaczyć obecności';
@@ -569,7 +574,8 @@ class AppLocalizationsPl extends AppLocalizations {
   String get profilePhotoRemove => 'Usuń zdjęcie';
 
   @override
-  String get profilePhotoHint => 'Twoje zdjęcie widzą tylko wykładowcy seminariów, na które jesteś zapisany.';
+  String get profilePhotoHint =>
+      'Twoje zdjęcie widzą tylko wykładowcy seminariów, na które jesteś zapisany.';
 
   @override
   String get profilePhotoSaved => 'Zdjęcie zapisane';
@@ -654,4 +660,99 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get elementWater => 'Woda';
+
+  @override
+  String get nameChangeTitle => 'Popraw moje imię';
+
+  @override
+  String get nameFirstLabel => 'Imię';
+
+  @override
+  String get nameLastLabel => 'Nazwisko';
+
+  @override
+  String get nameSend => 'Wyślij wniosek';
+
+  @override
+  String get nameSent =>
+      'Wniosek wysłany. Administrator sprawdzi go i zaktualizuje imię.';
+
+  @override
+  String namePending(String name) {
+    return 'Oczekuje na zatwierdzenie: $name';
+  }
+
+  @override
+  String get nameRejected => 'Poprawa imienia została odrzucona';
+
+  @override
+  String get nameSame => 'To już jest twoje imię';
+
+  @override
+  String get nameHint =>
+      'Imię jest drukowane na certyfikatach (po angielsku). Wpisz je dokładnie jak w dokumentach.';
+
+  @override
+  String get materialUnavailable => 'Ten materiał jest obecnie niedostępny';
+
+  @override
+  String get filters => 'Filtry';
+
+  @override
+  String get filterCountry => 'Kraj';
+
+  @override
+  String get filterCity => 'Miasto';
+
+  @override
+  String get filterType => 'Typ';
+
+  @override
+  String get filterTeacher => 'Wykładowca';
+
+  @override
+  String get filterMine => 'Tylko moje seminaria';
+
+  @override
+  String get filterAll => 'Wszystkie';
+
+  @override
+  String get filterApply => 'Zastosuj';
+
+  @override
+  String get filterReset => 'Resetuj';
+
+  @override
+  String get viewList => 'Lista';
+
+  @override
+  String get viewMonth => 'Miesiąc';
+
+  @override
+  String get addToCalendar => 'Dodaj do kalendarza';
+
+  @override
+  String get calendarFailed =>
+      'Nie udało się otworzyć kalendarza. Spróbuj ponownie.';
+
+  @override
+  String get typeBasic => 'Podstawowy';
+
+  @override
+  String get typePractitioner => 'Praktyk';
+
+  @override
+  String get typeSpecialist => 'Specjalista';
+
+  @override
+  String get typeAdditional => 'Dodatkowy';
+
+  @override
+  String get noSeminarsDay => 'Tego dnia nie ma seminariów';
+
+  @override
+  String get previousMonth => 'Poprzedni miesiąc';
+
+  @override
+  String get nextMonth => 'Następny miesiąc';
 }

@@ -299,5 +299,25 @@
       }
     }
   },
-  "materialUnavailable": "Этот материал сейчас недоступен"
+  "materialUnavailable": "Этот материал сейчас недоступен",
+  "filters": "Фильтры",
+  "filterCountry": "Страна",
+  "filterCity": "Город",
+  "filterType": "Тип",
+  "filterTeacher": "Преподаватель",
+  "filterMine": "Только мои семинары",
+  "filterAll": "Все",
+  "filterApply": "Применить",
+  "filterReset": "Сбросить",
+  "viewList": "Список",
+  "viewMonth": "Месяц",
+  "addToCalendar": "Добавить в календарь",
+  "calendarFailed": "Не удалось открыть календарь. Попробуйте ещё раз.",
+  "typeBasic": "Базовый",
+  "typePractitioner": "Практик",
+  "typeSpecialist": "Специалист",
+  "typeAdditional": "Дополнительный",
+  "noSeminarsDay": "В этот день семинаров нет",
+  "previousMonth": "Предыдущий месяц",
+  "nextMonth": "Следующий месяц"
 }

@@ -1320,6 +1320,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Water'**
   String get elementWater;
+
+  /// No description provided for @nameChangeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct my name'**
+  String get nameChangeTitle;
+
+  /// No description provided for @nameFirstLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'First name'**
+  String get nameFirstLabel;
+
+  /// No description provided for @nameLastLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Last name'**
+  String get nameLastLabel;
+
+  /// No description provided for @nameSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send request'**
+  String get nameSend;
+
+  /// No description provided for @nameSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent. The administrator will confirm it and update your name.'**
+  String get nameSent;
+
+  /// No description provided for @namePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting approval: {name}'**
+  String namePending(String name);
+
+  /// No description provided for @nameRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'The name correction was declined'**
+  String get nameRejected;
+
+  /// No description provided for @nameSame.
+  ///
+  /// In en, this message translates to:
+  /// **'This is already your name'**
+  String get nameSame;
+
+  /// No description provided for @nameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name is printed on certificates (in English). Enter it exactly as in your documents.'**
+  String get nameHint;
+
+  /// No description provided for @materialUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This material is currently unavailable'**
+  String get materialUnavailable;
+
+  /// No description provided for @filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get filters;
+
+  /// No description provided for @filterCountry.
+  ///
+  /// In en, this message translates to:
+  /// **'Country'**
+  String get filterCountry;
+
+  /// No description provided for @filterCity.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get filterCity;
+
+  /// No description provided for @filterType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get filterType;
+
+  /// No description provided for @filterTeacher.
+  ///
+  /// In en, this message translates to:
+  /// **'Teacher'**
+  String get filterTeacher;
+
+  /// No description provided for @filterMine.
+  ///
+  /// In en, this message translates to:
+  /// **'Only my seminars'**
+  String get filterMine;
+
+  /// No description provided for @filterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get filterAll;
+
+  /// No description provided for @filterApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get filterApply;
+
+  /// No description provided for @filterReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get filterReset;
+
+  /// No description provided for @viewList.
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get viewList;
+
+  /// No description provided for @viewMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get viewMonth;
+
+  /// No description provided for @addToCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to calendar'**
+  String get addToCalendar;
+
+  /// No description provided for @calendarFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the calendar. Please try again.'**
+  String get calendarFailed;
+
+  /// No description provided for @typeBasic.
+  ///
+  /// In en, this message translates to:
+  /// **'Basic'**
+  String get typeBasic;
+
+  /// No description provided for @typePractitioner.
+  ///
+  /// In en, this message translates to:
+  /// **'Practitioner'**
+  String get typePractitioner;
+
+  /// No description provided for @typeSpecialist.
+  ///
+  /// In en, this message translates to:
+  /// **'Specialist'**
+  String get typeSpecialist;
+
+  /// No description provided for @typeAdditional.
+  ///
+  /// In en, this message translates to:
+  /// **'Additional'**
+  String get typeAdditional;
+
+  /// No description provided for @noSeminarsDay.
+  ///
+  /// In en, this message translates to:
+  /// **'No seminars on this day'**
+  String get noSeminarsDay;
+
+  /// No description provided for @previousMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get previousMonth;
+
+  /// No description provided for @nextMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get nextMonth;
 }
 
 class _AppLocalizationsDelegate

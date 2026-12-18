@@ -299,5 +299,25 @@
       }
     }
   },
-  "materialUnavailable": "Този материал в момента не е достъпен"
+  "materialUnavailable": "Този материал в момента не е достъпен",
+  "filters": "Филтри",
+  "filterCountry": "Държава",
+  "filterCity": "Град",
+  "filterType": "Тип",
+  "filterTeacher": "Преподавател",
+  "filterMine": "Само моите семинари",
+  "filterAll": "Всички",
+  "filterApply": "Приложи",
+  "filterReset": "Изчисти",
+  "viewList": "Списък",
+  "viewMonth": "Месец",
+  "addToCalendar": "Добави в календара",
+  "calendarFailed": "Календарът не може да се отвори. Опитайте отново.",
+  "typeBasic": "Базов",
+  "typePractitioner": "Практик",
+  "typeSpecialist": "Специалист",
+  "typeAdditional": "Допълнителен",
+  "noSeminarsDay": "В този ден няма семинари",
+  "previousMonth": "Предишен месец",
+  "nextMonth": "Следващ месец"
 }

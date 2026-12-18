@@ -81,7 +81,7 @@ class DemoAdapter implements HttpClientAdapter {
 
   @override
   Future<ResponseBody> fetch(RequestOptions o, Stream<List<int>>? body, Future<void>? cancel) async {
-    final r = _route(o.method, o.path);
+    final r = _route(o.method, o.path.split('?').first);
     return ResponseBody.fromString(jsonEncode(r.$2), r.$1, headers: {Headers.contentTypeHeader: ['application/json']});
   }
 
