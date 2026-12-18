@@ -41,7 +41,8 @@ void main() {
     await t.tap(find.byKey(const Key('material-send')));
     await t.pumpAndSettle();
     final body = a.bodies['POST /teacher/materials'] as FormData;
-    expect(body.fields.single, const MapEntry('title', 'Лекція 1'));
+    expect(body.fields.single.key, 'title');
+    expect(body.fields.single.value, 'Лекція 1');
     expect(body.files.single.key, 'file');
     expect(body.files.single.value.filename, 'lesson.pdf');
   });
