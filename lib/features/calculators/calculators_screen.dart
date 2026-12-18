@@ -207,12 +207,13 @@ class _OutputTile extends StatelessWidget {
     final isElement = output['type'] == 'element' && v is String && v.isNotEmpty;
     // tone: plus/minus — зелена/червона картка (тонізація/седація); знак ± дублює колір.
     final tone = output['tone'];
-    final toneColor = tone == 'plus' ? const Color(0xFF2E7D32) : tone == 'minus' ? const Color(0xFFC62828) : null;
+    final dark = Theme.of(context).brightness == Brightness.dark; // у темній темі світліші тони для контрасту
+    final toneColor = tone == 'plus' ? Color(dark ? 0xFF66BB6A : 0xFF2E7D32) : tone == 'minus' ? Color(dark ? 0xFFEF5350 : 0xFFC62828) : null;
     final baseTitle = locText(output['label'], lang) ?? id.split('.').last;
     final tile = ListTile(
       key: Key('out:$id'),
       contentPadding: toneColor == null ? EdgeInsets.zero : const EdgeInsets.symmetric(horizontal: 12),
-      leading: isElement ? CircleAvatar(radius: 10, backgroundColor: ElementColors.standard.byCode(v)) : null,
+      leading: isElement ? ElementDot(color: ElementColors.standard.byCode(v), size: 20) : null,
       title: Text(toneColor == null ? baseTitle : '$baseTitle ${tone == 'plus' ? '(+)' : '(−)'}'),
       subtitle: Text(isElement ? (elementLabels[v] ?? v) : '${v ?? '—'}', style: toneColor == null ? null : TextStyle(color: toneColor, fontWeight: FontWeight.w700, fontSize: 20)),
       trailing: isPoint ? const Icon(Icons.chevron_right) : null,

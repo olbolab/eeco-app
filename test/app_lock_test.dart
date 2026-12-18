@@ -34,7 +34,7 @@ void main() {
     await t.pumpWidget(const SizedBox());
     await t.pumpWidget(appWith(api(), token: 'tok', initial: '/profile', extra: [biometricAuthProvider.overrideWithValue(bio)]));
     await t.pumpAndSettle();
-    await t.ensureVisible(find.byKey(const Key('biometric-lock')));
+    await t.scrollUntilVisible(find.byKey(const Key('biometric-lock')), 100);
     bio.accept = false;
     await t.tap(find.byKey(const Key('biometric-lock')));
     await t.pumpAndSettle();

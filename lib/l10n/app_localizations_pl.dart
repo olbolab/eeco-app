@@ -448,6 +448,18 @@ class AppLocalizationsPl extends AppLocalizations {
   String get language => 'Język';
 
   @override
+  String get themeTitle => 'Motyw';
+
+  @override
+  String get themeSystem => 'Jak w systemie';
+
+  @override
+  String get themeLight => 'Jasny';
+
+  @override
+  String get themeDark => 'Ciemny';
+
+  @override
   String get logout => 'Wyloguj się';
 
   @override
@@ -839,6 +851,24 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get assignmentsFailed => 'Nie udało się zapisać zadania';
+
+  @override
+  String get feedbackTitle => 'Opinie dla studentów';
+
+  @override
+  String get feedbackHint => 'Komentarz dla studenta';
+
+  @override
+  String get feedbackNone => 'Brak komentarza';
+
+  @override
+  String get feedbackRemove => 'Usuń komentarz';
+
+  @override
+  String get feedbackFromTeacher => 'Opinia wykładowcy';
+
+  @override
+  String get feedbackFailed => 'Nie udało się zapisać komentarza';
 
   @override
   String get teacherMaterials => 'Moje przesłane pliki';

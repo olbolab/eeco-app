@@ -56,7 +56,7 @@ class CoursesScreen extends ConsumerWidget {
                             key: Key('course:${c['id']}'),
                             contentPadding: const EdgeInsets.all(16),
                             enabled: c['locked'] != true,
-                            leading: Icon(c['locked'] == true ? Icons.lock_outline : Icons.school_outlined, color: EecoColors.blue),
+                            leading: Icon(c['locked'] == true ? Icons.lock_outline : Icons.school_outlined, color: Theme.of(context).colorScheme.primary),
                             title: Text(c['title'] as String),
                             subtitle: c['locked'] == true
                                 ? Text(_lockText(l, c['lock_reason'] as String?))
@@ -116,7 +116,7 @@ class CourseScreen extends ConsumerWidget {
                   for (final x in (m['lessons'] as List).cast<Map>())
                     ListTile(
                       key: Key('lesson:${x['id']}'),
-                      leading: Icon(x['done'] == true ? Icons.check_circle : Icons.radio_button_unchecked, color: x['done'] == true ? EecoColors.green : EecoColors.outline),
+                      leading: Icon(x['done'] == true ? Icons.check_circle : Icons.radio_button_unchecked, color: x['done'] == true ? EecoColors.green : Theme.of(context).colorScheme.outline),
                       title: Text(x['title'] as String),
                       subtitle: Text([_typeLabel(l, x['type'] as String), if (x['duration_min'] != null) l.courseMinutes(x['duration_min'] as int)].join(' · ')),
                       onTap: () => context.push('/courses/$id/lessons/${x['id']}').then((_) => ref.invalidate(courseProvider(id))),

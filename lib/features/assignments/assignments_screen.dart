@@ -48,12 +48,24 @@ class AssignmentsScreen extends ConsumerWidget {
                           value: a['done'] == true,
                           onChanged: (v) => _toggle(context, ref, a, v ?? false),
                           title: Text(a['title'] as String),
-                          isThreeLine: a['body'] != null,
-                          subtitle: Text([
-                            a['seminar'] as String,
-                            if (a['due_on'] != null) '${l.assignmentsDueLabel}: ${fmtDue(context, a['due_on'] as String)}',
-                            if (a['body'] != null) a['body'] as String,
-                          ].join('\n')),
+                          isThreeLine: a['body'] != null || a['feedback'] != null,
+                          subtitle: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                            Text([
+                              a['seminar'] as String,
+                              if (a['due_on'] != null) '${l.assignmentsDueLabel}: ${fmtDue(context, a['due_on'] as String)}',
+                              if (a['body'] != null) a['body'] as String,
+                            ].join('\n')),
+                            // коментар викладача (M11-6)
+                            if (a['feedback'] is Map)
+                              Padding(
+                                padding: const EdgeInsets.only(top: 6),
+                                child: Text(
+                                  '${l.feedbackFromTeacher}: ${(a['feedback'] as Map)['body']}',
+                                  key: Key('assignment-feedback:${a['id']}'),
+                                  style: TextStyle(color: Theme.of(context).colorScheme.secondary, fontWeight: FontWeight.w600),
+                                ),
+                              ),
+                          ]),
                         ),
                     ]),
                   ),

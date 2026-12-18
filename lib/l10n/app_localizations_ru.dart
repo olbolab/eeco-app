@@ -448,6 +448,18 @@ class AppLocalizationsRu extends AppLocalizations {
   String get language => 'Язык';
 
   @override
+  String get themeTitle => 'Тема оформления';
+
+  @override
+  String get themeSystem => 'Как в системе';
+
+  @override
+  String get themeLight => 'Светлая';
+
+  @override
+  String get themeDark => 'Тёмная';
+
+  @override
   String get logout => 'Выйти';
 
   @override
@@ -838,6 +850,24 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get assignmentsFailed => 'Не удалось сохранить задание';
+
+  @override
+  String get feedbackTitle => 'Отзывы студентам';
+
+  @override
+  String get feedbackHint => 'Комментарий студенту';
+
+  @override
+  String get feedbackNone => 'Без комментария';
+
+  @override
+  String get feedbackRemove => 'Удалить комментарий';
+
+  @override
+  String get feedbackFromTeacher => 'Отзыв преподавателя';
+
+  @override
+  String get feedbackFailed => 'Не удалось сохранить комментарий';
 
   @override
   String get teacherMaterials => 'Мои загрузки';

@@ -67,7 +67,13 @@ class ElementColors extends ThemeExtension<ElementColors> {
   static Color onColor(Color c) => c.computeLuminance() > 0.35 ? EecoColors.ink : Colors.white;
 
   /// Обвідка для світлих кольорів (Метал, Земля), щоб вони читалися на білому тлі.
-  static Color? edgeFor(Color c) => c.computeLuminance() > 0.35 ? Color.lerp(c, Colors.black, 0.4) : null;
+  /// У темній темі темні кольори (Вода) отримують світлу обвідку, щоб не зливатися з тлом.
+  static Color? edgeFor(Color c, [Brightness brightness = Brightness.light]) {
+    final lum = c.computeLuminance();
+    if (lum > 0.35) return Color.lerp(c, Colors.black, 0.4);
+    if (brightness == Brightness.dark && lum < 0.08) return const Color(0xFF8497A8);
+    return null;
+  }
 
   @override
   ElementColors copyWith({Color? wood, Color? fire, Color? earth, Color? metal, Color? water, Color? unknown}) => ElementColors(
@@ -108,7 +114,7 @@ class ElementDot extends StatelessWidget {
   final double size;
   @override
   Widget build(BuildContext context) {
-    final edge = ElementColors.edgeFor(color);
+    final edge = ElementColors.edgeFor(color, Theme.of(context).brightness);
     return Container(
       width: size,
       height: size,
@@ -117,38 +123,112 @@ class ElementDot extends StatelessWidget {
   }
 }
 
-ThemeData eecoTheme() {
-  const scheme = ColorScheme(
+/// Палітра поверхонь і тексту однієї з двох тем. Бренд (шапка, акценти) однаковий; у темній темі
+/// синій/зелений для тексту й кнопок світліші, щоб контраст лишався ≥ 4,5:1 (WCAG AA).
+class _Palette {
+  const _Palette({
+    required this.brightness,
+    required this.primary,
+    required this.onPrimary,
+    required this.secondary,
+    required this.bg,
+    required this.surface,
+    required this.ink,
+    required this.inkMuted,
+    required this.outline,
+    required this.outlineSoft,
+    required this.sage,
+    required this.sageSoft,
+    required this.error,
+    required this.errorBg,
+    required this.disabledBg,
+    required this.disabledFg,
+    required this.onInverse,
+    required this.inversePrimary,
+  });
+  final Brightness brightness;
+  final Color primary, onPrimary, secondary, bg, surface, ink, inkMuted, outline, outlineSoft, sage, sageSoft, error, errorBg, disabledBg, disabledFg, onInverse, inversePrimary;
+
+  static const light = _Palette(
     brightness: Brightness.light,
     primary: EecoColors.blue,
     onPrimary: Colors.white,
-    primaryContainer: EecoColors.sageSoft,
-    onPrimaryContainer: EecoColors.blue,
     secondary: EecoColors.greenText,
-    onSecondary: Colors.white,
-    secondaryContainer: EecoColors.sage,
-    onSecondaryContainer: EecoColors.ink,
+    bg: EecoColors.bg,
+    surface: EecoColors.surface,
+    ink: EecoColors.ink,
+    inkMuted: EecoColors.inkMuted,
+    outline: EecoColors.outline,
+    outlineSoft: EecoColors.outlineSoft,
+    sage: EecoColors.sage,
+    sageSoft: EecoColors.sageSoft,
+    error: EecoColors.error,
+    errorBg: EecoColors.errorBg,
+    disabledBg: EecoColors.disabledBg,
+    disabledFg: EecoColors.disabledFg,
+    onInverse: Colors.white,
+    inversePrimary: EecoColors.yellow,
+  );
+
+  /// Темна тема: тло #0E1822, текст #E6EDF3 (≈15:1), світлий синій #8CC3F0 (≈9:1 на поверхні).
+  static const dark = _Palette(
+    brightness: Brightness.dark,
+    primary: Color(0xFF8CC3F0),
+    onPrimary: Color(0xFF0A2540),
+    secondary: Color(0xFF6FD6A6),
+    bg: Color(0xFF0E1822),
+    surface: Color(0xFF16242F),
+    ink: Color(0xFFE6EDF3),
+    inkMuted: Color(0xFFA8B8C6),
+    outline: Color(0xFF8497A8),
+    outlineSoft: Color(0xFF2B3C4A),
+    sage: Color(0xFF2C4A3A),
+    sageSoft: Color(0xFF1D3228),
+    error: Color(0xFFFFB4AB),
+    errorBg: Color(0xFF4A1F1B),
+    disabledBg: Color(0xFF24323D),
+    disabledFg: Color(0xFF8796A3),
+    onInverse: Color(0xFF0E1822),
+    inversePrimary: EecoColors.blue,
+  );
+}
+
+ThemeData eecoTheme() => _build(_Palette.light);
+
+ThemeData eecoDarkTheme() => _build(_Palette.dark);
+
+ThemeData _build(_Palette p) {
+  final scheme = ColorScheme(
+    brightness: p.brightness,
+    primary: p.primary,
+    onPrimary: p.onPrimary,
+    primaryContainer: p.sageSoft,
+    onPrimaryContainer: p.primary,
+    secondary: p.secondary,
+    onSecondary: p.onPrimary,
+    secondaryContainer: p.sage,
+    onSecondaryContainer: p.ink,
     tertiary: EecoColors.yellow,
     onTertiary: EecoColors.ink,
     tertiaryContainer: EecoColors.yellow,
     onTertiaryContainer: EecoColors.ink,
-    error: EecoColors.error,
-    onError: Colors.white,
-    errorContainer: EecoColors.errorBg,
-    onErrorContainer: EecoColors.error,
-    surface: EecoColors.surface,
-    onSurface: EecoColors.ink,
-    onSurfaceVariant: EecoColors.inkMuted,
-    surfaceContainerLowest: Colors.white,
-    surfaceContainerLow: EecoColors.bg,
-    surfaceContainer: EecoColors.bg,
-    surfaceContainerHigh: EecoColors.sageSoft,
-    surfaceContainerHighest: EecoColors.sageSoft,
-    outline: EecoColors.outline,
-    outlineVariant: EecoColors.outlineSoft,
-    inverseSurface: EecoColors.ink,
-    onInverseSurface: Colors.white,
-    inversePrimary: EecoColors.yellow,
+    error: p.error,
+    onError: p.brightness == Brightness.light ? Colors.white : const Color(0xFF3B0A06),
+    errorContainer: p.errorBg,
+    onErrorContainer: p.error,
+    surface: p.surface,
+    onSurface: p.ink,
+    onSurfaceVariant: p.inkMuted,
+    surfaceContainerLowest: p.surface,
+    surfaceContainerLow: p.bg,
+    surfaceContainer: p.bg,
+    surfaceContainerHigh: p.sageSoft,
+    surfaceContainerHighest: p.sageSoft,
+    outline: p.outline,
+    outlineVariant: p.outlineSoft,
+    inverseSurface: p.ink,
+    onInverseSurface: p.onInverse,
+    inversePrimary: p.inversePrimary,
     shadow: Colors.black,
     scrim: Colors.black,
     surfaceTint: Colors.transparent,
@@ -157,9 +237,9 @@ ThemeData eecoTheme() {
   const minTap = Size(64, 48);
   final base = ThemeData(useMaterial3: true, colorScheme: scheme);
   return base.copyWith(
-    scaffoldBackgroundColor: EecoColors.bg,
+    scaffoldBackgroundColor: p.bg,
     extensions: const [ElementColors.standard],
-    textTheme: base.textTheme.apply(bodyColor: EecoColors.ink, displayColor: EecoColors.ink),
+    textTheme: base.textTheme.apply(bodyColor: p.ink, displayColor: p.ink),
     appBarTheme: const AppBarTheme(
       backgroundColor: EecoColors.blue,
       foregroundColor: Colors.white,
@@ -167,78 +247,78 @@ ThemeData eecoTheme() {
       scrolledUnderElevation: 0,
       titleTextStyle: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w700),
     ),
-    cardTheme: const CardThemeData(
-      color: EecoColors.surface,
+    cardTheme: CardThemeData(
+      color: p.surface,
       elevation: 0,
       margin: EdgeInsets.zero,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(16)), side: BorderSide(color: EecoColors.outlineSoft)),
+      shape: RoundedRectangleBorder(borderRadius: const BorderRadius.all(Radius.circular(16)), side: BorderSide(color: p.outlineSoft)),
     ),
     navigationBarTheme: NavigationBarThemeData(
-      backgroundColor: Colors.white,
+      backgroundColor: p.surface,
       surfaceTintColor: Colors.transparent,
-      indicatorColor: EecoColors.sage,
-      iconTheme: WidgetStateProperty.resolveWith((s) => IconThemeData(color: s.contains(WidgetState.selected) ? EecoColors.blue : EecoColors.inkMuted)),
+      indicatorColor: p.sage,
+      iconTheme: WidgetStateProperty.resolveWith((s) => IconThemeData(color: s.contains(WidgetState.selected) ? p.primary : p.inkMuted)),
       labelTextStyle: WidgetStateProperty.resolveWith((s) => TextStyle(
             fontSize: 12,
-            color: s.contains(WidgetState.selected) ? EecoColors.blue : EecoColors.inkMuted,
+            color: s.contains(WidgetState.selected) ? p.primary : p.inkMuted,
             fontWeight: s.contains(WidgetState.selected) ? FontWeight.w700 : FontWeight.w500,
           )),
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
-        backgroundColor: EecoColors.blue,
-        foregroundColor: Colors.white,
-        disabledBackgroundColor: EecoColors.disabledBg,
-        disabledForegroundColor: EecoColors.disabledFg,
+        backgroundColor: p.primary,
+        foregroundColor: p.onPrimary,
+        disabledBackgroundColor: p.disabledBg,
+        disabledForegroundColor: p.disabledFg,
         minimumSize: minTap,
         textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
         shape: const StadiumBorder(),
       ),
     ),
     elevatedButtonTheme: ElevatedButtonThemeData(
-      style: ElevatedButton.styleFrom(backgroundColor: Colors.white, foregroundColor: EecoColors.blue, minimumSize: minTap, shape: const StadiumBorder()),
+      style: ElevatedButton.styleFrom(backgroundColor: p.surface, foregroundColor: p.primary, minimumSize: minTap, shape: const StadiumBorder()),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
-        foregroundColor: EecoColors.blue,
+        foregroundColor: p.primary,
         minimumSize: minTap,
-        side: const BorderSide(color: EecoColors.blue, width: 1.5),
+        side: BorderSide(color: p.primary, width: 1.5),
         shape: const StadiumBorder(),
         textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
       ),
     ),
-    textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(foregroundColor: EecoColors.blue, minimumSize: const Size(48, 48))),
-    chipTheme: const ChipThemeData(
-      backgroundColor: Colors.white,
-      selectedColor: EecoColors.sage,
-      checkmarkColor: EecoColors.ink,
-      side: BorderSide(color: EecoColors.sage),
-      labelStyle: TextStyle(color: EecoColors.ink, fontWeight: FontWeight.w500),
+    textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(foregroundColor: p.primary, minimumSize: const Size(48, 48))),
+    chipTheme: ChipThemeData(
+      backgroundColor: p.surface,
+      selectedColor: p.sage,
+      checkmarkColor: p.ink,
+      side: BorderSide(color: p.sage),
+      labelStyle: TextStyle(color: p.ink, fontWeight: FontWeight.w500),
       shape: StadiumBorder(),
     ),
-    inputDecorationTheme: const InputDecorationTheme(
+    inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: Colors.white,
-      border: OutlineInputBorder(borderRadius: radius12, borderSide: BorderSide(color: EecoColors.outline)),
-      enabledBorder: OutlineInputBorder(borderRadius: radius12, borderSide: BorderSide(color: EecoColors.outline)),
-      focusedBorder: OutlineInputBorder(borderRadius: radius12, borderSide: BorderSide(color: EecoColors.blue, width: 2)),
-      errorBorder: OutlineInputBorder(borderRadius: radius12, borderSide: BorderSide(color: EecoColors.error)),
-      focusedErrorBorder: OutlineInputBorder(borderRadius: radius12, borderSide: BorderSide(color: EecoColors.error, width: 2)),
-      labelStyle: TextStyle(color: EecoColors.inkMuted),
+      fillColor: p.surface,
+      border: OutlineInputBorder(borderRadius: radius12, borderSide: BorderSide(color: p.outline)),
+      enabledBorder: OutlineInputBorder(borderRadius: radius12, borderSide: BorderSide(color: p.outline)),
+      focusedBorder: OutlineInputBorder(borderRadius: radius12, borderSide: BorderSide(color: p.primary, width: 2)),
+      errorBorder: OutlineInputBorder(borderRadius: radius12, borderSide: BorderSide(color: p.error)),
+      focusedErrorBorder: OutlineInputBorder(borderRadius: radius12, borderSide: BorderSide(color: p.error, width: 2)),
+      labelStyle: TextStyle(color: p.inkMuted),
     ),
     badgeTheme: const BadgeThemeData(backgroundColor: EecoColors.yellow, textColor: EecoColors.ink),
-    progressIndicatorTheme: const ProgressIndicatorThemeData(color: EecoColors.green, linearTrackColor: EecoColors.sageSoft, circularTrackColor: EecoColors.sageSoft),
-    snackBarTheme: const SnackBarThemeData(
-      backgroundColor: EecoColors.ink,
-      contentTextStyle: TextStyle(color: Colors.white),
-      actionTextColor: EecoColors.yellow,
+    progressIndicatorTheme: ProgressIndicatorThemeData(color: EecoColors.green, linearTrackColor: p.sageSoft, circularTrackColor: p.sageSoft),
+    snackBarTheme: SnackBarThemeData(
+      backgroundColor: p.ink,
+      contentTextStyle: TextStyle(color: p.onInverse),
+      actionTextColor: p.inversePrimary,
       behavior: SnackBarBehavior.floating,
     ),
-    dividerTheme: const DividerThemeData(color: EecoColors.outlineSoft, space: 1),
-    listTileTheme: const ListTileThemeData(iconColor: EecoColors.blue),
-    dialogTheme: const DialogThemeData(backgroundColor: Colors.white, surfaceTintColor: Colors.transparent),
-    bottomSheetTheme: const BottomSheetThemeData(backgroundColor: Colors.white, surfaceTintColor: Colors.transparent),
-    tabBarTheme: const TabBarThemeData(labelColor: EecoColors.blue, unselectedLabelColor: EecoColors.inkMuted, indicatorColor: EecoColors.blue),
+    dividerTheme: DividerThemeData(color: p.outlineSoft, space: 1),
+    listTileTheme: ListTileThemeData(iconColor: p.primary),
+    dialogTheme: DialogThemeData(backgroundColor: p.surface, surfaceTintColor: Colors.transparent),
+    bottomSheetTheme: BottomSheetThemeData(backgroundColor: p.surface, surfaceTintColor: Colors.transparent),
+    tabBarTheme: TabBarThemeData(labelColor: p.primary, unselectedLabelColor: p.inkMuted, indicatorColor: p.primary),
   );
 }
 
@@ -253,10 +333,12 @@ class EecoNotice extends StatelessWidget {
   final Key? textKey;
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final dark = scheme.brightness == Brightness.dark;
     final (bg, fg) = switch (kind) {
       NoticeKind.warning => (EecoColors.yellow, EecoColors.ink),
-      NoticeKind.success => (EecoColors.successBg, EecoColors.greenText),
-      NoticeKind.error => (EecoColors.errorBg, EecoColors.error),
+      NoticeKind.success => dark ? (const Color(0xFF173A2B), scheme.secondary) : (EecoColors.successBg, EecoColors.greenText),
+      NoticeKind.error => (scheme.errorContainer, scheme.error),
     };
     return Container(
       margin: margin,

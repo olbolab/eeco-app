@@ -164,6 +164,10 @@
   "lockedLevel": "Available from level {level}",
   "openMaterial": "Open",
   "language": "Language",
+  "themeTitle": "Appearance",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
   "logout": "Sign out",
   "@seatsLeft": {
     "placeholders": {
@@ -366,6 +370,12 @@
   "assignmentsDeleteConfirm": "Delete this assignment?",
   "assignmentsDoneLabel": "Done",
   "assignmentsFailed": "Could not save the assignment",
+  "feedbackTitle": "Feedback for students",
+  "feedbackHint": "Comment for the student",
+  "feedbackNone": "No comment yet",
+  "feedbackRemove": "Remove comment",
+  "feedbackFromTeacher": "Teacher feedback",
+  "feedbackFailed": "Could not save the comment",
   "teacherMaterials": "My uploads",
   "teacherMaterialsEmpty": "You have not uploaded anything yet",
   "teacherMaterialUpload": "Upload a file",

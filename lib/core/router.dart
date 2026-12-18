@@ -88,6 +88,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/teacher/seminar/:id', builder: (_, st) => TeacherRosterScreen(id: int.parse(st.pathParameters['id']!))),
       GoRoute(path: '/teacher/seminar/:id/code', builder: (_, st) => AttendanceCodeScreen(id: int.parse(st.pathParameters['id']!))),
       GoRoute(path: '/teacher/seminar/:id/assignments', builder: (_, st) => TeacherAssignmentsScreen(id: int.parse(st.pathParameters['id']!))),
+      GoRoute(path: '/teacher/assignment/:aid/feedback', builder: (_, st) => TeacherFeedbackScreen(assignmentId: int.parse(st.pathParameters['aid']!))),
       GoRoute(path: '/courses', builder: (_, _) => const CoursesScreen()),
       GoRoute(path: '/courses/:id', builder: (_, st) => CourseScreen(id: int.parse(st.pathParameters['id']!))),
       GoRoute(path: '/courses/:id/lessons/:lid', builder: (_, st) => LessonScreen(courseId: int.parse(st.pathParameters['id']!), lessonId: int.parse(st.pathParameters['lid']!))),

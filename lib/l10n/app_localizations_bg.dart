@@ -448,6 +448,18 @@ class AppLocalizationsBg extends AppLocalizations {
   String get language => 'Език';
 
   @override
+  String get themeTitle => 'Тема';
+
+  @override
+  String get themeSystem => 'Като системата';
+
+  @override
+  String get themeLight => 'Светла';
+
+  @override
+  String get themeDark => 'Тъмна';
+
+  @override
   String get logout => 'Изход';
 
   @override
@@ -840,6 +852,24 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get assignmentsFailed => 'Задачата не можа да бъде запазена';
+
+  @override
+  String get feedbackTitle => 'Отзиви за студентите';
+
+  @override
+  String get feedbackHint => 'Коментар към студента';
+
+  @override
+  String get feedbackNone => 'Без коментар';
+
+  @override
+  String get feedbackRemove => 'Изтриване на коментара';
+
+  @override
+  String get feedbackFromTeacher => 'Отзив от преподавателя';
+
+  @override
+  String get feedbackFailed => 'Коментарът не можа да се запази';
 
   @override
   String get teacherMaterials => 'Моите качвания';

@@ -448,6 +448,18 @@ class AppLocalizationsCs extends AppLocalizations {
   String get language => 'Jazyk';
 
   @override
+  String get themeTitle => 'Vzhled';
+
+  @override
+  String get themeSystem => 'Podle systému';
+
+  @override
+  String get themeLight => 'Světlý';
+
+  @override
+  String get themeDark => 'Tmavý';
+
+  @override
   String get logout => 'Odhlásit se';
 
   @override
@@ -838,6 +850,24 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get assignmentsFailed => 'Úkol se nepodařilo uložit';
+
+  @override
+  String get feedbackTitle => 'Zpětná vazba studentům';
+
+  @override
+  String get feedbackHint => 'Komentář studentovi';
+
+  @override
+  String get feedbackNone => 'Bez komentáře';
+
+  @override
+  String get feedbackRemove => 'Smazat komentář';
+
+  @override
+  String get feedbackFromTeacher => 'Zpětná vazba od lektora';
+
+  @override
+  String get feedbackFailed => 'Komentář se nepodařilo uložit';
 
   @override
   String get teacherMaterials => 'Moje nahrané soubory';

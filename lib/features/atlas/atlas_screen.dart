@@ -366,7 +366,7 @@ class ElementChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = parseHexColor(serverColor) ?? ElementColors.of(context).byCode(element);
-    final edge = ElementColors.edgeFor(c);
+    final edge = ElementColors.edgeFor(c, Theme.of(context).brightness);
     return Container(
       key: Key('element-chip:$element'),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),

@@ -499,7 +499,11 @@ class TeacherAssignmentsScreen extends ConsumerWidget {
                           '${l.assignmentsDoneLabel}: ${a['done']}/${a['participants']}',
                           if (a['due_on'] != null) '${l.assignmentsDueLabel}: ${fmtDue(context, a['due_on'] as String)}',
                         ].join(' · ')),
-                        trailing: IconButton(key: Key('tassignment-del:${a['id']}'), tooltip: l.assignmentsDelete, icon: const Icon(Icons.delete_outline), onPressed: () => _delete(context, ref, a)),
+                        onTap: () => context.push('/teacher/assignment/${a['id']}/feedback'),
+                        trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+                          IconButton(key: Key('tassignment-fb:${a['id']}'), tooltip: l.feedbackTitle, icon: const Icon(Icons.rate_review_outlined), onPressed: () => context.push('/teacher/assignment/${a['id']}/feedback')),
+                          IconButton(key: Key('tassignment-del:${a['id']}'), tooltip: l.assignmentsDelete, icon: const Icon(Icons.delete_outline), onPressed: () => _delete(context, ref, a)),
+                        ]),
                       ),
                   ]),
           ),
@@ -507,6 +511,69 @@ class TeacherAssignmentsScreen extends ConsumerWidget {
   }
 }
 
+
+final _teacherFeedbackProvider = FutureProvider.autoDispose.family<List<Map<String, dynamic>>, int>(
+  (ref, aid) => ref.watch(apiProvider).getList('/teacher/assignments/$aid/feedback'),
+);
+
+/// Коментарі викладача студентам до завдання (M11-6): хто виконав, що вже написано; тап — написати або змінити.
+class TeacherFeedbackScreen extends ConsumerWidget {
+  const TeacherFeedbackScreen({super.key, required this.assignmentId});
+  final int assignmentId;
+
+  Future<void> _edit(BuildContext context, WidgetRef ref, Map<String, dynamic> p) async {
+    final l = AppLocalizations.of(context);
+    final ctrl = TextEditingController(text: (p['feedback'] as String?) ?? '');
+    final action = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(p['name'] as String),
+        content: TextField(key: const Key('feedback-text'), controller: ctrl, maxLength: 1000, minLines: 3, maxLines: 6, autofocus: true, decoration: InputDecoration(labelText: l.feedbackHint)),
+        actions: [
+          if (p['feedback'] != null) TextButton(key: const Key('feedback-remove'), onPressed: () => Navigator.pop(ctx, 'remove'), child: Text(l.feedbackRemove)),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(l.cancel)),
+          FilledButton(key: const Key('feedback-save'), onPressed: () => Navigator.pop(ctx, 'save'), child: Text(l.save)),
+        ],
+      ),
+    );
+    final text = ctrl.text.trim(); // контролер не знищуємо вручну: діалог ще програє анімацію закриття
+    if (action == null) return;
+    final path = '/teacher/assignments/$assignmentId/feedback/${p['user_id']}';
+    try {
+      if (action == 'remove' || text.isEmpty) {
+        await ref.read(apiProvider).delete(path);
+      } else {
+        await ref.read(apiProvider).put(path, {'body': text});
+      }
+      ref.invalidate(_teacherFeedbackProvider(assignmentId));
+    } on ApiException {
+      if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.feedbackFailed)));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    return Scaffold(
+      appBar: AppBar(title: Text(l.feedbackTitle)),
+      body: ref.watch(_teacherFeedbackProvider(assignmentId)).when(
+            loading: () => const Center(child: CircularProgressIndicator()),
+            error: (e, _) => Center(child: FilledButton(onPressed: () => ref.invalidate(_teacherFeedbackProvider(assignmentId)), child: Text(l.retry))),
+            data: (items) => ListView(children: [
+              for (final p in items)
+                ListTile(
+                  key: Key('fb-user:${p['user_id']}'),
+                  leading: Icon(p['done'] == true ? Icons.check_circle : Icons.radio_button_unchecked, color: p['done'] == true ? Theme.of(context).colorScheme.secondary : null),
+                  title: Text(p['name'] as String),
+                  subtitle: Text((p['feedback'] as String?) ?? l.feedbackNone),
+                  trailing: const Icon(Icons.edit_outlined),
+                  onTap: () => _edit(context, ref, p),
+                ),
+            ]),
+          ),
+    );
+  }
+}
 
 final _teacherMaterialsProvider = FutureProvider.autoDispose((ref) => ref.watch(apiProvider).getList('/teacher/materials'));
 

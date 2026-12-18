@@ -8,6 +8,7 @@ import '../../core/avatar.dart';
 import '../../core/file_pick.dart';
 import '../../core/locale.dart';
 import '../../core/session.dart';
+import '../../core/theme_mode.dart';
 import '../../l10n/app_localizations.dart';
 
 class ProfileScreen extends ConsumerWidget {
@@ -43,6 +44,19 @@ class ProfileScreen extends ConsumerWidget {
               DropdownMenuItem(value: 'pl', child: Text('Polski')),
             ],
             onChanged: (v) => v == null ? null : ref.read(localeProvider.notifier).set(v),
+          ),
+        ),
+        ListTile(
+          key: const Key('theme-mode'),
+          title: Text(l.themeTitle),
+          trailing: DropdownButton<ThemeMode>(
+            value: ref.watch(themeModeProvider),
+            items: [
+              DropdownMenuItem(value: ThemeMode.system, child: Text(l.themeSystem)),
+              DropdownMenuItem(value: ThemeMode.light, child: Text(l.themeLight)),
+              DropdownMenuItem(value: ThemeMode.dark, child: Text(l.themeDark)),
+            ],
+            onChanged: (v) => v == null ? null : ref.read(themeModeProvider.notifier).set(v),
           ),
         ),
         ListTile(key: const Key('name-change'), leading: const Icon(Icons.badge_outlined), title: Text(l.nameChangeTitle), onTap: () => context.push('/name')),

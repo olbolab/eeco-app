@@ -6,7 +6,6 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/bootstrap.dart';
 import '../../core/directions.dart';
 import '../../core/session.dart';
-import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../news/news_screen.dart';
 import '../notifications/notifications_screen.dart';
@@ -97,8 +96,8 @@ class HomeScreen extends ConsumerWidget {
                     Container(
                       width: 48,
                       height: 48,
-                      decoration: const BoxDecoration(color: EecoColors.sageSoft, borderRadius: BorderRadius.all(Radius.circular(14))),
-                      child: Icon(t.icon, size: 26, color: EecoColors.blue),
+                      decoration: BoxDecoration(color: Theme.of(context).colorScheme.primaryContainer, borderRadius: const BorderRadius.all(Radius.circular(14))),
+                      child: Icon(t.icon, size: 26, color: Theme.of(context).colorScheme.primary),
                     ),
                     Text(t.title, style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600)),
                   ]),
@@ -139,7 +138,7 @@ class _NextSeminarBlock extends ConsumerWidget {
       key: const Key('block:next_seminar'),
       margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),
       child: ListTile(
-        leading: const Icon(Icons.event_available, color: EecoColors.blue),
+        leading: Icon(Icons.event_available, color: Theme.of(context).colorScheme.primary),
         title: Text(l.nextSeminar),
         subtitle: Text([next.title, date, next.city].whereType<String>().where((e) => e.isNotEmpty).join(' · ')),
         onTap: () => context.go('/seminars'),

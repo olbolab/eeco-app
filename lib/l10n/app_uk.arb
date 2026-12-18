@@ -156,6 +156,10 @@
   "lockedLevel": "Доступно з рівня {level}",
   "openMaterial": "Відкрити",
   "language": "Мова",
+  "themeTitle": "Тема оформлення",
+  "themeSystem": "Як у системі",
+  "themeLight": "Світла",
+  "themeDark": "Темна",
   "logout": "Вийти",
   "@seatsLeft": {
     "placeholders": {
@@ -358,6 +362,12 @@
   "assignmentsDeleteConfirm": "Видалити це завдання?",
   "assignmentsDoneLabel": "Виконали",
   "assignmentsFailed": "Не вдалося зберегти завдання",
+  "feedbackTitle": "Відгуки студентам",
+  "feedbackHint": "Коментар студенту",
+  "feedbackNone": "Без коментаря",
+  "feedbackRemove": "Видалити коментар",
+  "feedbackFromTeacher": "Відгук викладача",
+  "feedbackFailed": "Не вдалося зберегти коментар",
   "teacherMaterials": "Мої завантаження",
   "teacherMaterialsEmpty": "Ви ще нічого не завантажили",
   "teacherMaterialUpload": "Завантажити файл",

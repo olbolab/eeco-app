@@ -40,7 +40,7 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.byIcon(Icons.person_outline).last);
     await t.pumpAndSettle();
-    await t.ensureVisible(find.byKey(const Key('about')));
+    await t.scrollUntilVisible(find.byKey(const Key('about')), 100);
     await t.tap(find.byKey(const Key('about')));
     await t.pumpAndSettle();
 
