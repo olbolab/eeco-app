@@ -52,4 +52,4 @@ Push (`lib/core/push.dart`): після входу застосунок прос
 елемента, якщо рядок таблиці калькулятора має `element` або `element_color`.
 
 ## Тестова веб-версія (iPhone, PWA)
-`flutter build web --release --no-web-resources-cdn --base-href /app/ --dart-define=WEB_TEST=true --dart-define=API_BASE_URL=/api/v1`. Збирає CI «Web test build». Що не працює у вебі, приватність і публікація: `eeco-spec/45-web-test-iphone.md`. Лише тестовий стенд.
+`flutter build web --release --no-web-resources-cdn --base-href /app/ --dart-define=WEB_TEST=true --dart-define=API_BASE_URL=/api/v1`. Збирає CI «Web test build». Що не працює у вебі, приватність і публікація: `eeco-spec/46-web-test-iphone.md`. Лише тестовий стенд.
