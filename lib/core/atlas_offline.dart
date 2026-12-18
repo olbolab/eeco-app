@@ -50,6 +50,39 @@ class AtlasOffline {
 
   Future<Uint8List?> image(int id) => _store.read(_imgKey(id));
 
+  // ---- 2D-карти (етап 3): файл карти лежить під кодом карти; індекс «код → розмір» дозволяє докачати змінений файл ----
+
+  static const _mapIndex = 'atlas:mapimg:index';
+  static String _mapKey(String code) => 'atlas:mapimg:$code';
+
+  Future<Map<String, int>> mapImages() async {
+    final b = await _store.read(_mapIndex);
+    return b == null ? <String, int>{} : (jsonDecode(utf8.decode(b)) as Map).map((k, v) => MapEntry('$k', (v as num).toInt()));
+  }
+
+  Future<Uint8List?> mapImage(String code) => _store.read(_mapKey(code));
+
+  Future<void> saveMapImage(String code, int size, List<int> bytes) async {
+    await _store.write(_mapKey(code), bytes);
+    final idx = await mapImages();
+    idx[code] = size;
+    await _store.write(_mapIndex, utf8.encode(jsonEncode(idx)));
+  }
+
+  Future<void> keepOnlyMaps(Set<String> keep) async {
+    final idx = await mapImages();
+    for (final code in idx.keys.where((c) => !keep.contains(c))) {
+      await _store.delete(_mapKey(code));
+    }
+    idx.removeWhere((c, _) => !keep.contains(c));
+    await _store.write(_mapIndex, utf8.encode(jsonEncode(idx)));
+  }
+
+  /// Карти з пакета (порожньо, якщо модуль не було ввімкнено під час завантаження).
+  Future<List<Map<String, dynamic>>?> maps(String lang) async => _list(await package(lang), 'maps');
+
+  Future<Map<String, dynamic>?> map(String lang, String code) async => (await maps(lang))?.where((m) => m['code'] == code).firstOrNull;
+
   Future<void> saveImage(int id, List<int> bytes) async {
     await _store.write(_imgKey(id), bytes);
     final ids = await imageIds();
@@ -70,6 +103,10 @@ class AtlasOffline {
       await _store.delete(_imgKey(id));
     }
     await _store.delete(_imgIndex);
+    for (final code in (await mapImages()).keys) {
+      await _store.delete(_mapKey(code));
+    }
+    await _store.delete(_mapIndex);
     for (final lang in await _langs()) {
       await _store.delete(_pkgKey(lang));
     }
@@ -146,14 +183,26 @@ class AtlasDownloader extends Notifier<AtlasDownload> {
       final existing = await off.imageIds();
       final todo = images.where((i) => !existing.contains(i['id'])).toList();
       var done = images.length - todo.length;
-      state = AtlasDownload(running: true, done: done, total: images.length);
+      final maps = ((pkg['maps'] as List?) ?? const []).map((e) => Map<String, dynamic>.from(e as Map)).toList();
+      final haveMaps = await off.mapImages();
+      int mapSize(Map<String, dynamic> m) => ((m['image'] as Map?)?['size'] as num?)?.toInt() ?? 0;
+      final mapTodo = maps.where((m) => haveMaps[m['code']] != mapSize(m)).toList();
+      done += maps.length - mapTodo.length;
+      final total = images.length + maps.length;
+      state = AtlasDownload(running: true, done: done, total: total);
       for (final i in todo) {
         final res = await api.dio.get<List<int>>(i['url'] as String, options: Options(responseType: ResponseType.bytes));
         await off.saveImage(i['id'] as int, res.data!);
-        state = AtlasDownload(running: true, done: ++done, total: images.length);
+        state = AtlasDownload(running: true, done: ++done, total: total);
+      }
+      for (final m in mapTodo) {
+        final res = await api.dio.get<List<int>>((m['image'] as Map)['url'] as String, options: Options(responseType: ResponseType.bytes));
+        await off.saveMapImage(m['code'] as String, mapSize(m), res.data!);
+        state = AtlasDownload(running: true, done: ++done, total: total);
       }
       await off.keepOnly({for (final i in images) i['id'] as int});
-      state = AtlasDownload(done: done, total: images.length, upToDate: r['unchanged'] == true && todo.isEmpty);
+      await off.keepOnlyMaps({for (final m in maps) m['code'] as String});
+      state = AtlasDownload(done: done, total: total, upToDate: r['unchanged'] == true && todo.isEmpty && mapTodo.isEmpty);
     } on DioException {
       state = AtlasDownload(failed: true, done: state.done, total: state.total);
     } on ApiException {
@@ -185,10 +234,12 @@ final atlasOfflineInfoProvider = FutureProvider.autoDispose<AtlasOfflineInfo?>((
   final pkg = await off.package(ref.watch(localeProvider).languageCode);
   if (pkg == null) return null;
   final ids = await off.imageIds();
-  final total = (pkg['images'] as List?)?.length ?? 0;
+  final maps = ((pkg['maps'] as List?) ?? const []).map((e) => Map<String, dynamic>.from(e as Map)).toList();
+  final haveMaps = await off.mapImages();
+  final total = ((pkg['images'] as List?)?.length ?? 0) + maps.length;
   return AtlasOfflineInfo(
     points: (pkg['points'] as List?)?.length ?? 0,
-    images: ids.length,
+    images: ids.length + maps.where((m) => haveMaps.containsKey(m['code'])).length,
     imagesTotal: total,
     generatedAt: DateTime.tryParse('${pkg['generated_at']}')?.toLocal(),
   );

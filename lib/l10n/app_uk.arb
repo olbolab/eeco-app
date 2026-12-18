@@ -413,6 +413,7 @@
     }
   },
   "materialUnavailable": "Цей матеріал зараз недоступний",
+<<<<<<< HEAD
   "tileCourses": "Курси",
   "coursesTitle": "Онлайн-курси",
   "coursesEmpty": "Курсів поки немає",
@@ -457,6 +458,15 @@
       }
     }
   },
+=======
+  "atlasMaps": "2D-карти",
+  "atlasMapsEmpty": "Карт поки немає. Вміст готується",
+  "atlasMapDemo": "демо",
+  "atlasMapDemoNotice": "Демо-зображення: заглушка, а не навчальний матеріал",
+  "atlasMapResetZoom": "Скинути масштаб",
+  "atlasMapMarksCount": "Позначок: {count}",
+  "@atlasMapMarksCount": {"placeholders": {"count": {"type": "int"}}},
+>>>>>>> origin/main
   "quizzesTitle": "Онлайн-тести",
   "quizzesEmpty": "Тестів поки немає",
   "quizStart": "Почати",

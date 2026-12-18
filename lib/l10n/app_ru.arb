@@ -413,6 +413,7 @@
     }
   },
   "materialUnavailable": "Этот материал сейчас недоступен",
+<<<<<<< HEAD
   "tileCourses": "Курсы",
   "coursesTitle": "Онлайн-курсы",
   "coursesEmpty": "Курсов пока нет",
@@ -457,6 +458,15 @@
       }
     }
   },
+=======
+  "atlasMaps": "2D-карты",
+  "atlasMapsEmpty": "Карт пока нет. Содержимое готовится",
+  "atlasMapDemo": "демо",
+  "atlasMapDemoNotice": "Демо-изображение: заглушка, а не учебный материал",
+  "atlasMapResetZoom": "Сбросить масштаб",
+  "atlasMapMarksCount": "Меток: {count}",
+  "@atlasMapMarksCount": {"placeholders": {"count": {"type": "int"}}},
+>>>>>>> origin/main
   "quizzesTitle": "Онлайн-тесты",
   "quizzesEmpty": "Тестов пока нет",
   "quizStart": "Начать",
