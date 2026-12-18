@@ -70,6 +70,37 @@ class AppLocalizationsCs extends AppLocalizations {
   String get tabMaterials => 'Materiály';
 
   @override
+  String get librarySearchHint => 'Hledat materiály';
+
+  @override
+  String get libraryAll => 'Vše';
+
+  @override
+  String get libraryFavorites => 'Oblíbené';
+
+  @override
+  String get libraryRecent => 'Nedávné';
+
+  @override
+  String get libraryNew => 'Nové';
+
+  @override
+  String get libraryNothingFound => 'Nic nenalezeno';
+
+  @override
+  String get libraryNoFavorites =>
+      'Zatím žádné oblíbené. Klepněte na hvězdičku u materiálu a přidejte ho.';
+
+  @override
+  String get libraryNoRecent => 'Zatím jste neotevřeli žádný materiál';
+
+  @override
+  String get libraryAddFavorite => 'Přidat do oblíbených';
+
+  @override
+  String get libraryRemoveFavorite => 'Odebrat z oblíbených';
+
+  @override
   String get tabProfile => 'Profil';
 
   @override
@@ -164,6 +195,96 @@ class AppLocalizationsCs extends AppLocalizations {
   String get noSeats => 'Žádná místa';
 
   @override
+  String get notificationSettings => 'Nastavení oznámení';
+
+  @override
+  String get notificationSettingsNote =>
+      'Změny rozvrhu a servisní zprávy nelze vypnout.';
+
+  @override
+  String get catReminder => 'Připomínky seminářů';
+
+  @override
+  String get catAnnouncement => 'Oznámení';
+
+  @override
+  String get catAssignment => 'Úkoly';
+
+  @override
+  String get catMaterialUpdated => 'Aktualizované materiály';
+
+  @override
+  String get catExamResult => 'Výsledky zkoušek';
+
+  @override
+  String get catCertificate => 'Certifikáty';
+
+  @override
+  String get catScheduleChange => 'Změny rozvrhu';
+
+  @override
+  String get catSeminarCancelled => 'Seminář zrušen';
+
+  @override
+  String get catWaitlistPromoted => 'Místo ze seznamu čekajících';
+
+  @override
+  String get catSystem => 'Servisní zprávy';
+
+  @override
+  String get alwaysOn => 'Vždy zapnuto';
+
+  @override
+  String get devicesTitle => 'Moje zařízení';
+
+  @override
+  String get aboutTitle => 'O aplikaci';
+
+  @override
+  String aboutVersion(String version) {
+    return 'Verze $version';
+  }
+
+  @override
+  String get aboutProvider =>
+      'Poskytuje EECO College of Osteopathy EOOD (Bulharsko)';
+
+  @override
+  String get aboutPrivacy => 'Zásady ochrany osobních údajů';
+
+  @override
+  String get aboutTerms => 'Podmínky používání';
+
+  @override
+  String get legalReviewNote =>
+      'Tento text je koncept a čeká na kontrolu právníkem školy. Může se změnit. Dokument je v angličtině.';
+
+  @override
+  String get legalLoadFailed => 'Dokument se nepodařilo otevřít';
+
+  @override
+  String get deviceThisDevice => 'Toto zařízení';
+
+  @override
+  String get deviceUnknown => 'Neznámé zařízení';
+
+  @override
+  String deviceLastActive(String date) {
+    return 'Naposledy aktivní: $date';
+  }
+
+  @override
+  String get deviceEnd => 'Odhlásit';
+
+  @override
+  String get deviceEndConfirm =>
+      'Odhlásit na tomto zařízení? Bude nutné se znovu přihlásit.';
+
+  @override
+  String get devicesNote =>
+      'Přihlášeni můžete být až na 3 zařízeních. Ukončení relace zařízení odhlásí.';
+
+  @override
   String get empty => 'Zatím prázdné';
 
   @override
@@ -198,6 +319,113 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get retry => 'Zkusit znovu';
+
+  @override
+  String get filters => 'Filtry';
+
+  @override
+  String get filterCountry => 'Země';
+
+  @override
+  String get filterCity => 'Město';
+
+  @override
+  String get filterType => 'Úroveň';
+
+  @override
+  String get filterTeacher => 'Lektor';
+
+  @override
+  String get seminarChanges => 'Změny';
+
+  @override
+  String changeDate(String from, String to) {
+    return 'Datum: $from → $to';
+  }
+
+  @override
+  String changePlace(String from, String to) {
+    return 'Město: $from → $to';
+  }
+
+  @override
+  String changeTeacher(String from, String to) {
+    return 'Lektor: $from → $to';
+  }
+
+  @override
+  String changeVenue(String from, String to) {
+    return 'Adresa: $from → $to';
+  }
+
+  @override
+  String get changeCancelled => 'Seminář byl zrušen';
+
+  @override
+  String get changeReopened => 'Seminář je znovu otevřen';
+
+  @override
+  String get openMap => 'Otevřít na mapě';
+
+  @override
+  String get mapFailed => 'Mapu se nepodařilo otevřít';
+
+  @override
+  String get seminarGone => 'Tento seminář není dostupný.';
+
+  @override
+  String get seminarVenue => 'Místo';
+
+  @override
+  String seminarHoursLine(String hours) {
+    return 'Hodin: $hours';
+  }
+
+  @override
+  String get filterMine => 'Jen moje semináře';
+
+  @override
+  String get filterAll => 'Vše';
+
+  @override
+  String get filterApply => 'Použít';
+
+  @override
+  String get filterReset => 'Obnovit';
+
+  @override
+  String get viewList => 'Seznam';
+
+  @override
+  String get viewMonth => 'Měsíc';
+
+  @override
+  String get addToCalendar => 'Přidat do kalendáře';
+
+  @override
+  String get calendarFailed =>
+      'Kalendář se nepodařilo otevřít. Zkuste to znovu.';
+
+  @override
+  String get typeBasic => 'Základní';
+
+  @override
+  String get typePractitioner => 'Praktik';
+
+  @override
+  String get typeSpecialist => 'Specialista';
+
+  @override
+  String get typeAdditional => 'Doplňkový';
+
+  @override
+  String get noSeminarsDay => 'V tento den nejsou žádné semináře';
+
+  @override
+  String get previousMonth => 'Předchozí měsíc';
+
+  @override
+  String get nextMonth => 'Další měsíc';
 
   @override
   String get notifications => 'Oznámení';
@@ -248,6 +476,52 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get atlasEmpty => 'Obsah atlasu se připravuje';
+
+  @override
+  String get atlasOffline => 'Atlas offline';
+
+  @override
+  String get atlasOfflineIntro =>
+      'Uložte si atlas do zařízení a používejte ho bez sítě: body, popisy a obrázky v jazyce aplikace. Kopie je šifrovaná a při odhlášení se smaže. Doporučujeme stahovat přes Wi-Fi.';
+
+  @override
+  String get atlasOfflineNone => 'Zatím nestaženo';
+
+  @override
+  String atlasOfflineReady(int points, int images) {
+    return 'Staženo: bodů $points, obrázků $images';
+  }
+
+  @override
+  String atlasOfflineImagesLeft(int count) {
+    return 'Zbývá stáhnout obrázků: $count';
+  }
+
+  @override
+  String atlasOfflineUpdated(String date) {
+    return 'Aktualizováno $date';
+  }
+
+  @override
+  String get atlasOfflineDownload => 'Stáhnout';
+
+  @override
+  String get atlasOfflineUpdate => 'Zkontrolovat aktualizace';
+
+  @override
+  String get atlasOfflineDelete => 'Odstranit ze zařízení';
+
+  @override
+  String atlasOfflineProgress(int done, int total) {
+    return 'Obrázky: $done z $total';
+  }
+
+  @override
+  String get atlasOfflineFailed =>
+      'Stažení se nezdařilo. Co už je staženo, zůstává uloženo: zkuste to znovu.';
+
+  @override
+  String get atlasOfflineUpToDate => 'Žádné aktualizace, kopie je aktuální';
 
   @override
   String get atlasNoResults => 'Nic nenalezeno';
@@ -768,6 +1042,72 @@ class AppLocalizationsCs extends AppLocalizations {
   String get materialUnavailable => 'Tento materiál momentálně není dostupný';
 
   @override
+  String get tileCourses => 'Courses';
+
+  @override
+  String get coursesTitle => 'Online courses';
+
+  @override
+  String get coursesEmpty => 'No courses yet';
+
+  @override
+  String get courseCompleted => 'Course completed';
+
+  @override
+  String get courseContinue => 'Continue';
+
+  @override
+  String courseMinutes(int n) {
+    return '$n min';
+  }
+
+  @override
+  String courseHoursCredit(String h) {
+    return 'Study hours for completion: $h';
+  }
+
+  @override
+  String get courseLockRole => 'This course is not available for your role';
+
+  @override
+  String get courseLockLevel => 'This course opens at a higher study level';
+
+  @override
+  String get courseLockBranch => 'This course is not available for your branch';
+
+  @override
+  String get courseLockedGeneric => 'This course is not available to you yet';
+
+  @override
+  String get courseSaveFailed => 'Could not save progress. Try again.';
+
+  @override
+  String get lessonTypeText => 'Text';
+
+  @override
+  String get lessonTypeVideo => 'Video';
+
+  @override
+  String get lessonTypeFile => 'File';
+
+  @override
+  String get lessonOpenVideo => 'Watch video';
+
+  @override
+  String get lessonOpenFile => 'Open file';
+
+  @override
+  String get lessonMarkDone => 'Mark as completed';
+
+  @override
+  String get lessonDone => 'Completed (tap to undo)';
+
+  @override
+  String courseProgress(int done, int total) {
+    return 'Completed $done of $total';
+  }
+
+  @override
   String get quizzesTitle => 'Online testy';
 
   @override
@@ -783,7 +1123,8 @@ class AppLocalizationsCs extends AppLocalizations {
   String get quizFinish => 'Dokončit';
 
   @override
-  String get quizFinishConfirm => 'Dokončit test? Nezodpovězené otázky dostanou nula bodů.';
+  String get quizFinishConfirm =>
+      'Dokončit test? Nezodpovězené otázky dostanou nula bodů.';
 
   @override
   String get quizKeepGoing => 'Zpět';
@@ -822,7 +1163,8 @@ class AppLocalizationsCs extends AppLocalizations {
   String get quizNumberHint => 'Zadejte číslo';
 
   @override
-  String get quizSaveFailed => 'Odpověď se nepodařilo uložit. Zkontrolujte připojení.';
+  String get quizSaveFailed =>
+      'Odpověď se nepodařilo uložit. Zkontrolujte připojení.';
 
   @override
   String get quizStartFailed => 'Test se nepodařilo spustit';

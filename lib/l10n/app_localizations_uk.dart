@@ -70,6 +70,37 @@ class AppLocalizationsUk extends AppLocalizations {
   String get tabMaterials => 'Матеріали';
 
   @override
+  String get librarySearchHint => 'Пошук матеріалів';
+
+  @override
+  String get libraryAll => 'Усі';
+
+  @override
+  String get libraryFavorites => 'Вибране';
+
+  @override
+  String get libraryRecent => 'Нещодавні';
+
+  @override
+  String get libraryNew => 'Нове';
+
+  @override
+  String get libraryNothingFound => 'Нічого не знайдено';
+
+  @override
+  String get libraryNoFavorites =>
+      'Вибраного ще немає. Натисніть зірочку біля матеріалу, щоб додати його.';
+
+  @override
+  String get libraryNoRecent => 'Ви ще не відкривали матеріалів';
+
+  @override
+  String get libraryAddFavorite => 'Додати до вибраного';
+
+  @override
+  String get libraryRemoveFavorite => 'Прибрати з вибраного';
+
+  @override
   String get tabProfile => 'Профіль';
 
   @override
@@ -164,6 +195,95 @@ class AppLocalizationsUk extends AppLocalizations {
   String get noSeats => 'Місць немає';
 
   @override
+  String get notificationSettings => 'Налаштування сповіщень';
+
+  @override
+  String get notificationSettingsNote =>
+      'Зміни розкладу й службові повідомлення вимкнути не можна.';
+
+  @override
+  String get catReminder => 'Нагадування про семінари';
+
+  @override
+  String get catAnnouncement => 'Оголошення';
+
+  @override
+  String get catAssignment => 'Завдання';
+
+  @override
+  String get catMaterialUpdated => 'Оновлені матеріали';
+
+  @override
+  String get catExamResult => 'Результати іспитів';
+
+  @override
+  String get catCertificate => 'Сертифікати';
+
+  @override
+  String get catScheduleChange => 'Зміни розкладу';
+
+  @override
+  String get catSeminarCancelled => 'Семінар скасовано';
+
+  @override
+  String get catWaitlistPromoted => 'Місце зі списку очікування';
+
+  @override
+  String get catSystem => 'Службові повідомлення';
+
+  @override
+  String get alwaysOn => 'Завжди увімкнено';
+
+  @override
+  String get devicesTitle => 'Мої пристрої';
+
+  @override
+  String get aboutTitle => 'Про застосунок';
+
+  @override
+  String aboutVersion(String version) {
+    return 'Версія $version';
+  }
+
+  @override
+  String get aboutProvider => 'Надає Колидж ъф Остеопати EECO ЕООД (Болгарія)';
+
+  @override
+  String get aboutPrivacy => 'Політика конфіденційності';
+
+  @override
+  String get aboutTerms => 'Умови користування';
+
+  @override
+  String get legalReviewNote =>
+      'Цей текст є чернеткою й очікує на перегляд юристом коледжу. Він може змінитися.';
+
+  @override
+  String get legalLoadFailed => 'Не вдалося відкрити документ';
+
+  @override
+  String get deviceThisDevice => 'Цей пристрій';
+
+  @override
+  String get deviceUnknown => 'Невідомий пристрій';
+
+  @override
+  String deviceLastActive(String date) {
+    return 'Остання активність: $date';
+  }
+
+  @override
+  String get deviceEnd => 'Вийти';
+
+  @override
+  String get deviceEndConfirm =>
+      'Вийти на цьому пристрої? Потрібно буде увійти знову.';
+
+  @override
+  String get devicesNote =>
+      'Одночасно можна бути в системі на 3 пристроях. Завершення сеансу виводить пристрій із системи.';
+
+  @override
   String get empty => 'Поки порожньо';
 
   @override
@@ -198,6 +318,113 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get retry => 'Повторити';
+
+  @override
+  String get filters => 'Фільтри';
+
+  @override
+  String get filterCountry => 'Країна';
+
+  @override
+  String get filterCity => 'Місто';
+
+  @override
+  String get filterType => 'Рівень';
+
+  @override
+  String get filterTeacher => 'Викладач';
+
+  @override
+  String get seminarChanges => 'Зміни';
+
+  @override
+  String changeDate(String from, String to) {
+    return 'Дата: $from → $to';
+  }
+
+  @override
+  String changePlace(String from, String to) {
+    return 'Місто: $from → $to';
+  }
+
+  @override
+  String changeTeacher(String from, String to) {
+    return 'Викладач: $from → $to';
+  }
+
+  @override
+  String changeVenue(String from, String to) {
+    return 'Адреса: $from → $to';
+  }
+
+  @override
+  String get changeCancelled => 'Семінар скасовано';
+
+  @override
+  String get changeReopened => 'Семінар знову відкрито';
+
+  @override
+  String get openMap => 'Відкрити на карті';
+
+  @override
+  String get mapFailed => 'Не вдалося відкрити карту';
+
+  @override
+  String get seminarGone => 'Цей семінар недоступний.';
+
+  @override
+  String get seminarVenue => 'Місце';
+
+  @override
+  String seminarHoursLine(String hours) {
+    return 'Годин: $hours';
+  }
+
+  @override
+  String get filterMine => 'Лише мої семінари';
+
+  @override
+  String get filterAll => 'Усі';
+
+  @override
+  String get filterApply => 'Застосувати';
+
+  @override
+  String get filterReset => 'Скинути';
+
+  @override
+  String get viewList => 'Список';
+
+  @override
+  String get viewMonth => 'Місяць';
+
+  @override
+  String get addToCalendar => 'Додати в календар';
+
+  @override
+  String get calendarFailed =>
+      'Не вдалося відкрити календар. Спробуйте ще раз.';
+
+  @override
+  String get typeBasic => 'Базовий';
+
+  @override
+  String get typePractitioner => 'Практик';
+
+  @override
+  String get typeSpecialist => 'Спеціаліст';
+
+  @override
+  String get typeAdditional => 'Додатковий';
+
+  @override
+  String get noSeminarsDay => 'У цей день семінарів немає';
+
+  @override
+  String get previousMonth => 'Попередній місяць';
+
+  @override
+  String get nextMonth => 'Наступний місяць';
 
   @override
   String get notifications => 'Сповіщення';
@@ -248,6 +475,52 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get atlasEmpty => 'Вміст атласу готується';
+
+  @override
+  String get atlasOffline => 'Атлас офлайн';
+
+  @override
+  String get atlasOfflineIntro =>
+      'Збережіть атлас на пристрої, щоб користуватися ним без мережі: точки, описи й зображення мовою інтерфейсу. Копія зашифрована й видаляється при виході з акаунта. Краще завантажувати через Wi-Fi.';
+
+  @override
+  String get atlasOfflineNone => 'Ще не завантажено';
+
+  @override
+  String atlasOfflineReady(int points, int images) {
+    return 'Завантажено: точок $points, зображень $images';
+  }
+
+  @override
+  String atlasOfflineImagesLeft(int count) {
+    return 'Ще не завантажено зображень: $count';
+  }
+
+  @override
+  String atlasOfflineUpdated(String date) {
+    return 'Оновлено $date';
+  }
+
+  @override
+  String get atlasOfflineDownload => 'Завантажити';
+
+  @override
+  String get atlasOfflineUpdate => 'Перевірити оновлення';
+
+  @override
+  String get atlasOfflineDelete => 'Видалити з пристрою';
+
+  @override
+  String atlasOfflineProgress(int done, int total) {
+    return 'Зображення: $done з $total';
+  }
+
+  @override
+  String get atlasOfflineFailed =>
+      'Не вдалося завантажити. Те, що вже завантажено, збережено: спробуйте ще раз.';
+
+  @override
+  String get atlasOfflineUpToDate => 'Оновлень немає, копія актуальна';
 
   @override
   String get atlasNoResults => 'Нічого не знайдено';
@@ -768,6 +1041,74 @@ class AppLocalizationsUk extends AppLocalizations {
   String get materialUnavailable => 'Цей матеріал зараз недоступний';
 
   @override
+  String get tileCourses => 'Курси';
+
+  @override
+  String get coursesTitle => 'Онлайн-курси';
+
+  @override
+  String get coursesEmpty => 'Курсів поки немає';
+
+  @override
+  String get courseCompleted => 'Курс пройдено';
+
+  @override
+  String get courseContinue => 'Продовжити';
+
+  @override
+  String courseMinutes(int n) {
+    return '$n хв';
+  }
+
+  @override
+  String courseHoursCredit(String h) {
+    return 'Навчальні години за проходження: $h';
+  }
+
+  @override
+  String get courseLockRole => 'Цей курс недоступний для вашої ролі';
+
+  @override
+  String get courseLockLevel =>
+      'Цей курс відкривається на вищому рівні навчання';
+
+  @override
+  String get courseLockBranch => 'Цей курс недоступний для вашої філії';
+
+  @override
+  String get courseLockedGeneric => 'Цей курс вам поки недоступний';
+
+  @override
+  String get courseSaveFailed =>
+      'Не вдалося зберегти прогрес. Спробуйте ще раз.';
+
+  @override
+  String get lessonTypeText => 'Текст';
+
+  @override
+  String get lessonTypeVideo => 'Відео';
+
+  @override
+  String get lessonTypeFile => 'Файл';
+
+  @override
+  String get lessonOpenVideo => 'Дивитися відео';
+
+  @override
+  String get lessonOpenFile => 'Відкрити файл';
+
+  @override
+  String get lessonMarkDone => 'Позначити пройденим';
+
+  @override
+  String get lessonDone => 'Пройдено (торкніться, щоб скасувати)';
+
+  @override
+  String courseProgress(int done, int total) {
+    return 'Пройдено $done з $total';
+  }
+
+  @override
   String get quizzesTitle => 'Онлайн-тести';
 
   @override
@@ -783,7 +1124,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get quizFinish => 'Завершити';
 
   @override
-  String get quizFinishConfirm => 'Завершити тест? Питання без відповіді отримають нуль балів.';
+  String get quizFinishConfirm =>
+      'Завершити тест? Питання без відповіді отримають нуль балів.';
 
   @override
   String get quizKeepGoing => 'Повернутися';
@@ -822,7 +1164,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get quizNumberHint => 'Введіть число';
 
   @override
-  String get quizSaveFailed => 'Не вдалося зберегти відповідь. Перевірте зʼєднання.';
+  String get quizSaveFailed =>
+      'Не вдалося зберегти відповідь. Перевірте зʼєднання.';
 
   @override
   String get quizStartFailed => 'Не вдалося почати тест';
