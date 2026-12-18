@@ -492,6 +492,39 @@ class AppLocalizationsPl extends AppLocalizations {
   String get assignmentsFailed => 'Nie udało się zapisać zadania';
 
   @override
+  String get teacherMaterials => 'Moje przesłane pliki';
+
+  @override
+  String get teacherMaterialsEmpty => 'Nic jeszcze nie przesłano';
+
+  @override
+  String get teacherMaterialUpload => 'Prześlij plik';
+
+  @override
+  String get teacherMaterialTitle => 'Tytuł materiału';
+
+  @override
+  String get teacherMaterialHint => 'PDF lub obraz do 25 MB. Zanim materiał trafi do bazy prezentacji, sprawdza go administrator.';
+
+  @override
+  String get teacherMaterialSent => 'Wysłano do sprawdzenia';
+
+  @override
+  String get teacherMaterialFailed => 'Nie udało się przesłać pliku';
+
+  @override
+  String get teacherMaterialLimit => 'Osiągnięto dzienny limit przesyłania';
+
+  @override
+  String get teacherMaterialStatusReview => 'Czeka na sprawdzenie';
+
+  @override
+  String get teacherMaterialStatusPublished => 'Opublikowano';
+
+  @override
+  String get teacherMaterialStatusDraft => 'Wersja robocza';
+
+  @override
   String get teacherRegistered => 'Zapisani';
 
   @override

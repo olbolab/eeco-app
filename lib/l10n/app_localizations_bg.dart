@@ -493,6 +493,39 @@ class AppLocalizationsBg extends AppLocalizations {
   String get assignmentsFailed => 'Задачата не можа да бъде запазена';
 
   @override
+  String get teacherMaterials => 'Моите качвания';
+
+  @override
+  String get teacherMaterialsEmpty => 'Още нищо не сте качили';
+
+  @override
+  String get teacherMaterialUpload => 'Качване на файл';
+
+  @override
+  String get teacherMaterialTitle => 'Заглавие на материала';
+
+  @override
+  String get teacherMaterialHint => 'PDF или изображение до 25 МБ. Преди да попадне в базата с презентации, материалът се проверява от администратор.';
+
+  @override
+  String get teacherMaterialSent => 'Изпратено за проверка';
+
+  @override
+  String get teacherMaterialFailed => 'Файлът не можа да бъде качен';
+
+  @override
+  String get teacherMaterialLimit => 'Достигнат е дневният лимит на качвания';
+
+  @override
+  String get teacherMaterialStatusReview => 'Чака проверка';
+
+  @override
+  String get teacherMaterialStatusPublished => 'Публикуван';
+
+  @override
+  String get teacherMaterialStatusDraft => 'Чернова';
+
+  @override
   String get teacherRegistered => 'Записани';
 
   @override

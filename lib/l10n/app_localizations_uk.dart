@@ -491,6 +491,39 @@ class AppLocalizationsUk extends AppLocalizations {
   String get assignmentsFailed => 'Не вдалося зберегти завдання';
 
   @override
+  String get teacherMaterials => 'Мої завантаження';
+
+  @override
+  String get teacherMaterialsEmpty => 'Ви ще нічого не завантажили';
+
+  @override
+  String get teacherMaterialUpload => 'Завантажити файл';
+
+  @override
+  String get teacherMaterialTitle => 'Назва матеріалу';
+
+  @override
+  String get teacherMaterialHint => 'PDF або зображення до 25 МБ. Перш ніж потрапити в базу презентацій, матеріал перевіряє адміністратор.';
+
+  @override
+  String get teacherMaterialSent => 'Надіслано на перевірку';
+
+  @override
+  String get teacherMaterialFailed => 'Не вдалося завантажити файл';
+
+  @override
+  String get teacherMaterialLimit => 'Досягнуто добового ліміту завантажень';
+
+  @override
+  String get teacherMaterialStatusReview => 'Очікує перевірки';
+
+  @override
+  String get teacherMaterialStatusPublished => 'Опубліковано';
+
+  @override
+  String get teacherMaterialStatusDraft => 'Чернетка';
+
+  @override
   String get teacherRegistered => 'Записано';
 
   @override

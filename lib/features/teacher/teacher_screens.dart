@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/api.dart';
+import '../../core/file_pick.dart';
 import '../../core/session.dart';
 import '../../l10n/app_localizations.dart';
 import '../assignments/assignments_screen.dart' show fmtDue;
@@ -59,6 +60,7 @@ class TeacherSeminarsScreen extends ConsumerWidget {
     final loc = Localizations.localeOf(context).toString();
     return Scaffold(
       appBar: AppBar(title: Text(l.teacherTitle), actions: [
+        IconButton(key: const Key('t-materials'), tooltip: l.teacherMaterials, icon: const Icon(Icons.upload_file), onPressed: () => context.push('/teacher/materials')),
         IconButton(key: const Key('t-presentations'), tooltip: l.teacherPresentations, icon: const Icon(Icons.slideshow), onPressed: () => context.push('/teacher/presentations', extra: l.teacherPresentations)),
         IconButton(key: const Key('t-hours'), tooltip: l.teacherHoursTitle, icon: const Icon(Icons.schedule), onPressed: () => context.push('/teacher/hours')),
       ]),
@@ -493,6 +495,77 @@ class TeacherAssignmentsScreen extends ConsumerWidget {
                           if (a['due_on'] != null) '${l.assignmentsDueLabel}: ${fmtDue(context, a['due_on'] as String)}',
                         ].join(' · ')),
                         trailing: IconButton(key: Key('tassignment-del:${a['id']}'), tooltip: l.assignmentsDelete, icon: const Icon(Icons.delete_outline), onPressed: () => _delete(context, ref, a)),
+                      ),
+                  ]),
+          ),
+    );
+  }
+}
+
+
+final _teacherMaterialsProvider = FutureProvider.autoDispose((ref) => ref.watch(apiProvider).getList('/teacher/materials'));
+
+/// Загрузки преподавателя: PDF или изображение уходит на проверку администратору, ниже виден статус.
+class TeacherMaterialsScreen extends ConsumerWidget {
+  const TeacherMaterialsScreen({super.key});
+
+  Future<void> _upload(BuildContext context, WidgetRef ref) async {
+    final l = AppLocalizations.of(context);
+    final file = await ref.read(filePickProvider)(const ['pdf', 'png', 'jpg', 'jpeg']);
+    if (file == null || !context.mounted) return;
+    final dot = file.name.lastIndexOf('.');
+    final title = TextEditingController(text: dot > 0 ? file.name.substring(0, dot) : file.name);
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l.teacherMaterialUpload),
+        content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(file.name, style: Theme.of(ctx).textTheme.bodySmall),
+          TextField(key: const Key('material-title'), controller: title, maxLength: 191, decoration: InputDecoration(labelText: l.teacherMaterialTitle)),
+          Text(l.teacherMaterialHint, style: Theme.of(ctx).textTheme.bodySmall),
+        ]),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.cancel)),
+          FilledButton(key: const Key('material-send'), onPressed: () => Navigator.pop(ctx, true), child: Text(l.teacherMaterialUpload)),
+        ],
+      ),
+    );
+    final t = title.text.trim();
+    if (ok != true || t.isEmpty || !context.mounted) return;
+    String msg;
+    try {
+      await ref.read(apiProvider).postFile('/teacher/materials', field: 'file', filename: file.name, bytes: file.bytes, fields: {'title': t});
+      ref.invalidate(_teacherMaterialsProvider);
+      msg = l.teacherMaterialSent;
+    } on ApiException catch (e) {
+      msg = e.status == 429 ? l.teacherMaterialLimit : l.teacherMaterialFailed;
+    }
+    if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    String status(String s) => switch (s) {
+          'published' => l.teacherMaterialStatusPublished,
+          'review' => l.teacherMaterialStatusReview,
+          _ => l.teacherMaterialStatusDraft,
+        };
+    return Scaffold(
+      appBar: AppBar(title: Text(l.teacherMaterials)),
+      floatingActionButton: FloatingActionButton(key: const Key('material-add'), tooltip: l.teacherMaterialUpload, onPressed: () => _upload(context, ref), child: const Icon(Icons.upload_file)),
+      body: ref.watch(_teacherMaterialsProvider).when(
+            loading: () => const Center(child: CircularProgressIndicator()),
+            error: (e, _) => Center(child: FilledButton(onPressed: () => ref.invalidate(_teacherMaterialsProvider), child: Text(l.retry))),
+            data: (items) => items.isEmpty
+                ? Center(child: Text(l.teacherMaterialsEmpty, key: const Key('materials-empty')))
+                : ListView(children: [
+                    for (final m in items)
+                      ListTile(
+                        key: Key('tmaterial:${m['id']}'),
+                        leading: Icon(m['type'] == 'image' ? Icons.image_outlined : Icons.description_outlined),
+                        title: Text(m['title'] as String),
+                        subtitle: Text(status(m['status'] as String)),
                       ),
                   ]),
           ),

@@ -105,5 +105,10 @@ class ApiClient {
   Future<void> delete(String p) => _call(() => dio.delete(p), (_) {});
   Future<Map<String, dynamic>> putMap(String p, Object body) =>
       _call(() => dio.put(p, data: body), (d) => d is Map ? Map<String, dynamic>.from(d) : <String, dynamic>{});
+  /// Загрузка одного файла (multipart): поле [field] с содержимым [bytes] плюс текстовые [fields].
+  Future<Map<String, dynamic>> postFile(String p, {required String field, required String filename, required List<int> bytes, Map<String, String> fields = const {}}) => _call(
+        () => dio.post(p, data: FormData.fromMap({...fields, field: MultipartFile.fromBytes(bytes, filename: filename)}), options: Options(sendTimeout: const Duration(minutes: 5), receiveTimeout: const Duration(minutes: 2))),
+        (d) => d is Map ? Map<String, dynamic>.from(d) : <String, dynamic>{},
+      );
   Future<void> put(String p, Object body) => _call(() => dio.put(p, data: body), (_) {});
 }

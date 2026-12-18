@@ -1003,6 +1003,72 @@ abstract class AppLocalizations {
   /// **'Could not save the assignment'**
   String get assignmentsFailed;
 
+  /// No description provided for @teacherMaterials.
+  ///
+  /// In en, this message translates to:
+  /// **'My uploads'**
+  String get teacherMaterials;
+
+  /// No description provided for @teacherMaterialsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not uploaded anything yet'**
+  String get teacherMaterialsEmpty;
+
+  /// No description provided for @teacherMaterialUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload a file'**
+  String get teacherMaterialUpload;
+
+  /// No description provided for @teacherMaterialTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Material title'**
+  String get teacherMaterialTitle;
+
+  /// No description provided for @teacherMaterialHint.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF or image up to 25 MB. An administrator reviews it before it appears in the presentations base.'**
+  String get teacherMaterialHint;
+
+  /// No description provided for @teacherMaterialSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent for review'**
+  String get teacherMaterialSent;
+
+  /// No description provided for @teacherMaterialFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not upload the file'**
+  String get teacherMaterialFailed;
+
+  /// No description provided for @teacherMaterialLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily upload limit reached'**
+  String get teacherMaterialLimit;
+
+  /// No description provided for @teacherMaterialStatusReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting review'**
+  String get teacherMaterialStatusReview;
+
+  /// No description provided for @teacherMaterialStatusPublished.
+  ///
+  /// In en, this message translates to:
+  /// **'Published'**
+  String get teacherMaterialStatusPublished;
+
+  /// No description provided for @teacherMaterialStatusDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get teacherMaterialStatusDraft;
+
   /// No description provided for @teacherRegistered.
   ///
   /// In en, this message translates to:

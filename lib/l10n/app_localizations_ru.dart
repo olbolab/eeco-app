@@ -491,6 +491,39 @@ class AppLocalizationsRu extends AppLocalizations {
   String get assignmentsFailed => 'Не удалось сохранить задание';
 
   @override
+  String get teacherMaterials => 'Мои загрузки';
+
+  @override
+  String get teacherMaterialsEmpty => 'Вы ещё ничего не загрузили';
+
+  @override
+  String get teacherMaterialUpload => 'Загрузить файл';
+
+  @override
+  String get teacherMaterialTitle => 'Название материала';
+
+  @override
+  String get teacherMaterialHint => 'PDF или изображение до 25 МБ. Прежде чем попасть в базу презентаций, материал проверяет администратор.';
+
+  @override
+  String get teacherMaterialSent => 'Отправлено на проверку';
+
+  @override
+  String get teacherMaterialFailed => 'Не удалось загрузить файл';
+
+  @override
+  String get teacherMaterialLimit => 'Достигнут суточный лимит загрузок';
+
+  @override
+  String get teacherMaterialStatusReview => 'Ожидает проверки';
+
+  @override
+  String get teacherMaterialStatusPublished => 'Опубликовано';
+
+  @override
+  String get teacherMaterialStatusDraft => 'Черновик';
+
+  @override
   String get teacherRegistered => 'Записано';
 
   @override
