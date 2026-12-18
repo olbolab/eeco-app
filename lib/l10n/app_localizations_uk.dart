@@ -452,8 +452,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get teacherAnnounceFailed => 'Не вдалося надіслати оголошення';
 
   @override
-  String get teacherAnnounceLimit =>
-      'Досягнуто добового ліміту оголошень для цього семінару';
+  String get teacherAnnounceLimit => 'Досягнуто добового ліміту оголошень для цього семінару';
 
   @override
   String get assignmentsTitle => 'Завдання';
@@ -504,8 +503,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get teacherMaterialTitle => 'Назва матеріалу';
 
   @override
-  String get teacherMaterialHint =>
-      'PDF або зображення до 25 МБ. Перш ніж потрапити в базу презентацій, матеріал перевіряє адміністратор.';
+  String get teacherMaterialHint => 'PDF або зображення до 25 МБ. Перш ніж потрапити в базу презентацій, матеріал перевіряє адміністратор.';
 
   @override
   String get teacherMaterialSent => 'Надіслано на перевірку';
@@ -529,8 +527,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get attendanceCodeTitle => 'Код відмітки';
 
   @override
-  String get attendanceCodeHint =>
-      'Покажіть цей код учасникам. Він змінюється щохвилини.';
+  String get attendanceCodeHint => 'Покажіть цей код учасникам. Він змінюється щохвилини.';
 
   @override
   String attendanceCodeExpires(int s) {
@@ -556,8 +553,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get attendanceCodeInvalid => 'Невірний або застарілий код';
 
   @override
-  String get attendanceCodeAlready =>
-      'Викладач уже відмітив вашу відсутність сьогодні';
+  String get attendanceCodeAlready => 'Викладач уже відмітив вашу відсутність сьогодні';
 
   @override
   String get attendanceCodeFailed => 'Не вдалося відмітити присутність';
@@ -572,8 +568,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get profilePhotoRemove => 'Видалити фото';
 
   @override
-  String get profilePhotoHint =>
-      'Ваше фото бачать лише викладачі семінарів, на які ви записані.';
+  String get profilePhotoHint => 'Ваше фото бачать лише викладачі семінарів, на які ви записані.';
 
   @override
   String get profilePhotoSaved => 'Фото збережено';
@@ -658,68 +653,4 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get elementWater => 'Вода';
-
-  @override
-  String get nameChangeTitle => 'Виправити моє ім\'я';
-
-  @override
-  String get nameFirstLabel => 'Ім\'я';
-
-  @override
-  String get nameLastLabel => 'Прізвище';
-
-  @override
-  String get nameSend => 'Надіслати заявку';
-
-  @override
-  String get nameSent =>
-      'Заявку надіслано. Адміністратор перевірить і оновить ваше ім\'я.';
-
-  @override
-  String namePending(String name) {
-    return 'Очікує схвалення: $name';
-  }
-
-  @override
-  String get nameRejected => 'Виправлення імені відхилено';
-
-  @override
-  String get nameSame => 'Це вже ваше ім\'я';
-
-  @override
-  String get nameHint =>
-      'Ім\'я друкується в сертифікатах (англійською). Вкажіть його так, як у ваших документах.';
-
-  @override
-  String get materialUnavailable => 'Цей матеріал зараз недоступний';
-
-  @override
-  String get onbTitle1 => 'Розклад і реєстрація';
-
-  @override
-  String get onbBody1 =>
-      'Знаходьте семінари за містом і датою, реєструйтесь одним дотиком і дізнавайтесь про будь-які зміни.';
-
-  @override
-  String get onbTitle2 => 'Бібліотека і моє навчання';
-
-  @override
-  String get onbBody2 =>
-      'Матеріали курсу, пройдені години й сертифікати в одному місці, також без інтернету.';
-
-  @override
-  String get onbTitle3 => 'Атлас і калькулятори';
-
-  @override
-  String get onbBody3 =>
-      'Довідкові інструменти для практики: атлас точок і калькулятори. Вони допомагають у навчанні й не є медичною порадою.';
-
-  @override
-  String get onbSkip => 'Пропустити';
-
-  @override
-  String get onbNext => 'Далі';
-
-  @override
-  String get onbStart => 'Розпочати';
 }

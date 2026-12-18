@@ -37,6 +37,15 @@
   "seatsLeft": "Wolnych miejsc: {count}",
   "noSeats": "Brak miejsc",
   "empty": "Na razie pusto",
+  "onbTitle1": "Harmonogram i rejestracja",
+  "onbBody1": "Znajdź seminaria według miasta i daty, zapisz się jednym dotknięciem i otrzymuj powiadomienia o zmianach.",
+  "onbTitle2": "Biblioteka i moja nauka",
+  "onbBody2": "Materiały kursu, zaliczone godziny i certyfikaty w jednym miejscu, także offline.",
+  "onbTitle3": "Atlas i kalkulatory",
+  "onbBody3": "Narzędzia pomocnicze do praktyki: atlas punktów i kalkulatory. Wspierają naukę i nie stanowią porady medycznej.",
+  "onbSkip": "Pomiń",
+  "onbNext": "Dalej",
+  "onbStart": "Zaczynamy",
   "retry": "Spróbuj ponownie",
   "notifications": "Powiadomienia",
   "markAllRead": "Oznacz wszystkie jako przeczytane",
@@ -299,14 +308,5 @@
       }
     }
   },
-  "materialUnavailable": "Ten materiał jest obecnie niedostępny",
-  "onbTitle1": "Harmonogram i rejestracja",
-  "onbBody1": "Znajdź seminaria według miasta i daty, zapisz się jednym dotknięciem i otrzymuj powiadomienia o zmianach.",
-  "onbTitle2": "Biblioteka i moja nauka",
-  "onbBody2": "Materiały kursu, zaliczone godziny i certyfikaty w jednym miejscu, także offline.",
-  "onbTitle3": "Atlas i kalkulatory",
-  "onbBody3": "Narzędzia pomocnicze do praktyki: atlas punktów i kalkulatory. Wspierają naukę i nie stanowią porady medycznej.",
-  "onbSkip": "Pomiń",
-  "onbNext": "Dalej",
-  "onbStart": "Zaczynamy"
+  "materialUnavailable": "Ten materiał jest obecnie niedostępny"
 }

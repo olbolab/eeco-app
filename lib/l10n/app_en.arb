@@ -37,6 +37,15 @@
   "seatsLeft": "{count} seats left",
   "noSeats": "No seats",
   "empty": "Nothing here yet",
+  "onbTitle1": "Schedule and registration",
+  "onbBody1": "Find seminars by city and date, register in a tap and get notified about any change.",
+  "onbTitle2": "Library and my learning",
+  "onbBody2": "Course materials, completed hours and certificates in one place, also available offline.",
+  "onbTitle3": "Atlas and calculators",
+  "onbBody3": "Reference tools for your practice: the points atlas and calculators. They support study and are not medical advice.",
+  "onbSkip": "Skip",
+  "onbNext": "Next",
+  "onbStart": "Get started",
   "retry": "Retry",
   "notifications": "Notifications",
   "markAllRead": "Mark all as read",
@@ -300,14 +309,5 @@
       }
     }
   },
-  "materialUnavailable": "This material is currently unavailable",
-  "onbTitle1": "Schedule and registration",
-  "onbBody1": "Find seminars by city and date, register in a tap and get notified about any change.",
-  "onbTitle2": "Library and my learning",
-  "onbBody2": "Course materials, completed hours and certificates in one place, also available offline.",
-  "onbTitle3": "Atlas and calculators",
-  "onbBody3": "Reference tools for your practice: the points atlas and calculators. They support study and are not medical advice.",
-  "onbSkip": "Skip",
-  "onbNext": "Next",
-  "onbStart": "Get started"
+  "materialUnavailable": "This material is currently unavailable"
 }

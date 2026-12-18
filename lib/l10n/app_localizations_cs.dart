@@ -452,8 +452,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get teacherAnnounceFailed => 'Oznámení se nepodařilo odeslat';
 
   @override
-  String get teacherAnnounceLimit =>
-      'Byl dosažen denní limit oznámení pro tento seminář';
+  String get teacherAnnounceLimit => 'Byl dosažen denní limit oznámení pro tento seminář';
 
   @override
   String get assignmentsTitle => 'Úkoly';
@@ -504,8 +503,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get teacherMaterialTitle => 'Název materiálu';
 
   @override
-  String get teacherMaterialHint =>
-      'PDF nebo obrázek do 25 MB. Než se materiál objeví v databázi prezentací, zkontroluje ho administrátor.';
+  String get teacherMaterialHint => 'PDF nebo obrázek do 25 MB. Než se materiál objeví v databázi prezentací, zkontroluje ho administrátor.';
 
   @override
   String get teacherMaterialSent => 'Odesláno ke kontrole';
@@ -529,8 +527,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get attendanceCodeTitle => 'Kód docházky';
 
   @override
-  String get attendanceCodeHint =>
-      'Ukažte tento kód účastníkům. Mění se každou minutu.';
+  String get attendanceCodeHint => 'Ukažte tento kód účastníkům. Mění se každou minutu.';
 
   @override
   String attendanceCodeExpires(int s) {
@@ -556,8 +553,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get attendanceCodeInvalid => 'Chybný nebo prošlý kód';
 
   @override
-  String get attendanceCodeAlready =>
-      'Lektor vás dnes již označil jako nepřítomného';
+  String get attendanceCodeAlready => 'Lektor vás dnes již označil jako nepřítomného';
 
   @override
   String get attendanceCodeFailed => 'Přítomnost se nepodařilo označit';
@@ -572,8 +568,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get profilePhotoRemove => 'Odstranit fotku';
 
   @override
-  String get profilePhotoHint =>
-      'Vaši fotku vidí jen lektoři seminářů, na které jste přihlášeni.';
+  String get profilePhotoHint => 'Vaši fotku vidí jen lektoři seminářů, na které jste přihlášeni.';
 
   @override
   String get profilePhotoSaved => 'Fotka uložena';
@@ -658,68 +653,4 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get elementWater => 'Voda';
-
-  @override
-  String get nameChangeTitle => 'Opravit mé jméno';
-
-  @override
-  String get nameFirstLabel => 'Jméno';
-
-  @override
-  String get nameLastLabel => 'Příjmení';
-
-  @override
-  String get nameSend => 'Odeslat žádost';
-
-  @override
-  String get nameSent =>
-      'Žádost odeslána. Administrátor ji ověří a jméno aktualizuje.';
-
-  @override
-  String namePending(String name) {
-    return 'Čeká na schválení: $name';
-  }
-
-  @override
-  String get nameRejected => 'Oprava jména byla zamítnuta';
-
-  @override
-  String get nameSame => 'Toto už je vaše jméno';
-
-  @override
-  String get nameHint =>
-      'Jméno se tiskne na certifikátech (anglicky). Zadejte ho přesně podle svých dokladů.';
-
-  @override
-  String get materialUnavailable => 'Tento materiál momentálně není dostupný';
-
-  @override
-  String get onbTitle1 => 'Rozvrh a registrace';
-
-  @override
-  String get onbBody1 =>
-      'Hledejte semináře podle města a data, registrujte se jedním klepnutím a dostávejte upozornění na každou změnu.';
-
-  @override
-  String get onbTitle2 => 'Knihovna a moje studium';
-
-  @override
-  String get onbBody2 =>
-      'Materiály kurzu, absolvované hodiny a certifikáty na jednom místě, i offline.';
-
-  @override
-  String get onbTitle3 => 'Atlas a kalkulačky';
-
-  @override
-  String get onbBody3 =>
-      'Referenční nástroje pro praxi: atlas bodů a kalkulačky. Slouží ke studiu a nejsou lékařskou radou.';
-
-  @override
-  String get onbSkip => 'Přeskočit';
-
-  @override
-  String get onbNext => 'Další';
-
-  @override
-  String get onbStart => 'Začít';
 }
