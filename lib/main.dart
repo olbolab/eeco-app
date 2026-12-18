@@ -1,10 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'core/app_lock.dart';
 import 'core/locale.dart';
 import 'core/push.dart';
 import 'core/router.dart';
 import 'core/theme.dart';
+import 'features/auth/lock_screen.dart';
 import 'l10n/app_localizations.dart';
 
 void main() => runApp(const ProviderScope(child: EecoApp()));
@@ -22,6 +24,7 @@ class EecoApp extends ConsumerWidget {
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       routerConfig: ref.watch(routerProvider),
+      builder: (context, child) => AppLockGate(lockScreen: (_) => const LockScreen(), child: child ?? const SizedBox.shrink()),
     );
   }
 }

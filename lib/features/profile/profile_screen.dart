@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/api.dart';
+import '../../core/app_lock.dart';
 import '../../core/avatar.dart';
 import '../../core/file_pick.dart';
 import '../../core/locale.dart';
@@ -46,6 +47,19 @@ class ProfileScreen extends ConsumerWidget {
         ),
         ListTile(key: const Key('name-change'), leading: const Icon(Icons.badge_outlined), title: Text(l.nameChangeTitle), onTap: () => context.push('/name')),
         ListTile(key: const Key('contact'), leading: const Icon(Icons.alternate_email), title: Text(l.contactTitle), onTap: () => context.push('/contact')),
+        if (ref.watch(biometricAvailableProvider).asData?.value ?? false)
+          SwitchListTile(
+            key: const Key('biometric-lock'),
+            secondary: const Icon(Icons.fingerprint),
+            title: Text(l.biometricLockTitle),
+            subtitle: Text(l.biometricLockNote),
+            value: ref.watch(biometricLockSettingProvider),
+            onChanged: (v) async {
+              // включение подтверждается биометрией, чтобы не включить блокировку, которую потом нельзя снять
+              if (v && !await ref.read(biometricAuthProvider).authenticate(l.lockReason)) return;
+              await ref.read(biometricLockSettingProvider.notifier).set(v);
+            },
+          ),
         ListTile(key: const Key('my-data'), leading: const Icon(Icons.privacy_tip_outlined), title: Text(l.myData), onTap: () => context.push('/my-data')),
         ListTile(key: const Key('logout'), leading: const Icon(Icons.logout), title: Text(l.logout), onTap: () => ref.read(sessionProvider.notifier).logout()),
       ]),

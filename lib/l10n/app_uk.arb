@@ -299,5 +299,10 @@
       }
     }
   },
-  "materialUnavailable": "Цей матеріал зараз недоступний"
+  "materialUnavailable": "Цей матеріал зараз недоступний",
+  "lockTitle": "EECO заблоковано",
+  "lockUnlock": "Розблокувати",
+  "lockReason": "Підтвердіть, що це ви, щоб відкрити EECO",
+  "biometricLockTitle": "Розблокування біометрією",
+  "biometricLockNote": "Просити Face ID, відбиток пальця або код пристрою, коли ви повертаєтесь у застосунок."
 }

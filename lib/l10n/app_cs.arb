@@ -299,5 +299,10 @@
       }
     }
   },
-  "materialUnavailable": "Tento materiál momentálně není dostupný"
+  "materialUnavailable": "Tento materiál momentálně není dostupný",
+  "lockTitle": "EECO je uzamčeno",
+  "lockUnlock": "Odemknout",
+  "lockReason": "Potvrďte, že jste to vy, a otevřete EECO",
+  "biometricLockTitle": "Odemykání biometrií",
+  "biometricLockNote": "Při návratu do aplikace vyžadovat Face ID, otisk prstu nebo kód zařízení."
 }

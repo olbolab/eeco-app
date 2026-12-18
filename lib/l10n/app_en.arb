@@ -300,5 +300,10 @@
       }
     }
   },
-  "materialUnavailable": "This material is currently unavailable"
+  "materialUnavailable": "This material is currently unavailable",
+  "lockTitle": "EECO is locked",
+  "lockUnlock": "Unlock",
+  "lockReason": "Confirm it is you to open EECO",
+  "biometricLockTitle": "Unlock with biometrics",
+  "biometricLockNote": "Ask for Face ID, fingerprint or the device passcode when you return to the app."
 }

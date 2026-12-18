@@ -299,5 +299,10 @@
       }
     }
   },
-  "materialUnavailable": "Ten materiał jest obecnie niedostępny"
+  "materialUnavailable": "Ten materiał jest obecnie niedostępny",
+  "lockTitle": "EECO jest zablokowane",
+  "lockUnlock": "Odblokuj",
+  "lockReason": "Potwierdź, że to Ty, aby otworzyć EECO",
+  "biometricLockTitle": "Odblokowanie biometrią",
+  "biometricLockNote": "Przy powrocie do aplikacji wymagaj Face ID, odcisku palca lub kodu urządzenia."
 }
