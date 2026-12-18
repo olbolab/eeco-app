@@ -15,6 +15,7 @@ class NotificationCategory {
 String notificationCategoryLabel(AppLocalizations l, String code) => switch (code) {
       'reminder' => l.catReminder,
       'announcement' => l.catAnnouncement,
+      'news' => l.tileNews,
       'assignment' => l.catAssignment,
       'material_updated' => l.catMaterialUpdated,
       'exam_result' => l.catExamResult,
