@@ -82,6 +82,8 @@ String locationForDeeplink(String? link) {
       return '/study';
     case 'news':
       return arg != null && RegExp(r'^\d+$').hasMatch(arg) ? '/news/$arg' : '/news';
+    case 'alumni':
+      return arg == 'requests' ? '/alumni/requests' : (arg == 'me' ? '/alumni/me' : '/alumni');
     case 'home':
       return '/home';
     case 'profile':

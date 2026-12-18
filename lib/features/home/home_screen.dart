@@ -33,6 +33,7 @@ class HomeScreen extends ConsumerWidget {
       if (has('calculators')) 'calculators': _Tile('calculators', l.tileCalculators, Icons.calculate, '/calculators', push: true),
       if (has('calculators')) 'bioclock': _Tile('bioclock', l.tileBioclock, Icons.schedule, '/calculators/bioclock', push: true),
       'news': _Tile('news', l.tileNews, Icons.newspaper, '/news', push: true),
+      'alumni': _Tile('alumni', l.tileAlumni, Icons.groups, '/alumni', push: true),
       if (isTeacher) 'teacher': _Tile('teacher', l.tileTeacher, Icons.how_to_reg, '/teacher', push: true),
     };
     final order = [for (final t in boot.tiles) t.id, ...all.keys.where((k) => !boot.tiles.any((t) => t.id == k))];
