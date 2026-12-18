@@ -223,6 +223,66 @@ abstract class AppLocalizations {
   /// **'Materials'**
   String get tabMaterials;
 
+  /// No description provided for @librarySearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search materials'**
+  String get librarySearchHint;
+
+  /// No description provided for @libraryAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get libraryAll;
+
+  /// No description provided for @libraryFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites'**
+  String get libraryFavorites;
+
+  /// No description provided for @libraryRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent'**
+  String get libraryRecent;
+
+  /// No description provided for @libraryNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get libraryNew;
+
+  /// No description provided for @libraryNothingFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found'**
+  String get libraryNothingFound;
+
+  /// No description provided for @libraryNoFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'No favorites yet. Tap the star next to a material to add it.'**
+  String get libraryNoFavorites;
+
+  /// No description provided for @libraryNoRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not opened any materials yet'**
+  String get libraryNoRecent;
+
+  /// No description provided for @libraryAddFavorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to favorites'**
+  String get libraryAddFavorite;
+
+  /// No description provided for @libraryRemoveFavorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from favorites'**
+  String get libraryRemoveFavorite;
+
   /// No description provided for @tabProfile.
   ///
   /// In en, this message translates to:
@@ -403,6 +463,168 @@ abstract class AppLocalizations {
   /// **'No seats'**
   String get noSeats;
 
+  /// No description provided for @notificationSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification settings'**
+  String get notificationSettings;
+
+  /// No description provided for @notificationSettingsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule changes and service messages cannot be turned off.'**
+  String get notificationSettingsNote;
+
+  /// No description provided for @catReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Seminar reminders'**
+  String get catReminder;
+
+  /// No description provided for @catAnnouncement.
+  ///
+  /// In en, this message translates to:
+  /// **'Announcements'**
+  String get catAnnouncement;
+
+  /// No description provided for @catAssignment.
+  ///
+  /// In en, this message translates to:
+  /// **'Assignments'**
+  String get catAssignment;
+
+  /// No description provided for @catMaterialUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated materials'**
+  String get catMaterialUpdated;
+
+  /// No description provided for @catExamResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Exam results'**
+  String get catExamResult;
+
+  /// No description provided for @catCertificate.
+  ///
+  /// In en, this message translates to:
+  /// **'Certificates'**
+  String get catCertificate;
+
+  /// No description provided for @catScheduleChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule changes'**
+  String get catScheduleChange;
+
+  /// No description provided for @catSeminarCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Seminar cancelled'**
+  String get catSeminarCancelled;
+
+  /// No description provided for @catWaitlistPromoted.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved off the waiting list'**
+  String get catWaitlistPromoted;
+
+  /// No description provided for @catSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Service messages'**
+  String get catSystem;
+
+  /// No description provided for @alwaysOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Always on'**
+  String get alwaysOn;
+
+  /// No description provided for @devicesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My devices'**
+  String get devicesTitle;
+
+  /// No description provided for @aboutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About the app'**
+  String get aboutTitle;
+
+  /// No description provided for @aboutVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String aboutVersion(String version);
+
+  /// No description provided for @aboutProvider.
+  ///
+  /// In en, this message translates to:
+  /// **'Provided by EECO College of Osteopathy EOOD (Bulgaria)'**
+  String get aboutProvider;
+
+  /// No description provided for @aboutPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get aboutPrivacy;
+
+  /// No description provided for @aboutTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of use'**
+  String get aboutTerms;
+
+  /// No description provided for @legalReviewNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This text is a draft and is awaiting review by the college\'s lawyer. It may change.'**
+  String get legalReviewNote;
+
+  /// No description provided for @legalLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the document'**
+  String get legalLoadFailed;
+
+  /// No description provided for @deviceThisDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'This device'**
+  String get deviceThisDevice;
+
+  /// No description provided for @deviceUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown device'**
+  String get deviceUnknown;
+
+  /// No description provided for @deviceLastActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Last active {date}'**
+  String deviceLastActive(String date);
+
+  /// No description provided for @deviceEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get deviceEnd;
+
+  /// No description provided for @deviceEndConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out on this device? It will need to log in again.'**
+  String get deviceEndConfirm;
+
+  /// No description provided for @devicesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You can be signed in on up to 3 devices. Ending a session signs that device out.'**
+  String get devicesNote;
+
   /// No description provided for @empty.
   ///
   /// In en, this message translates to:
@@ -468,6 +690,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Retry'**
   String get retry;
+
+  /// No description provided for @filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get filters;
+
+  /// No description provided for @filterCountry.
+  ///
+  /// In en, this message translates to:
+  /// **'Country'**
+  String get filterCountry;
+
+  /// No description provided for @filterCity.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get filterCity;
+
+  /// No description provided for @filterType.
+  ///
+  /// In en, this message translates to:
+  /// **'Level'**
+  String get filterType;
+
+  /// No description provided for @filterTeacher.
+  ///
+  /// In en, this message translates to:
+  /// **'Teacher'**
+  String get filterTeacher;
+
+  /// No description provided for @seminarChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes'**
+  String get seminarChanges;
+
+  /// No description provided for @changeDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date: {from} → {to}'**
+  String changeDate(String from, String to);
+
+  /// No description provided for @changePlace.
+  ///
+  /// In en, this message translates to:
+  /// **'City: {from} → {to}'**
+  String changePlace(String from, String to);
+
+  /// No description provided for @changeTeacher.
+  ///
+  /// In en, this message translates to:
+  /// **'Teacher: {from} → {to}'**
+  String changeTeacher(String from, String to);
+
+  /// No description provided for @changeVenue.
+  ///
+  /// In en, this message translates to:
+  /// **'Address: {from} → {to}'**
+  String changeVenue(String from, String to);
+
+  /// No description provided for @changeCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Seminar cancelled'**
+  String get changeCancelled;
+
+  /// No description provided for @changeReopened.
+  ///
+  /// In en, this message translates to:
+  /// **'Seminar reopened'**
+  String get changeReopened;
+
+  /// No description provided for @openMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in maps'**
+  String get openMap;
+
+  /// No description provided for @mapFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the map'**
+  String get mapFailed;
+
+  /// No description provided for @seminarGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This seminar is not available.'**
+  String get seminarGone;
+
+  /// No description provided for @seminarVenue.
+  ///
+  /// In en, this message translates to:
+  /// **'Venue'**
+  String get seminarVenue;
+
+  /// No description provided for @seminarHoursLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Hours: {hours}'**
+  String seminarHoursLine(String hours);
+
+  /// No description provided for @filterMine.
+  ///
+  /// In en, this message translates to:
+  /// **'Only my seminars'**
+  String get filterMine;
+
+  /// No description provided for @filterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get filterAll;
+
+  /// No description provided for @filterApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get filterApply;
+
+  /// No description provided for @filterReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get filterReset;
+
+  /// No description provided for @viewList.
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get viewList;
+
+  /// No description provided for @viewMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get viewMonth;
+
+  /// No description provided for @addToCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to calendar'**
+  String get addToCalendar;
+
+  /// No description provided for @calendarFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the calendar. Please try again.'**
+  String get calendarFailed;
+
+  /// No description provided for @typeBasic.
+  ///
+  /// In en, this message translates to:
+  /// **'Basic'**
+  String get typeBasic;
+
+  /// No description provided for @typePractitioner.
+  ///
+  /// In en, this message translates to:
+  /// **'Practitioner'**
+  String get typePractitioner;
+
+  /// No description provided for @typeSpecialist.
+  ///
+  /// In en, this message translates to:
+  /// **'Specialist'**
+  String get typeSpecialist;
+
+  /// No description provided for @typeAdditional.
+  ///
+  /// In en, this message translates to:
+  /// **'Additional'**
+  String get typeAdditional;
+
+  /// No description provided for @noSeminarsDay.
+  ///
+  /// In en, this message translates to:
+  /// **'No seminars on this day'**
+  String get noSeminarsDay;
+
+  /// No description provided for @previousMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get previousMonth;
+
+  /// No description provided for @nextMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get nextMonth;
 
   /// No description provided for @notifications.
   ///
@@ -558,6 +972,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The atlas content is being prepared'**
   String get atlasEmpty;
+
+  /// No description provided for @atlasOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline atlas'**
+  String get atlasOffline;
+
+  /// No description provided for @atlasOfflineIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the atlas on this device to use it without a network: points, descriptions and images in the app language. The copy is encrypted and removed when you sign out. Wi-Fi is recommended.'**
+  String get atlasOfflineIntro;
+
+  /// No description provided for @atlasOfflineNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Not downloaded yet'**
+  String get atlasOfflineNone;
+
+  /// No description provided for @atlasOfflineReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloaded: {points} points, {images} images'**
+  String atlasOfflineReady(int points, int images);
+
+  /// No description provided for @atlasOfflineImagesLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Images still to download: {count}'**
+  String atlasOfflineImagesLeft(int count);
+
+  /// No description provided for @atlasOfflineUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated {date}'**
+  String atlasOfflineUpdated(String date);
+
+  /// No description provided for @atlasOfflineDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get atlasOfflineDownload;
+
+  /// No description provided for @atlasOfflineUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Check for updates'**
+  String get atlasOfflineUpdate;
+
+  /// No description provided for @atlasOfflineDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from this device'**
+  String get atlasOfflineDelete;
+
+  /// No description provided for @atlasOfflineProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Images: {done} of {total}'**
+  String atlasOfflineProgress(int done, int total);
+
+  /// No description provided for @atlasOfflineFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Download failed. What was already downloaded is kept: try again.'**
+  String get atlasOfflineFailed;
+
+  /// No description provided for @atlasOfflineUpToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'No updates, your copy is current'**
+  String get atlasOfflineUpToDate;
 
   /// No description provided for @atlasNoResults.
   ///
@@ -1518,6 +2004,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This material is currently unavailable'**
   String get materialUnavailable;
+
+  /// No description provided for @tileCourses.
+  ///
+  /// In en, this message translates to:
+  /// **'Courses'**
+  String get tileCourses;
+
+  /// No description provided for @coursesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Online courses'**
+  String get coursesTitle;
+
+  /// No description provided for @coursesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No courses yet'**
+  String get coursesEmpty;
+
+  /// No description provided for @courseCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Course completed'**
+  String get courseCompleted;
+
+  /// No description provided for @courseContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get courseContinue;
+
+  /// No description provided for @courseMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} min'**
+  String courseMinutes(int n);
+
+  /// No description provided for @courseHoursCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Study hours for completion: {h}'**
+  String courseHoursCredit(String h);
+
+  /// No description provided for @courseLockRole.
+  ///
+  /// In en, this message translates to:
+  /// **'This course is not available for your role'**
+  String get courseLockRole;
+
+  /// No description provided for @courseLockLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'This course opens at a higher study level'**
+  String get courseLockLevel;
+
+  /// No description provided for @courseLockBranch.
+  ///
+  /// In en, this message translates to:
+  /// **'This course is not available for your branch'**
+  String get courseLockBranch;
+
+  /// No description provided for @courseLockedGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'This course is not available to you yet'**
+  String get courseLockedGeneric;
+
+  /// No description provided for @courseSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save progress. Try again.'**
+  String get courseSaveFailed;
+
+  /// No description provided for @lessonTypeText.
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get lessonTypeText;
+
+  /// No description provided for @lessonTypeVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Video'**
+  String get lessonTypeVideo;
+
+  /// No description provided for @lessonTypeFile.
+  ///
+  /// In en, this message translates to:
+  /// **'File'**
+  String get lessonTypeFile;
+
+  /// No description provided for @lessonOpenVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch video'**
+  String get lessonOpenVideo;
+
+  /// No description provided for @lessonOpenFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Open file'**
+  String get lessonOpenFile;
+
+  /// No description provided for @lessonMarkDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as completed'**
+  String get lessonMarkDone;
+
+  /// No description provided for @lessonDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed (tap to undo)'**
+  String get lessonDone;
+
+  /// No description provided for @courseProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed {done} of {total}'**
+  String courseProgress(int done, int total);
 }
 
 class _AppLocalizationsDelegate

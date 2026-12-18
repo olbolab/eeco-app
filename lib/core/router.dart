@@ -25,6 +25,7 @@ import '../features/profile/about_screen.dart';
 import '../features/certificates/certificate_screen.dart';
 import '../features/study/study_screen.dart';
 import '../features/assignments/assignments_screen.dart';
+import '../features/courses/courses_screen.dart';
 import '../features/teacher/teacher_screens.dart';
 import '../l10n/app_localizations.dart';
 import 'directions.dart';
@@ -76,6 +77,9 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/teacher/seminar/:id', builder: (_, st) => TeacherRosterScreen(id: int.parse(st.pathParameters['id']!))),
       GoRoute(path: '/teacher/seminar/:id/code', builder: (_, st) => AttendanceCodeScreen(id: int.parse(st.pathParameters['id']!))),
       GoRoute(path: '/teacher/seminar/:id/assignments', builder: (_, st) => TeacherAssignmentsScreen(id: int.parse(st.pathParameters['id']!))),
+      GoRoute(path: '/courses', builder: (_, _) => const CoursesScreen()),
+      GoRoute(path: '/courses/:id', builder: (_, st) => CourseScreen(id: int.parse(st.pathParameters['id']!))),
+      GoRoute(path: '/courses/:id/lessons/:lid', builder: (_, st) => LessonScreen(courseId: int.parse(st.pathParameters['id']!), lessonId: int.parse(st.pathParameters['lid']!))),
       GoRoute(path: '/assignments', builder: (_, _) => const AssignmentsScreen()),
       GoRoute(path: '/certificate/:id', builder: (_, st) => CertificateScreen(id: int.parse(st.pathParameters['id']!))),
       GoRoute(path: '/study', builder: (_, _) => const StudyScreen()),

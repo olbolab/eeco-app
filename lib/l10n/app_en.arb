@@ -421,5 +421,49 @@
       }
     }
   },
-  "materialUnavailable": "This material is currently unavailable"
+  "materialUnavailable": "This material is currently unavailable",
+  "tileCourses": "Courses",
+  "coursesTitle": "Online courses",
+  "coursesEmpty": "No courses yet",
+  "courseCompleted": "Course completed",
+  "courseContinue": "Continue",
+  "courseMinutes": "{n} min",
+  "@courseMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "courseHoursCredit": "Study hours for completion: {h}",
+  "@courseHoursCredit": {
+    "placeholders": {
+      "h": {
+        "type": "String"
+      }
+    }
+  },
+  "courseLockRole": "This course is not available for your role",
+  "courseLockLevel": "This course opens at a higher study level",
+  "courseLockBranch": "This course is not available for your branch",
+  "courseLockedGeneric": "This course is not available to you yet",
+  "courseSaveFailed": "Could not save progress. Try again.",
+  "lessonTypeText": "Text",
+  "lessonTypeVideo": "Video",
+  "lessonTypeFile": "File",
+  "lessonOpenVideo": "Watch video",
+  "lessonOpenFile": "Open file",
+  "lessonMarkDone": "Mark as completed",
+  "lessonDone": "Completed (tap to undo)",
+  "courseProgress": "Completed {done} of {total}",
+  "@courseProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -412,5 +412,49 @@
       }
     }
   },
-  "materialUnavailable": "Цей матеріал зараз недоступний"
+  "materialUnavailable": "Цей матеріал зараз недоступний",
+  "tileCourses": "Курси",
+  "coursesTitle": "Онлайн-курси",
+  "coursesEmpty": "Курсів поки немає",
+  "courseCompleted": "Курс пройдено",
+  "courseContinue": "Продовжити",
+  "courseMinutes": "{n} хв",
+  "@courseMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "courseHoursCredit": "Навчальні години за проходження: {h}",
+  "@courseHoursCredit": {
+    "placeholders": {
+      "h": {
+        "type": "String"
+      }
+    }
+  },
+  "courseLockRole": "Цей курс недоступний для вашої ролі",
+  "courseLockLevel": "Цей курс відкривається на вищому рівні навчання",
+  "courseLockBranch": "Цей курс недоступний для вашої філії",
+  "courseLockedGeneric": "Цей курс вам поки недоступний",
+  "courseSaveFailed": "Не вдалося зберегти прогрес. Спробуйте ще раз.",
+  "lessonTypeText": "Текст",
+  "lessonTypeVideo": "Відео",
+  "lessonTypeFile": "Файл",
+  "lessonOpenVideo": "Дивитися відео",
+  "lessonOpenFile": "Відкрити файл",
+  "lessonMarkDone": "Позначити пройденим",
+  "lessonDone": "Пройдено (торкніться, щоб скасувати)",
+  "courseProgress": "Пройдено {done} з {total}",
+  "@courseProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  }
 }

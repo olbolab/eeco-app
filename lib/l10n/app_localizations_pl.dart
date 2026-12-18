@@ -70,6 +70,37 @@ class AppLocalizationsPl extends AppLocalizations {
   String get tabMaterials => 'Materiały';
 
   @override
+  String get librarySearchHint => 'Szukaj materiałów';
+
+  @override
+  String get libraryAll => 'Wszystkie';
+
+  @override
+  String get libraryFavorites => 'Ulubione';
+
+  @override
+  String get libraryRecent => 'Ostatnie';
+
+  @override
+  String get libraryNew => 'Nowe';
+
+  @override
+  String get libraryNothingFound => 'Nic nie znaleziono';
+
+  @override
+  String get libraryNoFavorites =>
+      'Brak ulubionych. Dotknij gwiazdki przy materiale, aby go dodać.';
+
+  @override
+  String get libraryNoRecent => 'Nie otwierano jeszcze żadnych materiałów';
+
+  @override
+  String get libraryAddFavorite => 'Dodaj do ulubionych';
+
+  @override
+  String get libraryRemoveFavorite => 'Usuń z ulubionych';
+
+  @override
   String get tabProfile => 'Profil';
 
   @override
@@ -164,6 +195,96 @@ class AppLocalizationsPl extends AppLocalizations {
   String get noSeats => 'Brak miejsc';
 
   @override
+  String get notificationSettings => 'Ustawienia powiadomień';
+
+  @override
+  String get notificationSettingsNote =>
+      'Zmian w harmonogramie i komunikatów serwisowych nie można wyłączyć.';
+
+  @override
+  String get catReminder => 'Przypomnienia o seminariach';
+
+  @override
+  String get catAnnouncement => 'Ogłoszenia';
+
+  @override
+  String get catAssignment => 'Zadania';
+
+  @override
+  String get catMaterialUpdated => 'Zaktualizowane materiały';
+
+  @override
+  String get catExamResult => 'Wyniki egzaminów';
+
+  @override
+  String get catCertificate => 'Certyfikaty';
+
+  @override
+  String get catScheduleChange => 'Zmiany w harmonogramie';
+
+  @override
+  String get catSeminarCancelled => 'Seminarium odwołane';
+
+  @override
+  String get catWaitlistPromoted => 'Miejsce z listy oczekujących';
+
+  @override
+  String get catSystem => 'Komunikaty serwisowe';
+
+  @override
+  String get alwaysOn => 'Zawsze włączone';
+
+  @override
+  String get devicesTitle => 'Moje urządzenia';
+
+  @override
+  String get aboutTitle => 'O aplikacji';
+
+  @override
+  String aboutVersion(String version) {
+    return 'Wersja $version';
+  }
+
+  @override
+  String get aboutProvider =>
+      'Dostarcza EECO College of Osteopathy EOOD (Bułgaria)';
+
+  @override
+  String get aboutPrivacy => 'Polityka prywatności';
+
+  @override
+  String get aboutTerms => 'Warunki korzystania';
+
+  @override
+  String get legalReviewNote =>
+      'Ten tekst jest wersją roboczą i czeka na sprawdzenie przez prawnika uczelni. Może się zmienić. Dokument jest po angielsku.';
+
+  @override
+  String get legalLoadFailed => 'Nie udało się otworzyć dokumentu';
+
+  @override
+  String get deviceThisDevice => 'To urządzenie';
+
+  @override
+  String get deviceUnknown => 'Nieznane urządzenie';
+
+  @override
+  String deviceLastActive(String date) {
+    return 'Ostatnia aktywność: $date';
+  }
+
+  @override
+  String get deviceEnd => 'Wyloguj';
+
+  @override
+  String get deviceEndConfirm =>
+      'Wylogować na tym urządzeniu? Trzeba będzie zalogować się ponownie.';
+
+  @override
+  String get devicesNote =>
+      'Możesz być zalogowany na maksymalnie 3 urządzeniach. Zakończenie sesji wylogowuje urządzenie.';
+
+  @override
   String get empty => 'Na razie pusto';
 
   @override
@@ -198,6 +319,113 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get retry => 'Spróbuj ponownie';
+
+  @override
+  String get filters => 'Filtry';
+
+  @override
+  String get filterCountry => 'Kraj';
+
+  @override
+  String get filterCity => 'Miasto';
+
+  @override
+  String get filterType => 'Poziom';
+
+  @override
+  String get filterTeacher => 'Wykładowca';
+
+  @override
+  String get seminarChanges => 'Zmiany';
+
+  @override
+  String changeDate(String from, String to) {
+    return 'Data: $from → $to';
+  }
+
+  @override
+  String changePlace(String from, String to) {
+    return 'Miasto: $from → $to';
+  }
+
+  @override
+  String changeTeacher(String from, String to) {
+    return 'Prowadzący: $from → $to';
+  }
+
+  @override
+  String changeVenue(String from, String to) {
+    return 'Adres: $from → $to';
+  }
+
+  @override
+  String get changeCancelled => 'Seminarium odwołane';
+
+  @override
+  String get changeReopened => 'Seminarium ponownie otwarte';
+
+  @override
+  String get openMap => 'Otwórz na mapie';
+
+  @override
+  String get mapFailed => 'Nie udało się otworzyć mapy';
+
+  @override
+  String get seminarGone => 'To seminarium jest niedostępne.';
+
+  @override
+  String get seminarVenue => 'Miejsce';
+
+  @override
+  String seminarHoursLine(String hours) {
+    return 'Godzin: $hours';
+  }
+
+  @override
+  String get filterMine => 'Tylko moje seminaria';
+
+  @override
+  String get filterAll => 'Wszystkie';
+
+  @override
+  String get filterApply => 'Zastosuj';
+
+  @override
+  String get filterReset => 'Resetuj';
+
+  @override
+  String get viewList => 'Lista';
+
+  @override
+  String get viewMonth => 'Miesiąc';
+
+  @override
+  String get addToCalendar => 'Dodaj do kalendarza';
+
+  @override
+  String get calendarFailed =>
+      'Nie udało się otworzyć kalendarza. Spróbuj ponownie.';
+
+  @override
+  String get typeBasic => 'Podstawowy';
+
+  @override
+  String get typePractitioner => 'Praktyk';
+
+  @override
+  String get typeSpecialist => 'Specjalista';
+
+  @override
+  String get typeAdditional => 'Dodatkowy';
+
+  @override
+  String get noSeminarsDay => 'Tego dnia nie ma seminariów';
+
+  @override
+  String get previousMonth => 'Poprzedni miesiąc';
+
+  @override
+  String get nextMonth => 'Następny miesiąc';
 
   @override
   String get notifications => 'Powiadomienia';
@@ -249,6 +477,52 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get atlasEmpty => 'Zawartość atlasu jest w przygotowaniu';
+
+  @override
+  String get atlasOffline => 'Atlas offline';
+
+  @override
+  String get atlasOfflineIntro =>
+      'Zapisz atlas na urządzeniu, aby korzystać z niego bez sieci: punkty, opisy i obrazy w języku aplikacji. Kopia jest zaszyfrowana i usuwana po wylogowaniu. Zalecamy pobieranie przez Wi-Fi.';
+
+  @override
+  String get atlasOfflineNone => 'Jeszcze nie pobrano';
+
+  @override
+  String atlasOfflineReady(int points, int images) {
+    return 'Pobrano: punktów $points, obrazów $images';
+  }
+
+  @override
+  String atlasOfflineImagesLeft(int count) {
+    return 'Pozostało obrazów do pobrania: $count';
+  }
+
+  @override
+  String atlasOfflineUpdated(String date) {
+    return 'Zaktualizowano $date';
+  }
+
+  @override
+  String get atlasOfflineDownload => 'Pobierz';
+
+  @override
+  String get atlasOfflineUpdate => 'Sprawdź aktualizacje';
+
+  @override
+  String get atlasOfflineDelete => 'Usuń z urządzenia';
+
+  @override
+  String atlasOfflineProgress(int done, int total) {
+    return 'Obrazy: $done z $total';
+  }
+
+  @override
+  String get atlasOfflineFailed =>
+      'Pobieranie się nie powiodło. To, co już pobrano, zostaje zapisane: spróbuj ponownie.';
+
+  @override
+  String get atlasOfflineUpToDate => 'Brak aktualizacji, kopia jest aktualna';
 
   @override
   String get atlasNoResults => 'Nic nie znaleziono';
@@ -768,4 +1042,70 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get materialUnavailable => 'Ten materiał jest obecnie niedostępny';
+
+  @override
+  String get tileCourses => 'Courses';
+
+  @override
+  String get coursesTitle => 'Online courses';
+
+  @override
+  String get coursesEmpty => 'No courses yet';
+
+  @override
+  String get courseCompleted => 'Course completed';
+
+  @override
+  String get courseContinue => 'Continue';
+
+  @override
+  String courseMinutes(int n) {
+    return '$n min';
+  }
+
+  @override
+  String courseHoursCredit(String h) {
+    return 'Study hours for completion: $h';
+  }
+
+  @override
+  String get courseLockRole => 'This course is not available for your role';
+
+  @override
+  String get courseLockLevel => 'This course opens at a higher study level';
+
+  @override
+  String get courseLockBranch => 'This course is not available for your branch';
+
+  @override
+  String get courseLockedGeneric => 'This course is not available to you yet';
+
+  @override
+  String get courseSaveFailed => 'Could not save progress. Try again.';
+
+  @override
+  String get lessonTypeText => 'Text';
+
+  @override
+  String get lessonTypeVideo => 'Video';
+
+  @override
+  String get lessonTypeFile => 'File';
+
+  @override
+  String get lessonOpenVideo => 'Watch video';
+
+  @override
+  String get lessonOpenFile => 'Open file';
+
+  @override
+  String get lessonMarkDone => 'Mark as completed';
+
+  @override
+  String get lessonDone => 'Completed (tap to undo)';
+
+  @override
+  String courseProgress(int done, int total) {
+    return 'Completed $done of $total';
+  }
 }
