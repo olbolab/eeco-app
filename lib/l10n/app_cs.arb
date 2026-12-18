@@ -412,5 +412,26 @@
       }
     }
   },
-  "materialUnavailable": "Tento materiál momentálně není dostupný"
+  "materialUnavailable": "Tento materiál momentálně není dostupný",
+  "quizzesTitle": "Online testy",
+  "quizzesEmpty": "Zatím nejsou žádné testy",
+  "quizStart": "Začít",
+  "quizResume": "Pokračovat",
+  "quizFinish": "Dokončit",
+  "quizFinishConfirm": "Dokončit test? Nezodpovězené otázky dostanou nula bodů.",
+  "quizKeepGoing": "Zpět",
+  "quizTimeLeft": "Zbývá času",
+  "quizPassed": "Splněno",
+  "quizFailed": "Nesplněno",
+  "quizScore": "Výsledek",
+  "quizAttempts": "Pokusy",
+  "quizClosed": "Nedostupný",
+  "quizReview": "Přehled odpovědí",
+  "quizCorrectAnswer": "Správná odpověď",
+  "quizTrue": "Ano",
+  "quizFalse": "Ne",
+  "quizNumberHint": "Zadejte číslo",
+  "quizSaveFailed": "Odpověď se nepodařilo uložit. Zkontrolujte připojení.",
+  "quizStartFailed": "Test se nepodařilo spustit",
+  "quizPickMatch": "Vyberte…"
 }

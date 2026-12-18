@@ -766,4 +766,67 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get materialUnavailable => 'Цей матеріал зараз недоступний';
+
+  @override
+  String get quizzesTitle => 'Онлайн-тести';
+
+  @override
+  String get quizzesEmpty => 'Тестів поки немає';
+
+  @override
+  String get quizStart => 'Почати';
+
+  @override
+  String get quizResume => 'Продовжити';
+
+  @override
+  String get quizFinish => 'Завершити';
+
+  @override
+  String get quizFinishConfirm => 'Завершити тест? Питання без відповіді отримають нуль балів.';
+
+  @override
+  String get quizKeepGoing => 'Повернутися';
+
+  @override
+  String get quizTimeLeft => 'Лишилось часу';
+
+  @override
+  String get quizPassed => 'Складено';
+
+  @override
+  String get quizFailed => 'Не складено';
+
+  @override
+  String get quizScore => 'Результат';
+
+  @override
+  String get quizAttempts => 'Спроби';
+
+  @override
+  String get quizClosed => 'Недоступний';
+
+  @override
+  String get quizReview => 'Розбір відповідей';
+
+  @override
+  String get quizCorrectAnswer => 'Правильна відповідь';
+
+  @override
+  String get quizTrue => 'Так';
+
+  @override
+  String get quizFalse => 'Ні';
+
+  @override
+  String get quizNumberHint => 'Введіть число';
+
+  @override
+  String get quizSaveFailed => 'Не вдалося зберегти відповідь. Перевірте зʼєднання.';
+
+  @override
+  String get quizStartFailed => 'Не вдалося почати тест';
+
+  @override
+  String get quizPickMatch => 'Оберіть…';
 }
