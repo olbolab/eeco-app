@@ -769,4 +769,67 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get materialUnavailable => 'This material is currently unavailable';
+
+  @override
+  String get quizzesTitle => 'Online tests';
+
+  @override
+  String get quizzesEmpty => 'No tests available yet';
+
+  @override
+  String get quizStart => 'Start';
+
+  @override
+  String get quizResume => 'Continue';
+
+  @override
+  String get quizFinish => 'Finish';
+
+  @override
+  String get quizFinishConfirm => 'Finish the test? Unanswered questions score zero.';
+
+  @override
+  String get quizKeepGoing => 'Keep going';
+
+  @override
+  String get quizTimeLeft => 'Time left';
+
+  @override
+  String get quizPassed => 'Passed';
+
+  @override
+  String get quizFailed => 'Not passed';
+
+  @override
+  String get quizScore => 'Score';
+
+  @override
+  String get quizAttempts => 'Attempts';
+
+  @override
+  String get quizClosed => 'Closed';
+
+  @override
+  String get quizReview => 'Review';
+
+  @override
+  String get quizCorrectAnswer => 'Correct answer';
+
+  @override
+  String get quizTrue => 'True';
+
+  @override
+  String get quizFalse => 'False';
+
+  @override
+  String get quizNumberHint => 'Enter a number';
+
+  @override
+  String get quizSaveFailed => 'Could not save the answer. Check your connection.';
+
+  @override
+  String get quizStartFailed => 'Could not start the test';
+
+  @override
+  String get quizPickMatch => 'Choose…';
 }

@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/session.dart';
 import '../../core/api.dart';
 import '../assignments/assignments_screen.dart' show assignmentsProvider;
+import '../quizzes/quizzes_screen.dart' show quizzesProvider;
 import '../certificates/certificate_screen.dart';
 
 import 'package:go_router/go_router.dart';
@@ -84,6 +85,7 @@ class StudyScreen extends ConsumerWidget {
                     const SizedBox(height: _gap),
                     _checkInCard(context, ref, l),
                     ..._assignments(context, ref, l),
+                    ..._quizzes(context, ref, l),
                     ..._certs(context, ref, l),
                     if (items.isEmpty)
                       Padding(
@@ -170,6 +172,23 @@ List<Widget> _assignments(BuildContext context, WidgetRef ref, AppLocalizations 
         subtitle: Text('${l.assignmentsDoneLabel}: ${items.length - open}/${items.length}'),
         trailing: const Icon(Icons.chevron_right),
         onTap: () => context.push('/assignments').then((_) => ref.invalidate(assignmentsProvider)),
+      ),
+    )),
+  ];
+}
+
+/// Вхід в онлайн-тести: картка видна, лише коли сервер віддає хоча б один тест (модуль вимкнений → список порожній).
+List<Widget> _quizzes(BuildContext context, WidgetRef ref, AppLocalizations l) {
+  final items = ref.watch(quizzesProvider).asData?.value ?? const [];
+  if (items.isEmpty) return const [];
+  return [
+    _Spaced(Card(
+      child: ListTile(
+        key: const Key('study-quizzes'),
+        leading: Icon(Icons.quiz_outlined, color: Theme.of(context).colorScheme.primary),
+        title: Text(l.quizzesTitle),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => context.push('/quizzes').then((_) => ref.invalidate(quizzesProvider)),
       ),
     )),
   ];

@@ -768,4 +768,67 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get materialUnavailable => 'Ten materiał jest obecnie niedostępny';
+
+  @override
+  String get quizzesTitle => 'Testy online';
+
+  @override
+  String get quizzesEmpty => 'Na razie brak testów';
+
+  @override
+  String get quizStart => 'Rozpocznij';
+
+  @override
+  String get quizResume => 'Kontynuuj';
+
+  @override
+  String get quizFinish => 'Zakończ';
+
+  @override
+  String get quizFinishConfirm => 'Zakończyć test? Pytania bez odpowiedzi otrzymają zero punktów.';
+
+  @override
+  String get quizKeepGoing => 'Wróć';
+
+  @override
+  String get quizTimeLeft => 'Pozostało czasu';
+
+  @override
+  String get quizPassed => 'Zaliczone';
+
+  @override
+  String get quizFailed => 'Niezaliczone';
+
+  @override
+  String get quizScore => 'Wynik';
+
+  @override
+  String get quizAttempts => 'Próby';
+
+  @override
+  String get quizClosed => 'Niedostępny';
+
+  @override
+  String get quizReview => 'Przegląd odpowiedzi';
+
+  @override
+  String get quizCorrectAnswer => 'Poprawna odpowiedź';
+
+  @override
+  String get quizTrue => 'Tak';
+
+  @override
+  String get quizFalse => 'Nie';
+
+  @override
+  String get quizNumberHint => 'Wpisz liczbę';
+
+  @override
+  String get quizSaveFailed => 'Nie udało się zapisać odpowiedzi. Sprawdź połączenie.';
+
+  @override
+  String get quizStartFailed => 'Nie udało się rozpocząć testu';
+
+  @override
+  String get quizPickMatch => 'Wybierz…';
 }
