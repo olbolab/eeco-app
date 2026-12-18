@@ -4,6 +4,7 @@ import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:cryptography/cryptography.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:path_provider/path_provider.dart';
@@ -88,7 +89,9 @@ Future<List<int>> secureStorageCacheKey() async {
   return base64Decode(k);
 }
 
-final cacheStoreProvider = Provider<CacheStore>((_) => EncryptedFileCache(
+/// У браузері на диск нічого не кладемо (немає Keychain/Keystore, а дані студентів не мають лишатися в кеші браузера):
+/// кеш живе лише в пам'яті вкладки. Офлайн-режиму у веб-версії немає.
+final cacheStoreProvider = Provider<CacheStore>((_) => kIsWeb ? MemoryCacheStore() : EncryptedFileCache(
       dir: () async => Directory('${(await getApplicationSupportDirectory()).path}/cache').create(recursive: true),
       keyBytes: secureStorageCacheKey,
     ));

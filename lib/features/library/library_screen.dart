@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pdfrx/pdfrx.dart';
 import 'package:material_ui/material_ui.dart';
@@ -13,6 +14,7 @@ import '../../core/screen_protector.dart';
 import '../../core/session.dart';
 import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
+import '../../core/web_test.dart';
 import 'interactive_view.dart';
 import 'video_view.dart';
 
@@ -188,7 +190,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
 typedef PdfViewBuilder = Widget Function(Uint8List bytes, String name);
 /// Как показать видео по подписанной ссылке (подменяется в тестах).
 /// Інтерактивна сторінка (HTML). У тестах підміняється (WebView потребує нативної платформи).
-final interactiveViewBuilderProvider = Provider<Widget Function(String html)>((_) => (html) => InteractiveView(html: html));
+final interactiveViewBuilderProvider = Provider<Widget Function(String html)>((_) => (html) => kIsWeb ? const WebTestUnsupported() : InteractiveView(html: html));
 
 final videoViewBuilderProvider = Provider<Widget Function(String url)>((_) => (url) => VideoView(url: url));
 
@@ -246,7 +248,7 @@ class _MaterialViewerState extends ConsumerState<MaterialViewer> {
       if (isVideo) return _Loaded(Uint8List(0), text, opacity, url: g['url'] as String);
       final bytes = Uint8List.fromList((await _api.dio.get<List<int>>(g['url'] as String, options: Options(responseType: ResponseType.bytes))).data!);
       final o = g['offline'];
-      if (o is Map && o['allowed'] == true && o['ttl_days'] is int) {
+      if (!kIsWeb && o is Map && o['allowed'] == true && o['ttl_days'] is int) {
         await off.save(_id, bytes, ttlDays: o['ttl_days'] as int, text: text, opacity: opacity);
         ref.invalidate(offlineIdsProvider);
       }

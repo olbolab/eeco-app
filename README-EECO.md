@@ -50,3 +50,6 @@ Push (`lib/core/push.dart`): після входу застосунок прос
 Дерево `#2E7D32`, Вогонь `#C62828`, Земля `#E8B500`, Метал `#FFFFFF` (з обвідкою), Вода `#1B1F24`.
 Колір із сервера (`config('eeco.element_colors')`) має пріоритет. Біогодинник фарбує сектори кольором
 елемента, якщо рядок таблиці калькулятора має `element` або `element_color`.
+
+## Тестова веб-версія (iPhone, PWA)
+`flutter build web --release --no-web-resources-cdn --base-href /app/ --dart-define=WEB_TEST=true --dart-define=API_BASE_URL=/api/v1`. Збирає CI «Web test build». Що не працює у вебі, приватність і публікація: `eeco-spec/45-web-test-iphone.md`. Лише тестовий стенд.

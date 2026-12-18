@@ -1,5 +1,4 @@
-import 'dart:io' show Platform;
-
+import 'package:flutter/foundation.dart' show TargetPlatform, defaultTargetPlatform, kIsWeb;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -58,7 +57,7 @@ final bootstrapProvider = FutureProvider<Bootstrap>((ref) async {
 });
 
 /// Ключ платформи для `min_version`.
-final platformKeyProvider = Provider<String>((_) => Platform.isIOS ? 'ios' : 'android');
+final platformKeyProvider = Provider<String>((_) => kIsWeb ? 'web' : (defaultTargetPlatform == TargetPlatform.iOS ? 'ios' : 'android'));
 
 final appVersionProvider = FutureProvider<String>((_) async => (await PackageInfo.fromPlatform()).version);
 
