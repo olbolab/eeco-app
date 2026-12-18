@@ -455,6 +455,42 @@ class AppLocalizationsUk extends AppLocalizations {
   String get teacherAnnounceLimit => 'Досягнуто добового ліміту оголошень для цього семінару';
 
   @override
+  String get assignmentsTitle => 'Завдання';
+
+  @override
+  String get assignmentsEmpty => 'Завдань поки немає';
+
+  @override
+  String get assignmentsDueLabel => 'Термін';
+
+  @override
+  String get assignmentsNew => 'Нове завдання';
+
+  @override
+  String get assignmentsName => 'Назва';
+
+  @override
+  String get assignmentsDescription => 'Опис (необов’язково)';
+
+  @override
+  String get assignmentsPickDue => 'Обрати термін';
+
+  @override
+  String get assignmentsCreate => 'Створити';
+
+  @override
+  String get assignmentsDelete => 'Видалити завдання';
+
+  @override
+  String get assignmentsDeleteConfirm => 'Видалити це завдання?';
+
+  @override
+  String get assignmentsDoneLabel => 'Виконали';
+
+  @override
+  String get assignmentsFailed => 'Не вдалося зберегти завдання';
+
+  @override
   String get teacherRegistered => 'Записано';
 
   @override

@@ -457,6 +457,42 @@ class AppLocalizationsBg extends AppLocalizations {
   String get teacherAnnounceLimit => 'Достигнат е дневният лимит на съобщения за този семинар';
 
   @override
+  String get assignmentsTitle => 'Задачи';
+
+  @override
+  String get assignmentsEmpty => 'Все още няма задачи';
+
+  @override
+  String get assignmentsDueLabel => 'Срок';
+
+  @override
+  String get assignmentsNew => 'Нова задача';
+
+  @override
+  String get assignmentsName => 'Заглавие';
+
+  @override
+  String get assignmentsDescription => 'Описание (по избор)';
+
+  @override
+  String get assignmentsPickDue => 'Избор на срок';
+
+  @override
+  String get assignmentsCreate => 'Създаване';
+
+  @override
+  String get assignmentsDelete => 'Изтриване на задачата';
+
+  @override
+  String get assignmentsDeleteConfirm => 'Да се изтрие ли тази задача?';
+
+  @override
+  String get assignmentsDoneLabel => 'Изпълнили';
+
+  @override
+  String get assignmentsFailed => 'Задачата не можа да бъде запазена';
+
+  @override
   String get teacherRegistered => 'Записани';
 
   @override

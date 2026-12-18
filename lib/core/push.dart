@@ -75,6 +75,8 @@ String locationForDeeplink(String? link) {
         return '/seminars';
       case 'library':
         return '/library';
+      case 'assignments':
+        return '/assignments';
     }
   }
   return '/notifications';

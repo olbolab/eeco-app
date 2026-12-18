@@ -457,6 +457,42 @@ class AppLocalizationsEn extends AppLocalizations {
   String get teacherAnnounceLimit => 'Daily limit of announcements for this seminar reached';
 
   @override
+  String get assignmentsTitle => 'Assignments';
+
+  @override
+  String get assignmentsEmpty => 'No assignments yet';
+
+  @override
+  String get assignmentsDueLabel => 'Due';
+
+  @override
+  String get assignmentsNew => 'New assignment';
+
+  @override
+  String get assignmentsName => 'Title';
+
+  @override
+  String get assignmentsDescription => 'Description (optional)';
+
+  @override
+  String get assignmentsPickDue => 'Pick a due date';
+
+  @override
+  String get assignmentsCreate => 'Create';
+
+  @override
+  String get assignmentsDelete => 'Delete assignment';
+
+  @override
+  String get assignmentsDeleteConfirm => 'Delete this assignment?';
+
+  @override
+  String get assignmentsDoneLabel => 'Done';
+
+  @override
+  String get assignmentsFailed => 'Could not save the assignment';
+
+  @override
   String get teacherRegistered => 'Registered';
 
   @override

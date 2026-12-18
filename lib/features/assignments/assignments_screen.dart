@@ -1,0 +1,63 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/api.dart';
+import '../../core/session.dart';
+import '../../l10n/app_localizations.dart';
+
+final assignmentsProvider = FutureProvider.autoDispose((ref) => ref.watch(apiProvider).getList('/me/assignments'));
+
+String fmtDue(BuildContext context, String iso) => DateFormat.yMMMd(Localizations.localeOf(context).toString()).format(DateTime.parse(iso));
+
+/// Задания студента по его семинарам; галочка «выполнено» ставится самим студентом.
+class AssignmentsScreen extends ConsumerWidget {
+  const AssignmentsScreen({super.key});
+
+  Future<void> _toggle(BuildContext context, WidgetRef ref, Map a, bool done) async {
+    final l = AppLocalizations.of(context);
+    try {
+      final path = '/me/assignments/${a['id']}/done';
+      if (done) {
+        await ref.read(apiProvider).put(path, {});
+      } else {
+        await ref.read(apiProvider).delete(path);
+      }
+      ref.invalidate(assignmentsProvider);
+    } on ApiException {
+      if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.assignmentsFailed)));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    return Scaffold(
+      appBar: AppBar(title: Text(l.assignmentsTitle)),
+      body: ref.watch(assignmentsProvider).when(
+            loading: () => const Center(child: CircularProgressIndicator()),
+            error: (e, _) => Center(child: FilledButton(onPressed: () => ref.invalidate(assignmentsProvider), child: Text(l.retry))),
+            data: (items) => items.isEmpty
+                ? Center(child: Text(l.assignmentsEmpty, key: const Key('assignments-empty')))
+                : RefreshIndicator(
+                    onRefresh: () async => ref.invalidate(assignmentsProvider),
+                    child: ListView(children: [
+                      for (final a in items.cast<Map>())
+                        CheckboxListTile(
+                          key: Key('assignment:${a['id']}'),
+                          value: a['done'] == true,
+                          onChanged: (v) => _toggle(context, ref, a, v ?? false),
+                          title: Text(a['title'] as String),
+                          isThreeLine: a['body'] != null,
+                          subtitle: Text([
+                            a['seminar'] as String,
+                            if (a['due_on'] != null) '${l.assignmentsDueLabel}: ${fmtDue(context, a['due_on'] as String)}',
+                            if (a['body'] != null) a['body'] as String,
+                          ].join('\n')),
+                        ),
+                    ]),
+                  ),
+          ),
+    );
+  }
+}

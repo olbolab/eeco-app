@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/session.dart';
+import '../assignments/assignments_screen.dart' show assignmentsProvider;
 import '../certificates/certificate_screen.dart';
 
 import 'package:go_router/go_router.dart';
@@ -80,6 +81,7 @@ class StudyScreen extends ConsumerWidget {
                       _Card(card: card, program: d['program'] as Map?),
                     ],
                     const SizedBox(height: _gap),
+                    ..._assignments(context, ref, l),
                     ..._certs(context, ref, l),
                     if (items.isEmpty)
                       Padding(
@@ -106,6 +108,25 @@ class _Spaced extends StatelessWidget {
   @override
   Widget build(BuildContext context) =>
       Padding(padding: const EdgeInsets.only(bottom: _gap), child: child);
+}
+
+/// Вход в задания викладачів: карточка видна, только если у студента есть хоть одно задание.
+List<Widget> _assignments(BuildContext context, WidgetRef ref, AppLocalizations l) {
+  final items = ref.watch(assignmentsProvider).asData?.value ?? const [];
+  if (items.isEmpty) return const [];
+  final open = items.where((a) => a['done'] != true).length;
+  return [
+    _Spaced(Card(
+      child: ListTile(
+        key: const Key('study-assignments'),
+        leading: Icon(Icons.assignment_outlined, color: Theme.of(context).colorScheme.primary),
+        title: Text(l.assignmentsTitle),
+        subtitle: Text('${l.assignmentsDoneLabel}: ${items.length - open}/${items.length}'),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => context.push('/assignments').then((_) => ref.invalidate(assignmentsProvider)),
+      ),
+    )),
+  ];
 }
 
 List<Widget> _certs(BuildContext context, WidgetRef ref, AppLocalizations l) {
