@@ -29,12 +29,13 @@ FakeAdapter adapter() => FakeAdapter({
       'GET /notifications/unread-count': (200, {'count': 2}),
       'GET /notifications': (200, {'data': []}),
       'GET /seminars': (200, {'data': []}),
+      'GET /seminars/7': (200, {'data': {'id': 7, 'title': 'Краніосакральна терапія', 'changes': []}}),
       'PUT /devices/current/push-token': (204, null),
     });
 
 void main() {
   test('deeplinks map to screens', () {
-    expect(locationForDeeplink('eeco://seminar/7'), '/seminars');
+    expect(locationForDeeplink('eeco://seminar/7'), '/seminars/7');
     expect(locationForDeeplink('eeco://library/3'), '/library');
     expect(locationForDeeplink('https://evil.example/x'), '/notifications');
     expect(locationForDeeplink(null), '/notifications');
@@ -66,8 +67,8 @@ void main() {
 
     gw.op.add(const PushMessage(deeplink: 'eeco://seminar/7'));
     await t.pumpAndSettle();
-    expect(find.text('Семінари'), findsWidgets);
-    expect(a.calls, contains('GET /seminars'));
+    expect(a.calls, contains('GET /seminars/7'));
+    expect(find.byKey(const Key('seminar-title')), findsOneWidget);
   });
 
   testWidgets('without Firebase configuration (no token) the app still works and sends nothing', (t) async {

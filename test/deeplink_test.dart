@@ -13,7 +13,9 @@ void main() {
 
   test('links map to screens; unknown, foreign and malformed ones fall back to notifications', () {
     expect(locationForDeeplink('eeco://study'), '/study');
-    expect(locationForDeeplink('eeco://seminar/7'), '/seminars');
+    expect(locationForDeeplink('eeco://seminar/7'), '/seminars/7');
+    expect(locationForDeeplink('eeco://seminar/abc'), '/seminars');
+    expect(locationForDeeplink('eeco://seminar'), '/seminars');
     expect(locationForDeeplink('eeco://calculators'), '/calculators');
     expect(locationForDeeplink('eeco://calculators/birthday'), '/calculators/birthday');
     expect(locationForDeeplink('eeco://atlas'), '/atlas');
