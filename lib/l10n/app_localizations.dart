@@ -919,6 +919,30 @@ abstract class AppLocalizations {
   /// **'Language'**
   String get language;
 
+  /// No description provided for @themeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get themeTitle;
+
+  /// No description provided for @themeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get themeSystem;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeDark;
+
   /// No description provided for @logout.
   ///
   /// In en, this message translates to:
@@ -1626,6 +1650,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not save the assignment'**
   String get assignmentsFailed;
+
+  /// No description provided for @feedbackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Feedback for students'**
+  String get feedbackTitle;
+
+  /// No description provided for @feedbackHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Comment for the student'**
+  String get feedbackHint;
+
+  /// No description provided for @feedbackNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No comment yet'**
+  String get feedbackNone;
+
+  /// No description provided for @feedbackRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove comment'**
+  String get feedbackRemove;
+
+  /// No description provided for @feedbackFromTeacher.
+  ///
+  /// In en, this message translates to:
+  /// **'Teacher feedback'**
+  String get feedbackFromTeacher;
+
+  /// No description provided for @feedbackFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the comment'**
+  String get feedbackFailed;
 
   /// No description provided for @teacherMaterials.
   ///

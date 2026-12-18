@@ -3,7 +3,6 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/bootstrap.dart';
-import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
 
 /// Розділи напряму «остеопатія», якщо сервер ще не віддав їх у bootstrap (немає мережі й кешу).
@@ -50,8 +49,8 @@ class OsteopathyScreen extends ConsumerWidget {
                 leading: Container(
                   width: 44,
                   height: 44,
-                  decoration: const BoxDecoration(color: EecoColors.sageSoft, borderRadius: BorderRadius.all(Radius.circular(12))),
-                  child: Icon(icon, color: EecoColors.blue),
+                  decoration: BoxDecoration(color: Theme.of(context).colorScheme.primaryContainer, borderRadius: const BorderRadius.all(Radius.circular(12))),
+                  child: Icon(icon, color: Theme.of(context).colorScheme.primary),
                 ),
                 title: Text(title),
                 trailing: const Icon(Icons.chevron_right),

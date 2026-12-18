@@ -447,6 +447,18 @@ class AppLocalizationsUk extends AppLocalizations {
   String get language => 'Мова';
 
   @override
+  String get themeTitle => 'Тема оформлення';
+
+  @override
+  String get themeSystem => 'Як у системі';
+
+  @override
+  String get themeLight => 'Світла';
+
+  @override
+  String get themeDark => 'Темна';
+
+  @override
   String get logout => 'Вийти';
 
   @override
@@ -837,6 +849,24 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get assignmentsFailed => 'Не вдалося зберегти завдання';
+
+  @override
+  String get feedbackTitle => 'Відгуки студентам';
+
+  @override
+  String get feedbackHint => 'Коментар студенту';
+
+  @override
+  String get feedbackNone => 'Без коментаря';
+
+  @override
+  String get feedbackRemove => 'Видалити коментар';
+
+  @override
+  String get feedbackFromTeacher => 'Відгук викладача';
+
+  @override
+  String get feedbackFailed => 'Не вдалося зберегти коментар';
 
   @override
   String get teacherMaterials => 'Мої завантаження';

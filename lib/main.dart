@@ -7,6 +7,7 @@ import 'core/locale.dart';
 import 'core/push.dart';
 import 'core/router.dart';
 import 'core/theme.dart';
+import 'core/theme_mode.dart';
 import 'core/web_test.dart';
 import 'features/auth/lock_screen.dart';
 import 'l10n/app_localizations.dart';
@@ -22,6 +23,8 @@ class EecoApp extends ConsumerWidget {
     return MaterialApp.router(
       title: 'EECO Academy',
       theme: eecoTheme(),
+      darkTheme: eecoDarkTheme(),
+      themeMode: ref.watch(themeModeProvider),
       locale: ref.watch(localeProvider),
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: AppLocalizations.localizationsDelegates,

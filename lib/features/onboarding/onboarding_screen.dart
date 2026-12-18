@@ -3,7 +3,6 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
 
 const _kSeenKey = 'onboarding_done';
@@ -61,7 +60,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 32),
                     child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                      Icon(p.$1, size: 96, color: EecoColors.greenText),
+                      Icon(p.$1, size: 96, color: Theme.of(context).colorScheme.secondary),
                       const SizedBox(height: 32),
                       Text(p.$2, textAlign: TextAlign.center, style: Theme.of(context).textTheme.headlineSmall),
                       const SizedBox(height: 16),
@@ -77,7 +76,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                 margin: const EdgeInsets.all(4),
                 width: 8,
                 height: 8,
-                decoration: BoxDecoration(shape: BoxShape.circle, color: i == _index ? EecoColors.greenText : Theme.of(context).colorScheme.outlineVariant),
+                decoration: BoxDecoration(shape: BoxShape.circle, color: i == _index ? Theme.of(context).colorScheme.secondary : Theme.of(context).colorScheme.outlineVariant),
               ),
           ]),
           Padding(

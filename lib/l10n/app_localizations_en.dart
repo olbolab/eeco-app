@@ -447,6 +447,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get language => 'Language';
 
   @override
+  String get themeTitle => 'Appearance';
+
+  @override
+  String get themeSystem => 'System';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
   String get logout => 'Sign out';
 
   @override
@@ -839,6 +851,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get assignmentsFailed => 'Could not save the assignment';
+
+  @override
+  String get feedbackTitle => 'Feedback for students';
+
+  @override
+  String get feedbackHint => 'Comment for the student';
+
+  @override
+  String get feedbackNone => 'No comment yet';
+
+  @override
+  String get feedbackRemove => 'Remove comment';
+
+  @override
+  String get feedbackFromTeacher => 'Teacher feedback';
+
+  @override
+  String get feedbackFailed => 'Could not save the comment';
 
   @override
   String get teacherMaterials => 'My uploads';

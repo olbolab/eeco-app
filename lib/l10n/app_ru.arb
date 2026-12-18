@@ -156,6 +156,10 @@
   "lockedLevel": "Доступно с уровня {level}",
   "openMaterial": "Открыть",
   "language": "Язык",
+  "themeTitle": "Тема оформления",
+  "themeSystem": "Как в системе",
+  "themeLight": "Светлая",
+  "themeDark": "Тёмная",
   "logout": "Выйти",
   "@seatsLeft": {
     "placeholders": {
@@ -358,6 +362,12 @@
   "assignmentsDeleteConfirm": "Удалить это задание?",
   "assignmentsDoneLabel": "Выполнили",
   "assignmentsFailed": "Не удалось сохранить задание",
+  "feedbackTitle": "Отзывы студентам",
+  "feedbackHint": "Комментарий студенту",
+  "feedbackNone": "Без комментария",
+  "feedbackRemove": "Удалить комментарий",
+  "feedbackFromTeacher": "Отзыв преподавателя",
+  "feedbackFailed": "Не удалось сохранить комментарий",
   "teacherMaterials": "Мои загрузки",
   "teacherMaterialsEmpty": "Вы ещё ничего не загрузили",
   "teacherMaterialUpload": "Загрузить файл",

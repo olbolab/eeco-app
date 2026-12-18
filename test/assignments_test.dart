@@ -28,6 +28,12 @@ Map<String, (int, Object?)> teacherRoutes() => {
       'GET /teacher/seminars/5/assignments': (200, {'data': [{'id': 7, 'seminar_id': 5, 'title': 'Старе завдання', 'body': null, 'due_on': null, 'participants': 4, 'done': 1}]}),
       'POST /teacher/seminars/5/assignments': (201, {'id': 8}),
       'DELETE /teacher/assignments/7': (204, {}),
+      'GET /teacher/assignments/7/feedback': (200, {'data': [
+        {'user_id': 11, 'name': 'Анна Іванова', 'done': true, 'feedback': null},
+        {'user_id': 12, 'name': 'Борис Петренко', 'done': false, 'feedback': 'Доопрацюйте'},
+      ]}),
+      'PUT /teacher/assignments/7/feedback/11': (200, {'user_id': 11, 'feedback': 'Добре'}),
+      'DELETE /teacher/assignments/7/feedback/12': (204, {}),
     };
 
 void main() {
@@ -75,5 +81,45 @@ void main() {
     await t.tap(find.byKey(const Key('assignment-delete-confirm')));
     await t.pumpAndSettle();
     expect(a.calls, contains('DELETE /teacher/assignments/7'));
+  });
+
+  testWidgets('teacher leaves and removes comments for students', (t) async {
+    phone(t);
+    final a = FakeAdapter(teacherRoutes());
+    await t.pumpWidget(appWith(a, token: 'tok'));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('tile:/teacher')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('tseminar:5')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('t-assignments')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('tassignment-fb:7')));
+    await t.pumpAndSettle();
+    expect(find.text('Анна Іванова'), findsOneWidget);
+    expect(find.text('Доопрацюйте'), findsOneWidget);
+    await t.tap(find.byKey(const Key('fb-user:11')));
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('feedback-remove')), findsNothing); // коментаря ще немає
+    await t.enterText(find.byKey(const Key('feedback-text')), '  Добре  ');
+    await t.tap(find.byKey(const Key('feedback-save')));
+    await t.pumpAndSettle();
+    expect(a.bodies['PUT /teacher/assignments/7/feedback/11'], {'body': 'Добре'});
+    await t.tap(find.byKey(const Key('fb-user:12')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('feedback-remove')));
+    await t.pumpAndSettle();
+    expect(a.calls, contains('DELETE /teacher/assignments/7/feedback/12'));
+  });
+
+  testWidgets('student sees the teacher comment under the assignment', (t) async {
+    phone(t);
+    final a = FakeAdapter(studentRoutes(items: [
+      {..._assignment, 'feedback': {'body': 'Добре, доповніть пункт 2', 'at': '2026-12-18T10:00:00+02:00'}},
+    ]));
+    await t.pumpWidget(appWith(a, token: 'tok', initial: '/assignments'));
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('assignment-feedback:1')), findsOneWidget);
+    expect(find.textContaining('Добре, доповніть пункт 2'), findsOneWidget);
   });
 }
