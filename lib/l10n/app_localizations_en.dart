@@ -70,6 +70,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tabMaterials => 'Materials';
 
   @override
+  String get librarySearchHint => 'Search materials';
+
+  @override
+  String get libraryAll => 'All';
+
+  @override
+  String get libraryFavorites => 'Favorites';
+
+  @override
+  String get libraryRecent => 'Recent';
+
+  @override
+  String get libraryNew => 'New';
+
+  @override
+  String get libraryNothingFound => 'Nothing found';
+
+  @override
+  String get libraryNoFavorites =>
+      'No favorites yet. Tap the star next to a material to add it.';
+
+  @override
+  String get libraryNoRecent => 'You have not opened any materials yet';
+
+  @override
+  String get libraryAddFavorite => 'Add to favorites';
+
+  @override
+  String get libraryRemoveFavorite => 'Remove from favorites';
+
+  @override
   String get tabProfile => 'Profile';
 
   @override
@@ -164,6 +195,96 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noSeats => 'No seats';
 
   @override
+  String get notificationSettings => 'Notification settings';
+
+  @override
+  String get notificationSettingsNote =>
+      'Schedule changes and service messages cannot be turned off.';
+
+  @override
+  String get catReminder => 'Seminar reminders';
+
+  @override
+  String get catAnnouncement => 'Announcements';
+
+  @override
+  String get catAssignment => 'Assignments';
+
+  @override
+  String get catMaterialUpdated => 'Updated materials';
+
+  @override
+  String get catExamResult => 'Exam results';
+
+  @override
+  String get catCertificate => 'Certificates';
+
+  @override
+  String get catScheduleChange => 'Schedule changes';
+
+  @override
+  String get catSeminarCancelled => 'Seminar cancelled';
+
+  @override
+  String get catWaitlistPromoted => 'Moved off the waiting list';
+
+  @override
+  String get catSystem => 'Service messages';
+
+  @override
+  String get alwaysOn => 'Always on';
+
+  @override
+  String get devicesTitle => 'My devices';
+
+  @override
+  String get aboutTitle => 'About the app';
+
+  @override
+  String aboutVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get aboutProvider =>
+      'Provided by EECO College of Osteopathy EOOD (Bulgaria)';
+
+  @override
+  String get aboutPrivacy => 'Privacy policy';
+
+  @override
+  String get aboutTerms => 'Terms of use';
+
+  @override
+  String get legalReviewNote =>
+      'This text is a draft and is awaiting review by the college\'s lawyer. It may change.';
+
+  @override
+  String get legalLoadFailed => 'Could not open the document';
+
+  @override
+  String get deviceThisDevice => 'This device';
+
+  @override
+  String get deviceUnknown => 'Unknown device';
+
+  @override
+  String deviceLastActive(String date) {
+    return 'Last active $date';
+  }
+
+  @override
+  String get deviceEnd => 'Sign out';
+
+  @override
+  String get deviceEndConfirm =>
+      'Sign out on this device? It will need to log in again.';
+
+  @override
+  String get devicesNote =>
+      'You can be signed in on up to 3 devices. Ending a session signs that device out.';
+
+  @override
   String get empty => 'Nothing here yet';
 
   @override
@@ -198,6 +319,112 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get retry => 'Retry';
+
+  @override
+  String get filters => 'Filters';
+
+  @override
+  String get filterCountry => 'Country';
+
+  @override
+  String get filterCity => 'City';
+
+  @override
+  String get filterType => 'Level';
+
+  @override
+  String get filterTeacher => 'Teacher';
+
+  @override
+  String get seminarChanges => 'Changes';
+
+  @override
+  String changeDate(String from, String to) {
+    return 'Date: $from → $to';
+  }
+
+  @override
+  String changePlace(String from, String to) {
+    return 'City: $from → $to';
+  }
+
+  @override
+  String changeTeacher(String from, String to) {
+    return 'Teacher: $from → $to';
+  }
+
+  @override
+  String changeVenue(String from, String to) {
+    return 'Address: $from → $to';
+  }
+
+  @override
+  String get changeCancelled => 'Seminar cancelled';
+
+  @override
+  String get changeReopened => 'Seminar reopened';
+
+  @override
+  String get openMap => 'Open in maps';
+
+  @override
+  String get mapFailed => 'Could not open the map';
+
+  @override
+  String get seminarGone => 'This seminar is not available.';
+
+  @override
+  String get seminarVenue => 'Venue';
+
+  @override
+  String seminarHoursLine(String hours) {
+    return 'Hours: $hours';
+  }
+
+  @override
+  String get filterMine => 'Only my seminars';
+
+  @override
+  String get filterAll => 'All';
+
+  @override
+  String get filterApply => 'Apply';
+
+  @override
+  String get filterReset => 'Reset';
+
+  @override
+  String get viewList => 'List';
+
+  @override
+  String get viewMonth => 'Month';
+
+  @override
+  String get addToCalendar => 'Add to calendar';
+
+  @override
+  String get calendarFailed => 'Could not open the calendar. Please try again.';
+
+  @override
+  String get typeBasic => 'Basic';
+
+  @override
+  String get typePractitioner => 'Practitioner';
+
+  @override
+  String get typeSpecialist => 'Specialist';
+
+  @override
+  String get typeAdditional => 'Additional';
+
+  @override
+  String get noSeminarsDay => 'No seminars on this day';
+
+  @override
+  String get previousMonth => 'Previous month';
+
+  @override
+  String get nextMonth => 'Next month';
 
   @override
   String get notifications => 'Notifications';
@@ -249,6 +476,52 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get atlasEmpty => 'The atlas content is being prepared';
+
+  @override
+  String get atlasOffline => 'Offline atlas';
+
+  @override
+  String get atlasOfflineIntro =>
+      'Save the atlas on this device to use it without a network: points, descriptions and images in the app language. The copy is encrypted and removed when you sign out. Wi-Fi is recommended.';
+
+  @override
+  String get atlasOfflineNone => 'Not downloaded yet';
+
+  @override
+  String atlasOfflineReady(int points, int images) {
+    return 'Downloaded: $points points, $images images';
+  }
+
+  @override
+  String atlasOfflineImagesLeft(int count) {
+    return 'Images still to download: $count';
+  }
+
+  @override
+  String atlasOfflineUpdated(String date) {
+    return 'Updated $date';
+  }
+
+  @override
+  String get atlasOfflineDownload => 'Download';
+
+  @override
+  String get atlasOfflineUpdate => 'Check for updates';
+
+  @override
+  String get atlasOfflineDelete => 'Remove from this device';
+
+  @override
+  String atlasOfflineProgress(int done, int total) {
+    return 'Images: $done of $total';
+  }
+
+  @override
+  String get atlasOfflineFailed =>
+      'Download failed. What was already downloaded is kept: try again.';
+
+  @override
+  String get atlasOfflineUpToDate => 'No updates, your copy is current';
 
   @override
   String get atlasNoResults => 'Nothing found';
@@ -771,6 +1044,72 @@ class AppLocalizationsEn extends AppLocalizations {
   String get materialUnavailable => 'This material is currently unavailable';
 
   @override
+  String get tileCourses => 'Courses';
+
+  @override
+  String get coursesTitle => 'Online courses';
+
+  @override
+  String get coursesEmpty => 'No courses yet';
+
+  @override
+  String get courseCompleted => 'Course completed';
+
+  @override
+  String get courseContinue => 'Continue';
+
+  @override
+  String courseMinutes(int n) {
+    return '$n min';
+  }
+
+  @override
+  String courseHoursCredit(String h) {
+    return 'Study hours for completion: $h';
+  }
+
+  @override
+  String get courseLockRole => 'This course is not available for your role';
+
+  @override
+  String get courseLockLevel => 'This course opens at a higher study level';
+
+  @override
+  String get courseLockBranch => 'This course is not available for your branch';
+
+  @override
+  String get courseLockedGeneric => 'This course is not available to you yet';
+
+  @override
+  String get courseSaveFailed => 'Could not save progress. Try again.';
+
+  @override
+  String get lessonTypeText => 'Text';
+
+  @override
+  String get lessonTypeVideo => 'Video';
+
+  @override
+  String get lessonTypeFile => 'File';
+
+  @override
+  String get lessonOpenVideo => 'Watch video';
+
+  @override
+  String get lessonOpenFile => 'Open file';
+
+  @override
+  String get lessonMarkDone => 'Mark as completed';
+
+  @override
+  String get lessonDone => 'Completed (tap to undo)';
+
+  @override
+  String courseProgress(int done, int total) {
+    return 'Completed $done of $total';
+  }
+
+  @override
   String get quizzesTitle => 'Online tests';
 
   @override
@@ -786,7 +1125,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get quizFinish => 'Finish';
 
   @override
-  String get quizFinishConfirm => 'Finish the test? Unanswered questions score zero.';
+  String get quizFinishConfirm =>
+      'Finish the test? Unanswered questions score zero.';
 
   @override
   String get quizKeepGoing => 'Keep going';
@@ -825,7 +1165,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get quizNumberHint => 'Enter a number';
 
   @override
-  String get quizSaveFailed => 'Could not save the answer. Check your connection.';
+  String get quizSaveFailed =>
+      'Could not save the answer. Check your connection.';
 
   @override
   String get quizStartFailed => 'Could not start the test';
