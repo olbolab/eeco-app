@@ -205,14 +205,24 @@ class _OutputTile extends StatelessWidget {
     final v = run.at(id);
     final isPoint = output['type'] == 'point' && output['link'] == 'atlas' && v is String && v.isNotEmpty;
     final isElement = output['type'] == 'element' && v is String && v.isNotEmpty;
-    return ListTile(
+    // tone: plus/minus — зелена/червона картка (тонізація/седація); знак ± дублює колір.
+    final tone = output['tone'];
+    final toneColor = tone == 'plus' ? const Color(0xFF2E7D32) : tone == 'minus' ? const Color(0xFFC62828) : null;
+    final baseTitle = locText(output['label'], lang) ?? id.split('.').last;
+    final tile = ListTile(
       key: Key('out:$id'),
-      contentPadding: EdgeInsets.zero,
+      contentPadding: toneColor == null ? EdgeInsets.zero : const EdgeInsets.symmetric(horizontal: 12),
       leading: isElement ? CircleAvatar(radius: 10, backgroundColor: ElementColors.standard.byCode(v)) : null,
-      title: Text(locText(output['label'], lang) ?? id.split('.').last),
-      subtitle: Text(isElement ? (elementLabels[v] ?? v) : '${v ?? '—'}'),
+      title: Text(toneColor == null ? baseTitle : '$baseTitle ${tone == 'plus' ? '(+)' : '(−)'}'),
+      subtitle: Text(isElement ? (elementLabels[v] ?? v) : '${v ?? '—'}', style: toneColor == null ? null : TextStyle(color: toneColor, fontWeight: FontWeight.w700, fontSize: 20)),
       trailing: isPoint ? const Icon(Icons.chevron_right) : null,
       onTap: isPoint ? () => context.push('/atlas/point/${Uri.encodeComponent(v)}') : null,
+    );
+    if (toneColor == null) return tile;
+    return Container(
+      margin: const EdgeInsets.only(bottom: 8),
+      decoration: BoxDecoration(color: toneColor.withValues(alpha: 0.10), border: Border.all(color: toneColor), borderRadius: BorderRadius.circular(12)),
+      child: tile,
     );
   }
 }

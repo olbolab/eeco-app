@@ -65,6 +65,12 @@ void main() {
       expect(CalcEngine.run(def(), {'time': 'oops'}).at('active'), isNull);
     });
 
+    test('out-of-range time is rejected (24:00, 12:60), not wrapped', () {
+      expect(CalcEngine.run(def(), {'time': '24:00'}).at('active'), isNull);
+      expect(CalcEngine.run(def(), {'time': '03:60'}).at('active'), isNull);
+      expect(CalcEngine.run(def(), {'time': '23:59'}).at('active.meridian'), 'BBB');
+    });
+
     test('unknown operation is reported, not executed', () {
       expect(() => CalcEngine.run(def(steps: [{'op': 'eval', 'code': 'x'}]), {}), throwsA(isA<UnsupportedCalcOp>()));
     });
