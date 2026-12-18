@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/api.dart';
+import '../../core/session.dart';
 import '../../l10n/app_localizations.dart';
 
 final quizzesProvider = FutureProvider.autoDispose((ref) => ref.watch(apiProvider).getList('/me/quizzes'));
