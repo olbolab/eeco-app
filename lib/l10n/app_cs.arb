@@ -34,6 +34,11 @@
   "onWaitlist": "Jste na seznamu náhradníků",
   "cancelClosed": "Zrušení je uzavřeno",
   "registered": "Jste přihlášeni",
+  "lockTitle": "EECO je uzamčeno",
+  "lockUnlock": "Odemknout",
+  "lockReason": "Potvrďte, že jste to vy, a otevřete EECO",
+  "biometricLockTitle": "Odemykání biometrií",
+  "biometricLockNote": "Při návratu do aplikace vyžadovat Face ID, otisk prstu nebo kód zařízení.",
   "seatsLeft": "Volných míst: {count}",
   "noSeats": "Žádná místa",
   "empty": "Zatím prázdné",
@@ -299,10 +304,5 @@
       }
     }
   },
-  "materialUnavailable": "Tento materiál momentálně není dostupný",
-  "lockTitle": "EECO je uzamčeno",
-  "lockUnlock": "Odemknout",
-  "lockReason": "Potvrďte, že jste to vy, a otevřete EECO",
-  "biometricLockTitle": "Odemykání biometrií",
-  "biometricLockNote": "Při návratu do aplikace vyžadovat Face ID, otisk prstu nebo kód zařízení."
+  "materialUnavailable": "Tento materiál momentálně není dostupný"
 }

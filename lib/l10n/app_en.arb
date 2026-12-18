@@ -34,6 +34,11 @@
   "onWaitlist": "You are on the waiting list",
   "cancelClosed": "Cancellation is closed",
   "registered": "You are registered",
+  "lockTitle": "EECO is locked",
+  "lockUnlock": "Unlock",
+  "lockReason": "Confirm it is you to open EECO",
+  "biometricLockTitle": "Unlock with biometrics",
+  "biometricLockNote": "Ask for Face ID, fingerprint or the device passcode when you return to the app.",
   "seatsLeft": "{count} seats left",
   "noSeats": "No seats",
   "empty": "Nothing here yet",
@@ -300,10 +305,5 @@
       }
     }
   },
-  "materialUnavailable": "This material is currently unavailable",
-  "lockTitle": "EECO is locked",
-  "lockUnlock": "Unlock",
-  "lockReason": "Confirm it is you to open EECO",
-  "biometricLockTitle": "Unlock with biometrics",
-  "biometricLockNote": "Ask for Face ID, fingerprint or the device passcode when you return to the app."
+  "materialUnavailable": "This material is currently unavailable"
 }
