@@ -13,7 +13,7 @@ class Bootstrap {
   final Map<String, String> minVersion;
 
   /// Модуль: true (увімкнено), 'preview' (з позначкою «скоро») або false (вимкнено). Невідомий модуль вважається увімкненим,
-  /// крім `news`, `atlas2d`, `courses` і `alumni` (етап 3): вони з'являються лише коли їх явно ввімкнули в адмінці.
+  /// крім `news`, `atlas2d`, `courses`, `alumni` і `five_elements` (етап 3): вони з'являються лише коли їх явно ввімкнули в адмінці.
   final Map<String, Object?> modules;
   final List<({String id, bool visible})> tiles;
   final List<({String type, bool enabled, int limit})> blocks;
@@ -53,7 +53,7 @@ class Bootstrap {
     if (v == 'preview') return 'preview';
     if (v == false) return 'off';
     if (v == true) return 'on';
-    return const {'news', 'atlas2d', 'courses', 'alumni'}.contains(module) ? 'off' : 'on';
+    return const {'news', 'atlas2d', 'courses', 'alumni', 'five_elements'}.contains(module) ? 'off' : 'on';
   }
 
   bool blockEnabled(String type) => blocks.any((b) => b.type == type && b.enabled);

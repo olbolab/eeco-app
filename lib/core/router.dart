@@ -10,6 +10,7 @@ import '../features/auth/login_screen.dart';
 import '../features/directions/directions_screen.dart';
 import '../features/osteopathy/osteopathy_screen.dart';
 import '../features/alumni/alumni_screen.dart';
+import '../features/five_elements/five_elements_screen.dart';
 import '../features/news/news_screen.dart';
 import '../features/onboarding/onboarding_screen.dart';
 import '../features/splash/splash_screen.dart';
@@ -70,6 +71,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/seminars/:id', builder: (_, st) => SeminarDetailScreen(id: int.parse(st.pathParameters['id']!))),
       GoRoute(path: '/news', builder: (_, _) => const NewsScreen()),
       GoRoute(path: '/news/:id', builder: (_, st) => NewsDetailScreen(id: int.parse(st.pathParameters['id']!))),
+      GoRoute(path: '/five-elements', builder: (_, _) => const FiveElementsScreen()),
       GoRoute(path: '/alumni', builder: (_, _) => const AlumniScreen()),
       GoRoute(path: '/alumni/me', builder: (_, _) => const AlumniProfileScreen()),
       GoRoute(path: '/alumni/requests', builder: (_, _) => const AlumniRequestsScreen()),
