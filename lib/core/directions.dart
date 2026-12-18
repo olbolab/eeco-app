@@ -1,6 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'bootstrap.dart';
+import 'session.dart';
+
 /// Напрям навчання: власний логотип і набір розділів. Один користувач і один кабінет, напрямів може бути більше.
 class Direction {
   const Direction(this.code, this.logo, this.features);
@@ -36,3 +39,12 @@ class DirectionNotifier extends Notifier<String?> {
 }
 
 final directionProvider = NotifierProvider<DirectionNotifier, String?>(DirectionNotifier.new);
+
+/// Напрями, до яких у користувача є доступ (їх визначає сервер, `GET /me` → `directions`).
+/// Поки розмежування вимкнене або відповідь старого формату — доступні всі напрями.
+final allowedDirectionsProvider = Provider<List<String>>((ref) {
+  final all = [for (final d in kDirections) d.code];
+  if (!(ref.watch(bootstrapProvider).asData?.value.directionsEnabled ?? false)) return all;
+  final raw = ref.watch(sessionProvider).user?['directions'];
+  return raw is List ? [for (final c in raw) if (all.contains(c)) '$c'] : all;
+});

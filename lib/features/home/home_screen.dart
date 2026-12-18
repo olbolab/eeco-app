@@ -21,13 +21,20 @@ class HomeScreen extends ConsumerWidget {
     final unread = ref.watch(unreadCountProvider).asData?.value ?? 0;
     final l = AppLocalizations.of(context);
     final dir = directionByCode(ref.watch(directionProvider));
-    bool has(String f) => dir == null || dir.features.contains(f);
     final boot = ref.watch(bootstrapProvider).asData?.value ?? Bootstrap.empty;
+    // Розмежування за напрямами: атлас точок належить акупунктурі, остеопатія має власний розділ (/osteopathy).
+    final osteo = boot.directionsEnabled && dir?.code == 'osteopathy';
+    bool has(String f) => dir == null || (dir.features.contains(f) && !(osteo && f == 'atlas'));
+    // Обраний напрям, до якого в користувача немає доступу (змінили права або акаунт): повертаємо на вибір напряму.
+    if (dir != null && !ref.watch(allowedDirectionsProvider).contains(dir.code)) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => context.mounted ? context.go('/directions') : null);
+    }
     final isTeacher = ((ref.watch(sessionProvider).user?['roles'] as List?) ?? const []).contains('teacher');
     // Плитки, доступні цьому напряму й ролі; склад, порядок і стан модулів накладає bootstrap (адмінка).
     final all = <String, _Tile>{
       if (has('schedule')) 'schedule': _Tile('schedule', l.tileSchedule, Icons.event, '/seminars'),
       if (has('library')) 'library': _Tile('library', l.tileLibrary, Icons.menu_book, '/library'),
+      if (osteo) 'osteo': _Tile('osteo', l.tileOsteopathy, Icons.accessibility_new, '/osteopathy', push: true),
       if (has('study')) 'study': _Tile('study', l.tileMyStudy, Icons.school, '/study', push: true),
       if (has('atlas')) 'atlas': _Tile('atlas', l.tileAtlas, Icons.hub, '/atlas', push: true),
       if (has('calculators')) 'calculators': _Tile('calculators', l.tileCalculators, Icons.calculate, '/calculators', push: true),

@@ -16,6 +16,7 @@ class DirectionsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
+    final allowed = ref.watch(allowedDirectionsProvider);
     return Scaffold(
       body: SafeArea(
         child: ListView(padding: const EdgeInsets.all(20), children: [
@@ -33,7 +34,9 @@ class DirectionsScreen extends ConsumerWidget {
           const SizedBox(height: 6),
           Text(l.chooseDirection, textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 16),
-          for (final d in kDirections)
+          if (allowed.isEmpty)
+            Padding(padding: const EdgeInsets.all(16), child: Text(l.directionsNone, key: const Key('directions-none'), textAlign: TextAlign.center)),
+          for (final d in kDirections.where((d) => allowed.contains(d.code)))
             Padding(
               padding: const EdgeInsets.only(bottom: 14),
               child: Card(

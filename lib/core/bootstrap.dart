@@ -10,7 +10,7 @@ import 'theme.dart';
 
 /// Відповідь `GET /app/bootstrap`: мінімальна версія, стани модулів, склад головного екрана.
 class Bootstrap {
-  const Bootstrap({this.minVersion = const {}, this.modules = const {}, this.tiles = const [], this.blocks = const [], this.emailLogin = false});
+  const Bootstrap({this.minVersion = const {}, this.modules = const {}, this.tiles = const [], this.blocks = const [], this.emailLogin = false, this.directionsEnabled = false, this.directionSections = const {}});
   final Map<String, String> minVersion;
 
   /// Модуль: true (увімкнено), 'preview' (з позначкою «скоро») або false (вимкнено). Невідомий модуль вважається увімкненим,
@@ -21,6 +21,13 @@ class Bootstrap {
 
   /// Вхід за кодом на e-mail увімкнено на сервері (`auth.email_login`); SMS лишається основним.
   final bool emailLogin;
+
+  /// Розмежування доступу за напрямами увімкнено на сервері (модуль `directions`): вибір напряму лише з доступних,
+  /// розділ «Остеопатія» на головній. Вимкнено — поведінка як раніше.
+  final bool directionsEnabled;
+
+  /// Розділи напряму з сервера: код напряму → [{id, kind: atlas_maps|library|quizzes, category?}].
+  final Map<String, List<Map<String, dynamic>>> directionSections;
 
   /// Нічого не завантажено (немає мережі й кешу): поведінка як до bootstrap.
   static const empty = Bootstrap();
@@ -33,6 +40,11 @@ class Bootstrap {
       tiles: [for (final t in (home['tiles'] as List?) ?? const []) (id: t['id'] as String, visible: t['visible'] as bool? ?? true)],
       blocks: [for (final b in (home['blocks'] as List?) ?? const []) (type: b['type'] as String, enabled: b['enabled'] as bool? ?? false, limit: (b['limit'] as num?)?.toInt() ?? 3)],
       emailLogin: ((j['auth'] as Map?)?['email_login']) == true,
+      directionsEnabled: ((j['directions'] as Map?)?['enabled']) == true,
+      directionSections: {
+        for (final e in (((j['directions'] as Map?)?['sections']) as Map? ?? const {}).entries)
+          '${e.key}': [for (final x in (e.value as List? ?? const [])) Map<String, dynamic>.from(x as Map)],
+      },
     );
   }
 
