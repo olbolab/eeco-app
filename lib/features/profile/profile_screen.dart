@@ -47,6 +47,7 @@ class ProfileScreen extends ConsumerWidget {
         ),
         ListTile(key: const Key('name-change'), leading: const Icon(Icons.badge_outlined), title: Text(l.nameChangeTitle), onTap: () => context.push('/name')),
         ListTile(key: const Key('contact'), leading: const Icon(Icons.alternate_email), title: Text(l.contactTitle), onTap: () => context.push('/contact')),
+        ListTile(key: const Key('my-data'), leading: const Icon(Icons.privacy_tip_outlined), title: Text(l.myData), onTap: () => context.push('/my-data')),
         if (ref.watch(biometricAvailableProvider).asData?.value ?? false)
           SwitchListTile(
             key: const Key('biometric-lock'),
@@ -60,7 +61,6 @@ class ProfileScreen extends ConsumerWidget {
               await ref.read(biometricLockSettingProvider.notifier).set(v);
             },
           ),
-        ListTile(key: const Key('my-data'), leading: const Icon(Icons.privacy_tip_outlined), title: Text(l.myData), onTap: () => context.push('/my-data')),
         ListTile(key: const Key('logout'), leading: const Icon(Icons.logout), title: Text(l.logout), onTap: () => ref.read(sessionProvider.notifier).logout()),
       ]),
     );
