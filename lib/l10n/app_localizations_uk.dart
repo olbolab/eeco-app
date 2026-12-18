@@ -452,8 +452,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get teacherAnnounceFailed => 'Не вдалося надіслати оголошення';
 
   @override
-  String get teacherAnnounceLimit =>
-      'Досягнуто добового ліміту оголошень для цього семінару';
+  String get teacherAnnounceLimit => 'Досягнуто добового ліміту оголошень для цього семінару';
 
   @override
   String get assignmentsTitle => 'Завдання';
@@ -504,8 +503,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get teacherMaterialTitle => 'Назва матеріалу';
 
   @override
-  String get teacherMaterialHint =>
-      'PDF або зображення до 25 МБ. Перш ніж потрапити в базу презентацій, матеріал перевіряє адміністратор.';
+  String get teacherMaterialHint => 'PDF або зображення до 25 МБ. Перш ніж потрапити в базу презентацій, матеріал перевіряє адміністратор.';
 
   @override
   String get teacherMaterialSent => 'Надіслано на перевірку';
@@ -529,8 +527,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get attendanceCodeTitle => 'Код відмітки';
 
   @override
-  String get attendanceCodeHint =>
-      'Покажіть цей код учасникам. Він змінюється щохвилини.';
+  String get attendanceCodeHint => 'Покажіть цей код учасникам. Він змінюється щохвилини.';
 
   @override
   String attendanceCodeExpires(int s) {
@@ -556,8 +553,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get attendanceCodeInvalid => 'Невірний або застарілий код';
 
   @override
-  String get attendanceCodeAlready =>
-      'Викладач уже відмітив вашу відсутність сьогодні';
+  String get attendanceCodeAlready => 'Викладач уже відмітив вашу відсутність сьогодні';
 
   @override
   String get attendanceCodeFailed => 'Не вдалося відмітити присутність';
@@ -572,8 +568,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get profilePhotoRemove => 'Видалити фото';
 
   @override
-  String get profilePhotoHint =>
-      'Ваше фото бачать лише викладачі семінарів, на які ви записані.';
+  String get profilePhotoHint => 'Ваше фото бачать лише викладачі семінарів, на які ви записані.';
 
   @override
   String get profilePhotoSaved => 'Фото збережено';
@@ -658,99 +653,4 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get elementWater => 'Вода';
-
-  @override
-  String get nameChangeTitle => 'Виправити моє ім\'я';
-
-  @override
-  String get nameFirstLabel => 'Ім\'я';
-
-  @override
-  String get nameLastLabel => 'Прізвище';
-
-  @override
-  String get nameSend => 'Надіслати заявку';
-
-  @override
-  String get nameSent =>
-      'Заявку надіслано. Адміністратор перевірить і оновить ваше ім\'я.';
-
-  @override
-  String namePending(String name) {
-    return 'Очікує схвалення: $name';
-  }
-
-  @override
-  String get nameRejected => 'Виправлення імені відхилено';
-
-  @override
-  String get nameSame => 'Це вже ваше ім\'я';
-
-  @override
-  String get nameHint =>
-      'Ім\'я друкується в сертифікатах (англійською). Вкажіть його так, як у ваших документах.';
-
-  @override
-  String get materialUnavailable => 'Цей матеріал зараз недоступний';
-
-  @override
-  String get filters => 'Фільтри';
-
-  @override
-  String get filterCountry => 'Країна';
-
-  @override
-  String get filterCity => 'Місто';
-
-  @override
-  String get filterType => 'Тип';
-
-  @override
-  String get filterTeacher => 'Викладач';
-
-  @override
-  String get filterMine => 'Лише мої семінари';
-
-  @override
-  String get filterAll => 'Усі';
-
-  @override
-  String get filterApply => 'Застосувати';
-
-  @override
-  String get filterReset => 'Скинути';
-
-  @override
-  String get viewList => 'Список';
-
-  @override
-  String get viewMonth => 'Місяць';
-
-  @override
-  String get addToCalendar => 'Додати в календар';
-
-  @override
-  String get calendarFailed =>
-      'Не вдалося відкрити календар. Спробуйте ще раз.';
-
-  @override
-  String get typeBasic => 'Базовий';
-
-  @override
-  String get typePractitioner => 'Практик';
-
-  @override
-  String get typeSpecialist => 'Спеціаліст';
-
-  @override
-  String get typeAdditional => 'Додатковий';
-
-  @override
-  String get noSeminarsDay => 'У цей день семінарів немає';
-
-  @override
-  String get previousMonth => 'Попередній місяць';
-
-  @override
-  String get nextMonth => 'Наступний місяць';
 }
