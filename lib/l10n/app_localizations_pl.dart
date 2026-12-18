@@ -525,6 +525,41 @@ class AppLocalizationsPl extends AppLocalizations {
   String get teacherMaterialStatusDraft => 'Wersja robocza';
 
   @override
+  String get attendanceCodeTitle => 'Kod obecności';
+
+  @override
+  String get attendanceCodeHint => 'Pokaż ten kod uczestnikom. Zmienia się co minutę.';
+
+  @override
+  String attendanceCodeExpires(int s) {
+    return 'Nowy kod za $s s';
+  }
+
+  @override
+  String get attendanceCodeNotToday => 'Kod jest dostępny tylko w dniu seminarium';
+
+  @override
+  String get attendanceCheckIn => 'Zaznacz moją obecność';
+
+  @override
+  String get attendanceCheckInHint => 'Wpisz kod pokazany przez wykładowcę';
+
+  @override
+  String get attendanceCodeField => 'Kod';
+
+  @override
+  String get attendanceCheckInOk => 'Obecność zaznaczona';
+
+  @override
+  String get attendanceCodeInvalid => 'Błędny lub wygasły kod';
+
+  @override
+  String get attendanceCodeAlready => 'Wykładowca zaznaczył już dziś Twoją nieobecność';
+
+  @override
+  String get attendanceCodeFailed => 'Nie udało się zaznaczyć obecności';
+
+  @override
   String get teacherRegistered => 'Zapisani';
 
   @override

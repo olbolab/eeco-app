@@ -524,6 +524,41 @@ class AppLocalizationsUk extends AppLocalizations {
   String get teacherMaterialStatusDraft => 'Чернетка';
 
   @override
+  String get attendanceCodeTitle => 'Код відмітки';
+
+  @override
+  String get attendanceCodeHint => 'Покажіть цей код учасникам. Він змінюється щохвилини.';
+
+  @override
+  String attendanceCodeExpires(int s) {
+    return 'Новий код через $s с';
+  }
+
+  @override
+  String get attendanceCodeNotToday => 'Код доступний лише в день семінару';
+
+  @override
+  String get attendanceCheckIn => 'Відмітити присутність';
+
+  @override
+  String get attendanceCheckInHint => 'Введіть код, який показує викладач';
+
+  @override
+  String get attendanceCodeField => 'Код';
+
+  @override
+  String get attendanceCheckInOk => 'Присутність відмічено';
+
+  @override
+  String get attendanceCodeInvalid => 'Невірний або застарілий код';
+
+  @override
+  String get attendanceCodeAlready => 'Викладач уже відмітив вашу відсутність сьогодні';
+
+  @override
+  String get attendanceCodeFailed => 'Не вдалося відмітити присутність';
+
+  @override
   String get teacherRegistered => 'Записано';
 
   @override

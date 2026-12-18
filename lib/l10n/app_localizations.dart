@@ -1069,6 +1069,72 @@ abstract class AppLocalizations {
   /// **'Draft'**
   String get teacherMaterialStatusDraft;
 
+  /// No description provided for @attendanceCodeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance code'**
+  String get attendanceCodeTitle;
+
+  /// No description provided for @attendanceCodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Show this code to the participants. It changes every minute.'**
+  String get attendanceCodeHint;
+
+  /// No description provided for @attendanceCodeExpires.
+  ///
+  /// In en, this message translates to:
+  /// **'New code in {s} s'**
+  String attendanceCodeExpires(int s);
+
+  /// No description provided for @attendanceCodeNotToday.
+  ///
+  /// In en, this message translates to:
+  /// **'The code is available only on a seminar day'**
+  String get attendanceCodeNotToday;
+
+  /// No description provided for @attendanceCheckIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark my attendance'**
+  String get attendanceCheckIn;
+
+  /// No description provided for @attendanceCheckInHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the code shown by your teacher'**
+  String get attendanceCheckInHint;
+
+  /// No description provided for @attendanceCodeField.
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get attendanceCodeField;
+
+  /// No description provided for @attendanceCheckInOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance marked'**
+  String get attendanceCheckInOk;
+
+  /// No description provided for @attendanceCodeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong or expired code'**
+  String get attendanceCodeInvalid;
+
+  /// No description provided for @attendanceCodeAlready.
+  ///
+  /// In en, this message translates to:
+  /// **'Your teacher has already marked you absent today'**
+  String get attendanceCodeAlready;
+
+  /// No description provided for @attendanceCodeFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not mark attendance'**
+  String get attendanceCodeFailed;
+
   /// No description provided for @teacherRegistered.
   ///
   /// In en, this message translates to:

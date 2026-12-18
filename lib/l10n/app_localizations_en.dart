@@ -526,6 +526,41 @@ class AppLocalizationsEn extends AppLocalizations {
   String get teacherMaterialStatusDraft => 'Draft';
 
   @override
+  String get attendanceCodeTitle => 'Attendance code';
+
+  @override
+  String get attendanceCodeHint => 'Show this code to the participants. It changes every minute.';
+
+  @override
+  String attendanceCodeExpires(int s) {
+    return 'New code in $s s';
+  }
+
+  @override
+  String get attendanceCodeNotToday => 'The code is available only on a seminar day';
+
+  @override
+  String get attendanceCheckIn => 'Mark my attendance';
+
+  @override
+  String get attendanceCheckInHint => 'Enter the code shown by your teacher';
+
+  @override
+  String get attendanceCodeField => 'Code';
+
+  @override
+  String get attendanceCheckInOk => 'Attendance marked';
+
+  @override
+  String get attendanceCodeInvalid => 'Wrong or expired code';
+
+  @override
+  String get attendanceCodeAlready => 'Your teacher has already marked you absent today';
+
+  @override
+  String get attendanceCodeFailed => 'Could not mark attendance';
+
+  @override
   String get teacherRegistered => 'Registered';
 
   @override
