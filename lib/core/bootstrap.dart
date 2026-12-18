@@ -10,7 +10,7 @@ import 'theme.dart';
 
 /// Відповідь `GET /app/bootstrap`: мінімальна версія, стани модулів, склад головного екрана.
 class Bootstrap {
-  const Bootstrap({this.minVersion = const {}, this.modules = const {}, this.tiles = const [], this.blocks = const []});
+  const Bootstrap({this.minVersion = const {}, this.modules = const {}, this.tiles = const [], this.blocks = const [], this.emailLogin = false});
   final Map<String, String> minVersion;
 
   /// Модуль: true (увімкнено), 'preview' (з позначкою «скоро») або false (вимкнено). Невідомий модуль вважається увімкненим,
@@ -18,6 +18,9 @@ class Bootstrap {
   final Map<String, Object?> modules;
   final List<({String id, bool visible})> tiles;
   final List<({String type, bool enabled, int limit})> blocks;
+
+  /// Вхід за кодом на e-mail увімкнено на сервері (`auth.email_login`); SMS лишається основним.
+  final bool emailLogin;
 
   /// Нічого не завантажено (немає мережі й кешу): поведінка як до bootstrap.
   static const empty = Bootstrap();
@@ -29,6 +32,7 @@ class Bootstrap {
       modules: Map<String, Object?>.from((j['modules'] as Map?) ?? const {}),
       tiles: [for (final t in (home['tiles'] as List?) ?? const []) (id: t['id'] as String, visible: t['visible'] as bool? ?? true)],
       blocks: [for (final b in (home['blocks'] as List?) ?? const []) (type: b['type'] as String, enabled: b['enabled'] as bool? ?? false, limit: (b['limit'] as num?)?.toInt() ?? 3)],
+      emailLogin: ((j['auth'] as Map?)?['email_login']) == true,
     );
   }
 
