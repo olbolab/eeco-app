@@ -60,6 +60,12 @@ class HomeScreen extends ConsumerWidget {
             onPressed: () => context.go('/directions'),
           ),
         IconButton(
+          key: const Key('global-search-button'),
+          tooltip: l.searchTitle,
+          icon: const Icon(Icons.search),
+          onPressed: () => context.push('/search'),
+        ),
+        IconButton(
           key: const Key('bell'),
           icon: Badge(isLabelVisible: unread > 0, label: Text('$unread'), child: const Icon(Icons.notifications_none)),
           onPressed: () => context.push('/notifications').then((_) => ref.invalidate(unreadCountProvider)),

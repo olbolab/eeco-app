@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../features/atlas/atlas_map_screen.dart';
+import '../features/search/search_screen.dart';
 import '../features/atlas/atlas_offline_screen.dart';
 import '../features/atlas/atlas_screen.dart';
 import '../features/auth/login_screen.dart';
@@ -64,6 +65,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/osteopathy/library/:category', builder: (_, st) => LibraryScreen(category: st.pathParameters['category'], title: st.extra as String?)),
       GoRoute(path: '/onboarding', builder: (_, _) => const OnboardingScreen()),
       GoRoute(path: '/login', builder: (_, _) => const LoginScreen()),
+      GoRoute(path: '/search', builder: (_, _) => const SearchScreen()),
       GoRoute(path: '/notifications', builder: (_, _) => const NotificationsScreen()),
       GoRoute(path: '/seminars/:id', builder: (_, st) => SeminarDetailScreen(id: int.parse(st.pathParameters['id']!))),
       GoRoute(path: '/news', builder: (_, _) => const NewsScreen()),
