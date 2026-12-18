@@ -97,11 +97,23 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.byKey(const Key('t-announce')));
     await t.pumpAndSettle();
-    await t.enterText(find.byKey(const Key('announce-title')), 'Зміна аудиторії');
-    await t.enterText(find.byKey(const Key('announce-body')), 'Зустрічаємось у залі 2');
+    await t.tap(find.byKey(const Key('announce-lang:uk')));
+    await t.pumpAndSettle();
+    await t.enterText(find.byKey(const Key('announce-title:uk')), 'Зміна аудиторії');
+    await t.enterText(find.byKey(const Key('announce-body:uk')), 'Зустрічаємось у залі 2');
+    await t.tap(find.byKey(const Key('announce-lang:pl')));
+    await t.pumpAndSettle();
+    await t.enterText(find.byKey(const Key('announce-title:pl')), 'Zmiana sali');
+    await t.enterText(find.byKey(const Key('announce-body:pl')), 'Spotykamy się w sali 2');
+    await t.tap(find.byKey(const Key('announce-lang:en'))); // англійська лишається порожньою і не йде в запит
+    await t.pumpAndSettle();
+    await t.enterText(find.byKey(const Key('announce-title:en')), 'Only title');
     await t.tap(find.byKey(const Key('announce-send')));
     await t.pumpAndSettle();
-    expect(a.bodies['POST /teacher/seminars/5/announcements'], {'title': 'Зміна аудиторії', 'body': 'Зустрічаємось у залі 2'});
+    expect(a.bodies['POST /teacher/seminars/5/announcements'], {
+      'title': {'uk': 'Зміна аудиторії', 'pl': 'Zmiana sali'},
+      'body': {'uk': 'Зустрічаємось у залі 2', 'pl': 'Spotykamy się w sali 2'},
+    });
   });
 
   testWidgets('teacher tile only for teachers', (t) async {

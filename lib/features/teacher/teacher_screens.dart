@@ -169,31 +169,57 @@ class _TeacherRosterState extends ConsumerState<TeacherRosterScreen> {
     }
   }
 
-  /// Объявление всем участникам семинара: заголовок и текст, push + центр уведомлений.
+  static const _langs = {'uk': 'Українська', 'ru': 'Русский', 'bg': 'Български', 'en': 'English', 'cs': 'Čeština', 'pl': 'Polski'};
+
+  /// Объявление всем участникам семинара: заголовок и текст на одном или нескольких языках,
+  /// каждый получатель видит текст на языке своего профиля (запасной: английский, затем любой заполненный).
   Future<void> _announce() async {
     final l = AppLocalizations.of(context);
-    final title = TextEditingController();
-    final body = TextEditingController();
+    final titles = {for (final k in _langs.keys) k: TextEditingController()};
+    final bodies = {for (final k in _langs.keys) k: TextEditingController()};
+    var lang = _langs.keys.contains(Localizations.localeOf(context).languageCode) ? Localizations.localeOf(context).languageCode : 'uk';
     final send = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(l.teacherAnnounce),
-        content: SingleChildScrollView(
-          child: Column(mainAxisSize: MainAxisSize.min, children: [
-            TextField(key: const Key('announce-title'), controller: title, maxLength: 120, decoration: InputDecoration(labelText: l.teacherAnnounceTitle)),
-            TextField(key: const Key('announce-body'), controller: body, maxLength: 2000, minLines: 3, maxLines: 6, decoration: InputDecoration(labelText: l.teacherAnnounceBody)),
-          ]),
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setS) => AlertDialog(
+          title: Text(l.teacherAnnounce),
+          content: SingleChildScrollView(
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              Wrap(spacing: 6, children: [
+                for (final e in _langs.entries)
+                  ChoiceChip(
+                    key: Key('announce-lang:${e.key}'),
+                    label: Text(e.key.toUpperCase()),
+                    tooltip: e.value,
+                    selected: lang == e.key,
+                    avatar: titles[e.key]!.text.trim().isNotEmpty && bodies[e.key]!.text.trim().isNotEmpty ? const Icon(Icons.check, size: 16) : null,
+                    onSelected: (_) => setS(() => lang = e.key),
+                  ),
+              ]),
+              TextField(key: Key('announce-title:$lang'), controller: titles[lang], maxLength: 120, decoration: InputDecoration(labelText: l.teacherAnnounceTitle)),
+              TextField(key: Key('announce-body:$lang'), controller: bodies[lang], maxLength: 2000, minLines: 3, maxLines: 6, decoration: InputDecoration(labelText: l.teacherAnnounceBody)),
+            ]),
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.cancel)),
+            FilledButton(key: const Key('announce-send'), onPressed: () => Navigator.pop(ctx, true), child: Text(l.teacherAnnounceSend)),
+          ],
         ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.cancel)),
-          FilledButton(key: const Key('announce-send'), onPressed: () => Navigator.pop(ctx, true), child: Text(l.teacherAnnounceSend)),
-        ],
       ),
     );
-    final t = title.text.trim();
-    final b = body.text.trim();
+    // В отправку идут только языки, где заполнены и заголовок, и текст.
+    final t = <String, String>{};
+    final b = <String, String>{};
+    for (final k in _langs.keys) {
+      final tt = titles[k]!.text.trim();
+      final bb = bodies[k]!.text.trim();
+      if (tt.isNotEmpty && bb.isNotEmpty) {
+        t[k] = tt;
+        b[k] = bb;
+      }
+    }
     // Контроллеры не освобождаем вручную: анимация закрытия диалога ещё строит поля; без слушателей их соберёт GC.
-    if (send != true || t.isEmpty || b.isEmpty || !mounted) return;
+    if (send != true || t.isEmpty || !mounted) return;
     String msg;
     try {
       await ref.read(apiProvider).post('/teacher/seminars/${widget.id}/announcements', {'title': t, 'body': b});
