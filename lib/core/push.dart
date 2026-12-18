@@ -12,8 +12,11 @@ import 'session.dart';
 
 /// Сообщение push, приведённое к простому виду (не зависит от Firebase — удобно подменять в тестах).
 class PushMessage {
-  const PushMessage({this.title, this.body, this.deeplink, this.category});
+  const PushMessage({this.title, this.body, this.deeplink, this.category, this.notificationId});
   final String? title, body, deeplink, category;
+
+  /// id сповіщення на сервері (`data.notification_id`): за ним застосунок повідомляє про доставку й відкриття.
+  final int? notificationId;
 }
 
 abstract class PushGateway {
@@ -29,6 +32,7 @@ PushMessage _map(RemoteMessage m) => PushMessage(
       body: m.notification?.body,
       deeplink: m.data['deeplink'] as String?,
       category: m.data['category'] as String?,
+      notificationId: int.tryParse('${m.data['notification_id'] ?? ''}'),
     );
 
 class FirebasePushGateway implements PushGateway {
@@ -121,17 +125,30 @@ final pushControllerProvider = Provider<void>((ref) {
     }
   }
 
+  /// Метрики push на сервері: `delivered` (push дійшов до відкритого застосунку) і `opened` (користувач торкнувся). Помилки ігноруємо.
+  Future<void> report(PushMessage m, String event) async {
+    final id = m.notificationId;
+    if (id == null) return;
+    try {
+      await ref.read(apiProvider).post('/notifications/$id/event', {'event': event});
+    } on ApiException {
+      // метрика не критична
+    }
+  }
+
   Future<void> begin() async {
     final token = await gw.start();
     if (token == null) return;
     await sendToken(token);
     subs
       ..add(gw.tokenRefreshed.listen(sendToken))
-      ..add(gw.foreground.listen((_) {
+      ..add(gw.foreground.listen((m) {
+        report(m, 'delivered');
         ref.invalidate(notificationsProvider);
         ref.invalidate(unreadCountProvider);
       }))
       ..add(gw.opened.listen((m) {
+        report(m, 'opened');
         ref.invalidate(notificationsProvider);
         ref.invalidate(unreadCountProvider);
         ref.read(routerProvider).go(locationForDeeplink(m.deeplink));

@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/bootstrap.dart';
 import '../../core/directions.dart';
 import '../../core/session.dart';
+import '../../core/texts.dart';
 import '../../l10n/app_localizations.dart';
 import '../news/news_screen.dart';
 import '../notifications/notifications_screen.dart';
@@ -50,7 +51,7 @@ class HomeScreen extends ConsumerWidget {
           boot.stateOf(id) == 'preview' ? t.asPreview() : t,
     ];
     return Scaffold(
-      appBar: AppBar(title: Text(l.appTitle), actions: [
+      appBar: AppBar(title: Text(ref.tr('appTitle', l.appTitle)), actions: [
         if (dir != null)
           IconButton(
             key: const Key('switch-direction'),
