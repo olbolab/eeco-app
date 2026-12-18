@@ -436,6 +436,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get teacherEmpty => 'You have no seminars in this period';
 
   @override
+  String get teacherAnnounce => 'Message participants';
+
+  @override
+  String get teacherAnnounceTitle => 'Title';
+
+  @override
+  String get teacherAnnounceBody => 'Message';
+
+  @override
+  String get teacherAnnounceSend => 'Send';
+
+  @override
+  String get teacherAnnounceSent => 'Announcement sent';
+
+  @override
+  String get teacherAnnounceFailed => 'Could not send the announcement';
+
+  @override
+  String get teacherAnnounceLimit => 'Daily limit of announcements for this seminar reached';
+
+  @override
   String get teacherRegistered => 'Registered';
 
   @override

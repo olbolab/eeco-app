@@ -435,6 +435,27 @@ class AppLocalizationsPl extends AppLocalizations {
   String get teacherEmpty => 'Brak seminariów w tym okresie';
 
   @override
+  String get teacherAnnounce => 'Napisz do uczestników';
+
+  @override
+  String get teacherAnnounceTitle => 'Tytuł';
+
+  @override
+  String get teacherAnnounceBody => 'Treść';
+
+  @override
+  String get teacherAnnounceSend => 'Wyślij';
+
+  @override
+  String get teacherAnnounceSent => 'Ogłoszenie wysłane';
+
+  @override
+  String get teacherAnnounceFailed => 'Nie udało się wysłać ogłoszenia';
+
+  @override
+  String get teacherAnnounceLimit => 'Osiągnięto dzienny limit ogłoszeń dla tego seminaru';
+
+  @override
   String get teacherRegistered => 'Zapisani';
 
   @override

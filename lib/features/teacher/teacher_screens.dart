@@ -169,11 +169,49 @@ class _TeacherRosterState extends ConsumerState<TeacherRosterScreen> {
     }
   }
 
+  /// Объявление всем участникам семинара: заголовок и текст, push + центр уведомлений.
+  Future<void> _announce() async {
+    final l = AppLocalizations.of(context);
+    final title = TextEditingController();
+    final body = TextEditingController();
+    final send = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l.teacherAnnounce),
+        content: SingleChildScrollView(
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            TextField(key: const Key('announce-title'), controller: title, maxLength: 120, decoration: InputDecoration(labelText: l.teacherAnnounceTitle)),
+            TextField(key: const Key('announce-body'), controller: body, maxLength: 2000, minLines: 3, maxLines: 6, decoration: InputDecoration(labelText: l.teacherAnnounceBody)),
+          ]),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.cancel)),
+          FilledButton(key: const Key('announce-send'), onPressed: () => Navigator.pop(ctx, true), child: Text(l.teacherAnnounceSend)),
+        ],
+      ),
+    );
+    final t = title.text.trim();
+    final b = body.text.trim();
+    title.dispose();
+    body.dispose();
+    if (send != true || t.isEmpty || b.isEmpty || !mounted) return;
+    String msg;
+    try {
+      await ref.read(apiProvider).post('/teacher/seminars/${widget.id}/announcements', {'title': t, 'body': b});
+      msg = l.teacherAnnounceSent;
+    } on ApiException catch (e) {
+      msg = e.status == 429 ? l.teacherAnnounceLimit : l.teacherAnnounceFailed;
+    }
+    if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(l.teacherTitle)),
+      appBar: AppBar(title: Text(l.teacherTitle), actions: [
+        IconButton(key: const Key('t-announce'), tooltip: l.teacherAnnounce, icon: const Icon(Icons.campaign_outlined), onPressed: _announce),
+      ]),
       body: ref
           .watch(_rosterProvider(widget.id))
           .when(

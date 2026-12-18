@@ -434,6 +434,27 @@ class AppLocalizationsCs extends AppLocalizations {
   String get teacherEmpty => 'V tomto období nemáte žádné semináře';
 
   @override
+  String get teacherAnnounce => 'Napsat účastníkům';
+
+  @override
+  String get teacherAnnounceTitle => 'Nadpis';
+
+  @override
+  String get teacherAnnounceBody => 'Text';
+
+  @override
+  String get teacherAnnounceSend => 'Odeslat';
+
+  @override
+  String get teacherAnnounceSent => 'Oznámení bylo odesláno';
+
+  @override
+  String get teacherAnnounceFailed => 'Oznámení se nepodařilo odeslat';
+
+  @override
+  String get teacherAnnounceLimit => 'Byl dosažen denní limit oznámení pro tento seminář';
+
+  @override
   String get teacherRegistered => 'Přihlášeno';
 
   @override

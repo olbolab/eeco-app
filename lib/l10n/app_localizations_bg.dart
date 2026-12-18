@@ -436,6 +436,27 @@ class AppLocalizationsBg extends AppLocalizations {
   String get teacherEmpty => 'Нямате семинари за този период';
 
   @override
+  String get teacherAnnounce => 'Писане до участниците';
+
+  @override
+  String get teacherAnnounceTitle => 'Заглавие';
+
+  @override
+  String get teacherAnnounceBody => 'Текст';
+
+  @override
+  String get teacherAnnounceSend => 'Изпрати';
+
+  @override
+  String get teacherAnnounceSent => 'Съобщението е изпратено';
+
+  @override
+  String get teacherAnnounceFailed => 'Съобщението не можа да бъде изпратено';
+
+  @override
+  String get teacherAnnounceLimit => 'Достигнат е дневният лимит на съобщения за този семинар';
+
+  @override
   String get teacherRegistered => 'Записани';
 
   @override

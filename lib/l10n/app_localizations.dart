@@ -889,6 +889,48 @@ abstract class AppLocalizations {
   /// **'You have no seminars in this period'**
   String get teacherEmpty;
 
+  /// No description provided for @teacherAnnounce.
+  ///
+  /// In en, this message translates to:
+  /// **'Message participants'**
+  String get teacherAnnounce;
+
+  /// No description provided for @teacherAnnounceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get teacherAnnounceTitle;
+
+  /// No description provided for @teacherAnnounceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get teacherAnnounceBody;
+
+  /// No description provided for @teacherAnnounceSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get teacherAnnounceSend;
+
+  /// No description provided for @teacherAnnounceSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Announcement sent'**
+  String get teacherAnnounceSent;
+
+  /// No description provided for @teacherAnnounceFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not send the announcement'**
+  String get teacherAnnounceFailed;
+
+  /// No description provided for @teacherAnnounceLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily limit of announcements for this seminar reached'**
+  String get teacherAnnounceLimit;
+
   /// No description provided for @teacherRegistered.
   ///
   /// In en, this message translates to:

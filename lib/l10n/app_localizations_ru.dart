@@ -434,6 +434,27 @@ class AppLocalizationsRu extends AppLocalizations {
   String get teacherEmpty => 'У вас нет семинаров в этот период';
 
   @override
+  String get teacherAnnounce => 'Написать участникам';
+
+  @override
+  String get teacherAnnounceTitle => 'Заголовок';
+
+  @override
+  String get teacherAnnounceBody => 'Текст';
+
+  @override
+  String get teacherAnnounceSend => 'Отправить';
+
+  @override
+  String get teacherAnnounceSent => 'Объявление отправлено';
+
+  @override
+  String get teacherAnnounceFailed => 'Не удалось отправить объявление';
+
+  @override
+  String get teacherAnnounceLimit => 'Достигнут суточный лимит объявлений для этого семинара';
+
+  @override
   String get teacherRegistered => 'Записано';
 
   @override
