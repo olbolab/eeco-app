@@ -299,5 +299,25 @@
       }
     }
   },
-  "materialUnavailable": "Этот материал сейчас недоступен"
+  "materialUnavailable": "Этот материал сейчас недоступен",
+  "notificationSettings": "Настройки уведомлений",
+  "notificationSettingsNote": "Изменения расписания и служебные сообщения отключить нельзя.",
+  "catReminder": "Напоминания о семинарах",
+  "catAnnouncement": "Объявления",
+  "catAssignment": "Задания",
+  "catMaterialUpdated": "Обновлённые материалы",
+  "catExamResult": "Результаты экзаменов",
+  "catCertificate": "Сертификаты",
+  "catScheduleChange": "Изменения расписания",
+  "catSeminarCancelled": "Семинар отменён",
+  "catWaitlistPromoted": "Место из списка ожидания",
+  "catSystem": "Служебные сообщения",
+  "alwaysOn": "Всегда включено",
+  "devicesTitle": "Мои устройства",
+  "deviceThisDevice": "Это устройство",
+  "deviceUnknown": "Неизвестное устройство",
+  "deviceLastActive": "Последняя активность: {date}",
+  "deviceEnd": "Выйти",
+  "deviceEndConfirm": "Выйти на этом устройстве? Потребуется войти снова.",
+  "devicesNote": "Одновременно можно быть в системе на 3 устройствах. Завершение сеанса выводит устройство из системы."
 }

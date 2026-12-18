@@ -299,5 +299,25 @@
       }
     }
   },
-  "materialUnavailable": "Ten materiał jest obecnie niedostępny"
+  "materialUnavailable": "Ten materiał jest obecnie niedostępny",
+  "notificationSettings": "Ustawienia powiadomień",
+  "notificationSettingsNote": "Zmian w harmonogramie i komunikatów serwisowych nie można wyłączyć.",
+  "catReminder": "Przypomnienia o seminariach",
+  "catAnnouncement": "Ogłoszenia",
+  "catAssignment": "Zadania",
+  "catMaterialUpdated": "Zaktualizowane materiały",
+  "catExamResult": "Wyniki egzaminów",
+  "catCertificate": "Certyfikaty",
+  "catScheduleChange": "Zmiany w harmonogramie",
+  "catSeminarCancelled": "Seminarium odwołane",
+  "catWaitlistPromoted": "Miejsce z listy oczekujących",
+  "catSystem": "Komunikaty serwisowe",
+  "alwaysOn": "Zawsze włączone",
+  "devicesTitle": "Moje urządzenia",
+  "deviceThisDevice": "To urządzenie",
+  "deviceUnknown": "Nieznane urządzenie",
+  "deviceLastActive": "Ostatnia aktywność: {date}",
+  "deviceEnd": "Wyloguj",
+  "deviceEndConfirm": "Wylogować na tym urządzeniu? Trzeba będzie zalogować się ponownie.",
+  "devicesNote": "Możesz być zalogowany na maksymalnie 3 urządzeniach. Zakończenie sesji wylogowuje urządzenie."
 }

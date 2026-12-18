@@ -299,5 +299,25 @@
       }
     }
   },
-  "materialUnavailable": "Цей матеріал зараз недоступний"
+  "materialUnavailable": "Цей матеріал зараз недоступний",
+  "notificationSettings": "Налаштування сповіщень",
+  "notificationSettingsNote": "Зміни розкладу й службові повідомлення вимкнути не можна.",
+  "catReminder": "Нагадування про семінари",
+  "catAnnouncement": "Оголошення",
+  "catAssignment": "Завдання",
+  "catMaterialUpdated": "Оновлені матеріали",
+  "catExamResult": "Результати іспитів",
+  "catCertificate": "Сертифікати",
+  "catScheduleChange": "Зміни розкладу",
+  "catSeminarCancelled": "Семінар скасовано",
+  "catWaitlistPromoted": "Місце зі списку очікування",
+  "catSystem": "Службові повідомлення",
+  "alwaysOn": "Завжди увімкнено",
+  "devicesTitle": "Мої пристрої",
+  "deviceThisDevice": "Цей пристрій",
+  "deviceUnknown": "Невідомий пристрій",
+  "deviceLastActive": "Остання активність: {date}",
+  "deviceEnd": "Вийти",
+  "deviceEndConfirm": "Вийти на цьому пристрої? Потрібно буде увійти знову.",
+  "devicesNote": "Одночасно можна бути в системі на 3 пристроях. Завершення сеансу виводить пристрій із системи."
 }
