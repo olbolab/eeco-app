@@ -526,6 +526,41 @@ class AppLocalizationsBg extends AppLocalizations {
   String get teacherMaterialStatusDraft => 'Чернова';
 
   @override
+  String get attendanceCodeTitle => 'Код за отбелязване';
+
+  @override
+  String get attendanceCodeHint => 'Покажете този код на участниците. Сменя се всяка минута.';
+
+  @override
+  String attendanceCodeExpires(int s) {
+    return 'Нов код след $s с';
+  }
+
+  @override
+  String get attendanceCodeNotToday => 'Кодът е наличен само в деня на семинара';
+
+  @override
+  String get attendanceCheckIn => 'Отбелязване на присъствие';
+
+  @override
+  String get attendanceCheckInHint => 'Въведете кода, който показва преподавателят';
+
+  @override
+  String get attendanceCodeField => 'Код';
+
+  @override
+  String get attendanceCheckInOk => 'Присъствието е отбелязано';
+
+  @override
+  String get attendanceCodeInvalid => 'Грешен или изтекъл код';
+
+  @override
+  String get attendanceCodeAlready => 'Преподавателят вече е отбелязал отсъствието ви днес';
+
+  @override
+  String get attendanceCodeFailed => 'Присъствието не можа да бъде отбелязано';
+
+  @override
   String get teacherRegistered => 'Записани';
 
   @override

@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/session.dart';
+import '../../core/api.dart';
 import '../assignments/assignments_screen.dart' show assignmentsProvider;
 import '../certificates/certificate_screen.dart';
 
@@ -81,6 +82,7 @@ class StudyScreen extends ConsumerWidget {
                       _Card(card: card, program: d['program'] as Map?),
                     ],
                     const SizedBox(height: _gap),
+                    _checkInCard(context, ref, l),
                     ..._assignments(context, ref, l),
                     ..._certs(context, ref, l),
                     if (items.isEmpty)
@@ -108,6 +110,50 @@ class _Spaced extends StatelessWidget {
   @override
   Widget build(BuildContext context) =>
       Padding(padding: const EdgeInsets.only(bottom: _gap), child: child);
+}
+
+/// Самоотметка присутствия: студент вводит код, который показывает преподаватель.
+Widget _checkInCard(BuildContext context, WidgetRef ref, AppLocalizations l) => _Spaced(Card(
+      child: ListTile(
+        key: const Key('study-checkin'),
+        leading: Icon(Icons.how_to_reg_outlined, color: Theme.of(context).colorScheme.primary),
+        title: Text(l.attendanceCheckIn),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => _checkIn(context, ref, l),
+      ),
+    ));
+
+Future<void> _checkIn(BuildContext context, WidgetRef ref, AppLocalizations l) async {
+  final code = TextEditingController();
+  final ok = await showDialog<bool>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      title: Text(l.attendanceCheckIn),
+      content: TextField(
+        key: const Key('checkin-code'),
+        controller: code,
+        autofocus: true,
+        maxLength: 6,
+        keyboardType: TextInputType.number,
+        decoration: InputDecoration(labelText: l.attendanceCodeField, helperText: l.attendanceCheckInHint),
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.cancel)),
+        FilledButton(key: const Key('checkin-send'), onPressed: () => Navigator.pop(ctx, true), child: Text(l.attendanceCheckIn)),
+      ],
+    ),
+  );
+  final value = code.text.trim();
+  if (ok != true || value.length != 6 || !context.mounted) return;
+  String msg;
+  try {
+    await ref.read(apiProvider).post('/me/attendance/code', {'code': value});
+    ref.invalidate(studyProvider);
+    msg = l.attendanceCheckInOk;
+  } on ApiException catch (e) {
+    msg = e.code == 'attendance.already_marked' ? l.attendanceCodeAlready : (e.status == 422 ? l.attendanceCodeInvalid : l.attendanceCodeFailed);
+  }
+  if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
 }
 
 /// Вход в задания викладачів: карточка видна, только если у студента есть хоть одно задание.

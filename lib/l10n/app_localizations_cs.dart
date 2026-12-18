@@ -524,6 +524,41 @@ class AppLocalizationsCs extends AppLocalizations {
   String get teacherMaterialStatusDraft => 'Koncept';
 
   @override
+  String get attendanceCodeTitle => 'Kód docházky';
+
+  @override
+  String get attendanceCodeHint => 'Ukažte tento kód účastníkům. Mění se každou minutu.';
+
+  @override
+  String attendanceCodeExpires(int s) {
+    return 'Nový kód za $s s';
+  }
+
+  @override
+  String get attendanceCodeNotToday => 'Kód je dostupný jen v den semináře';
+
+  @override
+  String get attendanceCheckIn => 'Označit moji přítomnost';
+
+  @override
+  String get attendanceCheckInHint => 'Zadejte kód, který ukazuje lektor';
+
+  @override
+  String get attendanceCodeField => 'Kód';
+
+  @override
+  String get attendanceCheckInOk => 'Přítomnost označena';
+
+  @override
+  String get attendanceCodeInvalid => 'Chybný nebo prošlý kód';
+
+  @override
+  String get attendanceCodeAlready => 'Lektor vás dnes již označil jako nepřítomného';
+
+  @override
+  String get attendanceCodeFailed => 'Přítomnost se nepodařilo označit';
+
+  @override
   String get teacherRegistered => 'Přihlášeno';
 
   @override

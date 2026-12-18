@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -238,6 +240,7 @@ class _TeacherRosterState extends ConsumerState<TeacherRosterScreen> {
     final l = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(title: Text(l.teacherTitle), actions: [
+        IconButton(key: const Key('t-code'), tooltip: l.attendanceCodeTitle, icon: const Icon(Icons.pin_outlined), onPressed: () => context.push('/teacher/seminar/${widget.id}/code')),
         IconButton(key: const Key('t-assignments'), tooltip: l.assignmentsTitle, icon: const Icon(Icons.assignment_outlined), onPressed: () => context.push('/teacher/seminar/${widget.id}/assignments')),
         IconButton(key: const Key('t-announce'), tooltip: l.teacherAnnounce, icon: const Icon(Icons.campaign_outlined), onPressed: _announce),
       ]),
@@ -569,6 +572,94 @@ class TeacherMaterialsScreen extends ConsumerWidget {
                       ),
                   ]),
           ),
+    );
+  }
+}
+
+
+/// Код самоотметки на сегодня: крупно, с обратным отсчётом; после смены обновляется сам.
+class AttendanceCodeScreen extends ConsumerStatefulWidget {
+  const AttendanceCodeScreen({super.key, required this.id});
+  final int id;
+
+  @override
+  ConsumerState<AttendanceCodeScreen> createState() => _AttendanceCodeState();
+}
+
+class _AttendanceCodeState extends ConsumerState<AttendanceCodeScreen> {
+  Map<String, dynamic>? _data;
+  bool _notToday = false;
+  bool _failed = false;
+  int _left = 0;
+  Timer? _tick;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  @override
+  void dispose() {
+    _tick?.cancel();
+    super.dispose();
+  }
+
+  Future<void> _load() async {
+    _tick?.cancel();
+    try {
+      final d = await ref.read(apiProvider).post('/teacher/seminars/${widget.id}/attendance-code');
+      if (!mounted) return;
+      final end = DateTime.parse(d['expires_at'] as String);
+      setState(() {
+        _data = d;
+        _failed = false;
+        _notToday = false;
+        _left = end.difference(DateTime.now()).inSeconds.clamp(1, 60);
+      });
+      _tick = Timer.periodic(const Duration(seconds: 1), (t) {
+        if (!mounted) return;
+        if (_left <= 1) {
+          t.cancel();
+          _load();
+        } else {
+          setState(() => _left--);
+        }
+      });
+    } on ApiException catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _data = null;
+        _notToday = e.code == 'attendance.code_not_today';
+        _failed = !_notToday;
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final code = _data?['code'] as String?;
+    return Scaffold(
+      appBar: AppBar(title: Text(l.attendanceCodeTitle)),
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: code != null
+              ? Column(mainAxisSize: MainAxisSize.min, children: [
+                  Text(l.attendanceCodeHint, textAlign: TextAlign.center),
+                  const SizedBox(height: 24),
+                  Text('${code.substring(0, 3)} ${code.substring(3)}', key: const Key('attendance-code'), style: Theme.of(context).textTheme.displayLarge?.copyWith(fontWeight: FontWeight.bold, letterSpacing: 4)),
+                  const SizedBox(height: 16),
+                  Text(l.attendanceCodeExpires(_left)),
+                ])
+              : _notToday
+                  ? Text(l.attendanceCodeNotToday, key: const Key('attendance-code-not-today'), textAlign: TextAlign.center)
+                  : _failed
+                      ? FilledButton(onPressed: _load, child: Text(l.retry))
+                      : const CircularProgressIndicator(),
+        ),
+      ),
     );
   }
 }
