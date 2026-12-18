@@ -20,7 +20,10 @@ class DemoAdapter implements HttpClientAdapter {
     switch (key) {
       case 'POST /auth/otp/request':
         return (202, {'status': 'sent'});
+      case 'POST /auth/email/request':
+        return (202, {'status': 'sent'});
       case 'POST /auth/otp/verify':
+      case 'POST /auth/email/verify':
         return (200, {'access_token': 'demo', 'expires_at': '2099-01-01T00:00:00Z', 'user': _user});
       case 'GET /me':
         return (200, _user);

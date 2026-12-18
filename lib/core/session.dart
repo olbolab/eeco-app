@@ -57,9 +57,18 @@ class SessionNotifier extends Notifier<Session> {
 
   Future<void> requestCode(String phone) => ref.read(apiProvider).post('/auth/otp/request', {'phone': phone});
 
-  Future<void> verify(String phone, String code, {String deviceId = 'app', String platform = 'android'}) async {
+  Future<void> verify(String phone, String code, {String deviceId = 'app', String platform = 'android'}) =>
+      _signIn('/auth/otp/verify', {'phone': phone}, code, deviceId, platform);
+
+  /// Додатковий канал входу: код на e-mail (лише коли `auth.email_login` у bootstrap).
+  Future<void> requestEmailCode(String email) => ref.read(apiProvider).post('/auth/email/request', {'email': email});
+
+  Future<void> verifyEmail(String email, String code, {String deviceId = 'app', String platform = 'android'}) =>
+      _signIn('/auth/email/verify', {'email': email}, code, deviceId, platform);
+
+  Future<void> _signIn(String path, Map<String, Object?> who, String code, String deviceId, String platform) async {
     final api = ref.read(apiProvider);
-    final r = await api.post('/auth/otp/verify', {'phone': phone, 'code': code, 'device': {'id': deviceId, 'platform': platform}});
+    final r = await api.post(path, {...who, 'code': code, 'device': {'id': deviceId, 'platform': platform}});
     await api.tokens.write(r['access_token'] as String);
     state = Session(loading: false, user: Map<String, dynamic>.from(r['user'] as Map));
   }
