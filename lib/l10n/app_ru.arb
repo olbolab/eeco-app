@@ -478,6 +478,50 @@
   "alumniErrNotEligible": "Доступно выпускникам с сертификатом.",
   "alumniErrGeneric": "Что-то пошло не так. Проверьте данные и попробуйте ещё раз.",
   "tileAlumni": "Выпускники",
+  "tileCourses": "Курсы",
+  "coursesTitle": "Онлайн-курсы",
+  "coursesEmpty": "Курсов пока нет",
+  "courseCompleted": "Курс пройден",
+  "courseContinue": "Продолжить",
+  "courseMinutes": "{n} мин",
+  "@courseMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "courseHoursCredit": "Учебные часы за прохождение: {h}",
+  "@courseHoursCredit": {
+    "placeholders": {
+      "h": {
+        "type": "String"
+      }
+    }
+  },
+  "courseLockRole": "Этот курс недоступен для вашей роли",
+  "courseLockLevel": "Этот курс открывается на более высоком уровне обучения",
+  "courseLockBranch": "Этот курс недоступен для вашего филиала",
+  "courseLockedGeneric": "Этот курс вам пока недоступен",
+  "courseSaveFailed": "Не удалось сохранить прогресс. Попробуйте ещё раз.",
+  "lessonTypeText": "Текст",
+  "lessonTypeVideo": "Видео",
+  "lessonTypeFile": "Файл",
+  "lessonOpenVideo": "Смотреть видео",
+  "lessonOpenFile": "Открыть файл",
+  "lessonMarkDone": "Отметить пройденным",
+  "lessonDone": "Пройдено (нажмите, чтобы отменить)",
+  "courseProgress": "Пройдено {done} из {total}",
+  "@courseProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "atlasMaps": "2D-карты",
   "atlasMapsEmpty": "Карт пока нет. Содержимое готовится",
   "atlasMapDemo": "демо",
