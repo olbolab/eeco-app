@@ -50,7 +50,7 @@ class CalcEngine {
         case 'time_to_slot':
           final t = resolve(s['in'], ctx);
           ctx[s['out'] as String] = null;
-          if (t is String && RegExp(r'^\d{1,2}:\d{2}$').hasMatch(t)) {
+          if (t is String && RegExp(r'^([01]?\d|2[0-3]):[0-5]\d$').hasMatch(t)) {
             final x = _minutes(t);
             for (final r in ((tables[s['table']] as Map?)?['rows'] as List? ?? [])) {
               final from = _minutes(r['from'] as String), to = _minutes(r['to'] as String);
