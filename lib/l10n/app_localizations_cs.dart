@@ -559,6 +559,24 @@ class AppLocalizationsCs extends AppLocalizations {
   String get attendanceCodeFailed => 'Přítomnost se nepodařilo označit';
 
   @override
+  String get profilePhotoAdd => 'Přidat fotku';
+
+  @override
+  String get profilePhotoChange => 'Změnit fotku';
+
+  @override
+  String get profilePhotoRemove => 'Odstranit fotku';
+
+  @override
+  String get profilePhotoHint => 'Vaši fotku vidí jen lektoři seminářů, na které jste přihlášeni.';
+
+  @override
+  String get profilePhotoSaved => 'Fotka uložena';
+
+  @override
+  String get profilePhotoFailed => 'Fotku se nepodařilo uložit';
+
+  @override
   String get teacherRegistered => 'Přihlášeno';
 
   @override

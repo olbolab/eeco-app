@@ -559,6 +559,24 @@ class AppLocalizationsRu extends AppLocalizations {
   String get attendanceCodeFailed => 'Не удалось отметить присутствие';
 
   @override
+  String get profilePhotoAdd => 'Добавить фото';
+
+  @override
+  String get profilePhotoChange => 'Изменить фото';
+
+  @override
+  String get profilePhotoRemove => 'Удалить фото';
+
+  @override
+  String get profilePhotoHint => 'Ваше фото видят только преподаватели семинаров, на которые вы записаны.';
+
+  @override
+  String get profilePhotoSaved => 'Фото сохранено';
+
+  @override
+  String get profilePhotoFailed => 'Не удалось сохранить фото';
+
+  @override
   String get teacherRegistered => 'Записано';
 
   @override

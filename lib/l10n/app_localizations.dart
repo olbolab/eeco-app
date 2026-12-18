@@ -1135,6 +1135,42 @@ abstract class AppLocalizations {
   /// **'Could not mark attendance'**
   String get attendanceCodeFailed;
 
+  /// No description provided for @profilePhotoAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photo'**
+  String get profilePhotoAdd;
+
+  /// No description provided for @profilePhotoChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change photo'**
+  String get profilePhotoChange;
+
+  /// No description provided for @profilePhotoRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get profilePhotoRemove;
+
+  /// No description provided for @profilePhotoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your photo is visible only to the teachers of seminars you attend.'**
+  String get profilePhotoHint;
+
+  /// No description provided for @profilePhotoSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo saved'**
+  String get profilePhotoSaved;
+
+  /// No description provided for @profilePhotoFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the photo'**
+  String get profilePhotoFailed;
+
   /// No description provided for @teacherRegistered.
   ///
   /// In en, this message translates to:

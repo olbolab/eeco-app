@@ -560,6 +560,24 @@ class AppLocalizationsPl extends AppLocalizations {
   String get attendanceCodeFailed => 'Nie udało się zaznaczyć obecności';
 
   @override
+  String get profilePhotoAdd => 'Dodaj zdjęcie';
+
+  @override
+  String get profilePhotoChange => 'Zmień zdjęcie';
+
+  @override
+  String get profilePhotoRemove => 'Usuń zdjęcie';
+
+  @override
+  String get profilePhotoHint => 'Twoje zdjęcie widzą tylko wykładowcy seminariów, na które jesteś zapisany.';
+
+  @override
+  String get profilePhotoSaved => 'Zdjęcie zapisane';
+
+  @override
+  String get profilePhotoFailed => 'Nie udało się zapisać zdjęcia';
+
+  @override
   String get teacherRegistered => 'Zapisani';
 
   @override
