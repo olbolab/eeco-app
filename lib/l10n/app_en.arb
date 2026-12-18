@@ -421,5 +421,12 @@
       }
     }
   },
-  "materialUnavailable": "This material is currently unavailable"
+  "materialUnavailable": "This material is currently unavailable",
+  "atlasMaps": "2D maps",
+  "atlasMapsEmpty": "No maps yet. The content is being prepared",
+  "atlasMapDemo": "demo",
+  "atlasMapDemoNotice": "Demo image: a placeholder, not teaching material",
+  "atlasMapResetZoom": "Reset zoom",
+  "atlasMapMarksCount": "Marks: {count}",
+  "@atlasMapMarksCount": {"placeholders": {"count": {"type": "int"}}}
 }

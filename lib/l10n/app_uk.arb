@@ -412,5 +412,12 @@
       }
     }
   },
-  "materialUnavailable": "Цей матеріал зараз недоступний"
+  "materialUnavailable": "Цей матеріал зараз недоступний",
+  "atlasMaps": "2D-карти",
+  "atlasMapsEmpty": "Карт поки немає. Вміст готується",
+  "atlasMapDemo": "демо",
+  "atlasMapDemoNotice": "Демо-зображення: заглушка, а не навчальний матеріал",
+  "atlasMapResetZoom": "Скинути масштаб",
+  "atlasMapMarksCount": "Позначок: {count}",
+  "@atlasMapMarksCount": {"placeholders": {"count": {"type": "int"}}}
 }

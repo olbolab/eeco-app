@@ -412,5 +412,12 @@
       }
     }
   },
-  "materialUnavailable": "Tento materiál momentálně není dostupný"
+  "materialUnavailable": "Tento materiál momentálně není dostupný",
+  "atlasMaps": "2D mapy",
+  "atlasMapsEmpty": "Zatím žádné mapy. Obsah se připravuje",
+  "atlasMapDemo": "demo",
+  "atlasMapDemoNotice": "Demo obrázek: zástupný, nikoli výukový materiál",
+  "atlasMapResetZoom": "Obnovit zvětšení",
+  "atlasMapMarksCount": "Značek: {count}",
+  "@atlasMapMarksCount": {"placeholders": {"count": {"type": "int"}}}
 }
