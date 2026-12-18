@@ -231,6 +231,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get calcTime => 'Час';
 
   @override
+  String get calcDate => 'Дата';
+
+  @override
   String get calcNow => 'Зараз';
 
   @override

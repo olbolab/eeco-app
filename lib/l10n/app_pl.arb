@@ -91,6 +91,7 @@
   "calcPlaceholderBanner": "Wersja robocza: algorytm nie został zatwierdzony przez uczelnię. Wyniki służą tylko do sprawdzenia układu.",
   "calcUpdateApp": "Ten kalkulator wymaga nowszej wersji aplikacji",
   "calcTime": "Godzina",
+  "calcDate": "Data",
   "calcNow": "Teraz",
   "calcActive": "Aktywny meridian",
   "calcNoSlot": "Nie znaleziono pasującego przedziału",

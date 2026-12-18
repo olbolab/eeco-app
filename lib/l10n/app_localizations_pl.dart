@@ -231,6 +231,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get calcTime => 'Godzina';
 
   @override
+  String get calcDate => 'Data';
+
+  @override
   String get calcNow => 'Teraz';
 
   @override

@@ -232,6 +232,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get calcTime => 'Time';
 
   @override
+  String get calcDate => 'Date';
+
+  @override
   String get calcNow => 'Now';
 
   @override

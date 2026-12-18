@@ -91,6 +91,7 @@
   "calcPlaceholderBanner": "Draft: the algorithm is not approved by the college. Results are for checking the layout only.",
   "calcUpdateApp": "This calculator needs a newer version of the app",
   "calcTime": "Time",
+  "calcDate": "Date",
   "calcNow": "Now",
   "calcActive": "Active meridian",
   "calcNoSlot": "No matching interval",
