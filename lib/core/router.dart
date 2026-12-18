@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../features/atlas/atlas_screen.dart';
 import '../features/auth/login_screen.dart';
 import '../features/directions/directions_screen.dart';
+import '../features/news/news_screen.dart';
 import '../features/onboarding/onboarding_screen.dart';
 import '../features/splash/splash_screen.dart';
 import '../features/calculators/calculators_screen.dart';
@@ -54,6 +55,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/onboarding', builder: (_, _) => const OnboardingScreen()),
       GoRoute(path: '/login', builder: (_, _) => const LoginScreen()),
       GoRoute(path: '/notifications', builder: (_, _) => const NotificationsScreen()),
+      GoRoute(path: '/news', builder: (_, _) => const NewsScreen()),
+      GoRoute(path: '/news/:id', builder: (_, st) => NewsDetailScreen(id: int.parse(st.pathParameters['id']!))),
       GoRoute(path: '/my-data', builder: (_, _) => const MyDataScreen()),
       GoRoute(path: '/settings/notifications', builder: (_, _) => const NotificationSettingsScreen()),
       GoRoute(path: '/devices', builder: (_, _) => const DevicesScreen()),

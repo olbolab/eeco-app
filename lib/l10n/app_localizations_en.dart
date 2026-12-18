@@ -76,6 +76,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tileSchedule => 'Schedule';
 
   @override
+  String get tileNews => 'News';
+
+  @override
+  String get newsEmpty => 'No news yet';
+
+  @override
+  String get newsMore => 'Show more';
+
+  @override
+  String get newsAll => 'All news';
+
+  @override
+  String get newsPinned => 'Pinned';
+
+  @override
+  String get newsGone => 'This news item is no longer available.';
+
+  @override
+  String get nextSeminar => 'Your next seminar';
+
+  @override
+  String get updateRequiredTitle => 'Please update the app';
+
+  @override
+  String get updateRequiredBody =>
+      'This version is no longer supported. Install the latest version of EECO from the store to continue.';
+
+  @override
   String get tileLibrary => 'Library';
 
   @override
@@ -136,71 +164,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noSeats => 'No seats';
 
   @override
-  String get notificationSettings => 'Notification settings';
-
-  @override
-  String get notificationSettingsNote =>
-      'Schedule changes and service messages cannot be turned off.';
-
-  @override
-  String get catReminder => 'Seminar reminders';
-
-  @override
-  String get catAnnouncement => 'Announcements';
-
-  @override
-  String get catAssignment => 'Assignments';
-
-  @override
-  String get catMaterialUpdated => 'Updated materials';
-
-  @override
-  String get catExamResult => 'Exam results';
-
-  @override
-  String get catCertificate => 'Certificates';
-
-  @override
-  String get catScheduleChange => 'Schedule changes';
-
-  @override
-  String get catSeminarCancelled => 'Seminar cancelled';
-
-  @override
-  String get catWaitlistPromoted => 'Moved off the waiting list';
-
-  @override
-  String get catSystem => 'Service messages';
-
-  @override
-  String get alwaysOn => 'Always on';
-
-  @override
-  String get devicesTitle => 'My devices';
-
-  @override
-  String get deviceThisDevice => 'This device';
-
-  @override
-  String get deviceUnknown => 'Unknown device';
-
-  @override
-  String deviceLastActive(String date) {
-    return 'Last active $date';
-  }
-
-  @override
-  String get deviceEnd => 'Sign out';
-
-  @override
-  String get deviceEndConfirm =>
-      'Sign out on this device? It will need to log in again.';
-
-  @override
-  String get devicesNote =>
-      'You can be signed in on up to 3 devices. Ending a session signs that device out.';
-
-  @override
   String get empty => 'Nothing here yet';
 
   @override
@@ -235,66 +198,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get retry => 'Retry';
-
-  @override
-  String get filters => 'Filters';
-
-  @override
-  String get filterCountry => 'Country';
-
-  @override
-  String get filterCity => 'City';
-
-  @override
-  String get filterType => 'Type';
-
-  @override
-  String get filterTeacher => 'Teacher';
-
-  @override
-  String get filterMine => 'Only my seminars';
-
-  @override
-  String get filterAll => 'All';
-
-  @override
-  String get filterApply => 'Apply';
-
-  @override
-  String get filterReset => 'Reset';
-
-  @override
-  String get viewList => 'List';
-
-  @override
-  String get viewMonth => 'Month';
-
-  @override
-  String get addToCalendar => 'Add to calendar';
-
-  @override
-  String get calendarFailed => 'Could not open the calendar. Please try again.';
-
-  @override
-  String get typeBasic => 'Basic';
-
-  @override
-  String get typePractitioner => 'Practitioner';
-
-  @override
-  String get typeSpecialist => 'Specialist';
-
-  @override
-  String get typeAdditional => 'Additional';
-
-  @override
-  String get noSeminarsDay => 'No seminars on this day';
-
-  @override
-  String get previousMonth => 'Previous month';
-
-  @override
-  String get nextMonth => 'Next month';
 
   @override
   String get notifications => 'Notifications';

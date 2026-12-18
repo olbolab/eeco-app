@@ -1,0 +1,103 @@
+import 'dart:io' show Platform;
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:package_info_plus/package_info_plus.dart';
+
+import '../l10n/app_localizations.dart';
+import 'session.dart';
+import 'theme.dart';
+
+/// Відповідь `GET /app/bootstrap`: мінімальна версія, стани модулів, склад головного екрана.
+class Bootstrap {
+  const Bootstrap({this.minVersion = const {}, this.modules = const {}, this.tiles = const [], this.blocks = const []});
+  final Map<String, String> minVersion;
+
+  /// Модуль: true (увімкнено), 'preview' (з позначкою «скоро») або false (вимкнено). Невідомий модуль вважається увімкненим,
+  /// крім `news`: стрічка з'являється лише коли її явно ввімкнули в адмінці.
+  final Map<String, Object?> modules;
+  final List<({String id, bool visible})> tiles;
+  final List<({String type, bool enabled, int limit})> blocks;
+
+  /// Нічого не завантажено (немає мережі й кешу): поведінка як до bootstrap.
+  static const empty = Bootstrap();
+
+  factory Bootstrap.fromJson(Map<String, dynamic> j) {
+    final home = (j['home'] as Map?) ?? const {};
+    return Bootstrap(
+      minVersion: {for (final e in ((j['min_version'] as Map?) ?? const {}).entries) '${e.key}': '${e.value}'},
+      modules: Map<String, Object?>.from((j['modules'] as Map?) ?? const {}),
+      tiles: [for (final t in (home['tiles'] as List?) ?? const []) (id: t['id'] as String, visible: t['visible'] as bool? ?? true)],
+      blocks: [for (final b in (home['blocks'] as List?) ?? const []) (type: b['type'] as String, enabled: b['enabled'] as bool? ?? false, limit: (b['limit'] as num?)?.toInt() ?? 3)],
+    );
+  }
+
+  /// Стан модуля: 'on' | 'preview' | 'off'.
+  String stateOf(String module) {
+    final v = modules[module];
+    if (v == 'preview') return 'preview';
+    if (v == false) return 'off';
+    if (v == true) return 'on';
+    return module == 'news' ? 'off' : 'on';
+  }
+
+  bool blockEnabled(String type) => blocks.any((b) => b.type == type && b.enabled);
+  int blockLimit(String type) => blocks.where((b) => b.type == type).map((b) => b.limit).firstOrNull ?? 3;
+}
+
+final bootstrapProvider = FutureProvider<Bootstrap>((ref) async {
+  try {
+    return Bootstrap.fromJson(await ref.watch(apiProvider).getMap('/app/bootstrap'));
+  } catch (_) {
+    return Bootstrap.empty; // без bootstrap застосунок працює як раніше, а не зависає
+  }
+});
+
+/// Ключ платформи для `min_version`.
+final platformKeyProvider = Provider<String>((_) => Platform.isIOS ? 'ios' : 'android');
+
+final appVersionProvider = FutureProvider<String>((_) async => (await PackageInfo.fromPlatform()).version);
+
+/// true, якщо [current] старіша за [min] (формат x.y.z; зайве й нечислове ігнорується).
+bool isOlder(String current, String min) {
+  List<int> p(String v) => v.split('+').first.split('.').map((e) => int.tryParse(e) ?? 0).toList();
+  final a = p(current), b = p(min);
+  for (var i = 0; i < 3; i++) {
+    final x = i < a.length ? a[i] : 0, y = i < b.length ? b[i] : 0;
+    if (x != y) return x < y;
+  }
+  return false;
+}
+
+/// Закриває застосунок екраном «Оновіть застосунок», якщо версія нижча за мінімальну з адмінки.
+class UpdateGate extends ConsumerWidget {
+  const UpdateGate({super.key, required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final b = ref.watch(bootstrapProvider).asData?.value;
+    final version = ref.watch(appVersionProvider).asData?.value;
+    final min = b?.minVersion[ref.watch(platformKeyProvider)];
+    if (b == null || version == null || min == null || !isOlder(version, min)) return child;
+    final l = AppLocalizations.of(context);
+    return Scaffold(
+      key: const Key('update-required'),
+      backgroundColor: EecoColors.splash,
+      body: SafeArea(
+        child: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(32),
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              const Icon(Icons.system_update, size: 72, color: Colors.white),
+              const SizedBox(height: 24),
+              Text(l.updateRequiredTitle, textAlign: TextAlign.center, style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w700)),
+              const SizedBox(height: 12),
+              Text(l.updateRequiredBody, textAlign: TextAlign.center, style: const TextStyle(color: Colors.white70)),
+            ]),
+          ),
+        ),
+      ),
+    );
+  }
+}
