@@ -536,8 +536,7 @@ class TeacherFeedbackScreen extends ConsumerWidget {
         ],
       ),
     );
-    final text = ctrl.text.trim();
-    ctrl.dispose();
+    final text = ctrl.text.trim(); // контролер не знищуємо вручну: діалог ще програє анімацію закриття
     if (action == null) return;
     final path = '/teacher/assignments/$assignmentId/feedback/${p['user_id']}';
     try {

@@ -82,7 +82,7 @@ void main() {
     });
     await t.pumpWidget(appWith(a, token: 'tok', initial: '/profile'));
     await t.pumpAndSettle();
-    await t.ensureVisible(find.byKey(const Key('devices')));
+    await t.scrollUntilVisible(find.byKey(const Key('devices')), 100);
     await t.tap(find.byKey(const Key('devices')));
     await t.pumpAndSettle();
     expect(a.calls, contains('GET /me/devices'));
