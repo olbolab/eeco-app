@@ -192,8 +192,7 @@ class _TeacherRosterState extends ConsumerState<TeacherRosterScreen> {
     );
     final t = title.text.trim();
     final b = body.text.trim();
-    title.dispose();
-    body.dispose();
+    // Контроллеры не освобождаем вручную: анимация закрытия диалога ещё строит поля; без слушателей их соберёт GC.
     if (send != true || t.isEmpty || b.isEmpty || !mounted) return;
     String msg;
     try {
