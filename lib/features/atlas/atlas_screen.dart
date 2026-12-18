@@ -7,6 +7,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/api.dart' show ApiException;
+import '../../core/atlas_offline.dart';
 import '../../core/locale.dart';
 import '../../core/session.dart';
 import '../../core/theme.dart';
@@ -16,25 +18,46 @@ export '../../core/theme.dart' show elementColor, parseHexColor;
 
 String _lang(Ref ref) => ref.watch(localeProvider).languageCode;
 
-final meridiansProvider = FutureProvider.autoDispose((ref) => ref.watch(apiProvider).getList('/atlas/meridians?lang=${_lang(ref)}'));
+/// Онлайн-відповідь; без мережі — з офлайн-копії атласу (якщо вона є), інакше помилка мережі, як і раніше.
+Future<T> _orOffline<T>(Ref ref, Future<T> Function() online, Future<T?> Function(AtlasOffline off, String lang) offline) async {
+  final lang = _lang(ref);
+  try {
+    return await online();
+  } on ApiException catch (e) {
+    if (!e.isNetwork) rethrow;
+    final local = await offline(ref.read(atlasOfflineProvider), lang);
+    if (local == null) rethrow;
+    return local;
+  }
+}
+
+final meridiansProvider = FutureProvider.autoDispose((ref) => _orOffline(ref, () => ref.watch(apiProvider).getList('/atlas/meridians?lang=${_lang(ref)}'), (o, lang) => o.meridians(lang)));
 
 /// Точки меридиана или результат поиска (пустой запрос и меридиан — пустой список не запрашивается).
-final categoriesProvider = FutureProvider.autoDispose((ref) => ref.watch(apiProvider).getList('/atlas/categories?lang=${_lang(ref)}'));
+final categoriesProvider = FutureProvider.autoDispose((ref) => _orOffline(ref, () => ref.watch(apiProvider).getList('/atlas/categories?lang=${_lang(ref)}'), (o, lang) => o.categories(lang)));
 final favoritesProvider = FutureProvider.autoDispose((ref) => ref.watch(apiProvider).getList('/me/atlas/favorites?lang=${_lang(ref)}'));
 
-/// Картинка точки: байты с авторизацией (публичных ссылок нет), на диск не сохраняются.
+/// Картинка точки: байты с авторизацией (публичных ссылок нет); без сети берётся из офлайн-копии атласа.
 final pointImageProvider = FutureProvider.autoDispose.family<Uint8List, String>((ref, url) async {
-  final r = await ref.watch(apiProvider).dio.get<List<int>>(url, options: Options(responseType: ResponseType.bytes));
-  return Uint8List.fromList(r.data!);
+  final api = ref.watch(apiProvider);
+  try {
+    final r = await api.dio.get<List<int>>(url, options: Options(responseType: ResponseType.bytes));
+    return Uint8List.fromList(r.data!);
+  } on DioException {
+    final id = int.tryParse(url.split('/').last);
+    final local = id == null ? null : await ref.read(atlasOfflineProvider).image(id);
+    if (local == null) rethrow;
+    return local;
+  }
 });
 
 final pointsProvider = FutureProvider.autoDispose.family<List<Map<String, dynamic>>, ({String? meridian, String q, String? category})>((ref, f) {
   final params = <String, String>{'lang': _lang(ref), if (f.meridian != null) 'meridian': f.meridian!, if (f.q.trim().isNotEmpty) 'q': f.q.trim(), if (f.category != null) 'category': f.category!};
-  return ref.watch(apiProvider).getList('/atlas/points?${Uri(queryParameters: params).query}');
+  return _orOffline(ref, () => ref.watch(apiProvider).getList('/atlas/points?${Uri(queryParameters: params).query}'), (o, lang) => o.points(lang, meridian: f.meridian, category: f.category, q: f.q));
 });
 
 final pointProvider = FutureProvider.autoDispose.family<Map<String, dynamic>, String>(
-    (ref, code) => ref.watch(apiProvider).getMap('/atlas/points/${Uri.encodeComponent(code)}?lang=${_lang(ref)}'));
+    (ref, code) => _orOffline(ref, () => ref.watch(apiProvider).getMap('/atlas/points/${Uri.encodeComponent(code)}?lang=${_lang(ref)}'), (o, lang) => o.point(lang, code)));
 
 const _disclaimerKey = 'atlas_disclaimer_accepted';
 
@@ -80,7 +103,7 @@ class _AtlasScreenState extends ConsumerState<AtlasScreen> {
     final showPoints = widget.meridian != null || _query.trim().isNotEmpty || _category != null;
     final cats = ref.watch(categoriesProvider).asData?.value ?? const <Map<String, dynamic>>[];
     return Scaffold(
-      appBar: AppBar(title: Text(widget.meridian ?? l.atlasTitle), actions: [IconButton(key: const Key('atlas-favorites'), tooltip: l.atlasFavorites, icon: const Icon(Icons.star_outline), onPressed: () => context.push('/atlas/favorites'))]),
+      appBar: AppBar(title: Text(widget.meridian ?? l.atlasTitle), actions: [IconButton(key: const Key('atlas-offline'), tooltip: l.atlasOffline, icon: const Icon(Icons.download_for_offline_outlined), onPressed: () => context.push('/atlas/offline')), IconButton(key: const Key('atlas-favorites'), tooltip: l.atlasFavorites, icon: const Icon(Icons.star_outline), onPressed: () => context.push('/atlas/favorites'))]),
       body: Column(children: [
         Padding(
           padding: const EdgeInsets.all(12),
