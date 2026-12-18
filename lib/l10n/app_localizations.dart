@@ -1518,6 +1518,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This material is currently unavailable'**
   String get materialUnavailable;
+
+  /// No description provided for @quizzesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Online tests'**
+  String get quizzesTitle;
+
+  /// No description provided for @quizzesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No tests available yet'**
+  String get quizzesEmpty;
+
+  /// No description provided for @quizStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get quizStart;
+
+  /// No description provided for @quizResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get quizResume;
+
+  /// No description provided for @quizFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get quizFinish;
+
+  /// No description provided for @quizFinishConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish the test? Unanswered questions score zero.'**
+  String get quizFinishConfirm;
+
+  /// No description provided for @quizKeepGoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep going'**
+  String get quizKeepGoing;
+
+  /// No description provided for @quizTimeLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Time left'**
+  String get quizTimeLeft;
+
+  /// No description provided for @quizPassed.
+  ///
+  /// In en, this message translates to:
+  /// **'Passed'**
+  String get quizPassed;
+
+  /// No description provided for @quizFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not passed'**
+  String get quizFailed;
+
+  /// No description provided for @quizScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Score'**
+  String get quizScore;
+
+  /// No description provided for @quizAttempts.
+  ///
+  /// In en, this message translates to:
+  /// **'Attempts'**
+  String get quizAttempts;
+
+  /// No description provided for @quizClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get quizClosed;
+
+  /// No description provided for @quizReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get quizReview;
+
+  /// No description provided for @quizCorrectAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct answer'**
+  String get quizCorrectAnswer;
+
+  /// No description provided for @quizTrue.
+  ///
+  /// In en, this message translates to:
+  /// **'True'**
+  String get quizTrue;
+
+  /// No description provided for @quizFalse.
+  ///
+  /// In en, this message translates to:
+  /// **'False'**
+  String get quizFalse;
+
+  /// No description provided for @quizNumberHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number'**
+  String get quizNumberHint;
+
+  /// No description provided for @quizSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the answer. Check your connection.'**
+  String get quizSaveFailed;
+
+  /// No description provided for @quizStartFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not start the test'**
+  String get quizStartFailed;
+
+  /// No description provided for @quizPickMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose…'**
+  String get quizPickMatch;
 }
 
 class _AppLocalizationsDelegate
