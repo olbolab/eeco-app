@@ -32,7 +32,7 @@ jobs:
         run: |
           flutter build web --release --no-web-resources-cdn --base-href "$BASE" \
             --dart-define=WEB_TEST=true --dart-define=DEMO="$DEMO" --dart-define=API_BASE_URL="$API"
-      - name: Перевірка: noindex і банер на місці
+      - name: 'Перевірка: noindex і службові файли на місці'
         run: |
           grep -q 'noindex' build/web/index.html
           test -f build/web/robots.txt
