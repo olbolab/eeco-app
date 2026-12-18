@@ -96,6 +96,7 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.text('Polski').last);
     await t.pumpAndSettle();
+    await t.scrollUntilVisible(find.text('Wyloguj się'), 100); // список профілю довший за екран тесту
     expect(find.text('Wyloguj się'), findsOneWidget);
     expect(find.text('Semi­naria'.replaceAll('­', '')), findsWidgets);
   });

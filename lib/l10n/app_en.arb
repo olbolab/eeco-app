@@ -64,6 +64,20 @@
   "catSystem": "Service messages",
   "alwaysOn": "Always on",
   "devicesTitle": "My devices",
+  "aboutTitle": "About the app",
+  "aboutVersion": "Version {version}",
+  "@aboutVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutProvider": "Provided by EECO College of Osteopathy EOOD (Bulgaria)",
+  "aboutPrivacy": "Privacy policy",
+  "aboutTerms": "Terms of use",
+  "legalReviewNote": "This text is a draft and is awaiting review by the college's lawyer. It may change.",
+  "legalLoadFailed": "Could not open the document",
   "deviceThisDevice": "This device",
   "deviceUnknown": "Unknown device",
   "deviceLastActive": "Last active {date}",

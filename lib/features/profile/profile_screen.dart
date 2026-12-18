@@ -63,6 +63,7 @@ class ProfileScreen extends ConsumerWidget {
               await ref.read(biometricLockSettingProvider.notifier).set(v);
             },
           ),
+        ListTile(key: const Key('about'), leading: const Icon(Icons.info_outline), title: Text(l.aboutTitle), onTap: () => context.push('/about')),
         ListTile(key: const Key('logout'), leading: const Icon(Icons.logout), title: Text(l.logout), onTap: () => ref.read(sessionProvider.notifier).logout()),
       ]),
     );
