@@ -91,6 +91,7 @@
   "calcPlaceholderBanner": "Koncept: algoritmus není schválen školou. Výsledky slouží jen ke kontrole rozvržení.",
   "calcUpdateApp": "Pro tuto kalkulačku je potřeba novější verze aplikace",
   "calcTime": "Čas",
+  "calcDate": "Datum",
   "calcNow": "Nyní",
   "calcActive": "Aktivní meridián",
   "calcNoSlot": "Nenalezen odpovídající interval",

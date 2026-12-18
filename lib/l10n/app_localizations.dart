@@ -523,6 +523,12 @@ abstract class AppLocalizations {
   /// **'Time'**
   String get calcTime;
 
+  /// No description provided for @calcDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get calcDate;
+
   /// No description provided for @calcNow.
   ///
   /// In en, this message translates to:

@@ -230,6 +230,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get calcTime => 'Время';
 
   @override
+  String get calcDate => 'Дата';
+
+  @override
   String get calcNow => 'Сейчас';
 
   @override

@@ -230,6 +230,9 @@ class AppLocalizationsCs extends AppLocalizations {
   String get calcTime => 'Čas';
 
   @override
+  String get calcDate => 'Datum';
+
+  @override
   String get calcNow => 'Nyní';
 
   @override

@@ -51,6 +51,12 @@ String? locText(dynamic v, String lang) {
   return null;
 }
 
+/// ISO `YYYY-MM-DD` → `DD.MM.YYYY` для показа; пусто → «—».
+String _fmtDate(String? iso) {
+  final m = RegExp(r'^(\d{4})-(\d{2})-(\d{2})$').firstMatch(iso ?? '');
+  return m == null ? '—' : '${m[3]}.${m[2]}.${m[1]}';
+}
+
 String _nowHm() {
   final n = DateTime.now();
   return '${n.hour.toString().padLeft(2, '0')}:${n.minute.toString().padLeft(2, '0')}';
@@ -99,7 +105,7 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
     String? say(String key, Map<String, dynamic> args) {
       final t = (texts[key] as Map?)?[lang] ?? (texts[key] as Map?)?['en'];
       if (t is! String) return null;
-      return args.entries.fold<String>(t, (s, e) => s.replaceAll('{${e.key}}', '${e.value}'));
+      return args.entries.fold<String>(t, (s, e) => s.replaceAll('{${e.key}}', '${e.value ?? '—'}'));
     }
 
     final outputs = (def['outputs'] as List? ?? []).cast<Map>();
@@ -126,6 +132,19 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
                   ),
               ]),
             ]),
+          )
+        else if (i['type'] == 'date')
+          ListTile(
+            key: Key('input:${i['id']}'),
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.event),
+            title: Text(locText(i['label'], lang) ?? l.calcDate),
+            trailing: Text(_fmtDate(_input[i['id']] as String?), style: Theme.of(context).textTheme.titleLarge),
+            onTap: () async {
+              final cur = DateTime.tryParse('${_input[i['id']] ?? ''}') ?? DateTime(1990, 1, 1);
+              final d = await showDatePicker(context: context, initialDate: cur, firstDate: DateTime(1900), lastDate: DateTime(2050, 12, 31));
+              if (d != null) setState(() => _input[i['id'] as String] = '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}');
+            },
           )
         else if (i['type'] == 'time')
           ListTile(
@@ -154,7 +173,7 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
             ),
           ),
         const SizedBox(height: 12),
-        for (final o in outputs.where((o) => o['display'] != 'clock_highlight')) _OutputTile(output: o, run: run, lang: lang, elementLabels: _elementLabels(inputs, lang)),
+        for (final o in outputs.where((o) => o['display'] != 'clock_highlight' && (o['only_if_empty'] == null || run!.at(o['only_if_empty'] as String) == null))) _OutputTile(output: o, run: run, lang: lang, elementLabels: _elementLabels(inputs, lang)),
         if (clock != null)
           Builder(builder: (_) {
             final v = run!.at(clock['id'] as String);
