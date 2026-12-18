@@ -98,6 +98,8 @@ class ApiClient {
   }
 
   Future<Map<String, dynamic>> getMap(String p) => _cachedGet(p, (d) => Map<String, dynamic>.from(d as Map));
+  /// GET без кешу: для одноразових підписаних посилань, які не можна показувати застарілими.
+  Future<Map<String, dynamic>> getMapFresh(String p) => _call(() => dio.get(p), (d) => Map<String, dynamic>.from(d as Map));
   Future<List<Map<String, dynamic>>> getList(String p) =>
       _cachedGet(p, (d) => (d['data'] as List).map((e) => Map<String, dynamic>.from(e as Map)).toList());
   Future<Map<String, dynamic>> post(String p, [Object? body]) =>
