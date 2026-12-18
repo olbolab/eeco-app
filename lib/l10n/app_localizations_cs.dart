@@ -1106,4 +1106,69 @@ class AppLocalizationsCs extends AppLocalizations {
   String courseProgress(int done, int total) {
     return 'Completed $done of $total';
   }
+
+  @override
+  String get quizzesTitle => 'Online testy';
+
+  @override
+  String get quizzesEmpty => 'Zatím nejsou žádné testy';
+
+  @override
+  String get quizStart => 'Začít';
+
+  @override
+  String get quizResume => 'Pokračovat';
+
+  @override
+  String get quizFinish => 'Dokončit';
+
+  @override
+  String get quizFinishConfirm =>
+      'Dokončit test? Nezodpovězené otázky dostanou nula bodů.';
+
+  @override
+  String get quizKeepGoing => 'Zpět';
+
+  @override
+  String get quizTimeLeft => 'Zbývá času';
+
+  @override
+  String get quizPassed => 'Splněno';
+
+  @override
+  String get quizFailed => 'Nesplněno';
+
+  @override
+  String get quizScore => 'Výsledek';
+
+  @override
+  String get quizAttempts => 'Pokusy';
+
+  @override
+  String get quizClosed => 'Nedostupný';
+
+  @override
+  String get quizReview => 'Přehled odpovědí';
+
+  @override
+  String get quizCorrectAnswer => 'Správná odpověď';
+
+  @override
+  String get quizTrue => 'Ano';
+
+  @override
+  String get quizFalse => 'Ne';
+
+  @override
+  String get quizNumberHint => 'Zadejte číslo';
+
+  @override
+  String get quizSaveFailed =>
+      'Odpověď se nepodařilo uložit. Zkontrolujte připojení.';
+
+  @override
+  String get quizStartFailed => 'Test se nepodařilo spustit';
+
+  @override
+  String get quizPickMatch => 'Vyberte…';
 }

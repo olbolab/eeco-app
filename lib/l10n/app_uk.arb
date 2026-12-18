@@ -456,5 +456,26 @@
         "type": "int"
       }
     }
-  }
+  },
+  "quizzesTitle": "Онлайн-тести",
+  "quizzesEmpty": "Тестів поки немає",
+  "quizStart": "Почати",
+  "quizResume": "Продовжити",
+  "quizFinish": "Завершити",
+  "quizFinishConfirm": "Завершити тест? Питання без відповіді отримають нуль балів.",
+  "quizKeepGoing": "Повернутися",
+  "quizTimeLeft": "Лишилось часу",
+  "quizPassed": "Складено",
+  "quizFailed": "Не складено",
+  "quizScore": "Результат",
+  "quizAttempts": "Спроби",
+  "quizClosed": "Недоступний",
+  "quizReview": "Розбір відповідей",
+  "quizCorrectAnswer": "Правильна відповідь",
+  "quizTrue": "Так",
+  "quizFalse": "Ні",
+  "quizNumberHint": "Введіть число",
+  "quizSaveFailed": "Не вдалося зберегти відповідь. Перевірте зʼєднання.",
+  "quizStartFailed": "Не вдалося почати тест",
+  "quizPickMatch": "Оберіть…"
 }

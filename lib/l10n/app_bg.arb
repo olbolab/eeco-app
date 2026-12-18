@@ -456,5 +456,26 @@
         "type": "int"
       }
     }
-  }
+  },
+  "quizzesTitle": "Онлайн тестове",
+  "quizzesEmpty": "Все още няма тестове",
+  "quizStart": "Старт",
+  "quizResume": "Продължи",
+  "quizFinish": "Завърши",
+  "quizFinishConfirm": "Да завършите ли теста? Въпросите без отговор получават нула точки.",
+  "quizKeepGoing": "Назад",
+  "quizTimeLeft": "Оставащо време",
+  "quizPassed": "Издържан",
+  "quizFailed": "Не е издържан",
+  "quizScore": "Резултат",
+  "quizAttempts": "Опити",
+  "quizClosed": "Недостъпен",
+  "quizReview": "Преглед на отговорите",
+  "quizCorrectAnswer": "Верен отговор",
+  "quizTrue": "Да",
+  "quizFalse": "Не",
+  "quizNumberHint": "Въведете число",
+  "quizSaveFailed": "Отговорът не се запази. Проверете връзката.",
+  "quizStartFailed": "Тестът не можа да започне",
+  "quizPickMatch": "Изберете…"
 }

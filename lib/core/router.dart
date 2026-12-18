@@ -26,6 +26,7 @@ import '../features/certificates/certificate_screen.dart';
 import '../features/study/study_screen.dart';
 import '../features/assignments/assignments_screen.dart';
 import '../features/courses/courses_screen.dart';
+import '../features/quizzes/quizzes_screen.dart';
 import '../features/teacher/teacher_screens.dart';
 import '../l10n/app_localizations.dart';
 import 'directions.dart';
@@ -81,6 +82,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/courses/:id', builder: (_, st) => CourseScreen(id: int.parse(st.pathParameters['id']!))),
       GoRoute(path: '/courses/:id/lessons/:lid', builder: (_, st) => LessonScreen(courseId: int.parse(st.pathParameters['id']!), lessonId: int.parse(st.pathParameters['lid']!))),
       GoRoute(path: '/assignments', builder: (_, _) => const AssignmentsScreen()),
+      GoRoute(path: '/quizzes', builder: (_, _) => const QuizzesScreen()),
+      GoRoute(path: '/quizzes/:id/run', builder: (_, st) => QuizRunScreen(quizId: int.parse(st.pathParameters['id']!))),
       GoRoute(path: '/certificate/:id', builder: (_, st) => CertificateScreen(id: int.parse(st.pathParameters['id']!))),
       GoRoute(path: '/study', builder: (_, _) => const StudyScreen()),
       GoRoute(path: '/calculators', builder: (_, _) => const CalculatorsScreen()),

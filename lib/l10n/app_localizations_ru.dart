@@ -1109,4 +1109,69 @@ class AppLocalizationsRu extends AppLocalizations {
   String courseProgress(int done, int total) {
     return 'Пройдено $done из $total';
   }
+
+  @override
+  String get quizzesTitle => 'Онлайн-тесты';
+
+  @override
+  String get quizzesEmpty => 'Тестов пока нет';
+
+  @override
+  String get quizStart => 'Начать';
+
+  @override
+  String get quizResume => 'Продолжить';
+
+  @override
+  String get quizFinish => 'Завершить';
+
+  @override
+  String get quizFinishConfirm =>
+      'Завершить тест? Вопросы без ответа получат ноль баллов.';
+
+  @override
+  String get quizKeepGoing => 'Вернуться';
+
+  @override
+  String get quizTimeLeft => 'Осталось времени';
+
+  @override
+  String get quizPassed => 'Сдано';
+
+  @override
+  String get quizFailed => 'Не сдано';
+
+  @override
+  String get quizScore => 'Результат';
+
+  @override
+  String get quizAttempts => 'Попытки';
+
+  @override
+  String get quizClosed => 'Недоступен';
+
+  @override
+  String get quizReview => 'Разбор ответов';
+
+  @override
+  String get quizCorrectAnswer => 'Правильный ответ';
+
+  @override
+  String get quizTrue => 'Да';
+
+  @override
+  String get quizFalse => 'Нет';
+
+  @override
+  String get quizNumberHint => 'Введите число';
+
+  @override
+  String get quizSaveFailed =>
+      'Не удалось сохранить ответ. Проверьте соединение.';
+
+  @override
+  String get quizStartFailed => 'Не удалось начать тест';
+
+  @override
+  String get quizPickMatch => 'Выберите…';
 }

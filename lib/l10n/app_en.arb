@@ -465,5 +465,26 @@
         "type": "int"
       }
     }
-  }
+  },
+  "quizzesTitle": "Online tests",
+  "quizzesEmpty": "No tests available yet",
+  "quizStart": "Start",
+  "quizResume": "Continue",
+  "quizFinish": "Finish",
+  "quizFinishConfirm": "Finish the test? Unanswered questions score zero.",
+  "quizKeepGoing": "Keep going",
+  "quizTimeLeft": "Time left",
+  "quizPassed": "Passed",
+  "quizFailed": "Not passed",
+  "quizScore": "Score",
+  "quizAttempts": "Attempts",
+  "quizClosed": "Closed",
+  "quizReview": "Review",
+  "quizCorrectAnswer": "Correct answer",
+  "quizTrue": "True",
+  "quizFalse": "False",
+  "quizNumberHint": "Enter a number",
+  "quizSaveFailed": "Could not save the answer. Check your connection.",
+  "quizStartFailed": "Could not start the test",
+  "quizPickMatch": "Choose…"
 }

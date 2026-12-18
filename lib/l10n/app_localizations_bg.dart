@@ -1110,4 +1110,68 @@ class AppLocalizationsBg extends AppLocalizations {
   String courseProgress(int done, int total) {
     return 'Completed $done of $total';
   }
+
+  @override
+  String get quizzesTitle => 'Онлайн тестове';
+
+  @override
+  String get quizzesEmpty => 'Все още няма тестове';
+
+  @override
+  String get quizStart => 'Старт';
+
+  @override
+  String get quizResume => 'Продължи';
+
+  @override
+  String get quizFinish => 'Завърши';
+
+  @override
+  String get quizFinishConfirm =>
+      'Да завършите ли теста? Въпросите без отговор получават нула точки.';
+
+  @override
+  String get quizKeepGoing => 'Назад';
+
+  @override
+  String get quizTimeLeft => 'Оставащо време';
+
+  @override
+  String get quizPassed => 'Издържан';
+
+  @override
+  String get quizFailed => 'Не е издържан';
+
+  @override
+  String get quizScore => 'Резултат';
+
+  @override
+  String get quizAttempts => 'Опити';
+
+  @override
+  String get quizClosed => 'Недостъпен';
+
+  @override
+  String get quizReview => 'Преглед на отговорите';
+
+  @override
+  String get quizCorrectAnswer => 'Верен отговор';
+
+  @override
+  String get quizTrue => 'Да';
+
+  @override
+  String get quizFalse => 'Не';
+
+  @override
+  String get quizNumberHint => 'Въведете число';
+
+  @override
+  String get quizSaveFailed => 'Отговорът не се запази. Проверете връзката.';
+
+  @override
+  String get quizStartFailed => 'Тестът не можа да започне';
+
+  @override
+  String get quizPickMatch => 'Изберете…';
 }
