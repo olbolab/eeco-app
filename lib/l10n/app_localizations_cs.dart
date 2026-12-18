@@ -76,6 +76,34 @@ class AppLocalizationsCs extends AppLocalizations {
   String get tileSchedule => 'Rozvrh';
 
   @override
+  String get tileNews => 'Novinky';
+
+  @override
+  String get newsEmpty => 'Zatím žádné novinky';
+
+  @override
+  String get newsMore => 'Zobrazit další';
+
+  @override
+  String get newsAll => 'Všechny novinky';
+
+  @override
+  String get newsPinned => 'Připnuto';
+
+  @override
+  String get newsGone => 'Tato novinka již není dostupná.';
+
+  @override
+  String get nextSeminar => 'Váš nejbližší seminář';
+
+  @override
+  String get updateRequiredTitle => 'Aktualizujte aplikaci';
+
+  @override
+  String get updateRequiredBody =>
+      'Tato verze již není podporována. Pro pokračování nainstalujte nejnovější verzi EECO z obchodu.';
+
+  @override
   String get tileLibrary => 'Knihovna';
 
   @override
@@ -136,71 +164,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String get noSeats => 'Žádná místa';
 
   @override
-  String get notificationSettings => 'Nastavení oznámení';
-
-  @override
-  String get notificationSettingsNote =>
-      'Změny rozvrhu a servisní zprávy nelze vypnout.';
-
-  @override
-  String get catReminder => 'Připomínky seminářů';
-
-  @override
-  String get catAnnouncement => 'Oznámení';
-
-  @override
-  String get catAssignment => 'Úkoly';
-
-  @override
-  String get catMaterialUpdated => 'Aktualizované materiály';
-
-  @override
-  String get catExamResult => 'Výsledky zkoušek';
-
-  @override
-  String get catCertificate => 'Certifikáty';
-
-  @override
-  String get catScheduleChange => 'Změny rozvrhu';
-
-  @override
-  String get catSeminarCancelled => 'Seminář zrušen';
-
-  @override
-  String get catWaitlistPromoted => 'Místo ze seznamu čekajících';
-
-  @override
-  String get catSystem => 'Servisní zprávy';
-
-  @override
-  String get alwaysOn => 'Vždy zapnuto';
-
-  @override
-  String get devicesTitle => 'Moje zařízení';
-
-  @override
-  String get deviceThisDevice => 'Toto zařízení';
-
-  @override
-  String get deviceUnknown => 'Neznámé zařízení';
-
-  @override
-  String deviceLastActive(String date) {
-    return 'Naposledy aktivní: $date';
-  }
-
-  @override
-  String get deviceEnd => 'Odhlásit';
-
-  @override
-  String get deviceEndConfirm =>
-      'Odhlásit na tomto zařízení? Bude nutné se znovu přihlásit.';
-
-  @override
-  String get devicesNote =>
-      'Přihlášeni můžete být až na 3 zařízeních. Ukončení relace zařízení odhlásí.';
-
-  @override
   String get empty => 'Zatím prázdné';
 
   @override
@@ -235,67 +198,6 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get retry => 'Zkusit znovu';
-
-  @override
-  String get filters => 'Filtry';
-
-  @override
-  String get filterCountry => 'Země';
-
-  @override
-  String get filterCity => 'Město';
-
-  @override
-  String get filterType => 'Typ';
-
-  @override
-  String get filterTeacher => 'Lektor';
-
-  @override
-  String get filterMine => 'Jen moje semináře';
-
-  @override
-  String get filterAll => 'Vše';
-
-  @override
-  String get filterApply => 'Použít';
-
-  @override
-  String get filterReset => 'Obnovit';
-
-  @override
-  String get viewList => 'Seznam';
-
-  @override
-  String get viewMonth => 'Měsíc';
-
-  @override
-  String get addToCalendar => 'Přidat do kalendáře';
-
-  @override
-  String get calendarFailed =>
-      'Kalendář se nepodařilo otevřít. Zkuste to znovu.';
-
-  @override
-  String get typeBasic => 'Základní';
-
-  @override
-  String get typePractitioner => 'Praktik';
-
-  @override
-  String get typeSpecialist => 'Specialista';
-
-  @override
-  String get typeAdditional => 'Doplňkový';
-
-  @override
-  String get noSeminarsDay => 'V tento den nejsou žádné semináře';
-
-  @override
-  String get previousMonth => 'Předchozí měsíc';
-
-  @override
-  String get nextMonth => 'Další měsíc';
 
   @override
   String get notifications => 'Oznámení';

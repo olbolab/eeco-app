@@ -1,12 +1,16 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/bootstrap.dart';
 import '../../core/directions.dart';
 import '../../core/session.dart';
 import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
+import '../news/news_screen.dart';
 import '../notifications/notifications_screen.dart';
+import '../seminars/seminars.dart';
 
 /// Плитки главной (концепт 2×3). Состав задаётся локально; позже — из home_layout.json (контент без релиза).
 class HomeScreen extends ConsumerWidget {
@@ -18,14 +22,24 @@ class HomeScreen extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final dir = directionByCode(ref.watch(directionProvider));
     bool has(String f) => dir == null || dir.features.contains(f);
+    final boot = ref.watch(bootstrapProvider).asData?.value ?? Bootstrap.empty;
+    final isTeacher = ((ref.watch(sessionProvider).user?['roles'] as List?) ?? const []).contains('teacher');
+    // Плитки, доступні цьому напряму й ролі; склад, порядок і стан модулів накладає bootstrap (адмінка).
+    final all = <String, _Tile>{
+      if (has('schedule')) 'schedule': _Tile('schedule', l.tileSchedule, Icons.event, '/seminars'),
+      if (has('library')) 'library': _Tile('library', l.tileLibrary, Icons.menu_book, '/library'),
+      if (has('study')) 'study': _Tile('study', l.tileMyStudy, Icons.school, '/study', push: true),
+      if (has('atlas')) 'atlas': _Tile('atlas', l.tileAtlas, Icons.hub, '/atlas', push: true),
+      if (has('calculators')) 'calculators': _Tile('calculators', l.tileCalculators, Icons.calculate, '/calculators', push: true),
+      if (has('calculators')) 'bioclock': _Tile('bioclock', l.tileBioclock, Icons.schedule, '/calculators/bioclock', push: true),
+      'news': _Tile('news', l.tileNews, Icons.newspaper, '/news', push: true),
+      if (isTeacher) 'teacher': _Tile('teacher', l.tileTeacher, Icons.how_to_reg, '/teacher', push: true),
+    };
+    final order = [for (final t in boot.tiles) t.id, ...all.keys.where((k) => !boot.tiles.any((t) => t.id == k))];
     final tiles = <_Tile>[
-      if (has('schedule')) _Tile(l.tileSchedule, Icons.event, '/seminars'),
-      if (has('library')) _Tile(l.tileLibrary, Icons.menu_book, '/library'),
-      if (has('study')) _Tile(l.tileMyStudy, Icons.school, '/study', push: true),
-      if (has('atlas')) _Tile(l.tileAtlas, Icons.hub, '/atlas', push: true),
-      if (has('calculators')) _Tile(l.tileCalculators, Icons.calculate, '/calculators', push: true),
-      if (has('calculators')) _Tile(l.tileBioclock, Icons.schedule, '/calculators/bioclock', push: true),
-      if (((ref.watch(sessionProvider).user?['roles'] as List?) ?? const []).contains('teacher')) _Tile(l.tileTeacher, Icons.how_to_reg, '/teacher', push: true),
+      for (final id in order)
+        if (all[id] case final t? when (boot.tiles.where((x) => x.id == id).firstOrNull?.visible ?? true) && boot.stateOf(id) != 'off')
+          boot.stateOf(id) == 'preview' ? t.asPreview() : t,
     ];
     return Scaffold(
       appBar: AppBar(title: Text(l.appTitle), actions: [
@@ -44,20 +58,28 @@ class HomeScreen extends ConsumerWidget {
       ]),
       // Фіксована висота плитки (росте разом зі шрифтом), кількість колонок залежить від ширини екрана:
       // у горизонтальній орієнтації плитки не розтягуються на пів екрана.
-      body: GridView(
-        padding: const EdgeInsets.all(16),
+      body: CustomScrollView(slivers: [
+        SliverToBoxAdapter(
+          child: Column(children: [
+            if (boot.blockEnabled('next_seminar')) const _NextSeminarBlock(),
+            if (boot.blockEnabled('news_carousel') && boot.stateOf('news') != 'off') _NewsBlock(limit: boot.blockLimit('news_carousel')),
+          ]),
+        ),
+        SliverPadding(
+          padding: const EdgeInsets.all(16),
+          sliver: SliverGrid(
         gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
           maxCrossAxisExtent: 200,
           mainAxisExtent: 128 * MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 2.0),
           mainAxisSpacing: 12,
           crossAxisSpacing: 12,
         ),
-        children: [
+        delegate: SliverChildListDelegate([
           for (final t in tiles)
             Card(
               clipBehavior: Clip.antiAlias,
               child: InkWell(
-                key: Key('tile:${t.route ?? t.title}'),
+                key: Key('tile:${t.route ?? t.id}'),
                 onTap: t.route == null ? () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.soon))) : () => t.push ? context.push(t.route!) : context.go(t.route!),
                 child: Padding(
                   padding: const EdgeInsets.all(14),
@@ -74,16 +96,83 @@ class HomeScreen extends ConsumerWidget {
                 ),
               ),
             ),
-        ],
-      ),
+        ]),
+          ),
+        ),
+      ]),
     );
   }
 }
 
 class _Tile {
-  _Tile(this.title, this.icon, this.route, {this.push = false});
+  _Tile(this.id, this.title, this.icon, this.route, {this.push = false});
+  final String id;
   final bool push;
   final String title;
   final IconData icon;
   final String? route;
+
+  /// Модуль у режимі «превʼю»: плитка видима, але веде не в розділ, а на «скоро».
+  _Tile asPreview() => _Tile(id, title, icon, null);
+}
+
+/// Найближчий семінар, на який користувач записаний.
+class _NextSeminarBlock extends ConsumerWidget {
+  const _NextSeminarBlock();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final next = ref.watch(seminarsProvider).asData?.value.where((s) => s.registered && !s.onWaitlist).firstOrNull;
+    if (next == null) return const SizedBox.shrink();
+    final date = next.startsAt == null ? '' : DateFormat.yMMMd(Localizations.localeOf(context).toString()).add_Hm().format(next.startsAt!);
+    return Card(
+      key: const Key('block:next_seminar'),
+      margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+      child: ListTile(
+        leading: const Icon(Icons.event_available, color: EecoColors.blue),
+        title: Text(l.nextSeminar),
+        subtitle: Text([next.title, date, next.city].whereType<String>().where((e) => e.isNotEmpty).join(' · ')),
+        onTap: () => context.go('/seminars'),
+      ),
+    );
+  }
+}
+
+/// Остання новина (до [limit] штук) горизонтальною стрічкою.
+class _NewsBlock extends ConsumerWidget {
+  const _NewsBlock({required this.limit});
+  final int limit;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final items = ref.watch(newsPreviewProvider(limit)).asData?.value ?? const <NewsItem>[];
+    if (items.isEmpty) return const SizedBox.shrink();
+    return Column(key: const Key('block:news'), crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Padding(
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+        child: Row(children: [
+          Expanded(child: Text(l.tileNews, style: Theme.of(context).textTheme.titleMedium)),
+          TextButton(onPressed: () => context.push('/news'), child: Text(l.newsAll)),
+        ]),
+      ),
+      SizedBox(
+        height: 120,
+        child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.symmetric(horizontal: 12), children: [
+          for (final n in items)
+            SizedBox(
+              width: 240,
+              child: Card(
+                child: InkWell(
+                  key: Key('news-block:${n.id}'),
+                  onTap: () => context.push('/news/${n.id}'),
+                  child: Padding(padding: const EdgeInsets.all(12), child: Text(n.title, maxLines: 4, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.titleSmall)),
+                ),
+              ),
+            ),
+        ]),
+      ),
+    ]);
+  }
 }

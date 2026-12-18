@@ -76,6 +76,34 @@ class AppLocalizationsPl extends AppLocalizations {
   String get tileSchedule => 'Harmonogram';
 
   @override
+  String get tileNews => 'Aktualności';
+
+  @override
+  String get newsEmpty => 'Brak aktualności';
+
+  @override
+  String get newsMore => 'Pokaż więcej';
+
+  @override
+  String get newsAll => 'Wszystkie aktualności';
+
+  @override
+  String get newsPinned => 'Przypięte';
+
+  @override
+  String get newsGone => 'Ta aktualność nie jest już dostępna.';
+
+  @override
+  String get nextSeminar => 'Twoje najbliższe seminarium';
+
+  @override
+  String get updateRequiredTitle => 'Zaktualizuj aplikację';
+
+  @override
+  String get updateRequiredBody =>
+      'Ta wersja nie jest już obsługiwana. Aby kontynuować, zainstaluj najnowszą wersję EECO ze sklepu.';
+
+  @override
   String get tileLibrary => 'Biblioteka';
 
   @override
@@ -136,71 +164,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get noSeats => 'Brak miejsc';
 
   @override
-  String get notificationSettings => 'Ustawienia powiadomień';
-
-  @override
-  String get notificationSettingsNote =>
-      'Zmian w harmonogramie i komunikatów serwisowych nie można wyłączyć.';
-
-  @override
-  String get catReminder => 'Przypomnienia o seminariach';
-
-  @override
-  String get catAnnouncement => 'Ogłoszenia';
-
-  @override
-  String get catAssignment => 'Zadania';
-
-  @override
-  String get catMaterialUpdated => 'Zaktualizowane materiały';
-
-  @override
-  String get catExamResult => 'Wyniki egzaminów';
-
-  @override
-  String get catCertificate => 'Certyfikaty';
-
-  @override
-  String get catScheduleChange => 'Zmiany w harmonogramie';
-
-  @override
-  String get catSeminarCancelled => 'Seminarium odwołane';
-
-  @override
-  String get catWaitlistPromoted => 'Miejsce z listy oczekujących';
-
-  @override
-  String get catSystem => 'Komunikaty serwisowe';
-
-  @override
-  String get alwaysOn => 'Zawsze włączone';
-
-  @override
-  String get devicesTitle => 'Moje urządzenia';
-
-  @override
-  String get deviceThisDevice => 'To urządzenie';
-
-  @override
-  String get deviceUnknown => 'Nieznane urządzenie';
-
-  @override
-  String deviceLastActive(String date) {
-    return 'Ostatnia aktywność: $date';
-  }
-
-  @override
-  String get deviceEnd => 'Wyloguj';
-
-  @override
-  String get deviceEndConfirm =>
-      'Wylogować na tym urządzeniu? Trzeba będzie zalogować się ponownie.';
-
-  @override
-  String get devicesNote =>
-      'Możesz być zalogowany na maksymalnie 3 urządzeniach. Zakończenie sesji wylogowuje urządzenie.';
-
-  @override
   String get empty => 'Na razie pusto';
 
   @override
@@ -235,67 +198,6 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get retry => 'Spróbuj ponownie';
-
-  @override
-  String get filters => 'Filtry';
-
-  @override
-  String get filterCountry => 'Kraj';
-
-  @override
-  String get filterCity => 'Miasto';
-
-  @override
-  String get filterType => 'Typ';
-
-  @override
-  String get filterTeacher => 'Wykładowca';
-
-  @override
-  String get filterMine => 'Tylko moje seminaria';
-
-  @override
-  String get filterAll => 'Wszystkie';
-
-  @override
-  String get filterApply => 'Zastosuj';
-
-  @override
-  String get filterReset => 'Resetuj';
-
-  @override
-  String get viewList => 'Lista';
-
-  @override
-  String get viewMonth => 'Miesiąc';
-
-  @override
-  String get addToCalendar => 'Dodaj do kalendarza';
-
-  @override
-  String get calendarFailed =>
-      'Nie udało się otworzyć kalendarza. Spróbuj ponownie.';
-
-  @override
-  String get typeBasic => 'Podstawowy';
-
-  @override
-  String get typePractitioner => 'Praktyk';
-
-  @override
-  String get typeSpecialist => 'Specjalista';
-
-  @override
-  String get typeAdditional => 'Dodatkowy';
-
-  @override
-  String get noSeminarsDay => 'Tego dnia nie ma seminariów';
-
-  @override
-  String get previousMonth => 'Poprzedni miesiąc';
-
-  @override
-  String get nextMonth => 'Następny miesiąc';
 
   @override
   String get notifications => 'Powiadomienia';

@@ -76,6 +76,34 @@ class AppLocalizationsUk extends AppLocalizations {
   String get tileSchedule => 'Розклад';
 
   @override
+  String get tileNews => 'Новини';
+
+  @override
+  String get newsEmpty => 'Новин поки немає';
+
+  @override
+  String get newsMore => 'Показати ще';
+
+  @override
+  String get newsAll => 'Усі новини';
+
+  @override
+  String get newsPinned => 'Закріплено';
+
+  @override
+  String get newsGone => 'Ця новина вже недоступна.';
+
+  @override
+  String get nextSeminar => 'Ваш найближчий семінар';
+
+  @override
+  String get updateRequiredTitle => 'Оновіть застосунок';
+
+  @override
+  String get updateRequiredBody =>
+      'Ця версія більше не підтримується. Щоб продовжити, встановіть останню версію EECO з магазину застосунків.';
+
+  @override
   String get tileLibrary => 'Бібліотека';
 
   @override
@@ -136,71 +164,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get noSeats => 'Місць немає';
 
   @override
-  String get notificationSettings => 'Налаштування сповіщень';
-
-  @override
-  String get notificationSettingsNote =>
-      'Зміни розкладу й службові повідомлення вимкнути не можна.';
-
-  @override
-  String get catReminder => 'Нагадування про семінари';
-
-  @override
-  String get catAnnouncement => 'Оголошення';
-
-  @override
-  String get catAssignment => 'Завдання';
-
-  @override
-  String get catMaterialUpdated => 'Оновлені матеріали';
-
-  @override
-  String get catExamResult => 'Результати іспитів';
-
-  @override
-  String get catCertificate => 'Сертифікати';
-
-  @override
-  String get catScheduleChange => 'Зміни розкладу';
-
-  @override
-  String get catSeminarCancelled => 'Семінар скасовано';
-
-  @override
-  String get catWaitlistPromoted => 'Місце зі списку очікування';
-
-  @override
-  String get catSystem => 'Службові повідомлення';
-
-  @override
-  String get alwaysOn => 'Завжди увімкнено';
-
-  @override
-  String get devicesTitle => 'Мої пристрої';
-
-  @override
-  String get deviceThisDevice => 'Цей пристрій';
-
-  @override
-  String get deviceUnknown => 'Невідомий пристрій';
-
-  @override
-  String deviceLastActive(String date) {
-    return 'Остання активність: $date';
-  }
-
-  @override
-  String get deviceEnd => 'Вийти';
-
-  @override
-  String get deviceEndConfirm =>
-      'Вийти на цьому пристрої? Потрібно буде увійти знову.';
-
-  @override
-  String get devicesNote =>
-      'Одночасно можна бути в системі на 3 пристроях. Завершення сеансу виводить пристрій із системи.';
-
-  @override
   String get empty => 'Поки порожньо';
 
   @override
@@ -235,67 +198,6 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get retry => 'Повторити';
-
-  @override
-  String get filters => 'Фільтри';
-
-  @override
-  String get filterCountry => 'Країна';
-
-  @override
-  String get filterCity => 'Місто';
-
-  @override
-  String get filterType => 'Тип';
-
-  @override
-  String get filterTeacher => 'Викладач';
-
-  @override
-  String get filterMine => 'Лише мої семінари';
-
-  @override
-  String get filterAll => 'Усі';
-
-  @override
-  String get filterApply => 'Застосувати';
-
-  @override
-  String get filterReset => 'Скинути';
-
-  @override
-  String get viewList => 'Список';
-
-  @override
-  String get viewMonth => 'Місяць';
-
-  @override
-  String get addToCalendar => 'Додати в календар';
-
-  @override
-  String get calendarFailed =>
-      'Не вдалося відкрити календар. Спробуйте ще раз.';
-
-  @override
-  String get typeBasic => 'Базовий';
-
-  @override
-  String get typePractitioner => 'Практик';
-
-  @override
-  String get typeSpecialist => 'Спеціаліст';
-
-  @override
-  String get typeAdditional => 'Додатковий';
-
-  @override
-  String get noSeminarsDay => 'У цей день семінарів немає';
-
-  @override
-  String get previousMonth => 'Попередній місяць';
-
-  @override
-  String get nextMonth => 'Наступний місяць';
 
   @override
   String get notifications => 'Сповіщення';
