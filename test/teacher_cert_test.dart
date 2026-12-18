@@ -86,6 +86,36 @@ void main() {
     expect(future.onPressed, isNull);
   });
 
+  testWidgets('teacher sends an announcement to seminar participants', (t) async {
+    phone(t);
+    final a = FakeAdapter({...base(), 'POST /teacher/seminars/5/announcements': (201, {'recipients': 2, 'delivered': 2})});
+    await t.pumpWidget(appWith(a, token: 'tok'));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('tile:/teacher')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('tseminar:5')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('t-announce')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('announce-lang:uk')));
+    await t.pumpAndSettle();
+    await t.enterText(find.byKey(const Key('announce-title:uk')), 'Зміна аудиторії');
+    await t.enterText(find.byKey(const Key('announce-body:uk')), 'Зустрічаємось у залі 2');
+    await t.tap(find.byKey(const Key('announce-lang:pl')));
+    await t.pumpAndSettle();
+    await t.enterText(find.byKey(const Key('announce-title:pl')), 'Zmiana sali');
+    await t.enterText(find.byKey(const Key('announce-body:pl')), 'Spotykamy się w sali 2');
+    await t.tap(find.byKey(const Key('announce-lang:en'))); // англійська лишається порожньою і не йде в запит
+    await t.pumpAndSettle();
+    await t.enterText(find.byKey(const Key('announce-title:en')), 'Only title');
+    await t.tap(find.byKey(const Key('announce-send')));
+    await t.pumpAndSettle();
+    expect(a.bodies['POST /teacher/seminars/5/announcements'], {
+      'title': {'uk': 'Зміна аудиторії', 'pl': 'Zmiana sali'},
+      'body': {'uk': 'Зустрічаємось у залі 2', 'pl': 'Spotykamy się w sali 2'},
+    });
+  });
+
   testWidgets('teacher tile only for teachers', (t) async {
     phone(t);
     await t.pumpWidget(appWith(FakeAdapter(base(teacher: false)), token: 'tok'));
