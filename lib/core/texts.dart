@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'api.dart';
 import 'locale.dart';
+import 'session.dart';
 
 /// Правки рядків з адмінки («Тексти й переклади», група `ui.*`): `GET /texts?lang=xx` → {ключ: текст}.
 /// Ключ — назва рядка в .arb (наприклад `appTitle`). Немає правки або сервер недоступний — діє вбудований переклад.
