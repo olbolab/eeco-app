@@ -112,6 +112,22 @@ class AppLocalizationsUk extends AppLocalizations {
   String get registered => 'Ви записані';
 
   @override
+  String get lockTitle => 'EECO заблоковано';
+
+  @override
+  String get lockUnlock => 'Розблокувати';
+
+  @override
+  String get lockReason => 'Підтвердіть, що це ви, щоб відкрити EECO';
+
+  @override
+  String get biometricLockTitle => 'Розблокування біометрією';
+
+  @override
+  String get biometricLockNote =>
+      'Просити Face ID, відбиток пальця або код пристрою, коли ви повертаєтесь у застосунок.';
+
+  @override
   String seatsLeft(int count) {
     return 'Залишилось місць: $count';
   }
@@ -120,10 +136,166 @@ class AppLocalizationsUk extends AppLocalizations {
   String get noSeats => 'Місць немає';
 
   @override
+  String get notificationSettings => 'Налаштування сповіщень';
+
+  @override
+  String get notificationSettingsNote =>
+      'Зміни розкладу й службові повідомлення вимкнути не можна.';
+
+  @override
+  String get catReminder => 'Нагадування про семінари';
+
+  @override
+  String get catAnnouncement => 'Оголошення';
+
+  @override
+  String get catAssignment => 'Завдання';
+
+  @override
+  String get catMaterialUpdated => 'Оновлені матеріали';
+
+  @override
+  String get catExamResult => 'Результати іспитів';
+
+  @override
+  String get catCertificate => 'Сертифікати';
+
+  @override
+  String get catScheduleChange => 'Зміни розкладу';
+
+  @override
+  String get catSeminarCancelled => 'Семінар скасовано';
+
+  @override
+  String get catWaitlistPromoted => 'Місце зі списку очікування';
+
+  @override
+  String get catSystem => 'Службові повідомлення';
+
+  @override
+  String get alwaysOn => 'Завжди увімкнено';
+
+  @override
+  String get devicesTitle => 'Мої пристрої';
+
+  @override
+  String get deviceThisDevice => 'Цей пристрій';
+
+  @override
+  String get deviceUnknown => 'Невідомий пристрій';
+
+  @override
+  String deviceLastActive(String date) {
+    return 'Остання активність: $date';
+  }
+
+  @override
+  String get deviceEnd => 'Вийти';
+
+  @override
+  String get deviceEndConfirm =>
+      'Вийти на цьому пристрої? Потрібно буде увійти знову.';
+
+  @override
+  String get devicesNote =>
+      'Одночасно можна бути в системі на 3 пристроях. Завершення сеансу виводить пристрій із системи.';
+
+  @override
   String get empty => 'Поки порожньо';
 
   @override
+  String get onbTitle1 => 'Розклад і реєстрація';
+
+  @override
+  String get onbBody1 =>
+      'Знаходьте семінари за містом і датою, реєструйтесь одним дотиком і дізнавайтесь про будь-які зміни.';
+
+  @override
+  String get onbTitle2 => 'Бібліотека і моє навчання';
+
+  @override
+  String get onbBody2 =>
+      'Матеріали курсу, пройдені години й сертифікати в одному місці, також без інтернету.';
+
+  @override
+  String get onbTitle3 => 'Атлас і калькулятори';
+
+  @override
+  String get onbBody3 =>
+      'Довідкові інструменти для практики: атлас точок і калькулятори. Вони допомагають у навчанні й не є медичною порадою.';
+
+  @override
+  String get onbSkip => 'Пропустити';
+
+  @override
+  String get onbNext => 'Далі';
+
+  @override
+  String get onbStart => 'Розпочати';
+
+  @override
   String get retry => 'Повторити';
+
+  @override
+  String get filters => 'Фільтри';
+
+  @override
+  String get filterCountry => 'Країна';
+
+  @override
+  String get filterCity => 'Місто';
+
+  @override
+  String get filterType => 'Тип';
+
+  @override
+  String get filterTeacher => 'Викладач';
+
+  @override
+  String get filterMine => 'Лише мої семінари';
+
+  @override
+  String get filterAll => 'Усі';
+
+  @override
+  String get filterApply => 'Застосувати';
+
+  @override
+  String get filterReset => 'Скинути';
+
+  @override
+  String get viewList => 'Список';
+
+  @override
+  String get viewMonth => 'Місяць';
+
+  @override
+  String get addToCalendar => 'Додати в календар';
+
+  @override
+  String get calendarFailed =>
+      'Не вдалося відкрити календар. Спробуйте ще раз.';
+
+  @override
+  String get typeBasic => 'Базовий';
+
+  @override
+  String get typePractitioner => 'Практик';
+
+  @override
+  String get typeSpecialist => 'Спеціаліст';
+
+  @override
+  String get typeAdditional => 'Додатковий';
+
+  @override
+  String get noSeminarsDay => 'У цей день семінарів немає';
+
+  @override
+  String get previousMonth => 'Попередній місяць';
+
+  @override
+  String get nextMonth => 'Наступний місяць';
 
   @override
   String get notifications => 'Сповіщення';
@@ -452,7 +624,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get teacherAnnounceFailed => 'Не вдалося надіслати оголошення';
 
   @override
-  String get teacherAnnounceLimit => 'Досягнуто добового ліміту оголошень для цього семінару';
+  String get teacherAnnounceLimit =>
+      'Досягнуто добового ліміту оголошень для цього семінару';
 
   @override
   String get assignmentsTitle => 'Завдання';
@@ -503,7 +676,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get teacherMaterialTitle => 'Назва матеріалу';
 
   @override
-  String get teacherMaterialHint => 'PDF або зображення до 25 МБ. Перш ніж потрапити в базу презентацій, матеріал перевіряє адміністратор.';
+  String get teacherMaterialHint =>
+      'PDF або зображення до 25 МБ. Перш ніж потрапити в базу презентацій, матеріал перевіряє адміністратор.';
 
   @override
   String get teacherMaterialSent => 'Надіслано на перевірку';
@@ -527,7 +701,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get attendanceCodeTitle => 'Код відмітки';
 
   @override
-  String get attendanceCodeHint => 'Покажіть цей код учасникам. Він змінюється щохвилини.';
+  String get attendanceCodeHint =>
+      'Покажіть цей код учасникам. Він змінюється щохвилини.';
 
   @override
   String attendanceCodeExpires(int s) {
@@ -553,7 +728,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get attendanceCodeInvalid => 'Невірний або застарілий код';
 
   @override
-  String get attendanceCodeAlready => 'Викладач уже відмітив вашу відсутність сьогодні';
+  String get attendanceCodeAlready =>
+      'Викладач уже відмітив вашу відсутність сьогодні';
 
   @override
   String get attendanceCodeFailed => 'Не вдалося відмітити присутність';
@@ -568,7 +744,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get profilePhotoRemove => 'Видалити фото';
 
   @override
-  String get profilePhotoHint => 'Ваше фото бачать лише викладачі семінарів, на які ви записані.';
+  String get profilePhotoHint =>
+      'Ваше фото бачать лише викладачі семінарів, на які ви записані.';
 
   @override
   String get profilePhotoSaved => 'Фото збережено';
@@ -653,4 +830,38 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get elementWater => 'Вода';
+
+  @override
+  String get nameChangeTitle => 'Виправити моє ім\'я';
+
+  @override
+  String get nameFirstLabel => 'Ім\'я';
+
+  @override
+  String get nameLastLabel => 'Прізвище';
+
+  @override
+  String get nameSend => 'Надіслати заявку';
+
+  @override
+  String get nameSent =>
+      'Заявку надіслано. Адміністратор перевірить і оновить ваше ім\'я.';
+
+  @override
+  String namePending(String name) {
+    return 'Очікує схвалення: $name';
+  }
+
+  @override
+  String get nameRejected => 'Виправлення імені відхилено';
+
+  @override
+  String get nameSame => 'Це вже ваше ім\'я';
+
+  @override
+  String get nameHint =>
+      'Ім\'я друкується в сертифікатах (англійською). Вкажіть його так, як у ваших документах.';
+
+  @override
+  String get materialUnavailable => 'Цей матеріал зараз недоступний';
 }
