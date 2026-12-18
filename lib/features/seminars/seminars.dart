@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -20,6 +21,12 @@ class Seminar {
     this.myRegistration,
     this.registrationStatus,
     this.canCancel = true,
+    this.type,
+    this.hours,
+    this.teacher,
+    this.venue,
+    this.description,
+    this.changes = const [],
   });
   final int id;
   final String title;
@@ -30,6 +37,13 @@ class Seminar {
   final String? myRegistration;
   final String? registrationStatus; // pending | confirmed | waitlist
   final bool canCancel;
+  final String? type;
+  final String? hours;
+  final String? teacher;
+  final SeminarVenue? venue;
+  final String? description;
+  /// Історія змін (лише в картці семінару), новіші першими.
+  final List<SeminarChange> changes;
   bool get onWaitlist => registrationStatus == 'waitlist';
   bool get registered => myRegistration != null;
 
@@ -47,7 +61,54 @@ class Seminar {
         (j['cancel'] as Map<String, dynamic>?)?['allowed'] as bool? ?? true,
     registrationStatus:
         (j['registration'] as Map<String, dynamic>?)?['status'] as String?,
+    type: j['type'] as String?,
+    hours: j['hours']?.toString(),
+    teacher: (j['teacher'] as Map<String, dynamic>?)?['name'] as String?,
+    venue: SeminarVenue.fromJson(j['venue']),
+    description: (j['description'] as String?)?.trim().isEmpty ?? true ? null : (j['description'] as String).trim(),
+    changes: ((j['changes'] as List?) ?? const []).map((e) => SeminarChange.fromJson(Map<String, dynamic>.from(e as Map))).toList(),
   );
+}
+
+/// Місце проведення: адреса й/або координати. Карта відкривається назовні, без ключів і SDK карт.
+class SeminarVenue {
+  const SeminarVenue({this.address, this.lat, this.lng});
+  final String? address;
+  final double? lat;
+  final double? lng;
+
+  static SeminarVenue? fromJson(Object? j) {
+    if (j is! Map) return null;
+    final v = SeminarVenue(address: j['address'] as String?, lat: (j['lat'] as num?)?.toDouble(), lng: (j['lng'] as num?)?.toDouble());
+    return v.address == null && v.lat == null ? null : v;
+  }
+
+  /// Посилання «відкрити на карті»: координати точніші за адресу; [city] уточнює пошук за адресою.
+  Uri mapUri(String? city) {
+    final q = lat != null && lng != null ? '$lat,$lng' : [address, city].whereType<String>().join(', ');
+    return Uri.https('www.google.com', '/maps/search/', {'api': '1', 'query': q});
+  }
+}
+
+/// Один запис історії: що саме змінилося (поле, було, стало).
+class SeminarChange {
+  const SeminarChange({required this.at, required this.items});
+  final DateTime at;
+  final List<SeminarChangeItem> items;
+
+  factory SeminarChange.fromJson(Map<String, dynamic> j) => SeminarChange(
+        at: DateTime.parse(j['at'] as String).toLocal(),
+        items: ((j['changes'] as List?) ?? const []).map((e) => SeminarChangeItem.fromJson(Map<String, dynamic>.from(e as Map))).toList(),
+      );
+}
+
+class SeminarChangeItem {
+  const SeminarChangeItem(this.field, this.from, this.to);
+  final String field; // date_start | place | teacher | venue | status
+  final String? from;
+  final String? to;
+
+  factory SeminarChangeItem.fromJson(Map<String, dynamic> j) => SeminarChangeItem(j['field'] as String, j['old'] as String?, j['new'] as String?);
 }
 
 final seminarsProvider = FutureProvider.autoDispose<List<Seminar>>((ref) async {
@@ -162,6 +223,8 @@ class SeminarCard extends ConsumerWidget {
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       child: Column(mainAxisSize: MainAxisSize.min, children: [
         ListTile(
+        key: Key('seminar:${s.id}'),
+        onTap: () => context.push('/seminars/${s.id}'),
         title: Text(s.title),
         subtitle: Text(
           [

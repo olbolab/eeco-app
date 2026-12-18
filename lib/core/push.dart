@@ -73,7 +73,7 @@ String locationForDeeplink(String? link) {
   final arg = u.pathSegments.where((e) => e.isNotEmpty).firstOrNull;
   switch (u.host) {
     case 'seminar':
-      return '/seminars'; // отдельной карточки семинара пока нет: открывается расписание
+      return arg != null && RegExp(r'^\d+$').hasMatch(arg) ? '/seminars/$arg' : '/seminars';
     case 'library':
       return '/library';
     case 'assignments':
