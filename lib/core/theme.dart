@@ -150,7 +150,7 @@ class _Palette {
   final Color primary, onPrimary, secondary, bg, surface, ink, inkMuted, outline, outlineSoft, sage, sageSoft, error, errorBg, disabledBg, disabledFg, onInverse, inversePrimary;
 
   static const light = _Palette(
-    brightness: p.brightness,
+    brightness: Brightness.light,
     primary: EecoColors.blue,
     onPrimary: Colors.white,
     secondary: EecoColors.greenText,
@@ -199,7 +199,7 @@ ThemeData eecoDarkTheme() => _build(_Palette.dark);
 
 ThemeData _build(_Palette p) {
   final scheme = ColorScheme(
-    brightness: Brightness.light,
+    brightness: p.brightness,
     primary: p.primary,
     onPrimary: p.onPrimary,
     primaryContainer: p.sageSoft,
