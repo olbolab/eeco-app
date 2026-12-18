@@ -66,18 +66,33 @@ class FirebasePushGateway implements PushGateway {
 
 final pushGatewayProvider = Provider<PushGateway>((_) => FirebasePushGateway());
 
-/// `eeco://seminar/7` → экран приложения. Неизвестные ссылки открывают центр уведомлений.
+/// `eeco://seminar/7` → экран приложения (из push и из внешних ссылок). Неизвестные или кривые ссылки открывают центр уведомлений.
 String locationForDeeplink(String? link) {
   final u = link == null ? null : Uri.tryParse(link);
-  if (u != null && u.scheme == 'eeco') {
-    switch (u.host) {
-      case 'seminar':
-        return '/seminars';
-      case 'library':
-        return '/library';
-      case 'assignments':
-        return '/assignments';
-    }
+  if (u == null || u.scheme != 'eeco') return '/notifications';
+  final arg = u.pathSegments.where((e) => e.isNotEmpty).firstOrNull;
+  switch (u.host) {
+    case 'seminar':
+      return '/seminars'; // отдельной карточки семинара пока нет: открывается расписание
+    case 'library':
+      return '/library';
+    case 'assignments':
+      return '/assignments';
+    case 'study':
+      return '/study';
+    case 'home':
+      return '/home';
+    case 'profile':
+      return '/profile';
+    case 'calculators':
+      return arg == null ? '/calculators' : (RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(arg) ? '/calculators/$arg' : '/calculators');
+    case 'atlas':
+      // eeco://atlas/point/LU-1 или eeco://atlas
+      final seg = u.pathSegments.where((e) => e.isNotEmpty).toList();
+      if (seg.length == 2 && seg[0] == 'point' && RegExp(r'^[A-Za-z]+-\d+$').hasMatch(seg[1])) return '/atlas/point/${seg[1]}';
+      return '/atlas';
+    case 'certificate':
+      return arg != null && RegExp(r'^\d+$').hasMatch(arg) ? '/certificate/$arg' : '/study';
   }
   return '/notifications';
 }

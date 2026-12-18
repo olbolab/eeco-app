@@ -22,6 +22,7 @@ import '../features/assignments/assignments_screen.dart';
 import '../features/teacher/teacher_screens.dart';
 import '../l10n/app_localizations.dart';
 import 'directions.dart';
+import 'push.dart' show locationForDeeplink;
 import 'session.dart';
 import 'theme.dart';
 
@@ -35,6 +36,8 @@ final routerProvider = Provider<GoRouter>((ref) {
     initialLocation: ref.read(initialRouteProvider),
     refreshListenable: refresh,
     redirect: (context, state) {
+      // Внешняя ссылка eeco://… (из браузера, письма, другого приложения) → экран приложения.
+      if (state.uri.scheme == 'eeco') return locationForDeeplink(state.uri.toString());
       final s = ref.read(sessionProvider);
       if (s.loading) return null;
       final at = state.matchedLocation;
