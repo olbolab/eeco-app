@@ -7,6 +7,7 @@ import '../features/atlas/atlas_offline_screen.dart';
 import '../features/atlas/atlas_screen.dart';
 import '../features/auth/login_screen.dart';
 import '../features/directions/directions_screen.dart';
+import '../features/osteopathy/osteopathy_screen.dart';
 import '../features/alumni/alumni_screen.dart';
 import '../features/news/news_screen.dart';
 import '../features/onboarding/onboarding_screen.dart';
@@ -59,6 +60,8 @@ final routerProvider = Provider<GoRouter>((ref) {
     routes: [
       GoRoute(path: '/splash', builder: (_, _) => const SplashScreen()),
       GoRoute(path: '/directions', builder: (_, _) => const DirectionsScreen()),
+      GoRoute(path: '/osteopathy', builder: (_, _) => const OsteopathyScreen()),
+      GoRoute(path: '/osteopathy/library/:category', builder: (_, st) => LibraryScreen(category: st.pathParameters['category'], title: st.extra as String?)),
       GoRoute(path: '/onboarding', builder: (_, _) => const OnboardingScreen()),
       GoRoute(path: '/login', builder: (_, _) => const LoginScreen()),
       GoRoute(path: '/notifications', builder: (_, _) => const NotificationsScreen()),
