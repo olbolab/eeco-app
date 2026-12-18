@@ -76,10 +76,10 @@ class StudyScreen extends ConsumerWidget {
                       ),
                     ),
                     if (d['card'] case final Map card) ...[
-                      const SizedBox(height: 12),
+                      const SizedBox(height: _gap),
                       _Card(card: card, program: d['program'] as Map?),
                     ],
-                    const SizedBox(height: 8),
+                    const SizedBox(height: _gap),
                     ..._certs(context, ref, l),
                     if (items.isEmpty)
                       Padding(
@@ -96,6 +96,18 @@ class StudyScreen extends ConsumerWidget {
   }
 }
 
+/// Единый вертикальный отступ между всеми карточками экрана.
+const double _gap = 8;
+
+class _Spaced extends StatelessWidget {
+  const _Spaced(this.child);
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) =>
+      Padding(padding: const EdgeInsets.only(bottom: _gap), child: child);
+}
+
 List<Widget> _certs(BuildContext context, WidgetRef ref, AppLocalizations l) {
   final certs = ref.watch(myCertificatesProvider).asData?.value ?? const [];
   if (certs.isEmpty) return const [];
@@ -108,7 +120,7 @@ List<Widget> _certs(BuildContext context, WidgetRef ref, AppLocalizations l) {
       ),
     ),
     for (final c in certs)
-      Card(
+      _Spaced(Card(
         child: ListTile(
           key: Key('cert:${c['id']}'),
           leading: Icon(Icons.workspace_premium, color: Theme.of(context).colorScheme.primary),
@@ -117,8 +129,7 @@ List<Widget> _certs(BuildContext context, WidgetRef ref, AppLocalizations l) {
           trailing: const Icon(Icons.chevron_right),
           onTap: () => context.push('/certificate/${c['id']}'),
         ),
-      ),
-    const SizedBox(height: 8),
+      )),
   ];
 }
 
@@ -153,7 +164,7 @@ class _Item extends StatelessWidget {
     ];
     return Opacity(
       opacity: archive ? 0.6 : 1,
-      child: Card(
+      child: _Spaced(Card(
         child: ListTile(
           key: Key('study:${i['seminar_id']}'),
           leading: Icon(
@@ -173,7 +184,7 @@ class _Item extends StatelessWidget {
           ),
           isThreeLine: i['certificate'] != null,
         ),
-      ),
+      )),
     );
   }
 }
