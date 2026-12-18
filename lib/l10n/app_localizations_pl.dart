@@ -456,6 +456,42 @@ class AppLocalizationsPl extends AppLocalizations {
   String get teacherAnnounceLimit => 'Osiągnięto dzienny limit ogłoszeń dla tego seminaru';
 
   @override
+  String get assignmentsTitle => 'Zadania';
+
+  @override
+  String get assignmentsEmpty => 'Brak zadań';
+
+  @override
+  String get assignmentsDueLabel => 'Termin';
+
+  @override
+  String get assignmentsNew => 'Nowe zadanie';
+
+  @override
+  String get assignmentsName => 'Nazwa';
+
+  @override
+  String get assignmentsDescription => 'Opis (opcjonalnie)';
+
+  @override
+  String get assignmentsPickDue => 'Wybierz termin';
+
+  @override
+  String get assignmentsCreate => 'Utwórz';
+
+  @override
+  String get assignmentsDelete => 'Usuń zadanie';
+
+  @override
+  String get assignmentsDeleteConfirm => 'Usunąć to zadanie?';
+
+  @override
+  String get assignmentsDoneLabel => 'Wykonali';
+
+  @override
+  String get assignmentsFailed => 'Nie udało się zapisać zadania';
+
+  @override
   String get teacherRegistered => 'Zapisani';
 
   @override

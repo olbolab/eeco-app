@@ -455,6 +455,42 @@ class AppLocalizationsCs extends AppLocalizations {
   String get teacherAnnounceLimit => 'Byl dosažen denní limit oznámení pro tento seminář';
 
   @override
+  String get assignmentsTitle => 'Úkoly';
+
+  @override
+  String get assignmentsEmpty => 'Zatím žádné úkoly';
+
+  @override
+  String get assignmentsDueLabel => 'Termín';
+
+  @override
+  String get assignmentsNew => 'Nový úkol';
+
+  @override
+  String get assignmentsName => 'Název';
+
+  @override
+  String get assignmentsDescription => 'Popis (volitelné)';
+
+  @override
+  String get assignmentsPickDue => 'Vybrat termín';
+
+  @override
+  String get assignmentsCreate => 'Vytvořit';
+
+  @override
+  String get assignmentsDelete => 'Smazat úkol';
+
+  @override
+  String get assignmentsDeleteConfirm => 'Smazat tento úkol?';
+
+  @override
+  String get assignmentsDoneLabel => 'Splnili';
+
+  @override
+  String get assignmentsFailed => 'Úkol se nepodařilo uložit';
+
+  @override
   String get teacherRegistered => 'Přihlášeno';
 
   @override

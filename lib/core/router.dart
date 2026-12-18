@@ -17,6 +17,7 @@ import '../features/profile/name_screen.dart';
 import '../features/profile/my_data_screen.dart';
 import '../features/certificates/certificate_screen.dart';
 import '../features/study/study_screen.dart';
+import '../features/assignments/assignments_screen.dart';
 import '../features/teacher/teacher_screens.dart';
 import '../l10n/app_localizations.dart';
 import 'directions.dart';
@@ -53,6 +54,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/teacher/hours', builder: (_, _) => const TeacherHoursScreen()),
       GoRoute(path: '/teacher', builder: (_, _) => const TeacherSeminarsScreen()),
       GoRoute(path: '/teacher/seminar/:id', builder: (_, st) => TeacherRosterScreen(id: int.parse(st.pathParameters['id']!))),
+      GoRoute(path: '/teacher/seminar/:id/assignments', builder: (_, st) => TeacherAssignmentsScreen(id: int.parse(st.pathParameters['id']!))),
+      GoRoute(path: '/assignments', builder: (_, _) => const AssignmentsScreen()),
       GoRoute(path: '/certificate/:id', builder: (_, st) => CertificateScreen(id: int.parse(st.pathParameters['id']!))),
       GoRoute(path: '/study', builder: (_, _) => const StudyScreen()),
       GoRoute(path: '/calculators', builder: (_, _) => const CalculatorsScreen()),

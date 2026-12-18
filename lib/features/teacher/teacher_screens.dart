@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/api.dart';
 import '../../core/session.dart';
 import '../../l10n/app_localizations.dart';
+import '../assignments/assignments_screen.dart' show fmtDue;
 import '../study/study_screen.dart' show fmtHours;
 
 final teacherHoursProvider = FutureProvider.autoDispose((ref) => ref.watch(apiProvider).getMap('/teacher/hours'));
@@ -235,6 +236,7 @@ class _TeacherRosterState extends ConsumerState<TeacherRosterScreen> {
     final l = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(title: Text(l.teacherTitle), actions: [
+        IconButton(key: const Key('t-assignments'), tooltip: l.assignmentsTitle, icon: const Icon(Icons.assignment_outlined), onPressed: () => context.push('/teacher/seminar/${widget.id}/assignments')),
         IconButton(key: const Key('t-announce'), tooltip: l.teacherAnnounce, icon: const Icon(Icons.campaign_outlined), onPressed: _announce),
       ]),
       body: ref
@@ -386,6 +388,113 @@ class _TeacherRosterState extends ConsumerState<TeacherRosterScreen> {
                 ],
               );
             },
+          ),
+    );
+  }
+}
+
+
+final _teacherAssignmentsProvider = FutureProvider.autoDispose.family<List<Map<String, dynamic>>, int>(
+  (ref, id) => ref.watch(apiProvider).getList('/teacher/seminars/$id/assignments'),
+);
+
+/// Задания семинара: список со счётчиком выполнивших, создание и удаление.
+class TeacherAssignmentsScreen extends ConsumerWidget {
+  const TeacherAssignmentsScreen({super.key, required this.id});
+  final int id;
+
+  Future<void> _create(BuildContext context, WidgetRef ref) async {
+    final l = AppLocalizations.of(context);
+    final title = TextEditingController();
+    final body = TextEditingController();
+    String? due;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setS) => AlertDialog(
+          title: Text(l.assignmentsNew),
+          content: SingleChildScrollView(
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              TextField(key: const Key('assignment-title'), controller: title, maxLength: 160, decoration: InputDecoration(labelText: l.assignmentsName)),
+              TextField(key: const Key('assignment-body'), controller: body, maxLength: 4000, minLines: 2, maxLines: 6, decoration: InputDecoration(labelText: l.assignmentsDescription)),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton.icon(
+                  key: const Key('assignment-due'),
+                  icon: const Icon(Icons.event),
+                  label: Text(due == null ? l.assignmentsPickDue : '${l.assignmentsDueLabel}: ${fmtDue(ctx, due!)}'),
+                  onPressed: () async {
+                    final now = DateTime.now();
+                    final d = await showDatePicker(context: ctx, initialDate: now, firstDate: now, lastDate: now.add(const Duration(days: 730)));
+                    if (d != null) setS(() => due = DateFormat('yyyy-MM-dd').format(d));
+                  },
+                ),
+              ),
+            ]),
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.cancel)),
+            FilledButton(key: const Key('assignment-create'), onPressed: () => Navigator.pop(ctx, true), child: Text(l.assignmentsCreate)),
+          ],
+        ),
+      ),
+    );
+    final t = title.text.trim();
+    final b = body.text.trim();
+    if (ok != true || t.isEmpty || !context.mounted) return;
+    try {
+      await ref.read(apiProvider).post('/teacher/seminars/$id/assignments', {'title': t, if (b.isNotEmpty) 'body': b, if (due != null) 'due_on': due});
+      ref.invalidate(_teacherAssignmentsProvider(id));
+    } on ApiException {
+      if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.assignmentsFailed)));
+    }
+  }
+
+  Future<void> _delete(BuildContext context, WidgetRef ref, Map a) async {
+    final l = AppLocalizations.of(context);
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l.assignmentsDelete),
+        content: Text(l.assignmentsDeleteConfirm),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.cancel)),
+          FilledButton(key: const Key('assignment-delete-confirm'), onPressed: () => Navigator.pop(ctx, true), child: Text(l.assignmentsDelete)),
+        ],
+      ),
+    );
+    if (ok != true || !context.mounted) return;
+    try {
+      await ref.read(apiProvider).delete('/teacher/assignments/${a['id']}');
+      ref.invalidate(_teacherAssignmentsProvider(id));
+    } on ApiException {
+      if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.assignmentsFailed)));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    return Scaffold(
+      appBar: AppBar(title: Text(l.assignmentsTitle)),
+      floatingActionButton: FloatingActionButton(key: const Key('assignment-add'), tooltip: l.assignmentsNew, onPressed: () => _create(context, ref), child: const Icon(Icons.add)),
+      body: ref.watch(_teacherAssignmentsProvider(id)).when(
+            loading: () => const Center(child: CircularProgressIndicator()),
+            error: (e, _) => Center(child: FilledButton(onPressed: () => ref.invalidate(_teacherAssignmentsProvider(id)), child: Text(l.retry))),
+            data: (items) => items.isEmpty
+                ? Center(child: Text(l.assignmentsEmpty, key: const Key('t-assignments-empty')))
+                : ListView(children: [
+                    for (final a in items)
+                      ListTile(
+                        key: Key('tassignment:${a['id']}'),
+                        title: Text(a['title'] as String),
+                        subtitle: Text([
+                          '${l.assignmentsDoneLabel}: ${a['done']}/${a['participants']}',
+                          if (a['due_on'] != null) '${l.assignmentsDueLabel}: ${fmtDue(context, a['due_on'] as String)}',
+                        ].join(' · ')),
+                        trailing: IconButton(key: Key('tassignment-del:${a['id']}'), tooltip: l.assignmentsDelete, icon: const Icon(Icons.delete_outline), onPressed: () => _delete(context, ref, a)),
+                      ),
+                  ]),
           ),
     );
   }

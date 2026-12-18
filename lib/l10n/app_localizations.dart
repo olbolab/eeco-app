@@ -931,6 +931,78 @@ abstract class AppLocalizations {
   /// **'Daily limit of announcements for this seminar reached'**
   String get teacherAnnounceLimit;
 
+  /// No description provided for @assignmentsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Assignments'**
+  String get assignmentsTitle;
+
+  /// No description provided for @assignmentsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No assignments yet'**
+  String get assignmentsEmpty;
+
+  /// No description provided for @assignmentsDueLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Due'**
+  String get assignmentsDueLabel;
+
+  /// No description provided for @assignmentsNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New assignment'**
+  String get assignmentsNew;
+
+  /// No description provided for @assignmentsName.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get assignmentsName;
+
+  /// No description provided for @assignmentsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description (optional)'**
+  String get assignmentsDescription;
+
+  /// No description provided for @assignmentsPickDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a due date'**
+  String get assignmentsPickDue;
+
+  /// No description provided for @assignmentsCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get assignmentsCreate;
+
+  /// No description provided for @assignmentsDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete assignment'**
+  String get assignmentsDelete;
+
+  /// No description provided for @assignmentsDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this assignment?'**
+  String get assignmentsDeleteConfirm;
+
+  /// No description provided for @assignmentsDoneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get assignmentsDoneLabel;
+
+  /// No description provided for @assignmentsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the assignment'**
+  String get assignmentsFailed;
+
   /// No description provided for @teacherRegistered.
   ///
   /// In en, this message translates to:

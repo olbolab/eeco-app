@@ -455,6 +455,42 @@ class AppLocalizationsRu extends AppLocalizations {
   String get teacherAnnounceLimit => 'Достигнут суточный лимит объявлений для этого семинара';
 
   @override
+  String get assignmentsTitle => 'Задания';
+
+  @override
+  String get assignmentsEmpty => 'Заданий пока нет';
+
+  @override
+  String get assignmentsDueLabel => 'Срок';
+
+  @override
+  String get assignmentsNew => 'Новое задание';
+
+  @override
+  String get assignmentsName => 'Название';
+
+  @override
+  String get assignmentsDescription => 'Описание (необязательно)';
+
+  @override
+  String get assignmentsPickDue => 'Выбрать срок';
+
+  @override
+  String get assignmentsCreate => 'Создать';
+
+  @override
+  String get assignmentsDelete => 'Удалить задание';
+
+  @override
+  String get assignmentsDeleteConfirm => 'Удалить это задание?';
+
+  @override
+  String get assignmentsDoneLabel => 'Выполнили';
+
+  @override
+  String get assignmentsFailed => 'Не удалось сохранить задание';
+
+  @override
   String get teacherRegistered => 'Записано';
 
   @override
