@@ -34,6 +34,16 @@ class DemoAdapter implements HttpClientAdapter {
         return (200, {'count': 1});
       case 'GET /notifications':
         return (200, {'data': [{'id': 1, 'category': 'announcement', 'title': 'Ласкаво просимо до демо', 'body': 'Це демонстраційна збірка: усі дані вигадані.', 'created_at': '2027-01-01T10:00:00+02:00', 'read_at': null}]});
+      case 'GET /me/notification-settings':
+        return (200, {'data': [
+          {'category': 'reminder', 'enabled': true, 'required': false},
+          {'category': 'announcement', 'enabled': true, 'required': false},
+          {'category': 'schedule_change', 'enabled': true, 'required': true},
+        ]});
+      case 'PUT /me/notification-settings':
+        return (200, {'data': <Object>[]});
+      case 'GET /me/devices':
+        return (200, {'data': [{'id': 1, 'platform': 'android', 'push': false, 'signed_in_at': '2027-01-01T10:00:00+02:00', 'last_used_at': '2027-01-01T10:00:00+02:00', 'current': true}]});
       case 'GET /seminars':
         return (200, {'data': _seminars});
       case 'GET /library/categories':
@@ -81,7 +91,7 @@ class DemoAdapter implements HttpClientAdapter {
 
   @override
   Future<ResponseBody> fetch(RequestOptions o, Stream<List<int>>? body, Future<void>? cancel) async {
-    final r = _route(o.method, o.path);
+    final r = _route(o.method, o.path.split('?').first);
     return ResponseBody.fromString(jsonEncode(r.$2), r.$1, headers: {Headers.contentTypeHeader: ['application/json']});
   }
 

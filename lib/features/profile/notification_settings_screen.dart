@@ -1,0 +1,90 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/api.dart';
+import '../../core/session.dart';
+import '../../l10n/app_localizations.dart';
+
+class NotificationCategory {
+  const NotificationCategory(this.code, this.enabled, this.required);
+  final String code;
+  final bool enabled;
+  final bool required;
+}
+
+String notificationCategoryLabel(AppLocalizations l, String code) => switch (code) {
+      'reminder' => l.catReminder,
+      'announcement' => l.catAnnouncement,
+      'assignment' => l.catAssignment,
+      'material_updated' => l.catMaterialUpdated,
+      'exam_result' => l.catExamResult,
+      'certificate' => l.catCertificate,
+      'schedule_change' => l.catScheduleChange,
+      'seminar_cancelled' => l.catSeminarCancelled,
+      'waitlist_promoted' => l.catWaitlistPromoted,
+      'system' => l.catSystem,
+      _ => code,
+    };
+
+List<NotificationCategory> _parse(List<Map<String, dynamic>> rows) =>
+    rows.map((e) => NotificationCategory(e['category'] as String, e['enabled'] as bool, e['required'] as bool? ?? false)).toList();
+
+final notificationSettingsProvider = FutureProvider.autoDispose<List<NotificationCategory>>((ref) async {
+  return _parse(await ref.watch(apiProvider).getList('/me/notification-settings'));
+});
+
+/// Категорії сповіщень: необов'язкові вмикаються й вимикаються, обов'язкові показані як «завжди увімкнено».
+class NotificationSettingsScreen extends ConsumerStatefulWidget {
+  const NotificationSettingsScreen({super.key});
+  @override
+  ConsumerState<NotificationSettingsScreen> createState() => _NotificationSettingsScreenState();
+}
+
+class _NotificationSettingsScreenState extends ConsumerState<NotificationSettingsScreen> {
+  /// Миттєва відповідь інтерфейсу до відповіді сервера; при помилці значення повертається.
+  final Map<String, bool> _pending = {};
+
+  Future<void> _toggle(String code, bool value) async {
+    final l = AppLocalizations.of(context);
+    setState(() => _pending[code] = value);
+    try {
+      await ref.read(apiProvider).putMap('/me/notification-settings', {'prefs': {code: value}});
+      ref.invalidate(notificationSettingsProvider);
+      await ref.read(notificationSettingsProvider.future);
+    } on ApiException {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.retry)));
+    } finally {
+      if (mounted) setState(() => _pending.remove(code));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final async = ref.watch(notificationSettingsProvider);
+    return Scaffold(
+      appBar: AppBar(title: Text(l.notificationSettings)),
+      body: async.when(
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (e, _) => Center(child: FilledButton(onPressed: () => ref.invalidate(notificationSettingsProvider), child: Text(l.retry))),
+        data: (items) => ListView(children: [
+          Padding(padding: const EdgeInsets.fromLTRB(16, 12, 16, 8), child: Text(l.notificationSettingsNote, style: Theme.of(context).textTheme.bodySmall)),
+          for (final c in items)
+            c.required
+                ? ListTile(
+                    key: Key('notif:${c.code}'),
+                    title: Text(notificationCategoryLabel(l, c.code)),
+                    subtitle: Text(l.alwaysOn),
+                    trailing: const Icon(Icons.lock_outline, size: 18),
+                  )
+                : SwitchListTile(
+                    key: Key('notif:${c.code}'),
+                    title: Text(notificationCategoryLabel(l, c.code)),
+                    value: _pending[c.code] ?? c.enabled,
+                    onChanged: (v) => _toggle(c.code, v),
+                  ),
+        ]),
+      ),
+    );
+  }
+}

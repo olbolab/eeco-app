@@ -17,6 +17,8 @@ import '../features/seminars/seminars.dart';
 import '../features/profile/contact_screen.dart';
 import '../features/profile/name_screen.dart';
 import '../features/profile/my_data_screen.dart';
+import '../features/profile/notification_settings_screen.dart';
+import '../features/profile/devices_screen.dart';
 import '../features/certificates/certificate_screen.dart';
 import '../features/study/study_screen.dart';
 import '../features/assignments/assignments_screen.dart';
@@ -56,6 +58,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/news', builder: (_, _) => const NewsScreen()),
       GoRoute(path: '/news/:id', builder: (_, st) => NewsDetailScreen(id: int.parse(st.pathParameters['id']!))),
       GoRoute(path: '/my-data', builder: (_, _) => const MyDataScreen()),
+      GoRoute(path: '/settings/notifications', builder: (_, _) => const NotificationSettingsScreen()),
+      GoRoute(path: '/devices', builder: (_, _) => const DevicesScreen()),
       GoRoute(path: '/contact', builder: (_, _) => const ContactScreen()),
       GoRoute(path: '/name', builder: (_, _) => const NameScreen()),
       GoRoute(path: '/teacher/presentations', builder: (_, st) => LibraryScreen(category: 'teacher_presentations', title: st.extra as String?)),
