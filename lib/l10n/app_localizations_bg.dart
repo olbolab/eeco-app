@@ -454,7 +454,8 @@ class AppLocalizationsBg extends AppLocalizations {
   String get teacherAnnounceFailed => 'Съобщението не можа да бъде изпратено';
 
   @override
-  String get teacherAnnounceLimit => 'Достигнат е дневният лимит на съобщения за този семинар';
+  String get teacherAnnounceLimit =>
+      'Достигнат е дневният лимит на съобщения за този семинар';
 
   @override
   String get assignmentsTitle => 'Задачи';
@@ -505,7 +506,8 @@ class AppLocalizationsBg extends AppLocalizations {
   String get teacherMaterialTitle => 'Заглавие на материала';
 
   @override
-  String get teacherMaterialHint => 'PDF или изображение до 25 МБ. Преди да попадне в базата с презентации, материалът се проверява от администратор.';
+  String get teacherMaterialHint =>
+      'PDF или изображение до 25 МБ. Преди да попадне в базата с презентации, материалът се проверява от администратор.';
 
   @override
   String get teacherMaterialSent => 'Изпратено за проверка';
@@ -529,7 +531,8 @@ class AppLocalizationsBg extends AppLocalizations {
   String get attendanceCodeTitle => 'Код за отбелязване';
 
   @override
-  String get attendanceCodeHint => 'Покажете този код на участниците. Сменя се всяка минута.';
+  String get attendanceCodeHint =>
+      'Покажете този код на участниците. Сменя се всяка минута.';
 
   @override
   String attendanceCodeExpires(int s) {
@@ -537,13 +540,15 @@ class AppLocalizationsBg extends AppLocalizations {
   }
 
   @override
-  String get attendanceCodeNotToday => 'Кодът е наличен само в деня на семинара';
+  String get attendanceCodeNotToday =>
+      'Кодът е наличен само в деня на семинара';
 
   @override
   String get attendanceCheckIn => 'Отбелязване на присъствие';
 
   @override
-  String get attendanceCheckInHint => 'Въведете кода, който показва преподавателят';
+  String get attendanceCheckInHint =>
+      'Въведете кода, който показва преподавателят';
 
   @override
   String get attendanceCodeField => 'Код';
@@ -555,7 +560,8 @@ class AppLocalizationsBg extends AppLocalizations {
   String get attendanceCodeInvalid => 'Грешен или изтекъл код';
 
   @override
-  String get attendanceCodeAlready => 'Преподавателят вече е отбелязал отсъствието ви днес';
+  String get attendanceCodeAlready =>
+      'Преподавателят вече е отбелязал отсъствието ви днес';
 
   @override
   String get attendanceCodeFailed => 'Присъствието не можа да бъде отбелязано';
@@ -570,7 +576,8 @@ class AppLocalizationsBg extends AppLocalizations {
   String get profilePhotoRemove => 'Премахване на снимката';
 
   @override
-  String get profilePhotoHint => 'Снимката ви се вижда само от преподавателите на семинарите, за които сте записани.';
+  String get profilePhotoHint =>
+      'Снимката ви се вижда само от преподавателите на семинарите, за които сте записани.';
 
   @override
   String get profilePhotoSaved => 'Снимката е запазена';
@@ -655,4 +662,68 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get elementWater => 'Вода';
+
+  @override
+  String get nameChangeTitle => 'Коригирай името ми';
+
+  @override
+  String get nameFirstLabel => 'Име';
+
+  @override
+  String get nameLastLabel => 'Фамилия';
+
+  @override
+  String get nameSend => 'Изпрати заявка';
+
+  @override
+  String get nameSent =>
+      'Заявката е изпратена. Администраторът ще я провери и ще обнови името ви.';
+
+  @override
+  String namePending(String name) {
+    return 'Чака одобрение: $name';
+  }
+
+  @override
+  String get nameRejected => 'Корекцията на името е отхвърлена';
+
+  @override
+  String get nameSame => 'Това вече е вашето име';
+
+  @override
+  String get nameHint =>
+      'Името се отпечатва в сертификатите (на английски). Въведете го точно както е в документите ви.';
+
+  @override
+  String get materialUnavailable => 'Този материал в момента не е достъпен';
+
+  @override
+  String get onbTitle1 => 'Разписание и регистрация';
+
+  @override
+  String get onbBody1 =>
+      'Намирайте семинари по град и дата, регистрирайте се с едно докосване и получавайте известия за всяка промяна.';
+
+  @override
+  String get onbTitle2 => 'Библиотека и моето обучение';
+
+  @override
+  String get onbBody2 =>
+      'Материали от курса, изминати часове и сертификати на едно място, включително без интернет.';
+
+  @override
+  String get onbTitle3 => 'Атлас и калкулатори';
+
+  @override
+  String get onbBody3 =>
+      'Справочни инструменти за практиката: атлас на точките и калкулатори. Те подпомагат обучението и не са медицински съвет.';
+
+  @override
+  String get onbSkip => 'Пропусни';
+
+  @override
+  String get onbNext => 'Напред';
+
+  @override
+  String get onbStart => 'Започни';
 }

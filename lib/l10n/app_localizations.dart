@@ -1320,6 +1320,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Water'**
   String get elementWater;
+
+  /// No description provided for @nameChangeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct my name'**
+  String get nameChangeTitle;
+
+  /// No description provided for @nameFirstLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'First name'**
+  String get nameFirstLabel;
+
+  /// No description provided for @nameLastLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Last name'**
+  String get nameLastLabel;
+
+  /// No description provided for @nameSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send request'**
+  String get nameSend;
+
+  /// No description provided for @nameSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent. The administrator will confirm it and update your name.'**
+  String get nameSent;
+
+  /// No description provided for @namePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting approval: {name}'**
+  String namePending(String name);
+
+  /// No description provided for @nameRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'The name correction was declined'**
+  String get nameRejected;
+
+  /// No description provided for @nameSame.
+  ///
+  /// In en, this message translates to:
+  /// **'This is already your name'**
+  String get nameSame;
+
+  /// No description provided for @nameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name is printed on certificates (in English). Enter it exactly as in your documents.'**
+  String get nameHint;
+
+  /// No description provided for @materialUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This material is currently unavailable'**
+  String get materialUnavailable;
+
+  /// No description provided for @onbTitle1.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule and registration'**
+  String get onbTitle1;
+
+  /// No description provided for @onbBody1.
+  ///
+  /// In en, this message translates to:
+  /// **'Find seminars by city and date, register in a tap and get notified about any change.'**
+  String get onbBody1;
+
+  /// No description provided for @onbTitle2.
+  ///
+  /// In en, this message translates to:
+  /// **'Library and my learning'**
+  String get onbTitle2;
+
+  /// No description provided for @onbBody2.
+  ///
+  /// In en, this message translates to:
+  /// **'Course materials, completed hours and certificates in one place, also available offline.'**
+  String get onbBody2;
+
+  /// No description provided for @onbTitle3.
+  ///
+  /// In en, this message translates to:
+  /// **'Atlas and calculators'**
+  String get onbTitle3;
+
+  /// No description provided for @onbBody3.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference tools for your practice: the points atlas and calculators. They support study and are not medical advice.'**
+  String get onbBody3;
+
+  /// No description provided for @onbSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get onbSkip;
+
+  /// No description provided for @onbNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get onbNext;
+
+  /// No description provided for @onbStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get onbStart;
 }
 
 class _AppLocalizationsDelegate

@@ -8,6 +8,7 @@ import '../../core/directions.dart';
 import '../../core/session.dart';
 import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
+import '../onboarding/onboarding_screen.dart';
 
 /// Заставка з двома логотипами. Дотик (або кілька секунд) прибирає її: незалогінений бачить вхід,
 /// залогінений без обраного напряму — вибір напряму, з обраним — головну.
@@ -26,7 +27,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    if (widget.autoAfter != null) _timer = Timer(widget.autoAfter!, _leave);
+    if (widget.autoAfter != null) _timer = Timer(widget.autoAfter!, () => _leave());
   }
 
   @override
@@ -35,16 +36,19 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
     super.dispose();
   }
 
-  void _leave() {
+  Future<void> _leave() async {
     if (_left || !mounted) return;
     final s = ref.read(sessionProvider);
     if (s.loading) {
       // сесія ще відновлюється: чекаємо ще мить, а не показуємо форму входу залогіненому
-      _timer = Timer(const Duration(milliseconds: 300), _leave);
+      _timer = Timer(const Duration(milliseconds: 300), () => _leave());
       return;
     }
     _left = true;
-    context.go(!s.signedIn ? '/login' : (ref.read(directionProvider) == null ? '/directions' : '/home'));
+    // Вступні екрани бачить лише новий користувач до входу, один раз.
+    final intro = !s.signedIn && !await onboardingSeen();
+    if (!mounted) return;
+    context.go(intro ? '/onboarding' : !s.signedIn ? '/login' : (ref.read(directionProvider) == null ? '/directions' : '/home'));
   }
 
   @override
@@ -55,7 +59,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
       body: GestureDetector(
         key: const Key('splash'),
         behavior: HitTestBehavior.opaque,
-        onTap: _leave,
+        onTap: () => _leave(),
         child: SizedBox.expand(
           child: SafeArea(
           child: Column(children: [

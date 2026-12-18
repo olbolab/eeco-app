@@ -8,7 +8,8 @@ import 'helpers.dart';
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
-  testWidgets('splash: tap leads to login when signed out', (t) async {
+  testWidgets('splash: tap leads to login when signed out and intro already seen', (t) async {
+    SharedPreferences.setMockInitialValues({'onboarding_done': true});
     await t.pumpWidget(appWith(FakeAdapter({}), initial: '/splash'));
     await t.pump();
     expect(find.byType(SplashScreen), findsOneWidget);
@@ -33,6 +34,7 @@ void main() {
   });
 
   testWidgets('splash goes on by itself after a few seconds', (t) async {
+    SharedPreferences.setMockInitialValues({'onboarding_done': true});
     await t.pumpWidget(appWith(FakeAdapter({}), initial: '/splash'));
     await t.pump(const Duration(seconds: 3));
     await t.pumpAndSettle();
