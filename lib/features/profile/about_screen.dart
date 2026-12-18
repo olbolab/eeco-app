@@ -11,8 +11,8 @@ import '../../l10n/app_localizations.dart';
 /// Поки юрист коледжу не затвердив тексти, під ними показується примітка. Змінити на true після затвердження.
 const legalTextsReviewed = false;
 
-/// Мови, для яких є юридичні тексти (assets/legal). Для решти (cs, pl) показується англійська редакція.
-const legalLanguages = ['uk', 'ru', 'en', 'bg'];
+/// Мови, для яких є юридичні тексти (assets/legal). Для решти мов показується англійська редакція.
+const legalLanguages = ['uk', 'ru', 'en', 'bg', 'cs', 'pl'];
 
 String legalAsset(String kind, String lang) => 'assets/legal/$kind-${legalLanguages.contains(lang) ? lang : 'en'}.md';
 
