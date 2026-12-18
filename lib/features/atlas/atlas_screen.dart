@@ -9,10 +9,12 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/api.dart' show ApiException;
 import '../../core/atlas_offline.dart';
+import '../../core/bootstrap.dart';
 import '../../core/locale.dart';
 import '../../core/session.dart';
 import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
+import 'atlas_map_screen.dart' show atlas2dEnabled;
 
 export '../../core/theme.dart' show elementColor, parseHexColor;
 
@@ -103,7 +105,7 @@ class _AtlasScreenState extends ConsumerState<AtlasScreen> {
     final showPoints = widget.meridian != null || _query.trim().isNotEmpty || _category != null;
     final cats = ref.watch(categoriesProvider).asData?.value ?? const <Map<String, dynamic>>[];
     return Scaffold(
-      appBar: AppBar(title: Text(widget.meridian ?? l.atlasTitle), actions: [IconButton(key: const Key('atlas-offline'), tooltip: l.atlasOffline, icon: const Icon(Icons.download_for_offline_outlined), onPressed: () => context.push('/atlas/offline')), IconButton(key: const Key('atlas-favorites'), tooltip: l.atlasFavorites, icon: const Icon(Icons.star_outline), onPressed: () => context.push('/atlas/favorites'))]),
+      appBar: AppBar(title: Text(widget.meridian ?? l.atlasTitle), actions: [if (atlas2dEnabled(ref.watch(bootstrapProvider).asData?.value ?? Bootstrap.empty)) IconButton(key: const Key('atlas-maps'), tooltip: l.atlasMaps, icon: const Icon(Icons.accessibility_new), onPressed: () => context.push('/atlas/maps')), IconButton(key: const Key('atlas-offline'), tooltip: l.atlasOffline, icon: const Icon(Icons.download_for_offline_outlined), onPressed: () => context.push('/atlas/offline')), IconButton(key: const Key('atlas-favorites'), tooltip: l.atlasFavorites, icon: const Icon(Icons.star_outline), onPressed: () => context.push('/atlas/favorites'))]),
       body: Column(children: [
         Padding(
           padding: const EdgeInsets.all(12),

@@ -413,6 +413,13 @@
     }
   },
   "materialUnavailable": "Този материал в момента не е достъпен",
+  "atlasMaps": "2D карти",
+  "atlasMapsEmpty": "Все още няма карти. Съдържанието се подготвя",
+  "atlasMapDemo": "демо",
+  "atlasMapDemoNotice": "Демо изображение: заместител, не учебен материал",
+  "atlasMapResetZoom": "Нулиране на мащаба",
+  "atlasMapMarksCount": "Маркери: {count}",
+  "@atlasMapMarksCount": {"placeholders": {"count": {"type": "int"}}},
   "quizzesTitle": "Онлайн тестове",
   "quizzesEmpty": "Все още няма тестове",
   "quizStart": "Старт",

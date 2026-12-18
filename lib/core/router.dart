@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../features/atlas/atlas_map_screen.dart';
 import '../features/atlas/atlas_offline_screen.dart';
 import '../features/atlas/atlas_screen.dart';
 import '../features/auth/login_screen.dart';
@@ -91,6 +92,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/calculators', builder: (_, _) => const CalculatorsScreen()),
       GoRoute(path: '/calculators/:code', builder: (_, st) => CalculatorScreen(code: st.pathParameters['code']!)),
       GoRoute(path: '/atlas', builder: (_, _) => const AtlasScreen()),
+      GoRoute(path: '/atlas/maps', builder: (_, _) => const AtlasMapsScreen()),
+      GoRoute(path: '/atlas/maps/:code', builder: (_, st) => AtlasMapScreen(code: st.pathParameters['code']!)),
       GoRoute(path: '/atlas/offline', builder: (_, _) => const AtlasOfflineScreen()),
       GoRoute(path: '/atlas/favorites', builder: (_, _) => const FavoritesScreen()),
       GoRoute(path: '/atlas/meridian/:code', builder: (_, st) => AtlasScreen(meridian: st.pathParameters['code'])),
