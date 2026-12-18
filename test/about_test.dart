@@ -11,11 +11,12 @@ import 'helpers.dart';
 const user = {'id': 1, 'first_name': 'Олена', 'last_name': 'П', 'phone': '+380671112233', 'roles': ['student']};
 
 void main() {
-  test('legal asset: four languages, English for the rest', () {
+  test('legal asset: six languages, English for any other', () {
     expect(legalAsset('privacy', 'uk'), 'assets/legal/privacy-uk.md');
     expect(legalAsset('terms', 'bg'), 'assets/legal/terms-bg.md');
-    expect(legalAsset('privacy', 'cs'), 'assets/legal/privacy-en.md');
-    expect(legalAsset('terms', 'pl'), 'assets/legal/terms-en.md');
+    expect(legalAsset('privacy', 'cs'), 'assets/legal/privacy-cs.md');
+    expect(legalAsset('terms', 'pl'), 'assets/legal/terms-pl.md');
+    expect(legalAsset('privacy', 'de'), 'assets/legal/privacy-en.md');
   });
 
   testWidgets('mini markdown: headings, bold, bullets and tables', (t) async {
@@ -63,7 +64,7 @@ void main() {
     for (final l in legalLanguages) {
       final s = File('assets/legal/privacy-$l.md').readAsStringSync();
       expect(s, contains('24'), reason: l);
-      expect(RegExp(r'фото профіл|фото профил|profile photo|профилна снимка', caseSensitive: false).hasMatch(s), isTrue, reason: l);
+      expect(RegExp(r'фото профіл|фото профил|profile photo|профилна снимка|profilov(á|a) fotografi|zdj(ę|e)cie profilowe', caseSensitive: false).hasMatch(s), isTrue, reason: l);
     }
   });
 }
