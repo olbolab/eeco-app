@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/api.dart';
+import '../../core/avatar.dart';
 import '../../core/file_pick.dart';
 import '../../core/session.dart';
 import '../../l10n/app_localizations.dart';
@@ -280,6 +281,7 @@ class _TeacherRosterState extends ConsumerState<TeacherRosterScreen> {
                   for (final r in rows) ...[
                     ListTile(
                       key: Key('student:${r['user_id']}'),
+                      leading: UserAvatar(name: r['name'] as String, url: r['photo_url'] as String?),
                       title: Text(r['name'] as String),
                       subtitle: Text(
                         [

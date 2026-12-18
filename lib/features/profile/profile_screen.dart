@@ -2,6 +2,9 @@ import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/api.dart';
+import '../../core/avatar.dart';
+import '../../core/file_pick.dart';
 import '../../core/locale.dart';
 import '../../core/session.dart';
 import '../../l10n/app_localizations.dart';
@@ -18,7 +21,14 @@ class ProfileScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l.tabProfile)),
       body: ListView(children: [
-        ListTile(title: Text(name.isEmpty ? '—' : name), subtitle: Text((u?['phone'] as String?) ?? '')),
+        ListTile(
+          key: const Key('profile-photo'),
+          leading: UserAvatar(name: name, url: u?['photo_url'] as String?, radius: 28),
+          title: Text(name.isEmpty ? '—' : name),
+          subtitle: Text((u?['phone'] as String?) ?? ''),
+          trailing: const Icon(Icons.photo_camera_outlined),
+          onTap: () => _photo(context, ref, u?['photo_url'] != null),
+        ),
         ListTile(
           title: Text(l.language),
           trailing: DropdownButton<String>(
@@ -40,5 +50,36 @@ class ProfileScreen extends ConsumerWidget {
         ListTile(key: const Key('logout'), leading: const Icon(Icons.logout), title: Text(l.logout), onTap: () => ref.read(sessionProvider.notifier).logout()),
       ]),
     );
+  }
+
+  /// Фото добавляет сам пользователь; его видят только преподаватели семинаров, на которые он записан.
+  Future<void> _photo(BuildContext context, WidgetRef ref, bool has) async {
+    final l = AppLocalizations.of(context);
+    final action = await showModalBottomSheet<String>(
+      context: context,
+      builder: (ctx) => SafeArea(
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          Padding(padding: const EdgeInsets.all(16), child: Text(l.profilePhotoHint)),
+          ListTile(key: const Key('photo-pick'), leading: const Icon(Icons.photo_library_outlined), title: Text(has ? l.profilePhotoChange : l.profilePhotoAdd), onTap: () => Navigator.pop(ctx, 'pick')),
+          if (has) ListTile(key: const Key('photo-remove'), leading: const Icon(Icons.delete_outline), title: Text(l.profilePhotoRemove), onTap: () => Navigator.pop(ctx, 'remove')),
+        ]),
+      ),
+    );
+    if (action == null || !context.mounted) return;
+    String? msg;
+    try {
+      if (action == 'remove') {
+        await ref.read(apiProvider).delete('/me/photo');
+      } else {
+        final file = await ref.read(filePickProvider)(const ['jpg', 'jpeg', 'png']);
+        if (file == null) return;
+        await ref.read(apiProvider).postFile('/me/photo', field: 'photo', filename: file.name, bytes: file.bytes);
+        msg = l.profilePhotoSaved;
+      }
+      await ref.read(sessionProvider.notifier).restore();
+    } on ApiException {
+      msg = l.profilePhotoFailed;
+    }
+    if (msg != null && context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
   }
 }

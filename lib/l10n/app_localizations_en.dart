@@ -561,6 +561,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get attendanceCodeFailed => 'Could not mark attendance';
 
   @override
+  String get profilePhotoAdd => 'Add photo';
+
+  @override
+  String get profilePhotoChange => 'Change photo';
+
+  @override
+  String get profilePhotoRemove => 'Remove photo';
+
+  @override
+  String get profilePhotoHint => 'Your photo is visible only to the teachers of seminars you attend.';
+
+  @override
+  String get profilePhotoSaved => 'Photo saved';
+
+  @override
+  String get profilePhotoFailed => 'Could not save the photo';
+
+  @override
   String get teacherRegistered => 'Registered';
 
   @override

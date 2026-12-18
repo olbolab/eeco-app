@@ -561,6 +561,24 @@ class AppLocalizationsBg extends AppLocalizations {
   String get attendanceCodeFailed => 'Присъствието не можа да бъде отбелязано';
 
   @override
+  String get profilePhotoAdd => 'Добавяне на снимка';
+
+  @override
+  String get profilePhotoChange => 'Смяна на снимката';
+
+  @override
+  String get profilePhotoRemove => 'Премахване на снимката';
+
+  @override
+  String get profilePhotoHint => 'Снимката ви се вижда само от преподавателите на семинарите, за които сте записани.';
+
+  @override
+  String get profilePhotoSaved => 'Снимката е запазена';
+
+  @override
+  String get profilePhotoFailed => 'Снимката не можа да бъде запазена';
+
+  @override
   String get teacherRegistered => 'Записани';
 
   @override
