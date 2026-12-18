@@ -493,6 +493,39 @@ class AppLocalizationsEn extends AppLocalizations {
   String get assignmentsFailed => 'Could not save the assignment';
 
   @override
+  String get teacherMaterials => 'My uploads';
+
+  @override
+  String get teacherMaterialsEmpty => 'You have not uploaded anything yet';
+
+  @override
+  String get teacherMaterialUpload => 'Upload a file';
+
+  @override
+  String get teacherMaterialTitle => 'Material title';
+
+  @override
+  String get teacherMaterialHint => 'PDF or image up to 25 MB. An administrator reviews it before it appears in the presentations base.';
+
+  @override
+  String get teacherMaterialSent => 'Sent for review';
+
+  @override
+  String get teacherMaterialFailed => 'Could not upload the file';
+
+  @override
+  String get teacherMaterialLimit => 'Daily upload limit reached';
+
+  @override
+  String get teacherMaterialStatusReview => 'Awaiting review';
+
+  @override
+  String get teacherMaterialStatusPublished => 'Published';
+
+  @override
+  String get teacherMaterialStatusDraft => 'Draft';
+
+  @override
   String get teacherRegistered => 'Registered';
 
   @override

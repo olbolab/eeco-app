@@ -491,6 +491,39 @@ class AppLocalizationsCs extends AppLocalizations {
   String get assignmentsFailed => 'Úkol se nepodařilo uložit';
 
   @override
+  String get teacherMaterials => 'Moje nahrané soubory';
+
+  @override
+  String get teacherMaterialsEmpty => 'Zatím jste nic nenahráli';
+
+  @override
+  String get teacherMaterialUpload => 'Nahrát soubor';
+
+  @override
+  String get teacherMaterialTitle => 'Název materiálu';
+
+  @override
+  String get teacherMaterialHint => 'PDF nebo obrázek do 25 MB. Než se materiál objeví v databázi prezentací, zkontroluje ho administrátor.';
+
+  @override
+  String get teacherMaterialSent => 'Odesláno ke kontrole';
+
+  @override
+  String get teacherMaterialFailed => 'Soubor se nepodařilo nahrát';
+
+  @override
+  String get teacherMaterialLimit => 'Byl dosažen denní limit nahrávání';
+
+  @override
+  String get teacherMaterialStatusReview => 'Čeká na kontrolu';
+
+  @override
+  String get teacherMaterialStatusPublished => 'Zveřejněno';
+
+  @override
+  String get teacherMaterialStatusDraft => 'Koncept';
+
+  @override
   String get teacherRegistered => 'Přihlášeno';
 
   @override
