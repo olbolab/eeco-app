@@ -112,6 +112,22 @@ class AppLocalizationsCs extends AppLocalizations {
   String get registered => 'Jste přihlášeni';
 
   @override
+  String get lockTitle => 'EECO je uzamčeno';
+
+  @override
+  String get lockUnlock => 'Odemknout';
+
+  @override
+  String get lockReason => 'Potvrďte, že jste to vy, a otevřete EECO';
+
+  @override
+  String get biometricLockTitle => 'Odemykání biometrií';
+
+  @override
+  String get biometricLockNote =>
+      'Při návratu do aplikace vyžadovat Face ID, otisk prstu nebo kód zařízení.';
+
+  @override
   String seatsLeft(int count) {
     return 'Volných míst: $count';
   }
@@ -120,10 +136,166 @@ class AppLocalizationsCs extends AppLocalizations {
   String get noSeats => 'Žádná místa';
 
   @override
+  String get notificationSettings => 'Nastavení oznámení';
+
+  @override
+  String get notificationSettingsNote =>
+      'Změny rozvrhu a servisní zprávy nelze vypnout.';
+
+  @override
+  String get catReminder => 'Připomínky seminářů';
+
+  @override
+  String get catAnnouncement => 'Oznámení';
+
+  @override
+  String get catAssignment => 'Úkoly';
+
+  @override
+  String get catMaterialUpdated => 'Aktualizované materiály';
+
+  @override
+  String get catExamResult => 'Výsledky zkoušek';
+
+  @override
+  String get catCertificate => 'Certifikáty';
+
+  @override
+  String get catScheduleChange => 'Změny rozvrhu';
+
+  @override
+  String get catSeminarCancelled => 'Seminář zrušen';
+
+  @override
+  String get catWaitlistPromoted => 'Místo ze seznamu čekajících';
+
+  @override
+  String get catSystem => 'Servisní zprávy';
+
+  @override
+  String get alwaysOn => 'Vždy zapnuto';
+
+  @override
+  String get devicesTitle => 'Moje zařízení';
+
+  @override
+  String get deviceThisDevice => 'Toto zařízení';
+
+  @override
+  String get deviceUnknown => 'Neznámé zařízení';
+
+  @override
+  String deviceLastActive(String date) {
+    return 'Naposledy aktivní: $date';
+  }
+
+  @override
+  String get deviceEnd => 'Odhlásit';
+
+  @override
+  String get deviceEndConfirm =>
+      'Odhlásit na tomto zařízení? Bude nutné se znovu přihlásit.';
+
+  @override
+  String get devicesNote =>
+      'Přihlášeni můžete být až na 3 zařízeních. Ukončení relace zařízení odhlásí.';
+
+  @override
   String get empty => 'Zatím prázdné';
 
   @override
+  String get onbTitle1 => 'Rozvrh a registrace';
+
+  @override
+  String get onbBody1 =>
+      'Hledejte semináře podle města a data, registrujte se jedním klepnutím a dostávejte upozornění na každou změnu.';
+
+  @override
+  String get onbTitle2 => 'Knihovna a moje studium';
+
+  @override
+  String get onbBody2 =>
+      'Materiály kurzu, absolvované hodiny a certifikáty na jednom místě, i offline.';
+
+  @override
+  String get onbTitle3 => 'Atlas a kalkulačky';
+
+  @override
+  String get onbBody3 =>
+      'Referenční nástroje pro praxi: atlas bodů a kalkulačky. Slouží ke studiu a nejsou lékařskou radou.';
+
+  @override
+  String get onbSkip => 'Přeskočit';
+
+  @override
+  String get onbNext => 'Další';
+
+  @override
+  String get onbStart => 'Začít';
+
+  @override
   String get retry => 'Zkusit znovu';
+
+  @override
+  String get filters => 'Filtry';
+
+  @override
+  String get filterCountry => 'Země';
+
+  @override
+  String get filterCity => 'Město';
+
+  @override
+  String get filterType => 'Typ';
+
+  @override
+  String get filterTeacher => 'Lektor';
+
+  @override
+  String get filterMine => 'Jen moje semináře';
+
+  @override
+  String get filterAll => 'Vše';
+
+  @override
+  String get filterApply => 'Použít';
+
+  @override
+  String get filterReset => 'Obnovit';
+
+  @override
+  String get viewList => 'Seznam';
+
+  @override
+  String get viewMonth => 'Měsíc';
+
+  @override
+  String get addToCalendar => 'Přidat do kalendáře';
+
+  @override
+  String get calendarFailed =>
+      'Kalendář se nepodařilo otevřít. Zkuste to znovu.';
+
+  @override
+  String get typeBasic => 'Základní';
+
+  @override
+  String get typePractitioner => 'Praktik';
+
+  @override
+  String get typeSpecialist => 'Specialista';
+
+  @override
+  String get typeAdditional => 'Doplňkový';
+
+  @override
+  String get noSeminarsDay => 'V tento den nejsou žádné semináře';
+
+  @override
+  String get previousMonth => 'Předchozí měsíc';
+
+  @override
+  String get nextMonth => 'Další měsíc';
 
   @override
   String get notifications => 'Oznámení';
@@ -452,7 +624,8 @@ class AppLocalizationsCs extends AppLocalizations {
   String get teacherAnnounceFailed => 'Oznámení se nepodařilo odeslat';
 
   @override
-  String get teacherAnnounceLimit => 'Byl dosažen denní limit oznámení pro tento seminář';
+  String get teacherAnnounceLimit =>
+      'Byl dosažen denní limit oznámení pro tento seminář';
 
   @override
   String get assignmentsTitle => 'Úkoly';
@@ -503,7 +676,8 @@ class AppLocalizationsCs extends AppLocalizations {
   String get teacherMaterialTitle => 'Název materiálu';
 
   @override
-  String get teacherMaterialHint => 'PDF nebo obrázek do 25 MB. Než se materiál objeví v databázi prezentací, zkontroluje ho administrátor.';
+  String get teacherMaterialHint =>
+      'PDF nebo obrázek do 25 MB. Než se materiál objeví v databázi prezentací, zkontroluje ho administrátor.';
 
   @override
   String get teacherMaterialSent => 'Odesláno ke kontrole';
@@ -527,7 +701,8 @@ class AppLocalizationsCs extends AppLocalizations {
   String get attendanceCodeTitle => 'Kód docházky';
 
   @override
-  String get attendanceCodeHint => 'Ukažte tento kód účastníkům. Mění se každou minutu.';
+  String get attendanceCodeHint =>
+      'Ukažte tento kód účastníkům. Mění se každou minutu.';
 
   @override
   String attendanceCodeExpires(int s) {
@@ -553,7 +728,8 @@ class AppLocalizationsCs extends AppLocalizations {
   String get attendanceCodeInvalid => 'Chybný nebo prošlý kód';
 
   @override
-  String get attendanceCodeAlready => 'Lektor vás dnes již označil jako nepřítomného';
+  String get attendanceCodeAlready =>
+      'Lektor vás dnes již označil jako nepřítomného';
 
   @override
   String get attendanceCodeFailed => 'Přítomnost se nepodařilo označit';
@@ -568,7 +744,8 @@ class AppLocalizationsCs extends AppLocalizations {
   String get profilePhotoRemove => 'Odstranit fotku';
 
   @override
-  String get profilePhotoHint => 'Vaši fotku vidí jen lektoři seminářů, na které jste přihlášeni.';
+  String get profilePhotoHint =>
+      'Vaši fotku vidí jen lektoři seminářů, na které jste přihlášeni.';
 
   @override
   String get profilePhotoSaved => 'Fotka uložena';
@@ -653,4 +830,38 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get elementWater => 'Voda';
+
+  @override
+  String get nameChangeTitle => 'Opravit mé jméno';
+
+  @override
+  String get nameFirstLabel => 'Jméno';
+
+  @override
+  String get nameLastLabel => 'Příjmení';
+
+  @override
+  String get nameSend => 'Odeslat žádost';
+
+  @override
+  String get nameSent =>
+      'Žádost odeslána. Administrátor ji ověří a jméno aktualizuje.';
+
+  @override
+  String namePending(String name) {
+    return 'Čeká na schválení: $name';
+  }
+
+  @override
+  String get nameRejected => 'Oprava jména byla zamítnuta';
+
+  @override
+  String get nameSame => 'Toto už je vaše jméno';
+
+  @override
+  String get nameHint =>
+      'Jméno se tiskne na certifikátech (anglicky). Zadejte ho přesně podle svých dokladů.';
+
+  @override
+  String get materialUnavailable => 'Tento materiál momentálně není dostupný';
 }
