@@ -413,7 +413,6 @@
     }
   },
   "materialUnavailable": "Този материал в момента не е достъпен",
-<<<<<<< HEAD
   "tileCourses": "Courses",
   "coursesTitle": "Online courses",
   "coursesEmpty": "No courses yet",
@@ -458,7 +457,6 @@
       }
     }
   },
-=======
   "atlasMaps": "2D карти",
   "atlasMapsEmpty": "Все още няма карти. Съдържанието се подготвя",
   "atlasMapDemo": "демо",
@@ -466,7 +464,6 @@
   "atlasMapResetZoom": "Нулиране на мащаба",
   "atlasMapMarksCount": "Маркери: {count}",
   "@atlasMapMarksCount": {"placeholders": {"count": {"type": "int"}}},
->>>>>>> origin/main
   "quizzesTitle": "Онлайн тестове",
   "quizzesEmpty": "Все още няма тестове",
   "quizStart": "Старт",

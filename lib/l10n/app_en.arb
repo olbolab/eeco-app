@@ -422,7 +422,6 @@
     }
   },
   "materialUnavailable": "This material is currently unavailable",
-<<<<<<< HEAD
   "tileCourses": "Courses",
   "coursesTitle": "Online courses",
   "coursesEmpty": "No courses yet",
@@ -467,7 +466,6 @@
       }
     }
   },
-=======
   "atlasMaps": "2D maps",
   "atlasMapsEmpty": "No maps yet. The content is being prepared",
   "atlasMapDemo": "demo",
@@ -475,7 +473,6 @@
   "atlasMapResetZoom": "Reset zoom",
   "atlasMapMarksCount": "Marks: {count}",
   "@atlasMapMarksCount": {"placeholders": {"count": {"type": "int"}}},
->>>>>>> origin/main
   "quizzesTitle": "Online tests",
   "quizzesEmpty": "No tests available yet",
   "quizStart": "Start",

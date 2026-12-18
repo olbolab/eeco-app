@@ -413,7 +413,6 @@
     }
   },
   "materialUnavailable": "Tento materiál momentálně není dostupný",
-<<<<<<< HEAD
   "tileCourses": "Courses",
   "coursesTitle": "Online courses",
   "coursesEmpty": "No courses yet",
@@ -458,7 +457,6 @@
       }
     }
   },
-=======
   "atlasMaps": "2D mapy",
   "atlasMapsEmpty": "Zatím žádné mapy. Obsah se připravuje",
   "atlasMapDemo": "demo",
@@ -466,7 +464,6 @@
   "atlasMapResetZoom": "Obnovit zvětšení",
   "atlasMapMarksCount": "Značek: {count}",
   "@atlasMapMarksCount": {"placeholders": {"count": {"type": "int"}}},
->>>>>>> origin/main
   "quizzesTitle": "Online testy",
   "quizzesEmpty": "Zatím nejsou žádné testy",
   "quizStart": "Začít",
