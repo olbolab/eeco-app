@@ -147,7 +147,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get tileCalculators => 'Калькулятори';
 
   @override
-  String get tileBioclock => 'Біологічний годинник';
+  String get tileBioclock => 'Біогодинник';
 
   @override
   String get soon => 'Скоро';
