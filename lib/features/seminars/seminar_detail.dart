@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/mini_markdown.dart';
 import '../../core/api.dart';
 import '../../core/session.dart';
 import '../../l10n/app_localizations.dart';
@@ -37,6 +38,15 @@ class SeminarDetailScreen extends ConsumerWidget {
   }
 }
 
+/// «Час за місцем проведення: 10:00–18:00 (Europe/Kyiv, UTC+2)»; для кількох днів — з датами.
+String _venueLine(BuildContext context, SeminarVenueTime vt) {
+  final loc = Localizations.localeOf(context).toString();
+  final sameDay = vt.end == null || (vt.end!.year == vt.start.year && vt.end!.month == vt.start.month && vt.end!.day == vt.start.day);
+  final f = sameDay ? DateFormat.Hm(loc) : DateFormat.MMMd(loc).add_Hm();
+  final range = vt.end == null || vt.end == vt.start ? f.format(vt.start) : '${f.format(vt.start)}–${f.format(vt.end!)}';
+  return AppLocalizations.of(context).seminarVenueTime(range, '${vt.timezone}, ${vt.utcLabel}');
+}
+
 String _fmt(BuildContext context, DateTime d) => DateFormat.yMMMd(Localizations.localeOf(context).toString()).add_Hm().format(d);
 
 class _Body extends ConsumerWidget {
@@ -59,6 +69,11 @@ class _Body extends ConsumerWidget {
       if (facts.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 4), child: Text(facts.join(' · '), key: const Key('seminar-facts'), style: t.bodyMedium)),
       const SizedBox(height: 12),
       if (when != null) _Row(icon: Icons.event, text: when, k: 'seminar-when'),
+      if (s.venueTime case final vt?) ...[
+        _Row(icon: Icons.schedule, text: _venueLine(context, vt), k: 'seminar-venue-time'),
+        if (s.startsAt != null && s.startsAt!.timeZoneOffset.inMinutes != vt.offsetMinutes)
+          Padding(padding: const EdgeInsets.only(left: 32, bottom: 4), child: Text(l.seminarTimeDiffers, key: const Key('seminar-time-differs'), style: t.bodySmall)),
+      ],
       if (s.city != null || s.venue?.address != null)
         _Row(icon: Icons.place_outlined, text: [s.city, s.venue?.address].whereType<String>().join(', '), k: 'seminar-place'),
       if (s.venue != null)
@@ -74,7 +89,7 @@ class _Body extends ConsumerWidget {
       if (s.teacher != null) _Row(icon: Icons.person_outline, text: '${l.filterTeacher}: ${s.teacher}', k: 'seminar-teacher'),
       if (s.description != null) ...[
         const SizedBox(height: 12),
-        SelectableText(s.description!, key: const Key('seminar-description')),
+        Container(key: const Key('seminar-description'), alignment: AlignmentDirectional.centerStart, child: MiniMarkdown(s.description!)),
       ],
       const SizedBox(height: 16),
       _Action(s),

@@ -553,6 +553,30 @@ abstract class AppLocalizations {
   /// **'No seats'**
   String get noSeats;
 
+  /// No description provided for @registrationPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting coordinator confirmation'**
+  String get registrationPending;
+
+  /// No description provided for @registrationConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration confirmed'**
+  String get registrationConfirmed;
+
+  /// No description provided for @requestRegistration.
+  ///
+  /// In en, this message translates to:
+  /// **'Request a place'**
+  String get requestRegistration;
+
+  /// No description provided for @levelRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level} required'**
+  String levelRequired(int level);
+
   /// No description provided for @notificationSettings.
   ///
   /// In en, this message translates to:
@@ -1968,6 +1992,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your teacher has already marked you absent today'**
   String get attendanceCodeAlready;
+
+  /// No description provided for @seminarVenueTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Local time at the venue: {time} ({tz})'**
+  String seminarVenueTime(String time, String tz);
+
+  /// No description provided for @seminarTimeDiffers.
+  ///
+  /// In en, this message translates to:
+  /// **'Your time zone is different. The time above follows your clock; this line is the venue\'s local time.'**
+  String get seminarTimeDiffers;
+
+  /// No description provided for @attendanceLocationDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Your location is needed to check in. Allow location access and try again.'**
+  String get attendanceLocationDenied;
+
+  /// No description provided for @attendanceTooFar.
+  ///
+  /// In en, this message translates to:
+  /// **'You are too far from the seminar venue to check in'**
+  String get attendanceTooFar;
+
+  /// No description provided for @graduateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Graduate'**
+  String get graduateTitle;
+
+  /// No description provided for @graduateYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Graduate, {year}'**
+  String graduateYear(String year);
+
+  /// No description provided for @graduateCertificates.
+  ///
+  /// In en, this message translates to:
+  /// **'Certificates: {count}'**
+  String graduateCertificates(int count);
+
+  /// No description provided for @alumniCoursesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continuing education courses'**
+  String get alumniCoursesTitle;
 
   /// No description provided for @attendanceCodeFailed.
   ///

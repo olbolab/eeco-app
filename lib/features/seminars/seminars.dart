@@ -29,6 +29,7 @@ class Seminar {
     this.teacher,
     this.venue,
     this.description,
+    this.venueTime,
     this.changes = const [],
   });
   final int id;
@@ -50,6 +51,8 @@ class Seminar {
   final String? teacher;
   final SeminarVenue? venue;
   final String? description;
+  /// Час у місці проведення (за часовим поясом філії); null — сервер його не передав.
+  final SeminarVenueTime? venueTime;
   /// Історія змін (лише в картці семінару), новіші першими.
   final List<SeminarChange> changes;
   bool get onWaitlist => registrationStatus == 'waitlist';
@@ -81,8 +84,35 @@ class Seminar {
     teacher: (j['teacher'] as Map<String, dynamic>?)?['name'] as String?,
     venue: SeminarVenue.fromJson(j['venue']),
     description: (j['description'] as String?)?.trim().isEmpty ?? true ? null : (j['description'] as String).trim(),
+    venueTime: SeminarVenueTime.fromJson(j['venue_time']),
     changes: ((j['changes'] as List?) ?? const []).map((e) => SeminarChange.fromJson(Map<String, dynamic>.from(e as Map))).toList(),
   );
+}
+
+/// Настінний час семінару в його часовому поясі та зміщення UTC на момент початку.
+class SeminarVenueTime {
+  const SeminarVenueTime({required this.timezone, required this.offsetMinutes, required this.start, this.end});
+  final String timezone;
+  final int offsetMinutes;
+  final DateTime start; // настінний час місця (без часового поясу)
+  final DateTime? end;
+
+  static SeminarVenueTime? fromJson(Object? j) {
+    if (j is! Map || j['starts_at_local'] == null) return null;
+    return SeminarVenueTime(
+      timezone: (j['timezone'] as String?) ?? '',
+      offsetMinutes: (j['offset_minutes'] as num?)?.toInt() ?? 0,
+      start: DateTime.parse(j['starts_at_local'] as String),
+      end: j['ends_at_local'] == null ? null : DateTime.parse(j['ends_at_local'] as String),
+    );
+  }
+
+  /// «UTC+2», «UTC−5:30».
+  String get utcLabel {
+    final a = offsetMinutes.abs();
+    final h = a ~/ 60, m = a % 60;
+    return 'UTC${offsetMinutes < 0 ? '−' : '+'}$h${m == 0 ? '' : ':${m.toString().padLeft(2, '0')}'}';
+  }
 }
 
 /// Місце проведення: адреса й/або координати. Карта відкривається назовні, без ключів і SDK карт.

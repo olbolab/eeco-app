@@ -241,6 +241,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noSeats => 'No seats';
 
   @override
+  String get registrationPending => 'Awaiting coordinator confirmation';
+
+  @override
+  String get registrationConfirmed => 'Registration confirmed';
+
+  @override
+  String get requestRegistration => 'Request a place';
+
+  @override
+  String levelRequired(int level) {
+    return 'Level $level required';
+  }
+
+  @override
   String get notificationSettings => 'Notification settings';
 
   @override
@@ -1017,6 +1031,39 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get attendanceCodeAlready =>
       'Your teacher has already marked you absent today';
+
+  @override
+  String seminarVenueTime(String time, String tz) {
+    return 'Local time at the venue: $time ($tz)';
+  }
+
+  @override
+  String get seminarTimeDiffers =>
+      'Your time zone is different. The time above follows your clock; this line is the venue\'s local time.';
+
+  @override
+  String get attendanceLocationDenied =>
+      'Your location is needed to check in. Allow location access and try again.';
+
+  @override
+  String get attendanceTooFar =>
+      'You are too far from the seminar venue to check in';
+
+  @override
+  String get graduateTitle => 'Graduate';
+
+  @override
+  String graduateYear(String year) {
+    return 'Graduate, $year';
+  }
+
+  @override
+  String graduateCertificates(int count) {
+    return 'Certificates: $count';
+  }
+
+  @override
+  String get alumniCoursesTitle => 'Continuing education courses';
 
   @override
   String get attendanceCodeFailed => 'Could not mark attendance';
