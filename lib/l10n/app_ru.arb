@@ -75,6 +75,17 @@
   "biometricLockNote": "Запрашивать Face ID, отпечаток пальца или код устройства при возврате в приложение.",
   "seatsLeft": "Осталось мест: {count}",
   "noSeats": "Мест нет",
+  "registrationPending": "Ожидает подтверждения координатором",
+  "registrationConfirmed": "Запись подтверждена",
+  "requestRegistration": "Подать заявку",
+  "levelRequired": "Нужен уровень {level}",
+  "@levelRequired": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
   "notificationSettings": "Настройки уведомлений",
   "notificationSettingsNote": "Изменения расписания и служебные сообщения отключить нельзя.",
   "catReminder": "Напоминания о семинарах",

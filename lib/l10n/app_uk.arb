@@ -75,6 +75,17 @@
   "biometricLockNote": "Просити Face ID, відбиток пальця або код пристрою, коли ви повертаєтесь у застосунок.",
   "seatsLeft": "Залишилось місць: {count}",
   "noSeats": "Місць немає",
+  "registrationPending": "Очікує підтвердження координатора",
+  "registrationConfirmed": "Запис підтверджено",
+  "requestRegistration": "Подати заявку",
+  "levelRequired": "Потрібен рівень {level}",
+  "@levelRequired": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
   "notificationSettings": "Налаштування сповіщень",
   "notificationSettingsNote": "Зміни розкладу й службові повідомлення вимкнути не можна.",
   "catReminder": "Нагадування про семінари",

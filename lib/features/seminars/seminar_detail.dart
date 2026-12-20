@@ -52,7 +52,7 @@ class _Body extends ConsumerWidget {
     final facts = <String?>[
       if (s.type != null) seminarTypeLabel(l, s.type!),
       if (s.hours != null && s.hours != '0') l.seminarHoursLine(s.hours!),
-      s.onWaitlist ? l.onWaitlist : seats,
+      s.onWaitlist ? l.onWaitlist : (s.pending ? l.registrationPending : (s.confirmed ? l.registrationConfirmed : seats)),
     ].whereType<String>().toList();
     return ListView(padding: const EdgeInsets.all(16), children: [
       Text(s.title, key: const Key('seminar-title'), style: t.headlineSmall),
@@ -142,10 +142,13 @@ class _Action extends ConsumerWidget {
           ? Text(l.cancelClosed, key: const Key('detail-cancel-closed'))
           : OutlinedButton(key: const Key('detail-cancel'), onPressed: () => _run(ref, () => ref.read(apiProvider).delete('/seminars/${s.id}/registration')), child: Text(l.cancelRegistration));
     }
+    if (!s.eligible) {
+      return Text(l.levelRequired(s.minLevel ?? 0), key: const Key('detail-level-required'));
+    }
     return FilledButton(
       key: const Key('detail-register'),
       onPressed: () => _run(ref, () => ref.read(apiProvider).post('/seminars/${s.id}/registration')),
-      child: Text(s.seatsLeft == 0 ? l.joinWaitlist : l.register),
+      child: Text(s.joinsWaitlist ? l.joinWaitlist : (s.registrationMode == 'approval' ? l.requestRegistration : l.register)),
     );
   }
 }
