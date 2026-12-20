@@ -606,5 +606,11 @@
   "fiveCalculate": "Розрахувати",
   "fiveRulesPending": "Правила розрахунку готує коледж. Результат і пояснення зʼявляться тут, щойно їх буде завантажено.",
   "fiveResultPoints": "Точки",
-  "fiveResultWhy": "Як обрано точки"
+  "fiveResultWhy": "Як обрано точки",
+  "pdfContents": "Зміст",
+  "pdfNoContents": "У файлі немає змісту",
+  "pdfNightMode": "Нічний режим",
+  "videoBack10": "Назад на 10 секунд",
+  "videoForward10": "Вперед на 10 секунд",
+  "videoSpeed": "Швидкість відтворення"
 }

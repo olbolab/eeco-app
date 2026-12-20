@@ -505,5 +505,11 @@
   "quizNumberHint": "Zadejte číslo",
   "quizSaveFailed": "Odpověď se nepodařilo uložit. Zkontrolujte připojení.",
   "quizStartFailed": "Test se nepodařilo spustit",
-  "quizPickMatch": "Vyberte…"
+  "quizPickMatch": "Vyberte…",
+  "pdfContents": "Obsah",
+  "pdfNoContents": "Soubor nemá obsah",
+  "pdfNightMode": "Noční režim",
+  "videoBack10": "Zpět o 10 sekund",
+  "videoForward10": "Vpřed o 10 sekund",
+  "videoSpeed": "Rychlost přehrávání"
 }

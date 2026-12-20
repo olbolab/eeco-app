@@ -505,5 +505,11 @@
   "quizNumberHint": "Wpisz liczbę",
   "quizSaveFailed": "Nie udało się zapisać odpowiedzi. Sprawdź połączenie.",
   "quizStartFailed": "Nie udało się rozpocząć testu",
-  "quizPickMatch": "Wybierz…"
+  "quizPickMatch": "Wybierz…",
+  "pdfContents": "Spis treści",
+  "pdfNoContents": "Plik nie ma spisu treści",
+  "pdfNightMode": "Tryb nocny",
+  "videoBack10": "Wstecz o 10 sekund",
+  "videoForward10": "Do przodu o 10 sekund",
+  "videoSpeed": "Prędkość odtwarzania"
 }

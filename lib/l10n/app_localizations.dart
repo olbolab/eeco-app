@@ -181,6 +181,42 @@ abstract class AppLocalizations {
   /// **'Send code'**
   String get sendCode;
 
+  /// No description provided for @loginUseEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with e-mail'**
+  String get loginUseEmail;
+
+  /// No description provided for @loginUsePhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with phone number'**
+  String get loginUsePhone;
+
+  /// No description provided for @emailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'E-mail'**
+  String get emailLabel;
+
+  /// No description provided for @emailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'name@example.com'**
+  String get emailHint;
+
+  /// No description provided for @emailInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid e-mail address'**
+  String get emailInvalid;
+
+  /// No description provided for @codeEmailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Code from the e-mail'**
+  String get codeEmailLabel;
+
   /// No description provided for @codeLabel.
   ///
   /// In en, this message translates to:
@@ -366,6 +402,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Point atlas'**
   String get tileAtlas;
+
+  /// No description provided for @tileOsteopathy.
+  ///
+  /// In en, this message translates to:
+  /// **'Osteopathy'**
+  String get tileOsteopathy;
+
+  /// No description provided for @osteoAtlas.
+  ///
+  /// In en, this message translates to:
+  /// **'Anatomical atlas'**
+  String get osteoAtlas;
+
+  /// No description provided for @osteoTechniques.
+  ///
+  /// In en, this message translates to:
+  /// **'Osteopathic techniques'**
+  String get osteoTechniques;
+
+  /// No description provided for @osteoDiagnostics.
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnostic tests'**
+  String get osteoDiagnostics;
+
+  /// No description provided for @osteoAlgorithms.
+  ///
+  /// In en, this message translates to:
+  /// **'Clinical algorithms'**
+  String get osteoAlgorithms;
+
+  /// No description provided for @osteoIndications.
+  ///
+  /// In en, this message translates to:
+  /// **'Indications and contraindications'**
+  String get osteoIndications;
+
+  /// No description provided for @osteoStudy.
+  ///
+  /// In en, this message translates to:
+  /// **'Study materials'**
+  String get osteoStudy;
+
+  /// No description provided for @osteoTests.
+  ///
+  /// In en, this message translates to:
+  /// **'Tests and exams'**
+  String get osteoTests;
+
+  /// No description provided for @directionsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not have access to any direction yet. Please contact the college.'**
+  String get directionsNone;
 
   /// No description provided for @tileCalculators.
   ///
@@ -690,6 +780,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Retry'**
   String get retry;
+
+  /// No description provided for @searchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get searchTitle;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the app'**
+  String get searchHint;
+
+  /// No description provided for @searchMinChars.
+  ///
+  /// In en, this message translates to:
+  /// **'Type at least 2 characters'**
+  String get searchMinChars;
+
+  /// No description provided for @searchEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found'**
+  String get searchEmpty;
+
+  /// No description provided for @searchFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Search failed. Check your connection.'**
+  String get searchFailed;
 
   /// No description provided for @filters.
   ///
@@ -2065,6 +2185,396 @@ abstract class AppLocalizations {
   /// **'This material is currently unavailable'**
   String get materialUnavailable;
 
+  /// No description provided for @alumniTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Alumni network'**
+  String get alumniTitle;
+
+  /// No description provided for @alumniNotEligible.
+  ///
+  /// In en, this message translates to:
+  /// **'The alumni network is available to college graduates who have a certificate.'**
+  String get alumniNotEligible;
+
+  /// No description provided for @alumniSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name or headline'**
+  String get alumniSearchHint;
+
+  /// No description provided for @alumniCityHint.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get alumniCityHint;
+
+  /// No description provided for @alumniCountryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Country code (e.g. UA)'**
+  String get alumniCountryHint;
+
+  /// No description provided for @alumniEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No specialists found'**
+  String get alumniEmpty;
+
+  /// No description provided for @alumniMyProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'My network profile'**
+  String get alumniMyProfile;
+
+  /// No description provided for @alumniRequestsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact requests'**
+  String get alumniRequestsTitle;
+
+  /// No description provided for @alumniBlocksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked users'**
+  String get alumniBlocksTitle;
+
+  /// No description provided for @alumniCreateProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Create my profile'**
+  String get alumniCreateProfile;
+
+  /// No description provided for @alumniHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Headline (e.g. Osteopath, Kyiv)'**
+  String get alumniHeadline;
+
+  /// No description provided for @alumniBio.
+  ///
+  /// In en, this message translates to:
+  /// **'About me'**
+  String get alumniBio;
+
+  /// No description provided for @alumniListed.
+  ///
+  /// In en, this message translates to:
+  /// **'Show me in the catalog'**
+  String get alumniListed;
+
+  /// No description provided for @alumniContactMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow contact requests'**
+  String get alumniContactMode;
+
+  /// No description provided for @alumniContactHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Your e-mail and phone are shown only to people whose request you accept. Do not put contacts in the text.'**
+  String get alumniContactHelp;
+
+  /// No description provided for @alumniContactEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact e-mail'**
+  String get alumniContactEmail;
+
+  /// No description provided for @alumniContactPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact phone'**
+  String get alumniContactPhone;
+
+  /// No description provided for @alumniConsent.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree that my profile is shown to other graduates and that this data is processed for the network. I can withdraw consent at any time.'**
+  String get alumniConsent;
+
+  /// No description provided for @alumniLegalReview.
+  ///
+  /// In en, this message translates to:
+  /// **'The consent text is a draft and awaits legal review.'**
+  String get alumniLegalReview;
+
+  /// No description provided for @alumniSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get alumniSaved;
+
+  /// No description provided for @alumniStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting moderator review'**
+  String get alumniStatusPending;
+
+  /// No description provided for @alumniStatusApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get alumniStatusApproved;
+
+  /// No description provided for @alumniStatusRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get alumniStatusRejected;
+
+  /// No description provided for @alumniStatusHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden after reports, awaiting review'**
+  String get alumniStatusHidden;
+
+  /// No description provided for @alumniStatusSuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspended by a moderator'**
+  String get alumniStatusSuspended;
+
+  /// No description provided for @alumniWithdraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw consent and delete profile'**
+  String get alumniWithdraw;
+
+  /// No description provided for @alumniWithdrawConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile, requests and blocks will be deleted. Continue?'**
+  String get alumniWithdrawConfirm;
+
+  /// No description provided for @alumniWithdrawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile deleted'**
+  String get alumniWithdrawn;
+
+  /// No description provided for @alumniRequestContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Request contact'**
+  String get alumniRequestContact;
+
+  /// No description provided for @alumniRequestMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Introduce yourself and say why you are writing'**
+  String get alumniRequestMessage;
+
+  /// No description provided for @alumniSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get alumniSend;
+
+  /// No description provided for @alumniRequestSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent'**
+  String get alumniRequestSent;
+
+  /// No description provided for @alumniRequestPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent, waiting for a reply'**
+  String get alumniRequestPending;
+
+  /// No description provided for @alumniRequestDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'The request was declined'**
+  String get alumniRequestDeclined;
+
+  /// No description provided for @alumniContactClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'This person does not accept contact requests'**
+  String get alumniContactClosed;
+
+  /// No description provided for @alumniContactShown.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact'**
+  String get alumniContactShown;
+
+  /// No description provided for @alumniAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get alumniAccept;
+
+  /// No description provided for @alumniDecline.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get alumniDecline;
+
+  /// No description provided for @alumniIncoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Incoming'**
+  String get alumniIncoming;
+
+  /// No description provided for @alumniOutgoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get alumniOutgoing;
+
+  /// No description provided for @alumniNoRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'No requests yet'**
+  String get alumniNoRequests;
+
+  /// No description provided for @alumniReqAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get alumniReqAccepted;
+
+  /// No description provided for @alumniReqCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get alumniReqCancelled;
+
+  /// No description provided for @alumniReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get alumniReport;
+
+  /// No description provided for @alumniReasonSpam.
+  ///
+  /// In en, this message translates to:
+  /// **'Spam'**
+  String get alumniReasonSpam;
+
+  /// No description provided for @alumniReasonOffensive.
+  ///
+  /// In en, this message translates to:
+  /// **'Offensive content'**
+  String get alumniReasonOffensive;
+
+  /// No description provided for @alumniReasonFake.
+  ///
+  /// In en, this message translates to:
+  /// **'Fake profile'**
+  String get alumniReasonFake;
+
+  /// No description provided for @alumniReasonPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy violation'**
+  String get alumniReasonPrivacy;
+
+  /// No description provided for @alumniReasonOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get alumniReasonOther;
+
+  /// No description provided for @alumniReportDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details (optional)'**
+  String get alumniReportDetails;
+
+  /// No description provided for @alumniReportSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Report sent. A moderator will review it.'**
+  String get alumniReportSent;
+
+  /// No description provided for @alumniBlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Block user'**
+  String get alumniBlock;
+
+  /// No description provided for @alumniBlockConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'You will no longer see each other in the network. Continue?'**
+  String get alumniBlockConfirm;
+
+  /// No description provided for @alumniBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'User blocked'**
+  String get alumniBlocked;
+
+  /// No description provided for @alumniUnblock.
+  ///
+  /// In en, this message translates to:
+  /// **'Unblock'**
+  String get alumniUnblock;
+
+  /// No description provided for @alumniNoBlocks.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not blocked anyone'**
+  String get alumniNoBlocks;
+
+  /// No description provided for @alumniErrContactInText.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove links, e-mails and phone numbers from the text. Contacts are shared only on request.'**
+  String get alumniErrContactInText;
+
+  /// No description provided for @alumniErrRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'The text contains words that are not allowed.'**
+  String get alumniErrRejected;
+
+  /// No description provided for @alumniErrConsent.
+  ///
+  /// In en, this message translates to:
+  /// **'Consent is required to create a profile.'**
+  String get alumniErrConsent;
+
+  /// No description provided for @alumniErrExists.
+  ///
+  /// In en, this message translates to:
+  /// **'You have already sent a request to this person.'**
+  String get alumniErrExists;
+
+  /// No description provided for @alumniErrDeclinedRecently.
+  ///
+  /// In en, this message translates to:
+  /// **'The request was declined recently. Try again later.'**
+  String get alumniErrDeclinedRecently;
+
+  /// No description provided for @alumniErrTooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many requests today. Try again tomorrow.'**
+  String get alumniErrTooMany;
+
+  /// No description provided for @alumniErrNotEligible.
+  ///
+  /// In en, this message translates to:
+  /// **'Available to graduates with a certificate.'**
+  String get alumniErrNotEligible;
+
+  /// No description provided for @alumniErrGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Check the data and try again.'**
+  String get alumniErrGeneric;
+
+  /// No description provided for @tileAlumni.
+  ///
+  /// In en, this message translates to:
+  /// **'Alumni'**
+  String get tileAlumni;
+
   /// No description provided for @tileCourses.
   ///
   /// In en, this message translates to:
@@ -2184,6 +2694,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Completed {done} of {total}'**
   String courseProgress(int done, int total);
+
+  /// No description provided for @atlasMaps.
+  ///
+  /// In en, this message translates to:
+  /// **'2D maps'**
+  String get atlasMaps;
+
+  /// No description provided for @atlasMapsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No maps yet. The content is being prepared'**
+  String get atlasMapsEmpty;
+
+  /// No description provided for @atlasMapDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'demo'**
+  String get atlasMapDemo;
+
+  /// No description provided for @atlasMapDemoNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo image: a placeholder, not teaching material'**
+  String get atlasMapDemoNotice;
+
+  /// No description provided for @atlasMapResetZoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset zoom'**
+  String get atlasMapResetZoom;
+
+  /// No description provided for @atlasMapMarksCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Marks: {count}'**
+  String atlasMapMarksCount(int count);
 
   /// No description provided for @quizzesTitle.
   ///
@@ -2310,6 +2856,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose…'**
   String get quizPickMatch;
+
+  /// No description provided for @tileFiveElements.
+  ///
+  /// In en, this message translates to:
+  /// **'Five Elements'**
+  String get tileFiveElements;
+
+  /// No description provided for @fiveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Five Elements'**
+  String get fiveTitle;
+
+  /// No description provided for @fiveTabScheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Diagram'**
+  String get fiveTabScheme;
+
+  /// No description provided for @fiveTabInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference'**
+  String get fiveTabInfo;
+
+  /// No description provided for @fiveTabCalc.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculation'**
+  String get fiveTabCalc;
+
+  /// No description provided for @fiveTapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap an element to see its relations'**
+  String get fiveTapHint;
+
+  /// No description provided for @fiveGenerates.
+  ///
+  /// In en, this message translates to:
+  /// **'Generates'**
+  String get fiveGenerates;
+
+  /// No description provided for @fiveGeneratedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Generated by'**
+  String get fiveGeneratedBy;
+
+  /// No description provided for @fiveControls.
+  ///
+  /// In en, this message translates to:
+  /// **'Controls'**
+  String get fiveControls;
+
+  /// No description provided for @fiveControlledBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Controlled by'**
+  String get fiveControlledBy;
+
+  /// No description provided for @fiveCycleSheng.
+  ///
+  /// In en, this message translates to:
+  /// **'Generating cycle'**
+  String get fiveCycleSheng;
+
+  /// No description provided for @fiveCycleKe.
+  ///
+  /// In en, this message translates to:
+  /// **'Controlling cycle'**
+  String get fiveCycleKe;
+
+  /// No description provided for @fiveCycleHarmony.
+  ///
+  /// In en, this message translates to:
+  /// **'Harmonizing cycle'**
+  String get fiveCycleHarmony;
+
+  /// No description provided for @fiveHarmonyPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Not provided yet'**
+  String get fiveHarmonyPending;
+
+  /// No description provided for @fiveMeridians.
+  ///
+  /// In en, this message translates to:
+  /// **'Meridians'**
+  String get fiveMeridians;
+
+  /// No description provided for @fiveShuPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Five transport (shu) points'**
+  String get fiveShuPoints;
+
+  /// No description provided for @fiveNotInAtlas.
+  ///
+  /// In en, this message translates to:
+  /// **'This point is not in the atlas yet'**
+  String get fiveNotInAtlas;
+
+  /// No description provided for @fiveByElement.
+  ///
+  /// In en, this message translates to:
+  /// **'Element'**
+  String get fiveByElement;
+
+  /// No description provided for @fiveByMeridian.
+  ///
+  /// In en, this message translates to:
+  /// **'Meridian'**
+  String get fiveByMeridian;
+
+  /// No description provided for @fiveState.
+  ///
+  /// In en, this message translates to:
+  /// **'State of the meridian'**
+  String get fiveState;
+
+  /// No description provided for @fiveStateDeficiency.
+  ///
+  /// In en, this message translates to:
+  /// **'Deficiency'**
+  String get fiveStateDeficiency;
+
+  /// No description provided for @fiveStateExcess.
+  ///
+  /// In en, this message translates to:
+  /// **'Excess'**
+  String get fiveStateExcess;
+
+  /// No description provided for @fiveStateStagnation.
+  ///
+  /// In en, this message translates to:
+  /// **'Stagnation'**
+  String get fiveStateStagnation;
+
+  /// No description provided for @fiveCalculate.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculate'**
+  String get fiveCalculate;
+
+  /// No description provided for @fiveRulesPending.
+  ///
+  /// In en, this message translates to:
+  /// **'The calculation rules are being prepared by the college. The result and the explanation will appear here once they are loaded.'**
+  String get fiveRulesPending;
+
+  /// No description provided for @fiveResultPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Points'**
+  String get fiveResultPoints;
+
+  /// No description provided for @fiveResultWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'How the points were chosen'**
+  String get fiveResultWhy;
+
+  /// No description provided for @pdfContents.
+  ///
+  /// In en, this message translates to:
+  /// **'Contents'**
+  String get pdfContents;
+
+  /// No description provided for @pdfNoContents.
+  ///
+  /// In en, this message translates to:
+  /// **'This file has no contents'**
+  String get pdfNoContents;
+
+  /// No description provided for @pdfNightMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Night mode'**
+  String get pdfNightMode;
+
+  /// No description provided for @videoBack10.
+  ///
+  /// In en, this message translates to:
+  /// **'Back 10 seconds'**
+  String get videoBack10;
+
+  /// No description provided for @videoForward10.
+  ///
+  /// In en, this message translates to:
+  /// **'Forward 10 seconds'**
+  String get videoForward10;
+
+  /// No description provided for @videoSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Playback speed'**
+  String get videoSpeed;
 }
 
 class _AppLocalizationsDelegate

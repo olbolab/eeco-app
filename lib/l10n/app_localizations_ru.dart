@@ -49,6 +49,24 @@ class AppLocalizationsRu extends AppLocalizations {
   String get sendCode => 'Получить код';
 
   @override
+  String get loginUseEmail => 'Войти по e-mail';
+
+  @override
+  String get loginUsePhone => 'Войти по номеру телефона';
+
+  @override
+  String get emailLabel => 'E-mail';
+
+  @override
+  String get emailHint => 'name@example.com';
+
+  @override
+  String get emailInvalid => 'Введите корректный адрес e-mail';
+
+  @override
+  String get codeEmailLabel => 'Код из письма';
+
+  @override
   String get codeLabel => 'Код из SMS';
 
   @override
@@ -142,6 +160,34 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get tileAtlas => 'Атлас точек';
+
+  @override
+  String get tileOsteopathy => 'Остеопатия';
+
+  @override
+  String get osteoAtlas => 'Анатомический атлас';
+
+  @override
+  String get osteoTechniques => 'Остеопатические техники';
+
+  @override
+  String get osteoDiagnostics => 'Диагностические тесты';
+
+  @override
+  String get osteoAlgorithms => 'Клинические алгоритмы';
+
+  @override
+  String get osteoIndications => 'Показания и противопоказания';
+
+  @override
+  String get osteoStudy => 'Учебные материалы';
+
+  @override
+  String get osteoTests => 'Тестирование и экзамены';
+
+  @override
+  String get directionsNone =>
+      'У вас пока нет доступа ни к одному направлению. Обратитесь в колледж.';
 
   @override
   String get tileCalculators => 'Калькуляторы';
@@ -319,6 +365,22 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get retry => 'Повторить';
+
+  @override
+  String get searchTitle => 'Поиск';
+
+  @override
+  String get searchHint => 'Поиск по приложению';
+
+  @override
+  String get searchMinChars => 'Введите не меньше 2 символов';
+
+  @override
+  String get searchEmpty => 'Ничего не найдено';
+
+  @override
+  String get searchFailed =>
+      'Не удалось выполнить поиск. Проверьте соединение.';
 
   @override
   String get filters => 'Фильтры';
@@ -1073,6 +1135,212 @@ class AppLocalizationsRu extends AppLocalizations {
   String get materialUnavailable => 'Этот материал сейчас недоступен';
 
   @override
+  String get alumniTitle => 'Сеть выпускников';
+
+  @override
+  String get alumniNotEligible =>
+      'Сеть выпускников доступна выпускникам колледжа, у которых есть сертификат.';
+
+  @override
+  String get alumniSearchHint => 'Поиск по имени или заголовку';
+
+  @override
+  String get alumniCityHint => 'Город';
+
+  @override
+  String get alumniCountryHint => 'Код страны (напр. UA)';
+
+  @override
+  String get alumniEmpty => 'Никого не найдено';
+
+  @override
+  String get alumniMyProfile => 'Мой профиль в сети';
+
+  @override
+  String get alumniRequestsTitle => 'Обращения';
+
+  @override
+  String get alumniBlocksTitle => 'Заблокированные';
+
+  @override
+  String get alumniCreateProfile => 'Создать профиль';
+
+  @override
+  String get alumniHeadline => 'Заголовок (напр. Остеопат, Киев)';
+
+  @override
+  String get alumniBio => 'О себе';
+
+  @override
+  String get alumniListed => 'Показывать меня в каталоге';
+
+  @override
+  String get alumniContactMode => 'Разрешить обращения';
+
+  @override
+  String get alumniContactHelp =>
+      'E-mail и телефон видят только те, чьё обращение вы примете. Не указывайте контакты в тексте.';
+
+  @override
+  String get alumniContactEmail => 'E-mail для обращений';
+
+  @override
+  String get alumniContactPhone => 'Телефон для обращений';
+
+  @override
+  String get alumniConsent =>
+      'Согласен(на), что мой профиль видят другие выпускники, а эти данные обрабатываются для работы сети. Согласие можно отозвать в любое время.';
+
+  @override
+  String get alumniLegalReview =>
+      'Текст согласия является черновиком и ожидает проверки юристом.';
+
+  @override
+  String get alumniSaved => 'Сохранено';
+
+  @override
+  String get alumniStatusPending => 'Ожидает проверки модератором';
+
+  @override
+  String get alumniStatusApproved => 'Одобрено';
+
+  @override
+  String get alumniStatusRejected => 'Отклонено';
+
+  @override
+  String get alumniStatusHidden => 'Скрыто по жалобам, ожидает проверки';
+
+  @override
+  String get alumniStatusSuspended => 'Приостановлено модератором';
+
+  @override
+  String get alumniWithdraw => 'Отозвать согласие и удалить профиль';
+
+  @override
+  String get alumniWithdrawConfirm =>
+      'Профиль, обращения и блокировки будут удалены. Продолжить?';
+
+  @override
+  String get alumniWithdrawn => 'Профиль удалён';
+
+  @override
+  String get alumniRequestContact => 'Попросить контакт';
+
+  @override
+  String get alumniRequestMessage =>
+      'Представьтесь и напишите, зачем вам контакт';
+
+  @override
+  String get alumniSend => 'Отправить';
+
+  @override
+  String get alumniRequestSent => 'Обращение отправлено';
+
+  @override
+  String get alumniRequestPending => 'Обращение отправлено, ждём ответа';
+
+  @override
+  String get alumniRequestDeclined => 'Обращение отклонено';
+
+  @override
+  String get alumniContactClosed => 'Этот человек не принимает обращения';
+
+  @override
+  String get alumniContactShown => 'Контакт';
+
+  @override
+  String get alumniAccept => 'Принять';
+
+  @override
+  String get alumniDecline => 'Отклонить';
+
+  @override
+  String get alumniIncoming => 'Входящие';
+
+  @override
+  String get alumniOutgoing => 'Отправленные';
+
+  @override
+  String get alumniNoRequests => 'Обращений пока нет';
+
+  @override
+  String get alumniReqAccepted => 'Принято';
+
+  @override
+  String get alumniReqCancelled => 'Отменено';
+
+  @override
+  String get alumniReport => 'Пожаловаться';
+
+  @override
+  String get alumniReasonSpam => 'Спам';
+
+  @override
+  String get alumniReasonOffensive => 'Оскорбительное содержимое';
+
+  @override
+  String get alumniReasonFake => 'Фальшивый профиль';
+
+  @override
+  String get alumniReasonPrivacy => 'Нарушение приватности';
+
+  @override
+  String get alumniReasonOther => 'Другое';
+
+  @override
+  String get alumniReportDetails => 'Подробности (необязательно)';
+
+  @override
+  String get alumniReportSent => 'Жалоба отправлена. Модератор её рассмотрит.';
+
+  @override
+  String get alumniBlock => 'Заблокировать';
+
+  @override
+  String get alumniBlockConfirm =>
+      'Вы больше не будете видеть друг друга в сети. Продолжить?';
+
+  @override
+  String get alumniBlocked => 'Пользователь заблокирован';
+
+  @override
+  String get alumniUnblock => 'Разблокировать';
+
+  @override
+  String get alumniNoBlocks => 'Вы никого не блокировали';
+
+  @override
+  String get alumniErrContactInText =>
+      'Уберите из текста ссылки, e-mail и телефоны. Контакты передаются только по запросу.';
+
+  @override
+  String get alumniErrRejected => 'В тексте есть запрещённые слова.';
+
+  @override
+  String get alumniErrConsent => 'Для создания профиля нужно согласие.';
+
+  @override
+  String get alumniErrExists => 'Вы уже отправляли обращение этому человеку.';
+
+  @override
+  String get alumniErrDeclinedRecently =>
+      'Обращение недавно отклонили. Попробуйте позже.';
+
+  @override
+  String get alumniErrTooMany =>
+      'Слишком много обращений за сутки. Попробуйте завтра.';
+
+  @override
+  String get alumniErrNotEligible => 'Доступно выпускникам с сертификатом.';
+
+  @override
+  String get alumniErrGeneric =>
+      'Что-то пошло не так. Проверьте данные и попробуйте ещё раз.';
+
+  @override
+  String get tileAlumni => 'Выпускники';
+
+  @override
   String get tileCourses => 'Курсы';
 
   @override
@@ -1141,6 +1409,27 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get atlasMaps => '2D-карты';
+
+  @override
+  String get atlasMapsEmpty => 'Карт пока нет. Содержимое готовится';
+
+  @override
+  String get atlasMapDemo => 'демо';
+
+  @override
+  String get atlasMapDemoNotice =>
+      'Демо-изображение: заглушка, а не учебный материал';
+
+  @override
+  String get atlasMapResetZoom => 'Сбросить масштаб';
+
+  @override
+  String atlasMapMarksCount(int count) {
+    return 'Меток: $count';
+  }
+
+  @override
   String get quizzesTitle => 'Онлайн-тесты';
 
   @override
@@ -1204,4 +1493,104 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get quizPickMatch => 'Выберите…';
+
+  @override
+  String get tileFiveElements => 'Пять элементов';
+
+  @override
+  String get fiveTitle => 'Пять элементов';
+
+  @override
+  String get fiveTabScheme => 'Схема';
+
+  @override
+  String get fiveTabInfo => 'Справка';
+
+  @override
+  String get fiveTabCalc => 'Расчёт';
+
+  @override
+  String get fiveTapHint => 'Коснитесь элемента, чтобы увидеть его связи';
+
+  @override
+  String get fiveGenerates => 'Порождает';
+
+  @override
+  String get fiveGeneratedBy => 'Порождается';
+
+  @override
+  String get fiveControls => 'Контролирует';
+
+  @override
+  String get fiveControlledBy => 'Контролируется';
+
+  @override
+  String get fiveCycleSheng => 'Цикл порождения';
+
+  @override
+  String get fiveCycleKe => 'Цикл контроля';
+
+  @override
+  String get fiveCycleHarmony => 'Цикл гармонизации';
+
+  @override
+  String get fiveHarmonyPending => 'Данные ещё не предоставлены';
+
+  @override
+  String get fiveMeridians => 'Меридианы';
+
+  @override
+  String get fiveShuPoints => 'Пять транспортных точек';
+
+  @override
+  String get fiveNotInAtlas => 'Этой точки ещё нет в атласе';
+
+  @override
+  String get fiveByElement => 'Элемент';
+
+  @override
+  String get fiveByMeridian => 'Меридиан';
+
+  @override
+  String get fiveState => 'Состояние меридиана';
+
+  @override
+  String get fiveStateDeficiency => 'Недостаток';
+
+  @override
+  String get fiveStateExcess => 'Избыток';
+
+  @override
+  String get fiveStateStagnation => 'Застой';
+
+  @override
+  String get fiveCalculate => 'Рассчитать';
+
+  @override
+  String get fiveRulesPending =>
+      'Правила расчёта готовит колледж. Результат и объяснение появятся здесь, как только их загрузят.';
+
+  @override
+  String get fiveResultPoints => 'Точки';
+
+  @override
+  String get fiveResultWhy => 'Как выбраны точки';
+
+  @override
+  String get pdfContents => 'Оглавление';
+
+  @override
+  String get pdfNoContents => 'В файле нет оглавления';
+
+  @override
+  String get pdfNightMode => 'Ночной режим';
+
+  @override
+  String get videoBack10 => 'Назад на 10 секунд';
+
+  @override
+  String get videoForward10 => 'Вперёд на 10 секунд';
+
+  @override
+  String get videoSpeed => 'Скорость воспроизведения';
 }

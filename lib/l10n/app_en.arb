@@ -615,5 +615,11 @@
   "fiveCalculate": "Calculate",
   "fiveRulesPending": "The calculation rules are being prepared by the college. The result and the explanation will appear here once they are loaded.",
   "fiveResultPoints": "Points",
-  "fiveResultWhy": "How the points were chosen"
+  "fiveResultWhy": "How the points were chosen",
+  "pdfContents": "Contents",
+  "pdfNoContents": "This file has no contents",
+  "pdfNightMode": "Night mode",
+  "videoBack10": "Back 10 seconds",
+  "videoForward10": "Forward 10 seconds",
+  "videoSpeed": "Playback speed"
 }
