@@ -818,6 +818,24 @@ class AppLocalizationsBg extends AppLocalizations {
       'Достигнат е дневният лимит на съобщения за този семинар';
 
   @override
+  String get groupsTitle => 'Моите групи';
+
+  @override
+  String get groupsEmpty => 'Не членувате в нито една учебна група';
+
+  @override
+  String get groupCurators => 'Куратори';
+
+  @override
+  String get groupSeminars => 'Задължителни семинари';
+
+  @override
+  String get groupStudents => 'Студенти в групата';
+
+  @override
+  String get groupStudentsEmpty => 'В групата още няма студенти';
+
+  @override
   String get assignmentsTitle => 'Задачи';
 
   @override

@@ -815,6 +815,24 @@ class AppLocalizationsUk extends AppLocalizations {
       'Досягнуто добового ліміту оголошень для цього семінару';
 
   @override
+  String get groupsTitle => 'Мої групи';
+
+  @override
+  String get groupsEmpty => 'Ви не входите до жодної навчальної групи';
+
+  @override
+  String get groupCurators => 'Куратори';
+
+  @override
+  String get groupSeminars => 'Обов\'язкові семінари';
+
+  @override
+  String get groupStudents => 'Студенти групи';
+
+  @override
+  String get groupStudentsEmpty => 'У групі ще немає студентів';
+
+  @override
   String get assignmentsTitle => 'Завдання';
 
   @override

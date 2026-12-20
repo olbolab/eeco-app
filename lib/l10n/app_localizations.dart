@@ -1579,6 +1579,42 @@ abstract class AppLocalizations {
   /// **'Daily limit of announcements for this seminar reached'**
   String get teacherAnnounceLimit;
 
+  /// No description provided for @groupsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My groups'**
+  String get groupsTitle;
+
+  /// No description provided for @groupsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not in any study group'**
+  String get groupsEmpty;
+
+  /// No description provided for @groupCurators.
+  ///
+  /// In en, this message translates to:
+  /// **'Curators'**
+  String get groupCurators;
+
+  /// No description provided for @groupSeminars.
+  ///
+  /// In en, this message translates to:
+  /// **'Required seminars'**
+  String get groupSeminars;
+
+  /// No description provided for @groupStudents.
+  ///
+  /// In en, this message translates to:
+  /// **'Group students'**
+  String get groupStudents;
+
+  /// No description provided for @groupStudentsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no students in this group yet'**
+  String get groupStudentsEmpty;
+
   /// No description provided for @assignmentsTitle.
   ///
   /// In en, this message translates to:

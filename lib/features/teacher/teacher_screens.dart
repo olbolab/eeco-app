@@ -63,6 +63,7 @@ class TeacherSeminarsScreen extends ConsumerWidget {
     final loc = Localizations.localeOf(context).toString();
     return Scaffold(
       appBar: AppBar(title: Text(l.teacherTitle), actions: [
+        IconButton(key: const Key('t-groups'), tooltip: l.groupsTitle, icon: const Icon(Icons.groups_outlined), onPressed: () => context.push('/teacher/groups')),
         IconButton(key: const Key('t-materials'), tooltip: l.teacherMaterials, icon: const Icon(Icons.upload_file), onPressed: () => context.push('/teacher/materials')),
         IconButton(key: const Key('t-presentations'), tooltip: l.teacherPresentations, icon: const Icon(Icons.slideshow), onPressed: () => context.push('/teacher/presentations', extra: l.teacherPresentations)),
         IconButton(key: const Key('t-hours'), tooltip: l.teacherHoursTitle, icon: const Icon(Icons.schedule), onPressed: () => context.push('/teacher/hours')),
@@ -175,66 +176,8 @@ class _TeacherRosterState extends ConsumerState<TeacherRosterScreen> {
     }
   }
 
-  static const _langs = {'uk': 'Українська', 'ru': 'Русский', 'bg': 'Български', 'en': 'English', 'cs': 'Čeština', 'pl': 'Polski'};
-
-  /// Объявление всем участникам семинара: заголовок и текст на одном или нескольких языках,
-  /// каждый получатель видит текст на языке своего профиля (запасной: английский, затем любой заполненный).
-  Future<void> _announce() async {
-    final l = AppLocalizations.of(context);
-    final titles = {for (final k in _langs.keys) k: TextEditingController()};
-    final bodies = {for (final k in _langs.keys) k: TextEditingController()};
-    var lang = _langs.keys.contains(Localizations.localeOf(context).languageCode) ? Localizations.localeOf(context).languageCode : 'uk';
-    final send = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setS) => AlertDialog(
-          title: Text(l.teacherAnnounce),
-          content: SingleChildScrollView(
-            child: Column(mainAxisSize: MainAxisSize.min, children: [
-              Wrap(spacing: 6, children: [
-                for (final e in _langs.entries)
-                  ChoiceChip(
-                    key: Key('announce-lang:${e.key}'),
-                    label: Text(e.key.toUpperCase()),
-                    tooltip: e.value,
-                    selected: lang == e.key,
-                    avatar: titles[e.key]!.text.trim().isNotEmpty && bodies[e.key]!.text.trim().isNotEmpty ? const Icon(Icons.check, size: 16) : null,
-                    onSelected: (_) => setS(() => lang = e.key),
-                  ),
-              ]),
-              TextField(key: Key('announce-title:$lang'), controller: titles[lang], maxLength: 120, decoration: InputDecoration(labelText: l.teacherAnnounceTitle)),
-              TextField(key: Key('announce-body:$lang'), controller: bodies[lang], maxLength: 2000, minLines: 3, maxLines: 6, decoration: InputDecoration(labelText: l.teacherAnnounceBody)),
-            ]),
-          ),
-          actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.cancel)),
-            FilledButton(key: const Key('announce-send'), onPressed: () => Navigator.pop(ctx, true), child: Text(l.teacherAnnounceSend)),
-          ],
-        ),
-      ),
-    );
-    // В отправку идут только языки, где заполнены и заголовок, и текст.
-    final t = <String, String>{};
-    final b = <String, String>{};
-    for (final k in _langs.keys) {
-      final tt = titles[k]!.text.trim();
-      final bb = bodies[k]!.text.trim();
-      if (tt.isNotEmpty && bb.isNotEmpty) {
-        t[k] = tt;
-        b[k] = bb;
-      }
-    }
-    // Контроллеры не освобождаем вручную: анимация закрытия диалога ещё строит поля; без слушателей их соберёт GC.
-    if (send != true || t.isEmpty || !mounted) return;
-    String msg;
-    try {
-      await ref.read(apiProvider).post('/teacher/seminars/${widget.id}/announcements', {'title': t, 'body': b});
-      msg = l.teacherAnnounceSent;
-    } on ApiException catch (e) {
-      msg = e.status == 429 ? l.teacherAnnounceLimit : l.teacherAnnounceFailed;
-    }
-    if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
-  }
+  /// Объявление всем участникам семинара.
+  Future<void> _announce() => announceDialog(context, ref, '/teacher/seminars/${widget.id}/announcements');
 
   @override
   Widget build(BuildContext context) {
@@ -731,4 +674,65 @@ class _AttendanceCodeState extends ConsumerState<AttendanceCodeScreen> {
       ),
     );
   }
+}
+
+const _announceLangs = {'uk': 'Українська', 'ru': 'Русский', 'bg': 'Български', 'en': 'English', 'cs': 'Čeština', 'pl': 'Polski'};
+
+/// Объявление (семинара или группы): заголовок и текст на одном или нескольких языках,
+/// каждый получатель видит текст на языке своего профиля (запасной: английский, затем любой заполненный).
+Future<void> announceDialog(BuildContext context, WidgetRef ref, String path) async {
+  final l = AppLocalizations.of(context);
+  final titles = {for (final k in _announceLangs.keys) k: TextEditingController()};
+  final bodies = {for (final k in _announceLangs.keys) k: TextEditingController()};
+  var lang = _announceLangs.keys.contains(Localizations.localeOf(context).languageCode) ? Localizations.localeOf(context).languageCode : 'uk';
+  final send = await showDialog<bool>(
+    context: context,
+    builder: (ctx) => StatefulBuilder(
+      builder: (ctx, setS) => AlertDialog(
+        title: Text(l.teacherAnnounce),
+        content: SingleChildScrollView(
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            Wrap(spacing: 6, children: [
+              for (final e in _announceLangs.entries)
+                ChoiceChip(
+                  key: Key('announce-lang:${e.key}'),
+                  label: Text(e.key.toUpperCase()),
+                  tooltip: e.value,
+                  selected: lang == e.key,
+                  avatar: titles[e.key]!.text.trim().isNotEmpty && bodies[e.key]!.text.trim().isNotEmpty ? const Icon(Icons.check, size: 16) : null,
+                  onSelected: (_) => setS(() => lang = e.key),
+                ),
+            ]),
+            TextField(key: Key('announce-title:$lang'), controller: titles[lang], maxLength: 120, decoration: InputDecoration(labelText: l.teacherAnnounceTitle)),
+            TextField(key: Key('announce-body:$lang'), controller: bodies[lang], maxLength: 2000, minLines: 3, maxLines: 6, decoration: InputDecoration(labelText: l.teacherAnnounceBody)),
+          ]),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.cancel)),
+          FilledButton(key: const Key('announce-send'), onPressed: () => Navigator.pop(ctx, true), child: Text(l.teacherAnnounceSend)),
+        ],
+      ),
+    ),
+  );
+  // В отправку идут только языки, где заполнены и заголовок, и текст.
+  final t = <String, String>{};
+  final b = <String, String>{};
+  for (final k in _announceLangs.keys) {
+    final tt = titles[k]!.text.trim();
+    final bb = bodies[k]!.text.trim();
+    if (tt.isNotEmpty && bb.isNotEmpty) {
+      t[k] = tt;
+      b[k] = bb;
+    }
+  }
+  // Контроллеры не освобождаем вручную: анимация закрытия диалога ещё строит поля; без слушателей их соберёт GC.
+  if (send != true || t.isEmpty || !context.mounted) return;
+  String msg;
+  try {
+    await ref.read(apiProvider).post(path, {'title': t, 'body': b});
+    msg = l.teacherAnnounceSent;
+  } on ApiException catch (e) {
+    msg = e.status == 429 ? l.teacherAnnounceLimit : l.teacherAnnounceFailed;
+  }
+  if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
 }

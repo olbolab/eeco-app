@@ -32,6 +32,7 @@ import '../features/study/study_screen.dart';
 import '../features/assignments/assignments_screen.dart';
 import '../features/courses/courses_screen.dart';
 import '../features/quizzes/quizzes_screen.dart';
+import '../features/groups/groups_screens.dart';
 import '../features/teacher/teacher_screens.dart';
 import '../l10n/app_localizations.dart';
 import 'directions.dart';
@@ -87,6 +88,9 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/name', builder: (_, _) => const NameScreen()),
       GoRoute(path: '/teacher/presentations', builder: (_, st) => LibraryScreen(category: 'teacher_presentations', title: st.extra as String?)),
       GoRoute(path: '/teacher/materials', builder: (_, _) => const TeacherMaterialsScreen()),
+      GoRoute(path: '/groups', builder: (_, _) => const MyGroupsScreen()),
+      GoRoute(path: '/teacher/groups', builder: (_, _) => const TeacherGroupsScreen()),
+      GoRoute(path: '/teacher/group/:id', builder: (_, st) => TeacherGroupScreen(id: int.parse(st.pathParameters['id']!))),
       GoRoute(path: '/teacher/hours', builder: (_, _) => const TeacherHoursScreen()),
       GoRoute(path: '/teacher', builder: (_, _) => const TeacherSeminarsScreen()),
       GoRoute(path: '/teacher/seminar/:id', builder: (_, st) => TeacherRosterScreen(id: int.parse(st.pathParameters['id']!))),
