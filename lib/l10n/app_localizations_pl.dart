@@ -49,6 +49,24 @@ class AppLocalizationsPl extends AppLocalizations {
   String get sendCode => 'Wyślij kod';
 
   @override
+  String get loginUseEmail => 'Zaloguj się e-mailem';
+
+  @override
+  String get loginUsePhone => 'Zaloguj się numerem telefonu';
+
+  @override
+  String get emailLabel => 'E-mail';
+
+  @override
+  String get emailHint => 'name@example.com';
+
+  @override
+  String get emailInvalid => 'Podaj poprawny adres e-mail';
+
+  @override
+  String get codeEmailLabel => 'Kod z e-maila';
+
+  @override
   String get codeLabel => 'Kod z SMS';
 
   @override
@@ -142,6 +160,34 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get tileAtlas => 'Atlas punktów';
+
+  @override
+  String get tileOsteopathy => 'Osteopathy';
+
+  @override
+  String get osteoAtlas => 'Anatomical atlas';
+
+  @override
+  String get osteoTechniques => 'Osteopathic techniques';
+
+  @override
+  String get osteoDiagnostics => 'Diagnostic tests';
+
+  @override
+  String get osteoAlgorithms => 'Clinical algorithms';
+
+  @override
+  String get osteoIndications => 'Indications and contraindications';
+
+  @override
+  String get osteoStudy => 'Study materials';
+
+  @override
+  String get osteoTests => 'Tests and exams';
+
+  @override
+  String get directionsNone =>
+      'You do not have access to any direction yet. Please contact the college.';
 
   @override
   String get tileCalculators => 'Kalkulatory';
@@ -319,6 +365,22 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get retry => 'Spróbuj ponownie';
+
+  @override
+  String get searchTitle => 'Szukaj';
+
+  @override
+  String get searchHint => 'Szukaj w aplikacji';
+
+  @override
+  String get searchMinChars => 'Wpisz co najmniej 2 znaki';
+
+  @override
+  String get searchEmpty => 'Nic nie znaleziono';
+
+  @override
+  String get searchFailed =>
+      'Wyszukiwanie nie powiodło się. Sprawdź połączenie.';
 
   @override
   String get filters => 'Filtry';
@@ -817,6 +879,24 @@ class AppLocalizationsPl extends AppLocalizations {
       'Osiągnięto dzienny limit ogłoszeń dla tego seminaru';
 
   @override
+  String get groupsTitle => 'Moje grupy';
+
+  @override
+  String get groupsEmpty => 'Nie należysz do żadnej grupy szkoleniowej';
+
+  @override
+  String get groupCurators => 'Opiekunowie';
+
+  @override
+  String get groupSeminars => 'Obowiązkowe seminaria';
+
+  @override
+  String get groupStudents => 'Studenci grupy';
+
+  @override
+  String get groupStudentsEmpty => 'W grupie nie ma jeszcze studentów';
+
+  @override
   String get assignmentsTitle => 'Zadania';
 
   @override
@@ -1074,6 +1154,215 @@ class AppLocalizationsPl extends AppLocalizations {
   String get materialUnavailable => 'Ten materiał jest obecnie niedostępny';
 
   @override
+  String get alumniTitle => 'Alumni network';
+
+  @override
+  String get alumniNotEligible =>
+      'The alumni network is available to college graduates who have a certificate.';
+
+  @override
+  String get alumniSearchHint => 'Search by name or headline';
+
+  @override
+  String get alumniCityHint => 'City';
+
+  @override
+  String get alumniCountryHint => 'Country code (e.g. UA)';
+
+  @override
+  String get alumniEmpty => 'No specialists found';
+
+  @override
+  String get alumniMyProfile => 'My network profile';
+
+  @override
+  String get alumniRequestsTitle => 'Contact requests';
+
+  @override
+  String get alumniBlocksTitle => 'Blocked users';
+
+  @override
+  String get alumniCreateProfile => 'Create my profile';
+
+  @override
+  String get alumniHeadline => 'Headline (e.g. Osteopath, Kyiv)';
+
+  @override
+  String get alumniBio => 'About me';
+
+  @override
+  String get alumniListed => 'Show me in the catalog';
+
+  @override
+  String get alumniContactMode => 'Allow contact requests';
+
+  @override
+  String get alumniContactHelp =>
+      'Your e-mail and phone are shown only to people whose request you accept. Do not put contacts in the text.';
+
+  @override
+  String get alumniContactEmail => 'Contact e-mail';
+
+  @override
+  String get alumniContactPhone => 'Contact phone';
+
+  @override
+  String get alumniConsent =>
+      'I agree that my profile is shown to other graduates and that this data is processed for the network. I can withdraw consent at any time.';
+
+  @override
+  String get alumniLegalReview =>
+      'The consent text is a draft and awaits legal review.';
+
+  @override
+  String get alumniSaved => 'Saved';
+
+  @override
+  String get alumniStatusPending => 'Awaiting moderator review';
+
+  @override
+  String get alumniStatusApproved => 'Approved';
+
+  @override
+  String get alumniStatusRejected => 'Rejected';
+
+  @override
+  String get alumniStatusHidden => 'Hidden after reports, awaiting review';
+
+  @override
+  String get alumniStatusSuspended => 'Suspended by a moderator';
+
+  @override
+  String get alumniWithdraw => 'Withdraw consent and delete profile';
+
+  @override
+  String get alumniWithdrawConfirm =>
+      'Your profile, requests and blocks will be deleted. Continue?';
+
+  @override
+  String get alumniWithdrawn => 'Profile deleted';
+
+  @override
+  String get alumniRequestContact => 'Request contact';
+
+  @override
+  String get alumniRequestMessage =>
+      'Introduce yourself and say why you are writing';
+
+  @override
+  String get alumniSend => 'Send';
+
+  @override
+  String get alumniRequestSent => 'Request sent';
+
+  @override
+  String get alumniRequestPending => 'Request sent, waiting for a reply';
+
+  @override
+  String get alumniRequestDeclined => 'The request was declined';
+
+  @override
+  String get alumniContactClosed =>
+      'This person does not accept contact requests';
+
+  @override
+  String get alumniContactShown => 'Contact';
+
+  @override
+  String get alumniAccept => 'Accept';
+
+  @override
+  String get alumniDecline => 'Decline';
+
+  @override
+  String get alumniIncoming => 'Incoming';
+
+  @override
+  String get alumniOutgoing => 'Sent';
+
+  @override
+  String get alumniNoRequests => 'No requests yet';
+
+  @override
+  String get alumniReqAccepted => 'Accepted';
+
+  @override
+  String get alumniReqCancelled => 'Cancelled';
+
+  @override
+  String get alumniReport => 'Report';
+
+  @override
+  String get alumniReasonSpam => 'Spam';
+
+  @override
+  String get alumniReasonOffensive => 'Offensive content';
+
+  @override
+  String get alumniReasonFake => 'Fake profile';
+
+  @override
+  String get alumniReasonPrivacy => 'Privacy violation';
+
+  @override
+  String get alumniReasonOther => 'Other';
+
+  @override
+  String get alumniReportDetails => 'Details (optional)';
+
+  @override
+  String get alumniReportSent => 'Report sent. A moderator will review it.';
+
+  @override
+  String get alumniBlock => 'Block user';
+
+  @override
+  String get alumniBlockConfirm =>
+      'You will no longer see each other in the network. Continue?';
+
+  @override
+  String get alumniBlocked => 'User blocked';
+
+  @override
+  String get alumniUnblock => 'Unblock';
+
+  @override
+  String get alumniNoBlocks => 'You have not blocked anyone';
+
+  @override
+  String get alumniErrContactInText =>
+      'Remove links, e-mails and phone numbers from the text. Contacts are shared only on request.';
+
+  @override
+  String get alumniErrRejected =>
+      'The text contains words that are not allowed.';
+
+  @override
+  String get alumniErrConsent => 'Consent is required to create a profile.';
+
+  @override
+  String get alumniErrExists =>
+      'You have already sent a request to this person.';
+
+  @override
+  String get alumniErrDeclinedRecently =>
+      'The request was declined recently. Try again later.';
+
+  @override
+  String get alumniErrTooMany => 'Too many requests today. Try again tomorrow.';
+
+  @override
+  String get alumniErrNotEligible =>
+      'Available to graduates with a certificate.';
+
+  @override
+  String get alumniErrGeneric =>
+      'Something went wrong. Check the data and try again.';
+
+  @override
+  String get tileAlumni => 'Alumni';
+
+  @override
   String get tileCourses => 'Courses';
 
   @override
@@ -1140,6 +1429,27 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
+  String get atlasMaps => 'Mapy 2D';
+
+  @override
+  String get atlasMapsEmpty => 'Brak map. Treść jest w przygotowaniu';
+
+  @override
+  String get atlasMapDemo => 'demo';
+
+  @override
+  String get atlasMapDemoNotice =>
+      'Obraz demonstracyjny: zastępczy, nie materiał dydaktyczny';
+
+  @override
+  String get atlasMapResetZoom => 'Zresetuj powiększenie';
+
+  @override
+  String atlasMapMarksCount(int count) {
+    return 'Oznaczeń: $count';
+  }
+
+  @override
   String get quizzesTitle => 'Testy online';
 
   @override
@@ -1203,4 +1513,104 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get quizPickMatch => 'Wybierz…';
+
+  @override
+  String get tileFiveElements => 'Five Elements';
+
+  @override
+  String get fiveTitle => 'Five Elements';
+
+  @override
+  String get fiveTabScheme => 'Diagram';
+
+  @override
+  String get fiveTabInfo => 'Reference';
+
+  @override
+  String get fiveTabCalc => 'Calculation';
+
+  @override
+  String get fiveTapHint => 'Tap an element to see its relations';
+
+  @override
+  String get fiveGenerates => 'Generates';
+
+  @override
+  String get fiveGeneratedBy => 'Generated by';
+
+  @override
+  String get fiveControls => 'Controls';
+
+  @override
+  String get fiveControlledBy => 'Controlled by';
+
+  @override
+  String get fiveCycleSheng => 'Generating cycle';
+
+  @override
+  String get fiveCycleKe => 'Controlling cycle';
+
+  @override
+  String get fiveCycleHarmony => 'Harmonizing cycle';
+
+  @override
+  String get fiveHarmonyPending => 'Not provided yet';
+
+  @override
+  String get fiveMeridians => 'Meridians';
+
+  @override
+  String get fiveShuPoints => 'Five transport (shu) points';
+
+  @override
+  String get fiveNotInAtlas => 'This point is not in the atlas yet';
+
+  @override
+  String get fiveByElement => 'Element';
+
+  @override
+  String get fiveByMeridian => 'Meridian';
+
+  @override
+  String get fiveState => 'State of the meridian';
+
+  @override
+  String get fiveStateDeficiency => 'Deficiency';
+
+  @override
+  String get fiveStateExcess => 'Excess';
+
+  @override
+  String get fiveStateStagnation => 'Stagnation';
+
+  @override
+  String get fiveCalculate => 'Calculate';
+
+  @override
+  String get fiveRulesPending =>
+      'The calculation rules are being prepared by the college. The result and the explanation will appear here once they are loaded.';
+
+  @override
+  String get fiveResultPoints => 'Points';
+
+  @override
+  String get fiveResultWhy => 'How the points were chosen';
+
+  @override
+  String get pdfContents => 'Spis treści';
+
+  @override
+  String get pdfNoContents => 'Plik nie ma spisu treści';
+
+  @override
+  String get pdfNightMode => 'Tryb nocny';
+
+  @override
+  String get videoBack10 => 'Wstecz o 10 sekund';
+
+  @override
+  String get videoForward10 => 'Do przodu o 10 sekund';
+
+  @override
+  String get videoSpeed => 'Prędkość odtwarzania';
 }

@@ -5,7 +5,6 @@ import 'dart:typed_data';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:pdfrx/pdfrx.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/api.dart';
@@ -15,7 +14,9 @@ import '../../core/session.dart';
 import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../../core/web_test.dart';
+import 'image_view.dart';
 import 'interactive_view.dart';
+import 'pdf_view.dart';
 import 'video_view.dart';
 
 /// Материалы с действующей офлайн-копией.
@@ -194,7 +195,7 @@ final interactiveViewBuilderProvider = Provider<Widget Function(String html)>((_
 
 final videoViewBuilderProvider = Provider<Widget Function(String url)>((_) => (url) => VideoView(url: url));
 
-final pdfViewBuilderProvider = Provider<PdfViewBuilder>((_) => (bytes, name) => PdfViewer.data(bytes, sourceName: name));
+final pdfViewBuilderProvider = Provider<PdfViewBuilder>((_) => (bytes, name) => PdfReader(bytes: bytes, name: name));
 
 /// Просмотр защищённого материала: подписанная ссылка живёт 5 минут, файл держится только в памяти,
 /// на время просмотра включена защита экрана, поверх файла — персональный знак.
@@ -292,7 +293,7 @@ class _MaterialViewerState extends ConsumerState<MaterialViewer> {
           final d = snap.data!;
           if (_hidden) return Center(child: Padding(padding: const EdgeInsets.all(24), child: Text(l.captureBlocked, textAlign: TextAlign.center)));
           final body = switch (m['type']) {
-            'image' || 'gif' => Center(child: Image.memory(d.bytes)), // сервер уже нанёс знак на изображение
+            'image' || 'gif' => ImageView(bytes: d.bytes), // сервер уже нанёс знак на изображение
             'pdf' => ref.read(pdfViewBuilderProvider)(d.bytes, 'material-$_id.pdf'),
             'interactive' => ref.read(interactiveViewBuilderProvider)(utf8.decode(d.bytes)),
             'video' || 'audio' => ref.read(videoViewBuilderProvider)(d.url!),
