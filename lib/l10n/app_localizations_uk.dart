@@ -241,6 +241,20 @@ class AppLocalizationsUk extends AppLocalizations {
   String get noSeats => 'Місць немає';
 
   @override
+  String get registrationPending => 'Очікує підтвердження координатора';
+
+  @override
+  String get registrationConfirmed => 'Запис підтверджено';
+
+  @override
+  String get requestRegistration => 'Подати заявку';
+
+  @override
+  String levelRequired(int level) {
+    return 'Потрібен рівень $level';
+  }
+
+  @override
   String get notificationSettings => 'Налаштування сповіщень';
 
   @override
@@ -1014,6 +1028,39 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get attendanceCodeAlready =>
       'Викладач уже відмітив вашу відсутність сьогодні';
+
+  @override
+  String seminarVenueTime(String time, String tz) {
+    return 'Час за місцем проведення: $time ($tz)';
+  }
+
+  @override
+  String get seminarTimeDiffers =>
+      'Ваш часовий пояс інший. Вище час показано за вашим годинником, тут — за місцем проведення.';
+
+  @override
+  String get attendanceLocationDenied =>
+      'Для відмітки потрібне ваше місцезнаходження. Дозвольте доступ до геолокації й повторіть.';
+
+  @override
+  String get attendanceTooFar =>
+      'Ви надто далеко від місця семінару, щоб відмітитися';
+
+  @override
+  String get graduateTitle => 'Випускник';
+
+  @override
+  String graduateYear(String year) {
+    return 'Випускник, $year';
+  }
+
+  @override
+  String graduateCertificates(int count) {
+    return 'Сертифікатів: $count';
+  }
+
+  @override
+  String get alumniCoursesTitle => 'Курси підвищення кваліфікації';
 
   @override
   String get attendanceCodeFailed => 'Не вдалося відмітити присутність';

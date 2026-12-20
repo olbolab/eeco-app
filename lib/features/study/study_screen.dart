@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/location.dart';
 import '../../core/session.dart';
 import '../../core/api.dart';
 import '../assignments/assignments_screen.dart' show assignmentsProvider;
@@ -81,6 +82,10 @@ class StudyScreen extends ConsumerWidget {
                     if (d['card'] case final Map card) ...[
                       const SizedBox(height: _gap),
                       _Card(card: card, program: d['program'] as Map?),
+                      if (card['graduate'] case final Map g when g['is_graduate'] == true) ...[
+                        const SizedBox(height: _gap),
+                        _Graduate(g),
+                      ],
                     ],
                     const SizedBox(height: _gap),
                     _checkInCard(context, ref, l),
@@ -148,12 +153,28 @@ Future<void> _checkIn(BuildContext context, WidgetRef ref, AppLocalizations l) a
   final value = code.text.trim();
   if (ok != true || value.length != 6 || !context.mounted) return;
   String msg;
+  Future<void> send([GeoPoint? at]) => ref.read(apiProvider).post('/me/attendance/code', {'code': value, if (at != null) ...{'lat': at.lat, 'lng': at.lng}});
   try {
-    await ref.read(apiProvider).post('/me/attendance/code', {'code': value});
+    try {
+      await send();
+    } on ApiException catch (e) {
+      if (e.code != 'attendance.location_required') rethrow;
+      // Коледж увімкнув геоперевірку: просимо місце лише зараз і повторюємо відмітку з координатами.
+      final at = await ref.read(locationProvider)();
+      if (at == null) {
+        if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.attendanceLocationDenied)));
+        return;
+      }
+      await send(at);
+    }
     ref.invalidate(studyProvider);
     msg = l.attendanceCheckInOk;
   } on ApiException catch (e) {
-    msg = e.code == 'attendance.already_marked' ? l.attendanceCodeAlready : (e.status == 422 ? l.attendanceCodeInvalid : l.attendanceCodeFailed);
+    msg = switch (e.code) {
+      'attendance.already_marked' => l.attendanceCodeAlready,
+      'attendance.too_far' => l.attendanceTooFar,
+      _ => e.status == 422 ? l.attendanceCodeInvalid : l.attendanceCodeFailed,
+    };
   }
   if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
 }
@@ -399,6 +420,45 @@ class _Row extends StatelessWidget {
           if (norm != null)
             LinearProgressIndicator(value: ((v['percent'] as num?) ?? 0) / 100),
         ],
+      ),
+    );
+  }
+}
+
+/// Блок випускника (M3-11): рік випуску, сертифікати й вхід у курси підвищення кваліфікації.
+class _Graduate extends StatelessWidget {
+  const _Graduate(this.g);
+  final Map g;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final year = g['year'];
+    final courses = (g['courses_available'] as num?)?.toInt() ?? 0;
+    final certs = (g['certificates'] as num?)?.toInt() ?? 0;
+    return Card(
+      key: const Key('graduate-card'),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [
+            Icon(Icons.workspace_premium_outlined, color: Theme.of(context).colorScheme.primary),
+            const SizedBox(width: 8),
+            Expanded(child: Text(year == null ? l.graduateTitle : l.graduateYear(year.toString()), style: Theme.of(context).textTheme.titleMedium)),
+          ]),
+          if (g['program'] != null) Padding(padding: const EdgeInsets.only(top: 4), child: Text(g['program'].toString())),
+          if (certs > 0) Padding(padding: const EdgeInsets.only(top: 4), child: Text(l.graduateCertificates(certs))),
+          if (courses > 0)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                key: const Key('graduate-courses'),
+                onPressed: () => context.push('/courses?audience=alumni'),
+                icon: const Icon(Icons.play_lesson_outlined, size: 18),
+                label: Text(l.alumniCoursesTitle),
+              ),
+            ),
+        ]),
       ),
     );
   }

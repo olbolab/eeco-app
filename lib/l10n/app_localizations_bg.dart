@@ -162,32 +162,32 @@ class AppLocalizationsBg extends AppLocalizations {
   String get tileAtlas => 'Атлас на точките';
 
   @override
-  String get tileOsteopathy => 'Osteopathy';
+  String get tileOsteopathy => 'Остеопатия';
 
   @override
-  String get osteoAtlas => 'Anatomical atlas';
+  String get osteoAtlas => 'Анатомичен атлас';
 
   @override
-  String get osteoTechniques => 'Osteopathic techniques';
+  String get osteoTechniques => 'Остеопатични техники';
 
   @override
-  String get osteoDiagnostics => 'Diagnostic tests';
+  String get osteoDiagnostics => 'Диагностични тестове';
 
   @override
-  String get osteoAlgorithms => 'Clinical algorithms';
+  String get osteoAlgorithms => 'Клинични алгоритми';
 
   @override
-  String get osteoIndications => 'Indications and contraindications';
+  String get osteoIndications => 'Показания и противопоказания';
 
   @override
-  String get osteoStudy => 'Study materials';
+  String get osteoStudy => 'Учебни материали';
 
   @override
-  String get osteoTests => 'Tests and exams';
+  String get osteoTests => 'Тестове и изпити';
 
   @override
   String get directionsNone =>
-      'You do not have access to any direction yet. Please contact the college.';
+      'Все още нямате достъп до нито едно направление. Моля, свържете се с колежа.';
 
   @override
   String get tileCalculators => 'Калкулатори';
@@ -239,6 +239,20 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get noSeats => 'Няма места';
+
+  @override
+  String get registrationPending => 'Очаква потвърждение от координатор';
+
+  @override
+  String get registrationConfirmed => 'Записването е потвърдено';
+
+  @override
+  String get requestRegistration => 'Подай заявка';
+
+  @override
+  String levelRequired(int level) {
+    return 'Необходимо е ниво $level';
+  }
 
   @override
   String get notificationSettings => 'Настройки за известията';
@@ -1021,6 +1035,39 @@ class AppLocalizationsBg extends AppLocalizations {
       'Преподавателят вече е отбелязал отсъствието ви днес';
 
   @override
+  String seminarVenueTime(String time, String tz) {
+    return 'Местно време на мястото: $time ($tz)';
+  }
+
+  @override
+  String get seminarTimeDiffers =>
+      'Вашата часова зона е различна. Горе часът е по вашия часовник, а тук — по местното време на мястото.';
+
+  @override
+  String get attendanceLocationDenied =>
+      'За отбелязването е нужно вашето местоположение. Разрешете достъп до геолокацията и опитайте отново.';
+
+  @override
+  String get attendanceTooFar =>
+      'Прекалено сте далеч от мястото на семинара, за да се отбележите';
+
+  @override
+  String get graduateTitle => 'Випускник';
+
+  @override
+  String graduateYear(String year) {
+    return 'Випускник, $year';
+  }
+
+  @override
+  String graduateCertificates(int count) {
+    return 'Сертификати: $count';
+  }
+
+  @override
+  String get alumniCoursesTitle => 'Курсове за повишаване на квалификацията';
+
+  @override
   String get attendanceCodeFailed => 'Присъствието не можа да бъде отбелязано';
 
   @override
@@ -1155,213 +1202,210 @@ class AppLocalizationsBg extends AppLocalizations {
   String get materialUnavailable => 'Този материал в момента не е достъпен';
 
   @override
-  String get alumniTitle => 'Alumni network';
+  String get alumniTitle => 'Мрежа на възпитаниците';
 
   @override
   String get alumniNotEligible =>
-      'The alumni network is available to college graduates who have a certificate.';
+      'Мрежата на възпитаниците е достъпна за завършилите колежа, които имат сертификат.';
 
   @override
-  String get alumniSearchHint => 'Search by name or headline';
+  String get alumniSearchHint => 'Търсене по име или заглавие';
 
   @override
-  String get alumniCityHint => 'City';
+  String get alumniCityHint => 'Град';
 
   @override
-  String get alumniCountryHint => 'Country code (e.g. UA)';
+  String get alumniCountryHint => 'Код на държавата (напр. UA)';
 
   @override
-  String get alumniEmpty => 'No specialists found';
+  String get alumniEmpty => 'Не са намерени специалисти';
 
   @override
-  String get alumniMyProfile => 'My network profile';
+  String get alumniMyProfile => 'Моят профил в мрежата';
 
   @override
-  String get alumniRequestsTitle => 'Contact requests';
+  String get alumniRequestsTitle => 'Заявки за контакт';
 
   @override
-  String get alumniBlocksTitle => 'Blocked users';
+  String get alumniBlocksTitle => 'Блокирани потребители';
 
   @override
-  String get alumniCreateProfile => 'Create my profile';
+  String get alumniCreateProfile => 'Създаване на моя профил';
 
   @override
-  String get alumniHeadline => 'Headline (e.g. Osteopath, Kyiv)';
+  String get alumniHeadline => 'Заглавие (напр. Остеопат, Киев)';
 
   @override
-  String get alumniBio => 'About me';
+  String get alumniBio => 'За мен';
 
   @override
-  String get alumniListed => 'Show me in the catalog';
+  String get alumniListed => 'Показвай ме в каталога';
 
   @override
-  String get alumniContactMode => 'Allow contact requests';
+  String get alumniContactMode => 'Позволявам заявки за контакт';
 
   @override
   String get alumniContactHelp =>
-      'Your e-mail and phone are shown only to people whose request you accept. Do not put contacts in the text.';
+      'Имейлът и телефонът ви се показват само на хората, чиято заявка приемете. Не добавяйте контакти в текста.';
 
   @override
-  String get alumniContactEmail => 'Contact e-mail';
+  String get alumniContactEmail => 'Имейл за контакт';
 
   @override
-  String get alumniContactPhone => 'Contact phone';
+  String get alumniContactPhone => 'Телефон за контакт';
 
   @override
   String get alumniConsent =>
-      'I agree that my profile is shown to other graduates and that this data is processed for the network. I can withdraw consent at any time.';
+      'Съгласен съм профилът ми да се показва на други възпитаници и тези данни да се обработват за целите на мрежата. Мога да оттегля съгласието си по всяко време.';
 
   @override
   String get alumniLegalReview =>
-      'The consent text is a draft and awaits legal review.';
+      'Текстът на съгласието е чернова и очаква правен преглед.';
 
   @override
-  String get alumniSaved => 'Saved';
+  String get alumniSaved => 'Запазено';
 
   @override
-  String get alumniStatusPending => 'Awaiting moderator review';
+  String get alumniStatusPending => 'Очаква проверка от модератор';
 
   @override
-  String get alumniStatusApproved => 'Approved';
+  String get alumniStatusApproved => 'Одобрен';
 
   @override
-  String get alumniStatusRejected => 'Rejected';
+  String get alumniStatusRejected => 'Отхвърлен';
 
   @override
-  String get alumniStatusHidden => 'Hidden after reports, awaiting review';
+  String get alumniStatusHidden => 'Скрит след сигнали, очаква проверка';
 
   @override
-  String get alumniStatusSuspended => 'Suspended by a moderator';
+  String get alumniStatusSuspended => 'Спрян от модератор';
 
   @override
-  String get alumniWithdraw => 'Withdraw consent and delete profile';
+  String get alumniWithdraw => 'Оттегляне на съгласието и изтриване на профила';
 
   @override
   String get alumniWithdrawConfirm =>
-      'Your profile, requests and blocks will be deleted. Continue?';
+      'Профилът, заявките и блокировките ви ще бъдат изтрити. Да продължа ли?';
 
   @override
-  String get alumniWithdrawn => 'Profile deleted';
+  String get alumniWithdrawn => 'Профилът е изтрит';
 
   @override
-  String get alumniRequestContact => 'Request contact';
+  String get alumniRequestContact => 'Поискай контакт';
 
   @override
-  String get alumniRequestMessage =>
-      'Introduce yourself and say why you are writing';
+  String get alumniRequestMessage => 'Представете се и обяснете защо пишете';
 
   @override
-  String get alumniSend => 'Send';
+  String get alumniSend => 'Изпрати';
 
   @override
-  String get alumniRequestSent => 'Request sent';
+  String get alumniRequestSent => 'Заявката е изпратена';
 
   @override
-  String get alumniRequestPending => 'Request sent, waiting for a reply';
+  String get alumniRequestPending => 'Заявката е изпратена, очаква се отговор';
 
   @override
-  String get alumniRequestDeclined => 'The request was declined';
+  String get alumniRequestDeclined => 'Заявката е отхвърлена';
 
   @override
-  String get alumniContactClosed =>
-      'This person does not accept contact requests';
+  String get alumniContactClosed => 'Този човек не приема заявки за контакт';
 
   @override
-  String get alumniContactShown => 'Contact';
+  String get alumniContactShown => 'Контакт';
 
   @override
-  String get alumniAccept => 'Accept';
+  String get alumniAccept => 'Приеми';
 
   @override
-  String get alumniDecline => 'Decline';
+  String get alumniDecline => 'Отхвърли';
 
   @override
-  String get alumniIncoming => 'Incoming';
+  String get alumniIncoming => 'Входящи';
 
   @override
-  String get alumniOutgoing => 'Sent';
+  String get alumniOutgoing => 'Изпратени';
 
   @override
-  String get alumniNoRequests => 'No requests yet';
+  String get alumniNoRequests => 'Още няма заявки';
 
   @override
-  String get alumniReqAccepted => 'Accepted';
+  String get alumniReqAccepted => 'Приета';
 
   @override
-  String get alumniReqCancelled => 'Cancelled';
+  String get alumniReqCancelled => 'Отменена';
 
   @override
-  String get alumniReport => 'Report';
+  String get alumniReport => 'Подай сигнал';
 
   @override
-  String get alumniReasonSpam => 'Spam';
+  String get alumniReasonSpam => 'Спам';
 
   @override
-  String get alumniReasonOffensive => 'Offensive content';
+  String get alumniReasonOffensive => 'Обидно съдържание';
 
   @override
-  String get alumniReasonFake => 'Fake profile';
+  String get alumniReasonFake => 'Фалшив профил';
 
   @override
-  String get alumniReasonPrivacy => 'Privacy violation';
+  String get alumniReasonPrivacy => 'Нарушаване на поверителността';
 
   @override
-  String get alumniReasonOther => 'Other';
+  String get alumniReasonOther => 'Друго';
 
   @override
-  String get alumniReportDetails => 'Details (optional)';
+  String get alumniReportDetails => 'Подробности (по желание)';
 
   @override
-  String get alumniReportSent => 'Report sent. A moderator will review it.';
+  String get alumniReportSent =>
+      'Сигналът е изпратен. Модератор ще го прегледа.';
 
   @override
-  String get alumniBlock => 'Block user';
+  String get alumniBlock => 'Блокирай потребителя';
 
   @override
   String get alumniBlockConfirm =>
-      'You will no longer see each other in the network. Continue?';
+      'Вече няма да се виждате в мрежата. Да продължа ли?';
 
   @override
-  String get alumniBlocked => 'User blocked';
+  String get alumniBlocked => 'Потребителят е блокиран';
 
   @override
-  String get alumniUnblock => 'Unblock';
+  String get alumniUnblock => 'Отблокирай';
 
   @override
-  String get alumniNoBlocks => 'You have not blocked anyone';
+  String get alumniNoBlocks => 'Не сте блокирали никого';
 
   @override
   String get alumniErrContactInText =>
-      'Remove links, e-mails and phone numbers from the text. Contacts are shared only on request.';
+      'Премахнете връзките, имейлите и телефонните номера от текста. Контактите се споделят само при заявка.';
 
   @override
-  String get alumniErrRejected =>
-      'The text contains words that are not allowed.';
+  String get alumniErrRejected => 'Текстът съдържа недопустими думи.';
 
   @override
-  String get alumniErrConsent => 'Consent is required to create a profile.';
+  String get alumniErrConsent =>
+      'За създаване на профил е необходимо съгласие.';
 
   @override
-  String get alumniErrExists =>
-      'You have already sent a request to this person.';
+  String get alumniErrExists => 'Вече сте изпратили заявка до този човек.';
 
   @override
   String get alumniErrDeclinedRecently =>
-      'The request was declined recently. Try again later.';
+      'Заявката беше отхвърлена наскоро. Опитайте по-късно.';
 
   @override
-  String get alumniErrTooMany => 'Too many requests today. Try again tomorrow.';
+  String get alumniErrTooMany => 'Твърде много заявки днес. Опитайте утре.';
 
   @override
-  String get alumniErrNotEligible =>
-      'Available to graduates with a certificate.';
+  String get alumniErrNotEligible => 'Достъпно за възпитаници със сертификат.';
 
   @override
   String get alumniErrGeneric =>
-      'Something went wrong. Check the data and try again.';
+      'Нещо се обърка. Проверете данните и опитайте отново.';
 
   @override
-  String get tileAlumni => 'Alumni';
+  String get tileAlumni => 'Възпитаници';
 
   @override
   String get tileCourses => 'Courses';
@@ -1515,86 +1559,86 @@ class AppLocalizationsBg extends AppLocalizations {
   String get quizPickMatch => 'Изберете…';
 
   @override
-  String get tileFiveElements => 'Five Elements';
+  String get tileFiveElements => 'Петте елемента';
 
   @override
-  String get fiveTitle => 'Five Elements';
+  String get fiveTitle => 'Петте елемента';
 
   @override
-  String get fiveTabScheme => 'Diagram';
+  String get fiveTabScheme => 'Схема';
 
   @override
-  String get fiveTabInfo => 'Reference';
+  String get fiveTabInfo => 'Справка';
 
   @override
-  String get fiveTabCalc => 'Calculation';
+  String get fiveTabCalc => 'Изчисление';
 
   @override
-  String get fiveTapHint => 'Tap an element to see its relations';
+  String get fiveTapHint => 'Докоснете елемент, за да видите връзките му';
 
   @override
-  String get fiveGenerates => 'Generates';
+  String get fiveGenerates => 'Поражда';
 
   @override
-  String get fiveGeneratedBy => 'Generated by';
+  String get fiveGeneratedBy => 'Поражда се от';
 
   @override
-  String get fiveControls => 'Controls';
+  String get fiveControls => 'Контролира';
 
   @override
-  String get fiveControlledBy => 'Controlled by';
+  String get fiveControlledBy => 'Контролира се от';
 
   @override
-  String get fiveCycleSheng => 'Generating cycle';
+  String get fiveCycleSheng => 'Цикъл на пораждане';
 
   @override
-  String get fiveCycleKe => 'Controlling cycle';
+  String get fiveCycleKe => 'Цикъл на контрол';
 
   @override
-  String get fiveCycleHarmony => 'Harmonizing cycle';
+  String get fiveCycleHarmony => 'Хармонизиращ цикъл';
 
   @override
-  String get fiveHarmonyPending => 'Not provided yet';
+  String get fiveHarmonyPending => 'Още не е предоставен';
 
   @override
-  String get fiveMeridians => 'Meridians';
+  String get fiveMeridians => 'Меридиани';
 
   @override
-  String get fiveShuPoints => 'Five transport (shu) points';
+  String get fiveShuPoints => 'Пет транспортни (шу) точки';
 
   @override
-  String get fiveNotInAtlas => 'This point is not in the atlas yet';
+  String get fiveNotInAtlas => 'Тази точка още я няма в атласа';
 
   @override
-  String get fiveByElement => 'Element';
+  String get fiveByElement => 'Елемент';
 
   @override
-  String get fiveByMeridian => 'Meridian';
+  String get fiveByMeridian => 'Меридиан';
 
   @override
-  String get fiveState => 'State of the meridian';
+  String get fiveState => 'Състояние на меридиана';
 
   @override
-  String get fiveStateDeficiency => 'Deficiency';
+  String get fiveStateDeficiency => 'Недостиг';
 
   @override
-  String get fiveStateExcess => 'Excess';
+  String get fiveStateExcess => 'Излишък';
 
   @override
-  String get fiveStateStagnation => 'Stagnation';
+  String get fiveStateStagnation => 'Застой';
 
   @override
-  String get fiveCalculate => 'Calculate';
+  String get fiveCalculate => 'Изчисли';
 
   @override
   String get fiveRulesPending =>
-      'The calculation rules are being prepared by the college. The result and the explanation will appear here once they are loaded.';
+      'Правилата за изчисление се подготвят от колежа. Резултатът и обяснението ще се появят тук след зареждането им.';
 
   @override
-  String get fiveResultPoints => 'Points';
+  String get fiveResultPoints => 'Точки';
 
   @override
-  String get fiveResultWhy => 'How the points were chosen';
+  String get fiveResultWhy => 'Как са избрани точките';
 
   @override
   String get pdfContents => 'Съдържание';

@@ -16,6 +16,12 @@ final coursesProvider = FutureProvider.autoDispose((ref) {
   return ref.watch(apiProvider).getList('/courses?lang=$lang');
 });
 
+/// Курси підвищення кваліфікації для випускників.
+final alumniCoursesProvider = FutureProvider.autoDispose((ref) {
+  final lang = ref.watch(localeProvider).languageCode;
+  return ref.watch(apiProvider).getList('/courses?lang=$lang&audience=alumni');
+});
+
 final courseProvider = FutureProvider.autoDispose.family<Map<String, dynamic>, int>((ref, id) {
   final lang = ref.watch(localeProvider).languageCode;
   return ref.watch(apiProvider).getMap('/courses/$id?lang=$lang');
@@ -35,20 +41,22 @@ String _lockText(AppLocalizations l, String? reason) => switch (reason) {
 
 /// Список онлайн-курсів: прогрес за обовʼязковими уроками; закриті курси показані з причиною.
 class CoursesScreen extends ConsumerWidget {
-  const CoursesScreen({super.key});
+  const CoursesScreen({super.key, this.alumni = false});
+  final bool alumni;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
+    final provider = alumni ? alumniCoursesProvider : coursesProvider;
     return Scaffold(
-      appBar: AppBar(title: Text(l.coursesTitle)),
-      body: ref.watch(coursesProvider).when(
+      appBar: AppBar(title: Text(alumni ? l.alumniCoursesTitle : l.coursesTitle)),
+      body: ref.watch(provider).when(
             loading: () => const Center(child: CircularProgressIndicator()),
-            error: (e, _) => Center(child: FilledButton(onPressed: () => ref.invalidate(coursesProvider), child: Text(l.retry))),
+            error: (e, _) => Center(child: FilledButton(onPressed: () => ref.invalidate(provider), child: Text(l.retry))),
             data: (items) => items.isEmpty
                 ? Center(child: Text(l.coursesEmpty, key: const Key('courses-empty')))
                 : RefreshIndicator(
-                    onRefresh: () async => ref.invalidate(coursesProvider),
+                    onRefresh: () async => ref.invalidate(provider),
                     child: ListView(padding: const EdgeInsets.all(16), children: [
                       for (final c in items)
                         Card(
@@ -67,7 +75,7 @@ class CoursesScreen extends ConsumerWidget {
                                     const SizedBox(height: 4),
                                     Text(c['progress']['completed'] == true ? l.courseCompleted : l.courseProgress(c['progress']['done'] as int, c['progress']['total'] as int)),
                                   ]),
-                            onTap: c['locked'] == true ? null : () => context.push('/courses/${c['id']}').then((_) => ref.invalidate(coursesProvider)),
+                            onTap: c['locked'] == true ? null : () => context.push('/courses/${c['id']}').then((_) => ref.invalidate(provider)),
                           ),
                         ),
                     ]),
