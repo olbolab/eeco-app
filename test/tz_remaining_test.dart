@@ -40,7 +40,7 @@ Map<String, (int, Object?)> studyRoutes({Map? graduate}) => {
       'GET /me/study': (200, {
         'level': 1, 'hours_total': 10, 'hours_counting_from': null, 'items': [],
         'program': {'name': 'Остеопатія', 'level': {'name': '1'}, 'norms': {'total': 100}},
-        'card': {'hours': {'categories': <String, dynamic>{}, 'percent': 10, 'total_done': 10}, 'exams': [], if (graduate != null) 'graduate': graduate},
+        'card': {'hours': {'categories': <String, dynamic>{}, 'percent': 10, 'total_done': 10}, 'exams': [], 'graduate': ?graduate},
       }),
       'GET /me/certificates': (200, {'data': []}),
       'GET /me/assignments': (200, {'data': []}),
