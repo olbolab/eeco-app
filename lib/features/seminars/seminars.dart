@@ -20,6 +20,9 @@ class Seminar {
     this.seatsLeft,
     this.myRegistration,
     this.registrationStatus,
+    this.registrationMode,
+    this.minLevel,
+    this.eligible = true,
     this.canCancel = true,
     this.type,
     this.hours,
@@ -36,6 +39,11 @@ class Seminar {
   final int? seatsLeft;
   final String? myRegistration;
   final String? registrationStatus; // pending | confirmed | waitlist
+  /// Режим запису семінару: instant | approval | waitlist.
+  final String? registrationMode;
+  /// Мінімальний рівень студента для запису (null — без обмежень) і чи вистачає його цьому користувачеві.
+  final int? minLevel;
+  final bool eligible;
   final bool canCancel;
   final String? type;
   final String? hours;
@@ -46,6 +54,10 @@ class Seminar {
   final List<SeminarChange> changes;
   bool get onWaitlist => registrationStatus == 'waitlist';
   bool get registered => myRegistration != null;
+  bool get pending => registrationStatus == 'pending';
+  bool get confirmed => registrationStatus == 'confirmed';
+  /// Запис потрапляє в резерв: місць немає або семінар працює в режимі резерву.
+  bool get joinsWaitlist => seatsLeft == 0 || registrationMode == 'waitlist';
 
   factory Seminar.fromJson(Map<String, dynamic> j) => Seminar(
     id: j['id'] as int,
@@ -61,6 +73,9 @@ class Seminar {
         (j['cancel'] as Map<String, dynamic>?)?['allowed'] as bool? ?? true,
     registrationStatus:
         (j['registration'] as Map<String, dynamic>?)?['status'] as String?,
+    registrationMode: j['registration_mode'] as String?,
+    minLevel: j['min_level'] as int?,
+    eligible: j['eligible'] as bool? ?? true,
     type: j['type'] as String?,
     hours: j['hours']?.toString(),
     teacher: (j['teacher'] as Map<String, dynamic>?)?['name'] as String?,
@@ -230,7 +245,7 @@ class SeminarCard extends ConsumerWidget {
           [
             date,
             s.city,
-            s.onWaitlist ? l.onWaitlist : seats,
+            s.onWaitlist ? l.onWaitlist : (s.pending ? l.registrationPending : (s.confirmed ? l.registrationConfirmed : seats)),
           ].whereType<String>().where((e) => e.isNotEmpty).join(' · '),
         ),
         trailing: s.registered
@@ -250,7 +265,13 @@ class SeminarCard extends ConsumerWidget {
                       ),
                       child: Text(l.cancelRegistration),
                     ))
-            : FilledButton(
+            : (!s.eligible
+                ? Text(
+                    l.levelRequired(s.minLevel ?? 0),
+                    key: Key('level-required:${s.id}'),
+                    style: Theme.of(context).textTheme.bodySmall,
+                  )
+                : FilledButton(
                 key: Key('register:${s.id}'),
                 onPressed: () => _act(
                   ref,
@@ -258,8 +279,8 @@ class SeminarCard extends ConsumerWidget {
                       .read(apiProvider)
                       .post('/seminars/${s.id}/registration'),
                 ),
-                child: Text(s.seatsLeft == 0 ? l.joinWaitlist : l.register),
-              ),
+                child: Text(s.joinsWaitlist ? l.joinWaitlist : (s.registrationMode == 'approval' ? l.requestRegistration : l.register)),
+              )),
         ),
         if (s.startsAt != null)
           Align(
