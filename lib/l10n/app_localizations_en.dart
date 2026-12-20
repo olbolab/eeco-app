@@ -817,6 +817,24 @@ class AppLocalizationsEn extends AppLocalizations {
       'Daily limit of announcements for this seminar reached';
 
   @override
+  String get groupsTitle => 'My groups';
+
+  @override
+  String get groupsEmpty => 'You are not in any study group';
+
+  @override
+  String get groupCurators => 'Curators';
+
+  @override
+  String get groupSeminars => 'Required seminars';
+
+  @override
+  String get groupStudents => 'Group students';
+
+  @override
+  String get groupStudentsEmpty => 'There are no students in this group yet';
+
+  @override
   String get assignmentsTitle => 'Assignments';
 
   @override

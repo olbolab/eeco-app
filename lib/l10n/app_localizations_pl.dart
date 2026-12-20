@@ -817,6 +817,24 @@ class AppLocalizationsPl extends AppLocalizations {
       'Osiągnięto dzienny limit ogłoszeń dla tego seminaru';
 
   @override
+  String get groupsTitle => 'Moje grupy';
+
+  @override
+  String get groupsEmpty => 'Nie należysz do żadnej grupy szkoleniowej';
+
+  @override
+  String get groupCurators => 'Opiekunowie';
+
+  @override
+  String get groupSeminars => 'Obowiązkowe seminaria';
+
+  @override
+  String get groupStudents => 'Studenci grupy';
+
+  @override
+  String get groupStudentsEmpty => 'W grupie nie ma jeszcze studentów';
+
+  @override
   String get assignmentsTitle => 'Zadania';
 
   @override

@@ -816,6 +816,24 @@ class AppLocalizationsRu extends AppLocalizations {
       'Достигнут суточный лимит объявлений для этого семинара';
 
   @override
+  String get groupsTitle => 'Мои группы';
+
+  @override
+  String get groupsEmpty => 'Вы не состоите ни в одной учебной группе';
+
+  @override
+  String get groupCurators => 'Кураторы';
+
+  @override
+  String get groupSeminars => 'Обязательные семинары';
+
+  @override
+  String get groupStudents => 'Студенты группы';
+
+  @override
+  String get groupStudentsEmpty => 'В группе пока нет студентов';
+
+  @override
   String get assignmentsTitle => 'Задания';
 
   @override

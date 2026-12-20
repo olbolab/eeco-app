@@ -59,6 +59,7 @@ class ProfileScreen extends ConsumerWidget {
             onChanged: (v) => v == null ? null : ref.read(themeModeProvider.notifier).set(v),
           ),
         ),
+        ListTile(key: const Key('my-groups'), leading: const Icon(Icons.groups_outlined), title: Text(l.groupsTitle), onTap: () => context.push('/groups')),
         ListTile(key: const Key('name-change'), leading: const Icon(Icons.badge_outlined), title: Text(l.nameChangeTitle), onTap: () => context.push('/name')),
         ListTile(key: const Key('contact'), leading: const Icon(Icons.alternate_email), title: Text(l.contactTitle), onTap: () => context.push('/contact')),
         ListTile(key: const Key('notification-settings'), leading: const Icon(Icons.notifications_outlined), title: Text(l.notificationSettings), onTap: () => context.push('/settings/notifications')),

@@ -816,6 +816,24 @@ class AppLocalizationsCs extends AppLocalizations {
       'Byl dosažen denní limit oznámení pro tento seminář';
 
   @override
+  String get groupsTitle => 'Moje skupiny';
+
+  @override
+  String get groupsEmpty => 'Nejste v žádné studijní skupině';
+
+  @override
+  String get groupCurators => 'Kurátoři';
+
+  @override
+  String get groupSeminars => 'Povinné semináře';
+
+  @override
+  String get groupStudents => 'Studenti skupiny';
+
+  @override
+  String get groupStudentsEmpty => 'Ve skupině zatím nejsou žádní studenti';
+
+  @override
   String get assignmentsTitle => 'Úkoly';
 
   @override
