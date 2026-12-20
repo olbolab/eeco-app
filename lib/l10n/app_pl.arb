@@ -66,6 +66,17 @@
   "biometricLockNote": "Przy powrocie do aplikacji wymagaj Face ID, odcisku palca lub kodu urządzenia.",
   "seatsLeft": "Wolnych miejsc: {count}",
   "noSeats": "Brak miejsc",
+  "registrationPending": "Czeka na potwierdzenie koordynatora",
+  "registrationConfirmed": "Zapis potwierdzony",
+  "requestRegistration": "Złóż zgłoszenie",
+  "levelRequired": "Wymagany poziom {level}",
+  "@levelRequired": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
   "notificationSettings": "Ustawienia powiadomień",
   "notificationSettingsNote": "Zmian w harmonogramie i komunikatów serwisowych nie można wyłączyć.",
   "catReminder": "Przypomnienia o seminariach",

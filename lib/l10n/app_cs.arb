@@ -66,6 +66,17 @@
   "biometricLockNote": "Při návratu do aplikace vyžadovat Face ID, otisk prstu nebo kód zařízení.",
   "seatsLeft": "Volných míst: {count}",
   "noSeats": "Žádná místa",
+  "registrationPending": "Čeká na potvrzení koordinátorem",
+  "registrationConfirmed": "Registrace potvrzena",
+  "requestRegistration": "Odeslat žádost",
+  "levelRequired": "Vyžadována úroveň {level}",
+  "@levelRequired": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
   "notificationSettings": "Nastavení oznámení",
   "notificationSettingsNote": "Změny rozvrhu a servisní zprávy nelze vypnout.",
   "catReminder": "Připomínky seminářů",

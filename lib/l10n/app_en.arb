@@ -75,6 +75,17 @@
   "biometricLockNote": "Ask for Face ID, fingerprint or the device passcode when you return to the app.",
   "seatsLeft": "{count} seats left",
   "noSeats": "No seats",
+  "registrationPending": "Awaiting coordinator confirmation",
+  "registrationConfirmed": "Registration confirmed",
+  "requestRegistration": "Request a place",
+  "levelRequired": "Level {level} required",
+  "@levelRequired": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
   "notificationSettings": "Notification settings",
   "notificationSettingsNote": "Schedule changes and service messages cannot be turned off.",
   "catReminder": "Seminar reminders",
