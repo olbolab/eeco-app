@@ -511,5 +511,11 @@
   "quizNumberHint": "Въведете число",
   "quizSaveFailed": "Отговорът не се запази. Проверете връзката.",
   "quizStartFailed": "Тестът не можа да започне",
-  "quizPickMatch": "Изберете…"
+  "quizPickMatch": "Изберете…",
+  "pdfContents": "Съдържание",
+  "pdfNoContents": "Файлът няма съдържание",
+  "pdfNightMode": "Нощен режим",
+  "videoBack10": "Назад с 10 секунди",
+  "videoForward10": "Напред с 10 секунди",
+  "videoSpeed": "Скорост на възпроизвеждане"
 }

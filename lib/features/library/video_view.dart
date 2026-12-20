@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:video_player/video_player.dart';
 
+import '../../l10n/app_localizations.dart';
+
 /// Плеер защищённого видео: поток идёт по подписанной ссылке (HTTP Range), на диск ничего не сохраняется.
 class VideoView extends StatefulWidget {
   const VideoView({super.key, required this.url});
@@ -36,15 +38,77 @@ class _VideoViewState extends State<VideoView> {
   Widget build(BuildContext context) {
     if (_failed) return const Center(child: Icon(Icons.error_outline));
     if (!_c.value.isInitialized) return const Center(child: CircularProgressIndicator());
+    final v = _c.value;
+    final total = v.duration.inMilliseconds;
+    final pos = (_drag ?? v.position.inMilliseconds).clamp(0, total > 0 ? total : 1).toDouble();
+    final l = AppLocalizations.of(context);
     return Column(children: [
-      Expanded(child: Center(child: AspectRatio(aspectRatio: _c.value.aspectRatio, child: VideoPlayer(_c)))),
-      VideoProgressIndicator(_c, allowScrubbing: true, padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16)),
-      IconButton(
-        key: const Key('play'),
-        iconSize: 40,
-        icon: Icon(_c.value.isPlaying ? Icons.pause_circle : Icons.play_circle),
-        onPressed: () => _c.value.isPlaying ? _c.pause() : _c.play(),
+      Expanded(child: Center(child: AspectRatio(aspectRatio: v.aspectRatio, child: VideoPlayer(_c)))),
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 8),
+        child: Row(children: [
+          Text(_fmt(Duration(milliseconds: pos.round())), key: const Key('video-pos')),
+          Expanded(
+            child: Slider(
+              key: const Key('video-seek'),
+              value: pos,
+              max: total > 0 ? total.toDouble() : 1,
+              onChanged: total > 0 ? (x) => setState(() => _drag = x.round()) : null,
+              onChangeEnd: (x) {
+                _drag = null;
+                _seek(Duration(milliseconds: x.round()));
+              },
+            ),
+          ),
+          Text(_fmt(v.duration), key: const Key('video-dur')),
+        ]),
       ),
+      Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+        IconButton(
+          key: const Key('rewind'),
+          tooltip: l.videoBack10,
+          iconSize: 32,
+          icon: const Icon(Icons.replay_10),
+          onPressed: () => _seek(v.position - const Duration(seconds: 10)),
+        ),
+        IconButton(
+          key: const Key('play'),
+          iconSize: 48,
+          icon: Icon(v.isPlaying ? Icons.pause_circle : Icons.play_circle),
+          onPressed: () => v.isPlaying ? _c.pause() : _c.play(),
+        ),
+        IconButton(
+          key: const Key('forward'),
+          tooltip: l.videoForward10,
+          iconSize: 32,
+          icon: const Icon(Icons.forward_10),
+          onPressed: () => _seek(v.position + const Duration(seconds: 10)),
+        ),
+        PopupMenuButton<double>(
+          key: const Key('speed'),
+          tooltip: l.videoSpeed,
+          initialValue: v.playbackSpeed,
+          onSelected: _c.setPlaybackSpeed,
+          itemBuilder: (_) => [for (final s in _speeds) PopupMenuItem(value: s, child: Text('${s}x'))],
+          child: Padding(padding: const EdgeInsets.all(12), child: Text('${v.playbackSpeed}x')),
+        ),
+      ]),
+      const SizedBox(height: 8),
     ]);
+  }
+
+  static const _speeds = [0.5, 0.75, 1.0, 1.25, 1.5, 2.0];
+  int? _drag;
+
+  Future<void> _seek(Duration to) {
+    final max = _c.value.duration;
+    final t = to < Duration.zero ? Duration.zero : (to > max ? max : to);
+    return _c.seekTo(t);
+  }
+
+  static String _fmt(Duration d) {
+    String two(int n) => n.toString().padLeft(2, '0');
+    final h = d.inHours;
+    return h > 0 ? '$h:${two(d.inMinutes % 60)}:${two(d.inSeconds % 60)}' : '${two(d.inMinutes)}:${two(d.inSeconds % 60)}';
   }
 }
