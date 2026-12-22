@@ -10,7 +10,7 @@ class DemoAdapter implements HttpClientAdapter {
   static const _user = {'id': 1, 'first_name': 'Демо', 'last_name': 'Користувач', 'phone': '+380000000000', 'roles': ['student']};
 
   static final _seminars = [
-    {'id': 1, 'title': 'Вигаданий семінар 1', 'starts_at': '2027-02-10T10:00:00+02:00', 'city': 'Київ', 'seats_left': 5, 'my_registration': null},
+    {'id': 1, 'title': 'Вигаданий семінар 1', 'starts_at': '2027-02-10T10:00:00+02:00', 'city': 'Київ', 'price': {'amount': 4500, 'currency': 'UAH'}, 'seats_left': 5, 'my_registration': null},
     {'id': 2, 'title': 'Вигаданий семінар 2', 'starts_at': '2027-03-05T10:00:00+02:00', 'city': 'Варшава', 'seats_left': 0, 'my_registration': 'wait'},
     {'id': 3, 'title': 'Вигаданий семінар 3', 'starts_at': '2027-04-12T10:00:00+02:00', 'city': 'Прага', 'seats_left': 12, 'my_registration': null},
   ];
@@ -54,7 +54,7 @@ class DemoAdapter implements HttpClientAdapter {
       case 'GET /library/materials':
         return (200, {'data': [
           {'id': 1, 'title': 'Вигаданий матеріал 1', 'type': 'pdf', 'locked': false},
-          {'id': 2, 'title': 'Вигаданий матеріал 2 (закритий рівнем)', 'type': 'video', 'locked': true, 'required_level': 2},
+          {'id': 2, 'title': 'Вигаданий матеріал 2 (закритий рівнем)', 'type': 'video', 'locked': true, 'lock_reason': 'material.level_required', 'lock_meta': {'required_level': 2}},
         ]});
       case 'GET /atlas/meridians':
         return (200, {'data': [{'code': 'XX', 'element': 'wood', 'name': 'Тестовий меридіан', 'points': 2}, {'code': 'YY', 'element': 'water', 'name': 'Другий тестовий меридіан', 'points': 1}]});

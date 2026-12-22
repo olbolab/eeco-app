@@ -16,6 +16,7 @@ import '../../l10n/app_localizations.dart';
 import '../../core/web_test.dart';
 import 'image_view.dart';
 import 'interactive_view.dart';
+import 'lock_text.dart';
 import 'pdf_view.dart';
 import 'video_view.dart';
 
@@ -182,8 +183,12 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
 
   String _reason(AppLocalizations l, Map<String, dynamic> m) {
     final meta = m['lock_meta'];
-    final level = meta is Map ? meta['min_level'] : null;
-    return level is int ? l.lockedLevel(level) : l.locked;
+    if (meta is! Map) return l.locked;
+    final level = meta['required_level'];
+    if (level is int) return levelLockText(l, level);
+    final groups = meta['groups'];
+    if (groups is List && groups.isNotEmpty) return l.lockedGroup(groups.join(', '));
+    return l.locked;
   }
 }
 

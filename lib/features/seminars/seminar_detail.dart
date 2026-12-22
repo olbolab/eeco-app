@@ -69,6 +69,8 @@ class _Body extends ConsumerWidget {
       if (facts.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 4), child: Text(facts.join(' · '), key: const Key('seminar-facts'), style: t.bodyMedium)),
       const SizedBox(height: 12),
       if (when != null) _Row(icon: Icons.event, text: when, k: 'seminar-when'),
+      if (s.priceText(Localizations.localeOf(context).toString()) case final price?)
+        _Row(icon: Icons.payments_outlined, text: l.seminarPrice(price), k: 'seminar-price'),
       if (s.venueTime case final vt?) ...[
         _Row(icon: Icons.schedule, text: _venueLine(context, vt), k: 'seminar-venue-time'),
         if (s.startsAt != null && s.startsAt!.timeZoneOffset.inMinutes != vt.offsetMinutes)

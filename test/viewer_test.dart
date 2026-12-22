@@ -21,7 +21,7 @@ void main() {
   Future<void> openPdf(WidgetTester t) async {
     a = FakeAdapter({
       'GET /me': (200, user),
-      'GET /library/materials': (200, {'data': [{'id': 5, 'title': 'Конспект', 'type': 'pdf', 'locked': false}, {'id': 6, 'title': 'Закрито', 'type': 'pdf', 'locked': true, 'lock_meta': {'min_level': 2}}]}),
+      'GET /library/materials': (200, {'data': [{'id': 5, 'title': 'Конспект', 'type': 'pdf', 'locked': false}, {'id': 6, 'title': 'Закрито', 'type': 'pdf', 'locked': true, 'lock_reason': 'material.level_required', 'lock_meta': {'required_level': 2}}]}),
       'POST /library/materials/5/access': (200, {'url': 'http://x/file/5', 'watermark': {'text': 'Олена П · #1', 'opacity': 0.12}}),
       'POST /library/materials/5/events': (204, null),
     });
@@ -38,7 +38,7 @@ void main() {
 
   testWidgets('locked material is not openable and shows required level', (t) async {
     await openPdf(t);
-    expect(find.text('Доступно з рівня 2'), findsOneWidget);
+    expect(find.text('Доступно з рівня 2 (Практик)'), findsOneWidget);
   });
 
   testWidgets('opening a pdf protects the screen, shows watermark, closing releases it', (t) async {

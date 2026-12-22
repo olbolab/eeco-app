@@ -191,6 +191,10 @@
       }
     }
   },
+  "seminarPrice": "Стоимость: {price}",
+  "@seminarPrice": {"placeholders": {"price": {"type": "String"}}},
+  "lockedGroup": "Доступно только группе: {groups}",
+  "@lockedGroup": {"placeholders": {"groups": {"type": "String"}}},
   "captureBlocked": "Содержимое скрыто, пока идёт запись экрана.",
   "unsupportedType": "Этот тип файла пока нельзя открыть в приложении.",
   "offlineBanner": "Нет сети: показаны сохранённые данные",

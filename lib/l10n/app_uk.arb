@@ -191,6 +191,10 @@
       }
     }
   },
+  "seminarPrice": "Вартість: {price}",
+  "@seminarPrice": {"placeholders": {"price": {"type": "String"}}},
+  "lockedGroup": "Доступно лише групі: {groups}",
+  "@lockedGroup": {"placeholders": {"groups": {"type": "String"}}},
   "captureBlocked": "Вміст приховано, поки триває запис екрана.",
   "unsupportedType": "Цей тип файлу поки не можна відкрити в застосунку.",
   "offlineBanner": "Немає мережі: показано збережені дані",

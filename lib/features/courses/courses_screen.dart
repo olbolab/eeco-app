@@ -8,6 +8,7 @@ import '../../core/mini_markdown.dart';
 import '../../core/session.dart';
 import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
+import '../library/lock_text.dart';
 import '../library/library_screen.dart';
 import '../seminars/seminars.dart' show urlOpenerProvider;
 
@@ -32,9 +33,9 @@ final lessonProvider = FutureProvider.autoDispose.family<Map<String, dynamic>, (
   return ref.watch(apiProvider).getMapFresh('/courses/${k.course}/lessons/${k.lesson}?lang=$lang');
 });
 
-String _lockText(AppLocalizations l, String? reason) => switch (reason) {
+String _lockText(AppLocalizations l, String? reason, [Object? params]) => switch (reason) {
       'course.role_required' => l.courseLockRole,
-      'course.level_required' => l.courseLockLevel,
+      'course.level_required' => params is Map && params['required_level'] is int ? levelLockText(l, params['required_level'] as int) : l.courseLockLevel,
       'course.branch_required' => l.courseLockBranch,
       _ => l.courseLockedGeneric,
     };
@@ -67,7 +68,7 @@ class CoursesScreen extends ConsumerWidget {
                             leading: Icon(c['locked'] == true ? Icons.lock_outline : Icons.school_outlined, color: Theme.of(context).colorScheme.primary),
                             title: Text(c['title'] as String),
                             subtitle: c['locked'] == true
-                                ? Text(_lockText(l, c['lock_reason'] as String?))
+                                ? Text(_lockText(l, c['lock_reason'] as String?, c['lock_params']))
                                 : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                                     if (c['description'] != null) Text(c['description'] as String, maxLines: 2, overflow: TextOverflow.ellipsis),
                                     const SizedBox(height: 8),

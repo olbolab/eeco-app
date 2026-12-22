@@ -26,6 +26,8 @@ class Seminar {
     this.canCancel = true,
     this.type,
     this.hours,
+    this.price,
+    this.currency,
     this.teacher,
     this.venue,
     this.description,
@@ -48,6 +50,9 @@ class Seminar {
   final bool canCancel;
   final String? type;
   final String? hours;
+  /// Ціна участі; null — не вказана (порожня або нульова в адмінці).
+  final num? price;
+  final String? currency;
   final String? teacher;
   final SeminarVenue? venue;
   final String? description;
@@ -61,6 +66,19 @@ class Seminar {
   bool get confirmed => registrationStatus == 'confirmed';
   /// Запис потрапляє в резерв: місць немає або семінар працює в режимі резерву.
   bool get joinsWaitlist => seatsLeft == 0 || registrationMode == 'waitlist';
+
+  static num? _price(Object? j) {
+    final v = j is Map ? num.tryParse('${j['amount']}') : null;
+    return v == null || v <= 0 ? null : v;
+  }
+
+  /// «4 500 UAH», «120,50 EUR» за правилами мови [locale]; null — ціни немає.
+  String? priceText(String locale) {
+    final v = price;
+    if (v == null) return null;
+    final f = NumberFormat.decimalPatternDigits(locale: locale, decimalDigits: v == v.roundToDouble() ? 0 : 2);
+    return [f.format(v), currency].whereType<String>().where((e) => e.isNotEmpty).join('\u00a0');
+  }
 
   factory Seminar.fromJson(Map<String, dynamic> j) => Seminar(
     id: j['id'] as int,
@@ -81,6 +99,8 @@ class Seminar {
     eligible: j['eligible'] as bool? ?? true,
     type: j['type'] as String?,
     hours: j['hours']?.toString(),
+    price: _price(j['price']),
+    currency: (j['price'] as Map?)?['currency'] as String?,
     teacher: (j['teacher'] as Map<String, dynamic>?)?['name'] as String?,
     venue: SeminarVenue.fromJson(j['venue']),
     description: (j['description'] as String?)?.trim().isEmpty ?? true ? null : (j['description'] as String).trim(),
@@ -275,6 +295,7 @@ class SeminarCard extends ConsumerWidget {
           [
             date,
             s.city,
+            s.priceText(Localizations.localeOf(context).toString()),
             s.onWaitlist ? l.onWaitlist : (s.pending ? l.registrationPending : (s.confirmed ? l.registrationConfirmed : seats)),
           ].whereType<String>().where((e) => e.isNotEmpty).join(' · '),
         ),

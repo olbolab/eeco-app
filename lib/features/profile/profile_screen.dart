@@ -14,6 +14,17 @@ import '../../l10n/app_localizations.dart';
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
 
+  /// Після зміни мови сервер одразу дізнається про неї (запит несе заголовок мови), не чекаючи наступного екрана.
+  Future<void> _setLanguage(WidgetRef ref, String code) async {
+    final api = ref.read(apiProvider);
+    await ref.read(localeProvider.notifier).set(code);
+    try {
+      await api.getMapFresh('/me');
+    } on ApiException {
+      // немає мережі — мову передасть наступний запит
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
@@ -43,7 +54,7 @@ class ProfileScreen extends ConsumerWidget {
               DropdownMenuItem(value: 'cs', child: Text('Čeština')),
               DropdownMenuItem(value: 'pl', child: Text('Polski')),
             ],
-            onChanged: (v) => v == null ? null : ref.read(localeProvider.notifier).set(v),
+            onChanged: (v) => v == null ? null : _setLanguage(ref, v),
           ),
         ),
         ListTile(
