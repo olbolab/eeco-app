@@ -646,5 +646,21 @@
   "pdfNightMode": "Нічний режим",
   "videoBack10": "Назад на 10 секунд",
   "videoForward10": "Вперед на 10 секунд",
-  "videoSpeed": "Швидкість відтворення"
+  "videoSpeed": "Швидкість відтворення",
+  "filterDirection": "Напрям",
+  "filterAvailable": "Лише доступні мені",
+  "filterWithSeats": "Лише з вільними місцями",
+  "catMaterialNew": "Нові матеріали",
+  "catMarketing": "Пропозиції та акції (за вашою згодою)",
+  "catNewDevice": "Вхід з нового пристрою",
+  "loadMore": "Показати ще",
+  "pageGone": "Цієї сторінки більше немає.",
+  "hoursByYear": "Години за роками",
+  "hoursByDirection": "Години за напрямами",
+  "hoursNoDirection": "Без напряму",
+  "pdfSearch": "Пошук у документі",
+  "pdfNoMatches": "Нічого не знайдено",
+  "pdfPrevMatch": "Попередній збіг",
+  "pdfNextMatch": "Наступний збіг",
+  "closeSearch": "Закрити пошук"
 }

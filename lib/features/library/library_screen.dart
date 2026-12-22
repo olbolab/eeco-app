@@ -199,7 +199,7 @@ typedef PdfViewBuilder = Widget Function(Uint8List bytes, String name);
 /// Інтерактивна сторінка (HTML). У тестах підміняється (WebView потребує нативної платформи).
 final interactiveViewBuilderProvider = Provider<Widget Function(String html)>((_) => (html) => kIsWeb ? const WebTestUnsupported() : InteractiveView(html: html));
 
-final videoViewBuilderProvider = Provider<Widget Function(String url)>((_) => (url) => VideoView(url: url));
+final videoViewBuilderProvider = Provider<Widget Function(String url, String memoryKey)>((_) => (url, key) => VideoView(url: url, memoryKey: key));
 
 final pdfViewBuilderProvider = Provider<PdfViewBuilder>((_) => (bytes, name) => PdfReader(bytes: bytes, name: name));
 
@@ -302,7 +302,7 @@ class _MaterialViewerState extends ConsumerState<MaterialViewer> {
             'image' || 'gif' => ImageView(bytes: d.bytes), // сервер уже нанёс знак на изображение
             'pdf' => ref.read(pdfViewBuilderProvider)(d.bytes, 'material-$_id.pdf'),
             'interactive' => ref.read(interactiveViewBuilderProvider)(utf8.decode(d.bytes)),
-            'video' || 'audio' => ref.read(videoViewBuilderProvider)(d.url!),
+            'video' || 'audio' => ref.read(videoViewBuilderProvider)(d.url!, 'material-$_id'),
             _ => Center(child: Text(l.unsupportedType)), // text и прочие типы
           };
           return Stack(children: [

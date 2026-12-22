@@ -90,6 +90,10 @@ String locationForDeeplink(String? link) {
       return arg != null && RegExp(r'^\d+$').hasMatch(arg) ? '/news/$arg' : '/news';
     case 'alumni':
       return arg == 'requests' ? '/alumni/requests' : (arg == 'me' ? '/alumni/me' : '/alumni');
+    case 'devices':
+      return '/devices';
+    case 'page':
+      return arg != null && RegExp(r'^[a-z0-9-]+$').hasMatch(arg) ? '/pages/$arg' : '/about';
     case 'home':
       return '/home';
     case 'profile':

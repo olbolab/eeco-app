@@ -29,6 +29,9 @@ class Seminar {
     this.price,
     this.currency,
     this.teacher,
+    this.teacherBio,
+    this.teacherPhotoUrl,
+    this.direction,
     this.venue,
     this.description,
     this.venueTime,
@@ -54,6 +57,11 @@ class Seminar {
   final num? price;
   final String? currency;
   final String? teacher;
+  /// Коротка біографія й фото викладача (лише в картці семінару; порожні, якщо їх не заповнено).
+  final String? teacherBio;
+  final String? teacherPhotoUrl;
+  /// Напрям семінару (osteopathy | acupuncture); null — спільний.
+  final String? direction;
   final SeminarVenue? venue;
   final String? description;
   /// Час у місці проведення (за часовим поясом філії); null — сервер його не передав.
@@ -66,6 +74,8 @@ class Seminar {
   bool get confirmed => registrationStatus == 'confirmed';
   /// Запис потрапляє в резерв: місць немає або семінар працює в режимі резерву.
   bool get joinsWaitlist => seatsLeft == 0 || registrationMode == 'waitlist';
+
+  static String? _nonEmpty(Object? v) => v is String && v.trim().isNotEmpty ? v.trim() : null;
 
   static num? _price(Object? j) {
     final v = j is Map ? num.tryParse('${j['amount']}') : null;
@@ -102,6 +112,9 @@ class Seminar {
     price: _price(j['price']),
     currency: (j['price'] as Map?)?['currency'] as String?,
     teacher: (j['teacher'] as Map<String, dynamic>?)?['name'] as String?,
+    teacherBio: _nonEmpty((j['teacher'] as Map?)?['bio']),
+    teacherPhotoUrl: _nonEmpty((j['teacher'] as Map?)?['photo_url']),
+    direction: j['direction'] as String?,
     venue: SeminarVenue.fromJson(j['venue']),
     description: (j['description'] as String?)?.trim().isEmpty ?? true ? null : (j['description'] as String).trim(),
     venueTime: SeminarVenueTime.fromJson(j['venue_time']),
@@ -176,10 +189,21 @@ class SeminarChangeItem {
   factory SeminarChangeItem.fromJson(Map<String, dynamic> j) => SeminarChangeItem(j['field'] as String, j['old'] as String?, j['new'] as String?);
 }
 
+/// Сервер віддає розклад сторінками по 100; тут дочитуються всі (до 10 сторінок), далі застосовуються фільтри «доступні мені» і «з місцями».
+Future<List<Seminar>> _loadSeminarPages(Ref ref, Map<String, String> query, SeminarFilters f) async {
+  final api = ref.watch(apiProvider);
+  final all = <Seminar>[];
+  for (var page = 1; page <= 10; page++) {
+    final rows = await api.getList(seminarsPath({...query, if (page > 1) 'page': '$page'}));
+    all.addAll(rows.map(Seminar.fromJson));
+    if (rows.length < 100) break;
+  }
+  return f.applyLocal<Seminar>(all, (s) => s.eligible, (s) => s.seatsLeft);
+}
+
 final seminarsProvider = FutureProvider.autoDispose<List<Seminar>>((ref) async {
   final f = ref.watch(seminarFiltersProvider);
-  final rows = await ref.watch(apiProvider).getList(seminarsPath(f.toQuery()));
-  return rows.map(Seminar.fromJson).toList();
+  return _loadSeminarPages(ref, f.toQuery(), f);
 });
 
 /// Семінари календарного місяця (вид «Місяць») з тими самими фільтрами.
@@ -187,8 +211,7 @@ final monthSeminarsProvider = FutureProvider.autoDispose.family<List<Seminar>, D
   final f = ref.watch(seminarFiltersProvider);
   String d(DateTime x) => DateFormat('yyyy-MM-dd').format(x);
   final q = {...f.toQuery(), 'from': d(DateTime(month.year, month.month)), 'to': d(DateTime(month.year, month.month + 1))};
-  final rows = await ref.watch(apiProvider).getList(seminarsPath(q));
-  return rows.map(Seminar.fromJson).toList();
+  return _loadSeminarPages(ref, q, f);
 });
 
 /// Відкриває посилання назовні (календар телефона); у тестах підміняється.

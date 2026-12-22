@@ -646,5 +646,21 @@
   "fiveCalculate": "Vypočítat",
   "fiveRulesPending": "Pravidla výpočtu připravuje college. Výsledek a vysvětlení se zde zobrazí po jejich načtení.",
   "fiveResultPoints": "Body",
-  "fiveResultWhy": "Jak byly body vybrány"
+  "fiveResultWhy": "Jak byly body vybrány",
+  "filterDirection": "Obor",
+  "filterAvailable": "Jen dostupné pro mě",
+  "filterWithSeats": "Jen s volnými místy",
+  "catMaterialNew": "Nové materiály",
+  "catMarketing": "Nabídky a akce (s vaším souhlasem)",
+  "catNewDevice": "Přihlášení z nového zařízení",
+  "loadMore": "Zobrazit další",
+  "pageGone": "Tato stránka už není k dispozici.",
+  "hoursByYear": "Hodiny podle let",
+  "hoursByDirection": "Hodiny podle oborů",
+  "hoursNoDirection": "Bez oboru",
+  "pdfSearch": "Hledat v dokumentu",
+  "pdfNoMatches": "Nic nenalezeno",
+  "pdfPrevMatch": "Předchozí výskyt",
+  "pdfNextMatch": "Další výskyt",
+  "closeSearch": "Zavřít hledání"
 }
