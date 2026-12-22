@@ -9,6 +9,7 @@ import '../features/atlas/atlas_screen.dart';
 import '../features/auth/login_screen.dart';
 import '../features/directions/directions_screen.dart';
 import '../features/osteopathy/osteopathy_screen.dart';
+import '../features/pages/pages_screen.dart';
 import '../features/alumni/alumni_screen.dart';
 import '../features/five_elements/five_elements_screen.dart';
 import '../features/news/news_screen.dart';
@@ -81,6 +82,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/my-data', builder: (_, _) => const MyDataScreen()),
       GoRoute(path: '/settings/notifications', builder: (_, _) => const NotificationSettingsScreen()),
       GoRoute(path: '/about', builder: (_, _) => const AboutScreen()),
+      GoRoute(path: '/pages/:slug', builder: (_, st) => StaticPageScreen(slug: st.pathParameters['slug']!)),
       GoRoute(path: '/about/privacy', builder: (_, _) => const LegalScreen(kind: 'privacy')),
       GoRoute(path: '/about/terms', builder: (_, _) => const LegalScreen(kind: 'terms')),
       GoRoute(path: '/devices', builder: (_, _) => const DevicesScreen()),

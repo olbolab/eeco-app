@@ -119,14 +119,27 @@ class AtlasOffline {
   Future<List<Map<String, dynamic>>?> meridians(String lang) async => _list(await package(lang), 'meridians');
   Future<List<Map<String, dynamic>>?> categories(String lang) async => _list(await package(lang), 'categories');
 
+  /// Ділянки тіла, для яких у пакеті є точки (як `/atlas/areas`).
+  Future<List<Map<String, dynamic>>?> areas(String lang) async {
+    final all = _list(await package(lang), 'points');
+    if (all == null) return null;
+    final count = <String, int>{};
+    for (final p in all) {
+      final a = p['body_area'];
+      if (a is String) count[a] = (count[a] ?? 0) + 1;
+    }
+    return [for (final e in count.entries) {'code': e.key, 'points': e.value}];
+  }
+
   /// Та сама вибірка, що й на сервері: меридіан, категорія, пошук за кодом, піньїнем, ієрогліфом і назвою.
-  Future<List<Map<String, dynamic>>?> points(String lang, {String? meridian, String? category, String q = ''}) async {
+  Future<List<Map<String, dynamic>>?> points(String lang, {String? meridian, String? category, String? area, String q = ''}) async {
     final all = _list(await package(lang), 'points');
     if (all == null) return null;
     final term = q.trim().toLowerCase();
     final key = _key(q);
     final out = all.where((p) {
       if (meridian != null && p['meridian'] != meridian.toUpperCase()) return false;
+      if (area != null && p['body_area'] != area) return false;
       if (category != null && !((p['categories'] as List?) ?? const []).any((c) => (c as Map)['code'] == category)) return false;
       if (term.isEmpty) return true;
       return (key.isNotEmpty && _key('${p['code']}').startsWith(key)) ||
@@ -134,7 +147,7 @@ class AtlasOffline {
           '${p['hanzi'] ?? ''}'.contains(term) ||
           '${p['name'] ?? ''}'.toLowerCase().contains(term);
     });
-    return out.take(200).map((p) => {for (final k in const ['code', 'meridian', 'number', 'pinyin', 'hanzi', 'name']) k: p[k]}).toList();
+    return out.take(200).map((p) => {for (final k in const ['code', 'meridian', 'number', 'pinyin', 'hanzi', 'name', 'body_area']) k: p[k]}).toList();
   }
 
   Future<Map<String, dynamic>?> point(String lang, String code) async {

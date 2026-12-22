@@ -90,7 +90,7 @@ void videoTests() {
     final p = FakeProtector();
     await t.pumpWidget(appWith(a, token: 'tok', extra: [
       screenProtectorProvider.overrideWithValue(p),
-      videoViewBuilderProvider.overrideWithValue((url) => Text('VIDEO:$url', key: const Key('video'))),
+      videoViewBuilderProvider.overrideWithValue((url, key) => Text('VIDEO:$url', key: const Key('video'))),
     ]));
     await t.pumpAndSettle();
     await t.tap(find.byIcon(Icons.menu_book).last);

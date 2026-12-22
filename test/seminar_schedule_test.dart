@@ -46,10 +46,12 @@ void main() {
 
     await t.tap(find.byKey(const Key('open-filters')));
     await t.pumpAndSettle();
+    await t.ensureVisible(find.byKey(const Key('filter-country:all')));
     await t.tap(find.byKey(const Key('filter-country:all')));
     await t.pumpAndSettle();
     await t.tap(find.text('Україна').last);
     await t.pumpAndSettle();
+    await t.ensureVisible(find.byKey(const Key('filters-apply')));
     await t.tap(find.byKey(const Key('filters-apply')));
     await t.pumpAndSettle();
 
@@ -60,6 +62,7 @@ void main() {
     // Скидання повертає повний список
     await t.tap(find.byKey(const Key('open-filters')));
     await t.pumpAndSettle();
+    await t.ensureVisible(find.byKey(const Key('filters-reset')));
     await t.tap(find.byKey(const Key('filters-reset')));
     await t.pumpAndSettle();
     expect(find.text('Усі семінари'), findsOneWidget);

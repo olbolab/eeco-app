@@ -54,6 +54,9 @@ class MemoryTokenStore implements TokenStore {
   Future<void> clear() async => _t = null;
 }
 
+/// Версія застосунку для сервера (статистика за версіями). Виставляється під час запуску; у тестах порожня й не передається.
+String? apiAppVersion;
+
 class ApiClient {
   ApiClient({required this.tokens, Dio? dio, this.onUnauthorized, this.deviceId = 'unknown', this.locale, this.cache, this.onStale, this.onFresh})
       : dio = dio ?? Dio(BaseOptions(baseUrl: AppConfig.apiBaseUrl, connectTimeout: const Duration(seconds: 10), receiveTimeout: const Duration(seconds: 20))) {
@@ -64,6 +67,8 @@ class ApiClient {
       o.headers['X-Device-Id'] = deviceId;
       final lang = await locale?.call();
       if (lang != null) o.headers['X-App-Locale'] = lang;
+      final v = apiAppVersion;
+      if (v != null) o.headers['X-App-Version'] = v;
       o.headers['Accept'] = 'application/json';
       h.next(o);
     }));

@@ -384,6 +384,26 @@ class _Card extends StatelessWidget {
             for (final e in cats.entries)
               if ((e.value['done'] as num) > 0 || e.value['norm'] != null)
                 _Row(name: names[e.key] ?? e.key, v: e.value as Map),
+            if ((hours['by_year'] as List? ?? const []).isNotEmpty) ...[
+              const SizedBox(height: 12),
+              Text(l.hoursByYear, style: Theme.of(context).textTheme.titleSmall),
+              for (final y in (hours['by_year'] as List).cast<Map>())
+                Padding(
+                  key: Key('hours-year:${y['year']}'),
+                  padding: const EdgeInsets.only(top: 2),
+                  child: Text('${y['year']}: ${fmtHours(y['hours'] as num)}'),
+                ),
+            ],
+            if ((hours['by_direction'] as List? ?? const []).length > 1 || ((hours['by_direction'] as List? ?? const []).isNotEmpty && (hours['by_direction'] as List).first['direction'] != null)) ...[
+              const SizedBox(height: 12),
+              Text(l.hoursByDirection, style: Theme.of(context).textTheme.titleSmall),
+              for (final d in (hours['by_direction'] as List).cast<Map>())
+                Padding(
+                  key: Key('hours-dir:${d['direction'] ?? 'none'}'),
+                  padding: const EdgeInsets.only(top: 2),
+                  child: Text('${switch (d['direction']) { 'osteopathy' => l.dirOsteopathy, 'acupuncture' => l.dirAcupuncture, _ => l.hoursNoDirection }}: ${fmtHours(d['hours'] as num)}'),
+                ),
+            ],
           ],
         ),
       ),
