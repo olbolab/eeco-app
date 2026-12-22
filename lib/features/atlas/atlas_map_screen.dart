@@ -10,6 +10,7 @@ import '../../core/atlas_offline.dart';
 import '../../core/bootstrap.dart';
 import '../../core/locale.dart';
 import '../../core/session.dart';
+import '../../core/retry_view.dart';
 import '../../l10n/app_localizations.dart';
 
 /// 2D-атлас (етап 3): карти зі зображенням і розміткою. Модуль `atlas2d` вимкнено за замовчуванням;
@@ -67,7 +68,7 @@ class AtlasMapsScreen extends ConsumerWidget {
       appBar: AppBar(title: Text(l.atlasMaps)),
       body: ref.watch(atlasMapsProvider).when(
             loading: () => const Center(child: CircularProgressIndicator()),
-            error: (e, _) => Center(child: FilledButton(onPressed: () => ref.invalidate(atlasMapsProvider), child: Text(l.retry))),
+            error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(atlasMapsProvider)),
             data: (items) => items.isEmpty
                 ? Center(child: Padding(padding: const EdgeInsets.all(24), child: Text(l.atlasMapsEmpty, key: const Key('maps-empty'), textAlign: TextAlign.center)))
                 : ListView(children: [
@@ -113,7 +114,7 @@ class _AtlasMapScreenState extends ConsumerState<AtlasMapScreen> {
       ]),
       body: map.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: FilledButton(onPressed: () => ref.invalidate(atlasMapProvider(widget.code)), child: Text(l.retry))),
+        error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(atlasMapProvider(widget.code))),
         data: (m) => Column(children: [
           if (m['demo'] == true) Container(key: const Key('map-demo'), width: double.infinity, color: Colors.amber.shade200, padding: const EdgeInsets.all(8), child: Text(l.atlasMapDemoNotice, style: const TextStyle(color: Colors.black87), textAlign: TextAlign.center)),
           Expanded(

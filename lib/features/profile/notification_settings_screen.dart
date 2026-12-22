@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/api.dart';
 import '../../core/session.dart';
+import '../../core/retry_view.dart';
 import '../../l10n/app_localizations.dart';
 
 class NotificationCategory {
@@ -68,7 +69,7 @@ class _NotificationSettingsScreenState extends ConsumerState<NotificationSetting
       appBar: AppBar(title: Text(l.notificationSettings)),
       body: async.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: FilledButton(onPressed: () => ref.invalidate(notificationSettingsProvider), child: Text(l.retry))),
+        error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(notificationSettingsProvider)),
         data: (items) => ListView(children: [
           Padding(padding: const EdgeInsets.fromLTRB(16, 12, 16, 8), child: Text(l.notificationSettingsNote, style: Theme.of(context).textTheme.bodySmall)),
           for (final c in items)

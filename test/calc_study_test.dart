@@ -141,7 +141,7 @@ void main() {
     expect(find.text('Вогонь'), findsNWidgets(2)); // чип і значення результату
     await t.tap(find.byKey(const Key('opt:element:fire')));
     await t.pumpAndSettle();
-    expect(find.text('earth'), findsOneWidget); // немає такої опції: показується код як є
+    expect(find.text('Земля'), findsOneWidget); // немає такої опції в чипах: назва елемента мовою інтерфейсу, а не код
   });
 
   testWidgets('published calculator has no draft banner; unsupported op asks to update the app', (t) async {

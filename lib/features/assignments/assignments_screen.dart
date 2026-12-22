@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/api.dart';
 import '../../core/session.dart';
+import '../../core/retry_view.dart';
 import '../../l10n/app_localizations.dart';
 
 final assignmentsProvider = FutureProvider.autoDispose((ref) => ref.watch(apiProvider).getList('/me/assignments'));
@@ -36,7 +37,7 @@ class AssignmentsScreen extends ConsumerWidget {
       appBar: AppBar(title: Text(l.assignmentsTitle)),
       body: ref.watch(assignmentsProvider).when(
             loading: () => const Center(child: CircularProgressIndicator()),
-            error: (e, _) => Center(child: FilledButton(onPressed: () => ref.invalidate(assignmentsProvider), child: Text(l.retry))),
+            error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(assignmentsProvider)),
             data: (items) => items.isEmpty
                 ? Center(child: Text(l.assignmentsEmpty, key: const Key('assignments-empty')))
                 : RefreshIndicator(

@@ -14,6 +14,7 @@ import '../../core/session.dart';
 import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../../core/web_test.dart';
+import '../../core/retry_view.dart';
 import 'image_view.dart';
 import 'interactive_view.dart';
 import 'lock_text.dart';
@@ -133,7 +134,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
         Expanded(
           child: async.when(
             loading: () => const Center(child: CircularProgressIndicator()),
-            error: (e, _) => Center(child: FilledButton(onPressed: () => ref.invalidate(libraryProvider(_key)), child: Text(l.retry))),
+            error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(libraryProvider(_key))),
             data: (items) => items.isEmpty
                 ? Center(child: Padding(padding: const EdgeInsets.all(24), child: Text(_emptyText(l), key: const Key('library-empty'), textAlign: TextAlign.center)))
                 : ListView(children: [for (final m in items) _tile(context, l, m, offline)]),

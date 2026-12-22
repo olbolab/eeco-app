@@ -12,6 +12,7 @@
   "loginTitle": "Přihlášení",
   "phoneLabel": "Telefonní číslo",
   "phoneHint": "+420...",
+  "phoneInvalid": "Zadejte telefonní číslo v mezinárodním formátu, například +380671234567.",
   "sendCode": "Poslat kód",
   "loginUseEmail": "Přihlásit se e-mailem",
   "loginUsePhone": "Přihlásit se telefonním číslem",
@@ -115,6 +116,8 @@
   "onbNext": "Další",
   "onbStart": "Začít",
   "retry": "Zkusit znovu",
+  "itemGone": "Tento záznam není dostupný nebo byl odstraněn",
+  "loadFailed": "Nepodařilo se načíst. Zkuste to znovu.",
   "searchTitle": "Hledání",
   "searchHint": "Hledat v aplikaci",
   "searchMinChars": "Zadejte alespoň 2 znaky",
@@ -465,11 +468,11 @@
     }
   },
   "materialUnavailable": "Tento materiál momentálně není dostupný",
-  "tileCourses": "Courses",
-  "coursesTitle": "Online courses",
-  "coursesEmpty": "No courses yet",
-  "courseCompleted": "Course completed",
-  "courseContinue": "Continue",
+  "tileCourses": "Kurzy",
+  "coursesTitle": "Online kurzy",
+  "coursesEmpty": "Zatím nejsou žádné kurzy",
+  "courseCompleted": "Kurz dokončen",
+  "courseContinue": "Pokračovat",
   "courseMinutes": "{n} min",
   "@courseMinutes": {
     "placeholders": {
@@ -478,7 +481,7 @@
       }
     }
   },
-  "courseHoursCredit": "Study hours for completion: {h}",
+  "courseHoursCredit": "Studijní hodiny za dokončení: {h}",
   "@courseHoursCredit": {
     "placeholders": {
       "h": {
@@ -486,19 +489,19 @@
       }
     }
   },
-  "courseLockRole": "This course is not available for your role",
-  "courseLockLevel": "This course opens at a higher study level",
-  "courseLockBranch": "This course is not available for your branch",
-  "courseLockedGeneric": "This course is not available to you yet",
-  "courseSaveFailed": "Could not save progress. Try again.",
+  "courseLockRole": "Tento kurz není dostupný pro vaši roli",
+  "courseLockLevel": "Tento kurz se otevře na vyšší úrovni studia",
+  "courseLockBranch": "Tento kurz není dostupný pro vaši pobočku",
+  "courseLockedGeneric": "Tento kurz zatím není pro vás dostupný",
+  "courseSaveFailed": "Průběh se nepodařilo uložit. Zkuste to znovu.",
   "lessonTypeText": "Text",
   "lessonTypeVideo": "Video",
-  "lessonTypeFile": "File",
-  "lessonOpenVideo": "Watch video",
-  "lessonOpenFile": "Open file",
-  "lessonMarkDone": "Mark as completed",
-  "lessonDone": "Completed (tap to undo)",
-  "courseProgress": "Completed {done} of {total}",
+  "lessonTypeFile": "Soubor",
+  "lessonOpenVideo": "Přehrát video",
+  "lessonOpenFile": "Otevřít soubor",
+  "lessonMarkDone": "Označit jako dokončené",
+  "lessonDone": "Dokončeno (klepnutím zrušíte)",
+  "courseProgress": "Dokončeno {done} z {total}",
   "@courseProgress": {
     "placeholders": {
       "done": {

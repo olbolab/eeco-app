@@ -13,6 +13,7 @@ import '../../core/bootstrap.dart';
 import '../../core/locale.dart';
 import '../../core/session.dart';
 import '../../core/theme.dart';
+import '../../core/retry_view.dart';
 import '../../l10n/app_localizations.dart';
 import 'atlas_map_screen.dart' show atlas2dEnabled;
 
@@ -142,7 +143,7 @@ class _Meridians extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     return ref.watch(meridiansProvider).when(
           loading: () => const Center(child: CircularProgressIndicator()),
-          error: (e, _) => Center(child: FilledButton(onPressed: () => ref.invalidate(meridiansProvider), child: Text(l.retry))),
+          error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(meridiansProvider)),
           data: (items) => items.isEmpty
               ? Center(child: Padding(padding: const EdgeInsets.all(24), child: Text(l.atlasEmpty, key: const Key('atlas-empty'), textAlign: TextAlign.center)))
               : ListView(children: [
@@ -336,7 +337,7 @@ class FavoritesScreen extends ConsumerWidget {
       appBar: AppBar(title: Text(l.atlasFavorites)),
       body: ref.watch(favoritesProvider).when(
             loading: () => const Center(child: CircularProgressIndicator()),
-            error: (e, _) => Center(child: FilledButton(onPressed: () => ref.invalidate(favoritesProvider), child: Text(l.retry))),
+            error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(favoritesProvider)),
             data: (items) => items.isEmpty
                 ? Center(child: Padding(padding: const EdgeInsets.all(24), child: Text(l.atlasFavoritesEmpty, key: const Key('fav-empty'), textAlign: TextAlign.center)))
                 : ListView(children: [

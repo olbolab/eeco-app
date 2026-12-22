@@ -12,6 +12,7 @@
   "loginTitle": "Logowanie",
   "phoneLabel": "Numer telefonu",
   "phoneHint": "+48...",
+  "phoneInvalid": "Wpisz numer telefonu w formacie międzynarodowym, na przykład +380671234567.",
   "sendCode": "Wyślij kod",
   "loginUseEmail": "Zaloguj się e-mailem",
   "loginUsePhone": "Zaloguj się numerem telefonu",
@@ -115,6 +116,8 @@
   "onbNext": "Dalej",
   "onbStart": "Zaczynamy",
   "retry": "Spróbuj ponownie",
+  "itemGone": "Ten wpis jest niedostępny lub został usunięty",
+  "loadFailed": "Nie udało się wczytać. Spróbuj ponownie.",
   "searchTitle": "Szukaj",
   "searchHint": "Szukaj w aplikacji",
   "searchMinChars": "Wpisz co najmniej 2 znaki",
@@ -465,11 +468,11 @@
     }
   },
   "materialUnavailable": "Ten materiał jest obecnie niedostępny",
-  "tileCourses": "Courses",
-  "coursesTitle": "Online courses",
-  "coursesEmpty": "No courses yet",
-  "courseCompleted": "Course completed",
-  "courseContinue": "Continue",
+  "tileCourses": "Kursy",
+  "coursesTitle": "Kursy online",
+  "coursesEmpty": "Brak kursów",
+  "courseCompleted": "Kurs ukończony",
+  "courseContinue": "Kontynuuj",
   "courseMinutes": "{n} min",
   "@courseMinutes": {
     "placeholders": {
@@ -478,7 +481,7 @@
       }
     }
   },
-  "courseHoursCredit": "Study hours for completion: {h}",
+  "courseHoursCredit": "Godziny nauki za ukończenie: {h}",
   "@courseHoursCredit": {
     "placeholders": {
       "h": {
@@ -486,19 +489,19 @@
       }
     }
   },
-  "courseLockRole": "This course is not available for your role",
-  "courseLockLevel": "This course opens at a higher study level",
-  "courseLockBranch": "This course is not available for your branch",
-  "courseLockedGeneric": "This course is not available to you yet",
-  "courseSaveFailed": "Could not save progress. Try again.",
-  "lessonTypeText": "Text",
-  "lessonTypeVideo": "Video",
-  "lessonTypeFile": "File",
-  "lessonOpenVideo": "Watch video",
-  "lessonOpenFile": "Open file",
-  "lessonMarkDone": "Mark as completed",
-  "lessonDone": "Completed (tap to undo)",
-  "courseProgress": "Completed {done} of {total}",
+  "courseLockRole": "Ten kurs nie jest dostępny dla Twojej roli",
+  "courseLockLevel": "Ten kurs otwiera się na wyższym poziomie nauki",
+  "courseLockBranch": "Ten kurs nie jest dostępny dla Twojego oddziału",
+  "courseLockedGeneric": "Ten kurs nie jest jeszcze dla Ciebie dostępny",
+  "courseSaveFailed": "Nie udało się zapisać postępu. Spróbuj ponownie.",
+  "lessonTypeText": "Tekst",
+  "lessonTypeVideo": "Wideo",
+  "lessonTypeFile": "Plik",
+  "lessonOpenVideo": "Obejrzyj wideo",
+  "lessonOpenFile": "Otwórz plik",
+  "lessonMarkDone": "Oznacz jako ukończone",
+  "lessonDone": "Ukończone (dotknij, aby cofnąć)",
+  "courseProgress": "Ukończono {done} z {total}",
   "@courseProgress": {
     "placeholders": {
       "done": {

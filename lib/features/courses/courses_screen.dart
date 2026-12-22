@@ -7,6 +7,7 @@ import '../../core/locale.dart';
 import '../../core/mini_markdown.dart';
 import '../../core/session.dart';
 import '../../core/theme.dart';
+import '../../core/retry_view.dart';
 import '../../l10n/app_localizations.dart';
 import '../library/lock_text.dart';
 import '../library/library_screen.dart';
@@ -53,7 +54,7 @@ class CoursesScreen extends ConsumerWidget {
       appBar: AppBar(title: Text(alumni ? l.alumniCoursesTitle : l.coursesTitle)),
       body: ref.watch(provider).when(
             loading: () => const Center(child: CircularProgressIndicator()),
-            error: (e, _) => Center(child: FilledButton(onPressed: () => ref.invalidate(provider), child: Text(l.retry))),
+            error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(provider)),
             data: (items) => items.isEmpty
                 ? Center(child: Text(l.coursesEmpty, key: const Key('courses-empty')))
                 : RefreshIndicator(

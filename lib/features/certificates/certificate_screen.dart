@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/retry_view.dart';
 import '../../core/session.dart';
 import '../../l10n/app_localizations.dart';
 import '../library/library_screen.dart' show pdfViewBuilderProvider;
@@ -27,7 +28,7 @@ class CertificateScreen extends ConsumerWidget {
       appBar: AppBar(title: Text(l.certificateTitle)),
       body: ref.watch(_certPdfProvider(id)).when(
             loading: () => const Center(child: CircularProgressIndicator()),
-            error: (e, _) => Center(child: Text(l.retry)),
+            error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(_certPdfProvider(id))),
             data: (b) => ref.watch(pdfViewBuilderProvider)(b, 'certificate-$id.pdf'),
           ),
     );

@@ -12,6 +12,7 @@
   "loginTitle": "Вход",
   "phoneLabel": "Телефонен номер",
   "phoneHint": "+359...",
+  "phoneInvalid": "Въведете телефонния номер в международен формат, например +380671234567.",
   "sendCode": "Изпрати код",
   "loginUseEmail": "Вход с имейл",
   "loginUsePhone": "Вход с телефонен номер",
@@ -115,6 +116,8 @@
   "onbNext": "Напред",
   "onbStart": "Започни",
   "retry": "Опитай отново",
+  "itemGone": "Този запис не е наличен или е изтрит",
+  "loadFailed": "Не успяхме да заредим. Опитайте отново.",
   "searchTitle": "Търсене",
   "searchHint": "Търсене в приложението",
   "searchMinChars": "Въведете поне 2 знака",
@@ -465,12 +468,12 @@
     }
   },
   "materialUnavailable": "Този материал в момента не е достъпен",
-  "tileCourses": "Courses",
-  "coursesTitle": "Online courses",
-  "coursesEmpty": "No courses yet",
-  "courseCompleted": "Course completed",
-  "courseContinue": "Continue",
-  "courseMinutes": "{n} min",
+  "tileCourses": "Курсове",
+  "coursesTitle": "Онлайн курсове",
+  "coursesEmpty": "Все още няма курсове",
+  "courseCompleted": "Курсът е завършен",
+  "courseContinue": "Продължи",
+  "courseMinutes": "{n} мин",
   "@courseMinutes": {
     "placeholders": {
       "n": {
@@ -478,7 +481,7 @@
       }
     }
   },
-  "courseHoursCredit": "Study hours for completion: {h}",
+  "courseHoursCredit": "Учебни часове за завършване: {h}",
   "@courseHoursCredit": {
     "placeholders": {
       "h": {
@@ -486,19 +489,19 @@
       }
     }
   },
-  "courseLockRole": "This course is not available for your role",
-  "courseLockLevel": "This course opens at a higher study level",
-  "courseLockBranch": "This course is not available for your branch",
-  "courseLockedGeneric": "This course is not available to you yet",
-  "courseSaveFailed": "Could not save progress. Try again.",
-  "lessonTypeText": "Text",
-  "lessonTypeVideo": "Video",
-  "lessonTypeFile": "File",
-  "lessonOpenVideo": "Watch video",
-  "lessonOpenFile": "Open file",
-  "lessonMarkDone": "Mark as completed",
-  "lessonDone": "Completed (tap to undo)",
-  "courseProgress": "Completed {done} of {total}",
+  "courseLockRole": "Този курс не е достъпен за вашата роля",
+  "courseLockLevel": "Този курс се отваря на по-високо ниво на обучение",
+  "courseLockBranch": "Този курс не е достъпен за вашия клон",
+  "courseLockedGeneric": "Този курс още не е достъпен за вас",
+  "courseSaveFailed": "Напредъкът не можа да се запази. Опитайте отново.",
+  "lessonTypeText": "Текст",
+  "lessonTypeVideo": "Видео",
+  "lessonTypeFile": "Файл",
+  "lessonOpenVideo": "Гледай видеото",
+  "lessonOpenFile": "Отвори файла",
+  "lessonMarkDone": "Отбележи като преминат",
+  "lessonDone": "Преминат (докоснете, за да отмените)",
+  "courseProgress": "Преминати {done} от {total}",
   "@courseProgress": {
     "placeholders": {
       "done": {
