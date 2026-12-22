@@ -662,5 +662,6 @@
   "pdfNoMatches": "Brak wyników",
   "pdfPrevMatch": "Poprzednie trafienie",
   "pdfNextMatch": "Następne trafienie",
-  "closeSearch": "Zamknij wyszukiwanie"
+  "closeSearch": "Zamknij wyszukiwanie",
+  "calcOpposite": "Przeciwny meridian"
 }

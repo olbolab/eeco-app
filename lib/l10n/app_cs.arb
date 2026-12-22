@@ -662,5 +662,6 @@
   "pdfNoMatches": "Nic nenalezeno",
   "pdfPrevMatch": "Předchozí výskyt",
   "pdfNextMatch": "Další výskyt",
-  "closeSearch": "Zavřít hledání"
+  "closeSearch": "Zavřít hledání",
+  "calcOpposite": "Protilehlý meridián"
 }

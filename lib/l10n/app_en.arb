@@ -674,5 +674,6 @@
   "pdfNoMatches": "No matches",
   "pdfPrevMatch": "Previous match",
   "pdfNextMatch": "Next match",
-  "closeSearch": "Close search"
+  "closeSearch": "Close search",
+  "calcOpposite": "Opposite meridian"
 }

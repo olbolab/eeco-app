@@ -1,4 +1,5 @@
 import 'package:eeco_app/core/push.dart';
+import 'package:eeco_app/features/calculators/calculators_screen.dart' show dialTimeAt;
 import 'package:eeco_app/features/seminars/seminar_filters.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -166,5 +167,44 @@ void main() {
     await t.pumpAndSettle();
     expect(find.byKey(const Key('hours-year:2025')), findsOneWidget);
     expect(find.byKey(const Key('hours-dir:osteopathy')), findsOneWidget);
+  });
+
+  test('Б7: a tap on the dial maps to a time in 5-minute steps, 00:00 on top, clockwise', () {
+    const size = Size(260, 260);
+    expect(dialTimeAt(const Offset(130, 0), size), '00:00');
+    expect(dialTimeAt(const Offset(260, 130), size), '06:00');
+    expect(dialTimeAt(const Offset(130, 260), size), '12:00');
+    expect(dialTimeAt(const Offset(0, 130), size), '18:00');
+  });
+
+  testWidgets('Б7: tapping the dial picks the time, shows the college meridian texts and "Current time" returns to now', (t) async {
+    t.view.physicalSize = const Size(390, 844);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    final def = {
+      'code': 'demo',
+      'title': 'Demo',
+      'inputs': [{'id': 'time', 'type': 'time', 'default': 'now'}],
+      'tables': {'clock': {'rows': [{'from': '00:00', 'to': '06:00', 'meridian': 'AAA'}, {'from': '06:00', 'to': '12:00', 'meridian': 'CCC'}, {'from': '12:00', 'to': '24:00', 'meridian': 'BBB'}]}},
+      'steps': [{'op': 'time_to_slot', 'in': r'$time', 'table': 'clock', 'out': 'active'}],
+      'outputs': [{'id': 'active', 'type': 'meridian', 'display': 'clock_highlight'}],
+      'meridians': {'CCC': {'description': {'uk': 'Опис від коледжу', 'en': 'College text'}, 'opposite': 'AAA'}, 'AAA': {'description': {'uk': 'Протилежний опис'}}},
+    };
+    final a = FakeAdapter({
+      'GET /me': (200, user),
+      'GET /calculators/demo': (200, {'code': 'demo', 'version': '1.0.0', 'status': 'published', 'title': 'Demo', 'definition': def}),
+    });
+    await t.pumpWidget(appWith(a, token: 'tok', initial: '/calculators/demo'));
+    await t.pumpAndSettle();
+    await t.tapAt(t.getTopLeft(find.byKey(const Key('dial-tap'))) + const Offset(258, 130));
+    await t.pumpAndSettle();
+    expect(find.text('06:00'), findsOneWidget);
+    expect(find.textContaining('CCC'), findsWidgets);
+    expect(find.text('Опис від коледжу'), findsOneWidget);
+    expect(find.textContaining('Протилежний меридіан: AAA'), findsOneWidget);
+    expect(find.text('Протилежний опис'), findsOneWidget);
+    await t.tap(find.byKey(const Key('time-now')));
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('time-now')), findsNothing);
   });
 }

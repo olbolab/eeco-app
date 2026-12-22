@@ -662,5 +662,6 @@
   "pdfNoMatches": "Няма резултати",
   "pdfPrevMatch": "Предишно съвпадение",
   "pdfNextMatch": "Следващо съвпадение",
-  "closeSearch": "Затвори търсенето"
+  "closeSearch": "Затвори търсенето",
+  "calcOpposite": "Противоположен меридиан"
 }
