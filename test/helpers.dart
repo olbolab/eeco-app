@@ -44,7 +44,7 @@ Widget appWith(FakeAdapter a, {String? token, CacheStore? cache, String initial 
   return ProviderScope(overrides: [
     tokenStoreProvider.overrideWithValue(store),
     cacheStoreProvider.overrideWithValue(cache),
-    apiProvider.overrideWith((ref) => ApiClient(tokens: store, dio: dio, cache: cache, onStale: () => Future.microtask(() => ref.read(offlineFlagProvider.notifier).set(true)), onFresh: () => Future.microtask(() => ref.read(offlineFlagProvider.notifier).set(false)), onUnauthorized: () => ref.read(sessionProvider.notifier).signedOut())),
+    apiProvider.overrideWith((ref) => ApiClient(tokens: store, dio: dio, cache: cache, onStale: (at) => Future.microtask(() => ref.read(offlineFlagProvider.notifier).set(true)), onFresh: () => Future.microtask(() => ref.read(offlineFlagProvider.notifier).set(false)), onUnauthorized: () => ref.read(sessionProvider.notifier).signedOut())),
     initialRouteProvider.overrideWithValue(initial),
     ...extra,
   ], child: const EecoApp());

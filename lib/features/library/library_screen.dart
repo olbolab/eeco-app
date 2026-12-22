@@ -150,7 +150,10 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
             error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(libraryProvider(_key))),
             data: (items) => items.isEmpty
                 ? Center(child: Padding(padding: const EdgeInsets.all(24), child: Text(_emptyText(l), key: const Key('library-empty'), textAlign: TextAlign.center)))
-                : ListView(children: [for (final m in items) _tile(context, l, m, offline)]),
+                : RefreshIndicator(
+                    onRefresh: () async => ref.invalidate(libraryProvider(_key)),
+                    child: ListView(physics: const AlwaysScrollableScrollPhysics(), children: [for (final m in items) _tile(context, l, m, offline)]),
+                  ),
           ),
         ),
       ]),
@@ -211,6 +214,8 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     if (meta is! Map) return l.locked;
     final level = meta['required_level'];
     if (level is int) return levelLockText(l, level);
+    final seminars = meta['seminars'];
+    if (seminars is List && seminars.isNotEmpty) return l.lockedSeminar(seminars.join(', '));
     final groups = meta['groups'];
     if (groups is List && groups.isNotEmpty) return l.lockedGroup(groups.join(', '));
     return l.locked;

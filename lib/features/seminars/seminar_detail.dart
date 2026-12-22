@@ -110,6 +110,7 @@ class _Body extends ConsumerWidget {
         )
       else if (s.teacher != null)
         _Row(icon: Icons.person_outline, text: '${l.filterTeacher}: ${s.teacher}', k: 'seminar-teacher'),
+      if (s.prerequisites != null) _Row(icon: Icons.checklist, text: l.seminarPrerequisites(s.prerequisites!), k: 'seminar-prerequisites'),
       if (s.description != null) ...[
         const SizedBox(height: 12),
         Container(key: const Key('seminar-description'), alignment: AlignmentDirectional.centerStart, child: MiniMarkdown(s.description!)),

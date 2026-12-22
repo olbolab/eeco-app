@@ -8,6 +8,7 @@ import '../../core/directions.dart';
 import '../../core/session.dart';
 import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
+import '../../core/bootstrap.dart';
 import '../onboarding/onboarding_screen.dart';
 
 /// Заставка з двома логотипами. Дотик (або кілька секунд) прибирає її: незалогінений бачить вхід,
@@ -46,7 +47,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
     }
     _left = true;
     // Вступні екрани бачить лише новий користувач до входу, один раз.
-    final intro = !s.signedIn && !await onboardingSeen();
+    final intro = !s.signedIn && !await onboardingSeen() && (await ref.read(bootstrapProvider.future).timeout(const Duration(seconds: 3), onTimeout: () => Bootstrap.empty)).onboarding;
     if (!mounted) return;
     context.go(intro ? '/onboarding' : !s.signedIn ? '/login' : (ref.read(directionProvider) == null ? '/directions' : '/home'));
   }

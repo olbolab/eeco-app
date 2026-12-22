@@ -82,7 +82,8 @@ class ApiClient {
   final void Function()? onUnauthorized;
   final CacheStore? cache;
   /// Ответ взят из локального кеша (нет сети) / получен с сервера — для индикатора «офлайн».
-  final void Function()? onStale;
+  /// [savedAt] — коли збережену відповідь отримали з сервера.
+  final void Function(DateTime? savedAt)? onStale;
   final void Function()? onFresh;
 
   Future<T> _call<T>(Future<Response<dynamic>> Function() f, T Function(dynamic) map) async {
@@ -105,12 +106,14 @@ class ApiClient {
       final r = await _call(() => dio.get(p), (d) => d);
       onFresh?.call();
       await cache?.write(key, utf8.encode(jsonEncode(r)));
+      await cache?.write('at:$key', utf8.encode(DateTime.now().toIso8601String()));
       return map(r);
     } on ApiException catch (e) {
       if (!e.isNetwork) rethrow;
       final b = await cache?.read(key);
       if (b == null) rethrow;
-      onStale?.call();
+      final at = await cache?.read('at:$key');
+      onStale?.call(at == null ? null : DateTime.tryParse(utf8.decode(at)));
       return map(jsonDecode(utf8.decode(b)));
     }
   }

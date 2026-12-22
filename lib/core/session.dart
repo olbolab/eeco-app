@@ -27,6 +27,15 @@ class OfflineFlag extends Notifier<bool> {
 
 final offlineFlagProvider = NotifierProvider<OfflineFlag, bool>(OfflineFlag.new);
 
+/// Дата збережених даних, які зараз показано без мережі.
+class OfflineDate extends Notifier<DateTime?> {
+  @override
+  DateTime? build() => null;
+  void set(DateTime? at) => state = at;
+}
+
+final offlineDateProvider = NotifierProvider<OfflineDate, DateTime?>(OfflineDate.new);
+
 final deviceIntegrityProvider = Provider<DeviceIntegrity>((ref) => const FileDeviceIntegrity());
 final offlineMaterialsProvider = Provider<OfflineMaterials>((ref) => OfflineMaterials(ref.watch(cacheStoreProvider)));
 
@@ -34,7 +43,10 @@ final apiProvider = Provider<ApiClient>((ref) => ApiClient(
       tokens: ref.watch(tokenStoreProvider),
       locale: currentLocaleCode,
       cache: ref.watch(cacheStoreProvider),
-      onStale: () => Future.microtask(() => ref.read(offlineFlagProvider.notifier).set(true)),
+      onStale: (at) => Future.microtask(() {
+        ref.read(offlineDateProvider.notifier).set(at);
+        ref.read(offlineFlagProvider.notifier).set(true);
+      }),
       onFresh: () => Future.microtask(() => ref.read(offlineFlagProvider.notifier).set(false)),
       onUnauthorized: () => ref.read(sessionProvider.notifier).signedOut(),
     ));

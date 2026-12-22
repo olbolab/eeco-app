@@ -34,6 +34,7 @@ class Seminar {
     this.direction,
     this.venue,
     this.description,
+    this.prerequisites,
     this.venueTime,
     this.changes = const [],
   });
@@ -64,6 +65,7 @@ class Seminar {
   final String? direction;
   final SeminarVenue? venue;
   final String? description;
+  final String? prerequisites;
   /// Час у місці проведення (за часовим поясом філії); null — сервер його не передав.
   final SeminarVenueTime? venueTime;
   /// Історія змін (лише в картці семінару), новіші першими.
@@ -117,6 +119,7 @@ class Seminar {
     direction: j['direction'] as String?,
     venue: SeminarVenue.fromJson(j['venue']),
     description: (j['description'] as String?)?.trim().isEmpty ?? true ? null : (j['description'] as String).trim(),
+    prerequisites: j['prerequisites'] as String?,
     venueTime: SeminarVenueTime.fromJson(j['venue_time']),
     changes: ((j['changes'] as List?) ?? const []).map((e) => SeminarChange.fromJson(Map<String, dynamic>.from(e as Map))).toList(),
   );

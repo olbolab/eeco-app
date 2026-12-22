@@ -64,7 +64,9 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
           final items = [...first, ..._older];
           return items.isEmpty
               ? Center(child: Text(l.empty))
-              : ListView(children: [
+              : RefreshIndicator(
+                  onRefresh: () async => ref.invalidate(notificationsProvider),
+                  child: ListView(physics: const AlwaysScrollableScrollPhysics(), children: [
                   for (final n in items)
                     ListTile(
                       leading: Icon(n['read'] == true ? Icons.notifications_none : Icons.notifications_active),
@@ -84,7 +86,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                         child: _loading ? const SizedBox(height: 18, width: 18, child: CircularProgressIndicator(strokeWidth: 2)) : Text(l.loadMore),
                       ),
                     ),
-                ]);
+                ]));
         },
       ),
     );

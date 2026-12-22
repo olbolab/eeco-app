@@ -30,7 +30,7 @@ class MyGroupsScreen extends ConsumerWidget {
             data: (d) {
               final groups = (d['data'] as List).cast<Map>();
               if (groups.isEmpty) return Center(child: Text(l.groupsEmpty, key: const Key('groups-empty')));
-              return ListView(children: [
+              return RefreshIndicator(onRefresh: () async => ref.invalidate(myGroupsProvider), child: ListView(physics: const AlwaysScrollableScrollPhysics(), children: [
                 for (final g in groups) ...[
                   ListTile(
                     key: Key('group:${g['id']}'),
@@ -58,7 +58,7 @@ class MyGroupsScreen extends ConsumerWidget {
                   ],
                   const Divider(),
                 ],
-              ]);
+              ]));
             },
           ),
     );

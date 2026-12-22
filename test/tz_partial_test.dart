@@ -178,6 +178,7 @@ void main() {
   });
 
   testWidgets('Б7: tapping the dial picks the time, shows the college meridian texts and "Current time" returns to now', (t) async {
+    SharedPreferences.setMockInitialValues({'atlas_disclaimer_accepted': true});
     t.view.physicalSize = const Size(390, 844);
     t.view.devicePixelRatio = 1;
     addTearDown(t.view.reset);

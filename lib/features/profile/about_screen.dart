@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/bootstrap.dart' show appVersionProvider;
 import '../../core/locale.dart';
 import '../../core/mini_markdown.dart';
+import '../../core/disclaimer.dart';
 import '../../l10n/app_localizations.dart';
 import '../pages/pages_screen.dart';
 
@@ -44,6 +45,8 @@ class AboutScreen extends ConsumerWidget {
         const Divider(),
         ListTile(key: const Key('about-privacy'), leading: const Icon(Icons.privacy_tip_outlined), title: Text(l.aboutPrivacy), trailing: const Icon(Icons.chevron_right), onTap: () => context.push('/about/privacy')),
         ListTile(key: const Key('about-terms'), leading: const Icon(Icons.gavel_outlined), title: Text(l.aboutTerms), trailing: const Icon(Icons.chevron_right), onTap: () => context.push('/about/terms')),
+        ListTile(key: const Key('about-disclaimer'), leading: const Icon(Icons.info_outline), title: Text(l.disclaimerTitle), onTap: () => showDisclaimer(context)),
+        ListTile(key: const Key('about-licenses'), leading: const Icon(Icons.description_outlined), title: Text(l.aboutLicenses), trailing: const Icon(Icons.chevron_right), onTap: () => showLicensePage(context: context, applicationName: 'EECO Academy', applicationVersion: version)),
         // Сторінки, які адміністратор створив у розділі «Сторінки» й позначив «показувати в меню».
         for (final p in ref.watch(menuPagesProvider).asData?.value ?? const <({String slug, String title})>[])
           ListTile(key: Key('about-page:${p.slug}'), leading: const Icon(Icons.article_outlined), title: Text(p.title), trailing: const Icon(Icons.chevron_right), onTap: () => context.push('/pages/${p.slug}')),

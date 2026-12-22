@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -137,6 +138,7 @@ class _Shell extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final offline = ref.watch(offlineFlagProvider);
+    final savedAt = ref.watch(offlineDateProvider);
     // «Назад» з будь-якої вкладки, окрім «Головної», веде на «Головну»; закриває застосунок лише вона.
     return PopScope(
       canPop: shell.currentIndex == 0,
@@ -147,7 +149,7 @@ class _Shell extends ConsumerWidget {
       body: Column(children: [
         Expanded(child: shell),
         if (offline)
-          Container(key: const Key('offline-banner'), width: double.infinity, color: EecoColors.yellow, padding: const EdgeInsets.all(6), child: Text(l.offlineBanner, textAlign: TextAlign.center, style: const TextStyle(color: EecoColors.ink, fontWeight: FontWeight.w500))),
+          Container(key: const Key('offline-banner'), width: double.infinity, color: EecoColors.yellow, padding: const EdgeInsets.all(6), child: Text(savedAt == null ? l.offlineBanner : l.offlineBannerAt(DateFormat.yMMMd(Localizations.localeOf(context).toString()).add_Hm().format(savedAt)), textAlign: TextAlign.center, style: const TextStyle(color: EecoColors.ink, fontWeight: FontWeight.w500))),
       ]),
       bottomNavigationBar: NavigationBar(
         selectedIndex: shell.currentIndex,

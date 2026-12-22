@@ -359,6 +359,7 @@ class TeacherAssignmentsScreen extends ConsumerWidget {
     final title = TextEditingController();
     final body = TextEditingController();
     String? due;
+    PickedFile? file;
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => StatefulBuilder(
@@ -381,6 +382,18 @@ class TeacherAssignmentsScreen extends ConsumerWidget {
                   },
                 ),
               ),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton.icon(
+                  key: const Key('assignment-attach'),
+                  icon: const Icon(Icons.attach_file),
+                  label: Text(file?.name ?? l.assignmentAttach),
+                  onPressed: () async {
+                    final f = await ref.read(filePickProvider)(const ['pdf', 'png', 'jpg', 'jpeg', 'docx']);
+                    if (f != null) setS(() => file = f);
+                  },
+                ),
+              ),
             ]),
           ),
           actions: [
@@ -394,7 +407,12 @@ class TeacherAssignmentsScreen extends ConsumerWidget {
     final b = body.text.trim();
     if (ok != true || t.isEmpty || !context.mounted) return;
     try {
-      await ref.read(apiProvider).post('/teacher/seminars/$id/assignments', {'title': t, if (b.isNotEmpty) 'body': b, 'due_on': ?due});
+      final path = '/teacher/seminars/$id/assignments';
+      if (file case final f?) {
+        await ref.read(apiProvider).postFile(path, field: 'file', filename: f.name, bytes: f.bytes, fields: {'title': t, if (b.isNotEmpty) 'body': b, 'due_on': ?due});
+      } else {
+        await ref.read(apiProvider).post(path, {'title': t, if (b.isNotEmpty) 'body': b, 'due_on': ?due});
+      }
       ref.invalidate(_teacherAssignmentsProvider(id));
     } on ApiException {
       if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.assignmentsFailed)));
