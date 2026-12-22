@@ -56,7 +56,7 @@ class HomeScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
         Text(ref.tr('appTitle', l.appTitle)),
-        Text('College of Osteopathy EECO', key: const Key('college-subtitle'), maxLines: 1, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.labelSmall),
+        Text('College of Osteopathy EECO', key: const Key('college-subtitle'), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w400)),
       ]), actions: [
         if (dir != null)
           IconButton(

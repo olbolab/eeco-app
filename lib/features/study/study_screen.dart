@@ -91,14 +91,17 @@ class StudyScreen extends ConsumerWidget {
                       ],
                     ],
                     if (d['card'] case final Map card when card['city'] != null || card['country'] != null)
-                      Card(
-                        child: ListTile(
-                          key: const Key('study-place'),
-                          leading: const Icon(Icons.place_outlined),
-                          title: Text(l.studyPlace([card['country'], card['city']].whereType<Object>().join(', '))),
+                      Padding(
+                        padding: const EdgeInsets.only(top: _gap),
+                        child: Card(
+                          child: ListTile(
+                            key: const Key('study-place'),
+                            leading: const Icon(Icons.place_outlined),
+                            title: Text(l.studyPlace([card['country'], card['city']].whereType<Object>().join(', '))),
+                          ),
                         ),
                       ),
-                    if (d['plan'] case final Map plan) _Plan(plan),
+                    if (d['plan'] case final Map plan) Padding(padding: const EdgeInsets.only(top: _gap), child: _Plan(plan)),
                     const SizedBox(height: _gap),
                     _checkInCard(context, ref, l),
                     ..._groupMaterials(context, ref, l),
