@@ -11,6 +11,10 @@ on:
         description: 'Демо-режим без сервера (вигадані дані)'
         type: boolean
         default: true
+      obfuscate:
+        description: 'Обфускація коду (як у магазинній збірці); для тестів за замовчуванням вимкнено'
+        type: boolean
+        default: false
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -21,9 +25,18 @@ jobs:
       - uses: subosito/flutter-action@v2
         with: { channel: stable, cache: true }
       - run: flutter pub get
-      - run: flutter build apk --release --split-per-abi --dart-define=API_BASE_URL=${{ inputs.api_base_url }} --dart-define=DEMO=${{ inputs.demo }}
+      - name: Збірка APK
+        run: |
+          EXTRA=""
+          if [ "${{ inputs.obfuscate }}" = "true" ]; then EXTRA="--obfuscate --split-debug-info=build/symbols"; fi
+          flutter build apk --release --split-per-abi $EXTRA --dart-define=API_BASE_URL=${{ inputs.api_base_url }} --dart-define=DEMO=${{ inputs.demo }}
       - uses: actions/upload-artifact@v4
         with:
           name: eeco-test-apk
           # окремий APK під кожен процесор (≈30 МБ замість ≈78 МБ універсального); на сучасні телефони ставимо arm64-v8a
           path: build/app/outputs/flutter-apk/app-*-release.apk
+      - uses: actions/upload-artifact@v4
+        if: ${{ inputs.obfuscate }}
+        with:
+          name: eeco-test-apk-symbols
+          path: build/symbols
