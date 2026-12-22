@@ -54,9 +54,25 @@ final pointImageProvider = FutureProvider.autoDispose.family<Uint8List, String>(
   }
 });
 
-final pointsProvider = FutureProvider.autoDispose.family<List<Map<String, dynamic>>, ({String? meridian, String q, String? category})>((ref, f) {
-  final params = <String, String>{'lang': _lang(ref), if (f.meridian != null) 'meridian': f.meridian!, if (f.q.trim().isNotEmpty) 'q': f.q.trim(), if (f.category != null) 'category': f.category!};
-  return _orOffline(ref, () => ref.watch(apiProvider).getList('/atlas/points?${Uri(queryParameters: params).query}'), (o, lang) => o.points(lang, meridian: f.meridian, category: f.category, q: f.q));
+/// Ділянки тіла, для яких в атласі є точки (порожньо — фільтр не показується).
+final areasProvider = FutureProvider.autoDispose((ref) => _orOffline(ref, () => ref.watch(apiProvider).getList('/atlas/areas'), (o, lang) => o.areas(lang)));
+
+String bodyAreaLabel(AppLocalizations l, String code) => switch (code) {
+      'head' => l.areaHead,
+      'neck' => l.areaNeck,
+      'chest' => l.areaChest,
+      'abdomen' => l.areaAbdomen,
+      'back' => l.areaBack,
+      'arm' => l.areaArm,
+      'hand' => l.areaHand,
+      'leg' => l.areaLeg,
+      'foot' => l.areaFoot,
+      _ => code,
+    };
+
+final pointsProvider = FutureProvider.autoDispose.family<List<Map<String, dynamic>>, ({String? meridian, String q, String? category, String? area})>((ref, f) {
+  final params = <String, String>{'lang': _lang(ref), if (f.meridian != null) 'meridian': f.meridian!, if (f.q.trim().isNotEmpty) 'q': f.q.trim(), if (f.category != null) 'category': f.category!, if (f.area != null) 'area': f.area!};
+  return _orOffline(ref, () => ref.watch(apiProvider).getList('/atlas/points?${Uri(queryParameters: params).query}'), (o, lang) => o.points(lang, meridian: f.meridian, category: f.category, area: f.area, q: f.q));
 });
 
 final pointProvider = FutureProvider.autoDispose.family<Map<String, dynamic>, String>(
@@ -77,6 +93,7 @@ class _AtlasScreenState extends ConsumerState<AtlasScreen> {
   final _q = TextEditingController();
   String _query = '';
   String? _category;
+  String? _area;
 
   @override
   void initState() {
@@ -104,7 +121,8 @@ class _AtlasScreenState extends ConsumerState<AtlasScreen> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final showPoints = widget.meridian != null || _query.trim().isNotEmpty || _category != null;
+    final showPoints = widget.meridian != null || _query.trim().isNotEmpty || _category != null || _area != null;
+    final areas = ref.watch(areasProvider).asData?.value ?? const <Map<String, dynamic>>[];
     final cats = ref.watch(categoriesProvider).asData?.value ?? const <Map<String, dynamic>>[];
     return Scaffold(
       appBar: AppBar(title: Text(widget.meridian ?? l.atlasTitle), actions: [if (atlas2dEnabled(ref.watch(bootstrapProvider).asData?.value ?? Bootstrap.empty)) IconButton(key: const Key('atlas-maps'), tooltip: l.atlasMaps, icon: const Icon(Icons.accessibility_new), onPressed: () => context.push('/atlas/maps')), IconButton(key: const Key('atlas-offline'), tooltip: l.atlasOffline, icon: const Icon(Icons.download_for_offline_outlined), onPressed: () => context.push('/atlas/offline')), IconButton(key: const Key('atlas-favorites'), tooltip: l.atlasFavorites, icon: const Icon(Icons.star_outline), onPressed: () => context.push('/atlas/favorites'))]),
@@ -130,7 +148,19 @@ class _AtlasScreenState extends ConsumerState<AtlasScreen> {
                 ),
             ]),
           ),
-        Expanded(child: showPoints ? _Points(meridian: widget.meridian, q: _query, category: _category) : const _Meridians()),
+        if (areas.isNotEmpty)
+          SizedBox(
+            height: 48,
+            child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.symmetric(horizontal: 12), children: [
+              Padding(padding: const EdgeInsets.only(right: 8), child: ChoiceChip(key: const Key('area:all'), label: Text(l.atlasAllAreas), selected: _area == null, onSelected: (_) => setState(() => _area = null))),
+              for (final a in areas)
+                Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: ChoiceChip(key: Key('area:${a['code']}'), label: Text(bodyAreaLabel(l, '${a['code']}')), selected: _area == a['code'], onSelected: (v) => setState(() => _area = v ? a['code'] as String : null)),
+                ),
+            ]),
+          ),
+        Expanded(child: showPoints ? _Points(meridian: widget.meridian, q: _query, category: _category, area: _area) : const _Meridians()),
       ]),
     );
   }
@@ -161,14 +191,15 @@ class _Meridians extends ConsumerWidget {
 }
 
 class _Points extends ConsumerWidget {
-  const _Points({required this.meridian, required this.q, this.category});
+  const _Points({required this.meridian, required this.q, this.category, this.area});
   final String? meridian;
   final String q;
   final String? category;
+  final String? area;
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    return ref.watch(pointsProvider((meridian: meridian, q: q, category: category))).when(
+    return ref.watch(pointsProvider((meridian: meridian, q: q, category: category, area: area))).when(
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (e, _) => Center(child: Text(l.networkError)),
           data: (items) => items.isEmpty
@@ -235,6 +266,16 @@ class PointScreen extends ConsumerWidget {
                     Text(s.$1, style: Theme.of(context).textTheme.titleSmall?.copyWith(color: Theme.of(context).colorScheme.primary)),
                     Padding(padding: const EdgeInsets.only(bottom: 12, top: 4), child: Text(s.$2!)),
                   ],
+                if ((p['related'] as List?)?.isNotEmpty ?? false) ...[
+                  Text(l.pointRelated, style: Theme.of(context).textTheme.titleSmall?.copyWith(color: Theme.of(context).colorScheme.primary)),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 4, bottom: 12),
+                    child: Wrap(spacing: 6, runSpacing: 4, children: [
+                      for (final r in (p['related'] as List).cast<Map>())
+                        ActionChip(key: Key('related:${r['code']}'), label: Text('${r['code']}${r['name'] != null ? ' · ${r['name']}' : ''}'), onPressed: () => context.push('/atlas/point/${r['code']}')),
+                    ]),
+                  ),
+                ],
                 if ((p['videos'] as List?)?.isNotEmpty ?? false) ...[
                   Text(l.pointVideos, style: Theme.of(context).textTheme.titleSmall?.copyWith(color: Theme.of(context).colorScheme.primary)),
                   for (final v in (p['videos'] as List).cast<Map>())

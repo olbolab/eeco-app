@@ -34,6 +34,9 @@ class PdfReader extends StatefulWidget {
 
 class _PdfReaderState extends State<PdfReader> {
   final PdfViewerController _ctrl = PdfViewerController();
+  late final PdfTextSearcher _search = PdfTextSearcher(_ctrl)..addListener(_onSearch);
+  final TextEditingController _query = TextEditingController();
+  bool _searching = false;
   late final Future<(int, bool)> _prefs = _loadPrefs();
   List<PdfOutlineNode> _outline = const [];
   bool _night = false;
@@ -51,6 +54,31 @@ class _PdfReaderState extends State<PdfReader> {
     if (n == null) return;
     setState(() => _page = n);
     (await SharedPreferences.getInstance()).setInt(pdfPageKey(widget.name), n);
+  }
+
+  void _onSearch() {
+    if (mounted) setState(() {});
+  }
+
+  void _runSearch(String q) {
+    if (q.trim().isEmpty) {
+      _search.resetTextSearch();
+    } else {
+      _search.startTextSearch(q.trim(), caseInsensitive: true);
+    }
+  }
+
+  void _closeSearch() {
+    _query.clear();
+    _search.resetTextSearch();
+    setState(() => _searching = false);
+  }
+
+  @override
+  void dispose() {
+    _search.dispose();
+    _query.dispose();
+    super.dispose();
   }
 
   Future<void> _toggleNight() async {
@@ -133,6 +161,7 @@ class _PdfReaderState extends State<PdfReader> {
             backgroundColor: Colors.grey.shade300,
             onViewerReady: _onReady,
             onPageChanged: _savePage,
+            pagePaintCallbacks: [_search.pageTextMatchPaintCallback],
           ),
         );
         return Stack(children: [
@@ -144,6 +173,13 @@ class _PdfReaderState extends State<PdfReader> {
               color: Colors.black54,
               borderRadius: BorderRadius.circular(24),
               child: Row(mainAxisSize: MainAxisSize.min, children: [
+                IconButton(
+                  key: const Key('pdf-search'),
+                  tooltip: l.pdfSearch,
+                  color: Colors.white,
+                  icon: const Icon(Icons.search),
+                  onPressed: () => setState(() => _searching = true),
+                ),
                 IconButton(
                   key: const Key('pdf-outline'),
                   tooltip: l.pdfContents,
@@ -161,6 +197,41 @@ class _PdfReaderState extends State<PdfReader> {
               ]),
             ),
           ),
+          if (_searching)
+            Positioned(
+              left: 8,
+              right: 8,
+              top: 8,
+              child: Material(
+                elevation: 4,
+                borderRadius: BorderRadius.circular(12),
+                color: Theme.of(context).colorScheme.surface,
+                child: Row(children: [
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: TextField(
+                      key: const Key('pdf-search-field'),
+                      controller: _query,
+                      autofocus: true,
+                      textInputAction: TextInputAction.search,
+                      decoration: InputDecoration(hintText: l.pdfSearch, border: InputBorder.none),
+                      onChanged: _runSearch,
+                      onSubmitted: (_) => _search.goToNextMatch(),
+                    ),
+                  ),
+                  if (_query.text.trim().isNotEmpty)
+                    Text(
+                      _search.isSearching && _search.matches.isEmpty
+                          ? '…'
+                          : (_search.matches.isEmpty ? l.pdfNoMatches : '${(_search.currentIndex ?? 0) + 1} / ${_search.matches.length}'),
+                      key: const Key('pdf-search-count'),
+                    ),
+                  IconButton(key: const Key('pdf-search-prev'), tooltip: l.pdfPrevMatch, icon: const Icon(Icons.keyboard_arrow_up), onPressed: _search.matches.isEmpty ? null : _search.goToPrevMatch),
+                  IconButton(key: const Key('pdf-search-next'), tooltip: l.pdfNextMatch, icon: const Icon(Icons.keyboard_arrow_down), onPressed: _search.matches.isEmpty ? null : _search.goToNextMatch),
+                  IconButton(key: const Key('pdf-search-close'), tooltip: l.closeSearch, icon: const Icon(Icons.close), onPressed: _closeSearch),
+                ]),
+              ),
+            ),
           if (_page != null && _count > 0)
             Positioned(
               left: 12,

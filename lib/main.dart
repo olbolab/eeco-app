@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 import 'core/api.dart';
 import 'core/app_lock.dart';
@@ -13,7 +14,11 @@ import 'core/web_test.dart';
 import 'features/auth/lock_screen.dart';
 import 'l10n/app_localizations.dart';
 
-void main() => runApp(const ProviderScope(retry: apiRetry, child: EecoApp()));
+void main() {
+  runApp(const ProviderScope(retry: apiRetry, child: EecoApp()));
+  // Версія йде на сервер заголовком X-App-Version (статистика за версіями); недоступна — просто не передається.
+  PackageInfo.fromPlatform().then((p) => apiAppVersion = p.version, onError: (_) {});
+}
 
 class EecoApp extends ConsumerWidget {
   const EecoApp({super.key});

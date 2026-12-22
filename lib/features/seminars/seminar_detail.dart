@@ -88,7 +88,28 @@ class _Body extends ConsumerWidget {
             label: Text(l.openMap),
           ),
         ),
-      if (s.teacher != null) _Row(icon: Icons.person_outline, text: '${l.filterTeacher}: ${s.teacher}', k: 'seminar-teacher'),
+      if (s.teacher != null && (s.teacherBio != null || s.teacherPhotoUrl != null))
+        Padding(
+          key: const Key('seminar-teacher'),
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            CircleAvatar(
+              key: const Key('teacher-photo'),
+              radius: 28,
+              foregroundImage: s.teacherPhotoUrl == null ? null : NetworkImage(s.teacherPhotoUrl!),
+              child: const Icon(Icons.person_outline),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text('${l.filterTeacher}: ${s.teacher}', style: t.titleSmall),
+                if (s.teacherBio != null) Padding(padding: const EdgeInsets.only(top: 4), child: Text(s.teacherBio!, key: const Key('teacher-bio'))),
+              ]),
+            ),
+          ]),
+        )
+      else if (s.teacher != null)
+        _Row(icon: Icons.person_outline, text: '${l.filterTeacher}: ${s.teacher}', k: 'seminar-teacher'),
       if (s.description != null) ...[
         const SizedBox(height: 12),
         Container(key: const Key('seminar-description'), alignment: AlignmentDirectional.centerStart, child: MiniMarkdown(s.description!)),

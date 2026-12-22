@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -74,6 +75,34 @@ class CalculatorScreen extends ConsumerStatefulWidget {
 class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
   final Map<String, dynamic> _input = {};
 
+  /// Поки час не вибрано вручну, поле «зараз» тікає само (раз на 20 с), і активний меридіан змінюється разом із часом.
+  final Set<String> _manual = {};
+  final Set<String> _nowInputs = {};
+  Timer? _tick;
+
+  @override
+  void initState() {
+    super.initState();
+    _tick = Timer.periodic(const Duration(seconds: 20), (_) {
+      if (!mounted) return;
+      final now = _nowHm();
+      var changed = false;
+      for (final id in _nowInputs) {
+        if (!_manual.contains(id) && _input[id] != now) {
+          _input[id] = now;
+          changed = true;
+        }
+      }
+      if (changed) setState(() {});
+    });
+  }
+
+  @override
+  void dispose() {
+    _tick?.cancel();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
@@ -94,6 +123,7 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
     final inputs = (def['inputs'] as List? ?? []).cast<Map>();
     for (final i in inputs) {
       _input.putIfAbsent(i['id'] as String, () => i['default'] == 'now' ? _nowHm() : (i['type'] == 'enum' ? i['default'] : null));
+      if (i['default'] == 'now') _nowInputs.add(i['id'] as String);
     }
     CalcRun? run;
     var unsupported = false;
@@ -158,7 +188,10 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
             onTap: () async {
               final cur = (_input[i['id']] as String? ?? _nowHm()).split(':');
               final t = await showTimePicker(context: context, initialTime: TimeOfDay(hour: int.parse(cur[0]), minute: int.parse(cur[1])));
-              if (t != null) setState(() => _input[i['id'] as String] = '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}');
+              if (t != null) {
+                _manual.add(i['id'] as String);
+                setState(() => _input[i['id'] as String] = '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}');
+              }
             },
           ),
       if (unsupported) Padding(padding: const EdgeInsets.all(12), child: Text(l.calcUpdateApp, key: const Key('calc-update'))),
@@ -168,12 +201,29 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
             child: SizedBox(
               width: 260,
               height: 260,
-              child: CustomPaint(
+              child: GestureDetector(
+                key: const Key('dial-tap'),
+                // Дотик до циферблата вибирає час (з кроком 5 хв): так само, як вибір годинником.
+                onTapUp: (d) {
+                  final timeId = inputs.where((i) => i['type'] == 'time').map((i) => i['id'] as String).firstOrNull;
+                  if (timeId == null) return;
+                  _manual.add(timeId);
+                  setState(() => _input[timeId] = dialTimeAt(d.localPosition, const Size(260, 260)));
+                },
+                child: CustomPaint(
                 key: const Key('dial'),
                 painter: DialPainter(rows: ((slotTable as Map)['rows'] as List).cast<Map>(), activeFrom: (run.ctx[(clock['id'] as String).split('.').first] as Map?)?['from'] as String?, time: _input.values.whereType<String>().firstOrNull),
               ),
+              ),
             ),
           ),
+        if (_manual.isNotEmpty && _nowInputs.any(_manual.contains))
+          Center(child: TextButton.icon(key: const Key('time-now'), onPressed: () => setState(() {
+                _manual.clear();
+                for (final id in _nowInputs) {
+                  _input[id] = _nowHm();
+                }
+              }), icon: const Icon(Icons.my_location, size: 18), label: Text(l.calcNow))),
         const SizedBox(height: 12),
         for (final o in outputs.where((o) => o['display'] != 'clock_highlight' && (o['only_if_empty'] == null || run!.at(o['only_if_empty'] as String) == null))) _OutputTile(output: o, run: run, lang: lang, elementLabels: _elementLabels(inputs, lang)),
         if (clock != null)
@@ -181,11 +231,41 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
             final v = run!.at(clock['id'] as String);
             return Text(v is Map ? '${l.calcActive}: ${v['meridian'] ?? '—'}' : l.calcNoSlot, key: const Key('calc-active'), style: Theme.of(context).textTheme.titleMedium);
           }),
+        if (clock != null) ..._meridianInfo(context, def, run.at(clock['id'] as String), lang),
         for (final e in run.explain)
           if (say(e.key, e.args) != null) Padding(padding: const EdgeInsets.only(top: 8), child: Text(say(e.key, e.args)!)),
       ],
     ]);
   }
+}
+
+/// Опис активного меридіана й протилежного. Тексти надає коледж у визначенні калькулятора (`meridians`: код → {description, opposite});
+/// поки їх немає, нічого не показується.
+List<Widget> _meridianInfo(BuildContext context, Map<String, dynamic> def, dynamic active, String lang) {
+  final all = def['meridians'];
+  if (all is! Map || active is! Map) return const [];
+  final code = active['meridian'];
+  final info = code is String ? all[code] : null;
+  if (info is! Map) return const [];
+  final t = Theme.of(context).textTheme;
+  final desc = locText(info['description'], lang);
+  final oppCode = info['opposite'] is String ? info['opposite'] as String : null;
+  final opp = oppCode == null ? null : all[oppCode];
+  final oppDesc = opp is Map ? locText(opp['description'], lang) : null;
+  final l = AppLocalizations.of(context);
+  return [
+    if (desc != null) Padding(key: const Key('meridian-desc'), padding: const EdgeInsets.only(top: 12), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text('$code', style: t.titleSmall), Text(desc)])),
+    if (oppCode != null) Padding(key: const Key('meridian-opposite'), padding: const EdgeInsets.only(top: 12), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text('${l.calcOpposite}: $oppCode', style: t.titleSmall), if (oppDesc != null) Text(oppDesc)])),
+  ];
+}
+
+/// Час (з кроком 5 хв) за точкою дотику на циферблаті 24 години: 00:00 угорі, за годинниковою стрілкою.
+String dialTimeAt(Offset p, Size size) {
+  final c = size.center(Offset.zero);
+  final a = (math.atan2(p.dy - c.dy, p.dx - c.dx) + math.pi / 2) % (2 * math.pi);
+  var m = (a / (2 * math.pi) * 1440 / 5).round() * 5;
+  m %= 1440;
+  return '${(m ~/ 60).toString().padLeft(2, '0')}:${(m % 60).toString().padLeft(2, '0')}';
 }
 
 /// Підписи значень перерахування (value → назва мовою користувача) з усіх enum-входів.
