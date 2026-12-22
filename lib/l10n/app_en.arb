@@ -203,6 +203,8 @@
   "@seminarPrice": {"placeholders": {"price": {"type": "String"}}},
   "lockedGroup": "Available only to group: {groups}",
   "@lockedGroup": {"placeholders": {"groups": {"type": "String"}}},
+  "catRegistrationConfirmed": "Registration confirmed",
+  "pointMissing": "This point is not in the atlas yet.",
   "captureBlocked": "Content is hidden while the screen is being recorded.",
   "unsupportedType": "This file type cannot be viewed in the app yet.",
   "offlineBanner": "Offline: showing saved data",

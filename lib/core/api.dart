@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart' show ProviderContainer;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import 'config.dart';
@@ -16,6 +17,12 @@ class ApiException implements Exception {
   bool get isNetwork => status == 0;
   @override
   String toString() => 'ApiException($status, $code)';
+}
+
+/// Повтор невдалих запитів (Riverpod): відмову сервера (4xx, крім 429) повторювати марно — екран показує її одразу.
+Duration? apiRetry(int count, Object error) {
+  if (error is ApiException && error.status >= 400 && error.status < 500 && error.status != 429) return null;
+  return ProviderContainer.defaultRetry(count, error);
 }
 
 abstract class TokenStore {

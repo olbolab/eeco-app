@@ -172,6 +172,8 @@
   "@seminarPrice": {"placeholders": {"price": {"type": "String"}}},
   "lockedGroup": "Dostępne tylko dla grupy: {groups}",
   "@lockedGroup": {"placeholders": {"groups": {"type": "String"}}},
+  "catRegistrationConfirmed": "Potwierdzenie zapisu",
+  "pointMissing": "Tego punktu nie ma jeszcze w atlasie.",
   "captureBlocked": "Treść jest ukryta, dopóki trwa nagrywanie ekranu.",
   "unsupportedType": "Tego typu pliku nie można jeszcze otworzyć w aplikacji.",
   "offlineBanner": "Brak sieci: wyświetlono zapisane dane",

@@ -7,7 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../../core/api.dart' show ApiException;
+import '../../core/api.dart' show ApiException, apiRetry;
 import '../../core/atlas_offline.dart';
 import '../../core/bootstrap.dart';
 import '../../core/locale.dart';
@@ -59,7 +59,8 @@ final pointsProvider = FutureProvider.autoDispose.family<List<Map<String, dynami
 });
 
 final pointProvider = FutureProvider.autoDispose.family<Map<String, dynamic>, String>(
-    (ref, code) => _orOffline(ref, () => ref.watch(apiProvider).getMap('/atlas/points/${Uri.encodeComponent(code)}?lang=${_lang(ref)}'), (o, lang) => o.point(lang, code)));
+    (ref, code) => _orOffline(ref, () => ref.watch(apiProvider).getMap('/atlas/points/${Uri.encodeComponent(code)}?lang=${_lang(ref)}'), (o, lang) => o.point(lang, code)),
+    retry: apiRetry);
 
 const _disclaimerKey = 'atlas_disclaimer_accepted';
 
@@ -204,7 +205,11 @@ class PointScreen extends ConsumerWidget {
       ]),
       body: ref.watch(pointProvider(code)).when(
             loading: () => const Center(child: CircularProgressIndicator()),
-            error: (e, _) => Center(child: Text(l.networkError)),
+            error: (e, _) => Center(
+              child: e is ApiException && e.status == 404
+                  ? Text(l.pointMissing, key: const Key('point-missing'))
+                  : Text(l.networkError),
+            ),
             data: (p) {
               final sections = <(String, String?)>[
                 (l.pointLocation, p['location'] as String?),

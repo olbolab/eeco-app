@@ -172,6 +172,8 @@
   "@seminarPrice": {"placeholders": {"price": {"type": "String"}}},
   "lockedGroup": "Dostupné jen pro skupinu: {groups}",
   "@lockedGroup": {"placeholders": {"groups": {"type": "String"}}},
+  "catRegistrationConfirmed": "Potvrzení přihlášky",
+  "pointMissing": "Tento bod v atlasu zatím není.",
   "captureBlocked": "Obsah je skrytý, dokud se nahrává obrazovka.",
   "unsupportedType": "Tento typ souboru zatím nelze v aplikaci otevřít.",
   "offlineBanner": "Bez sítě: zobrazena uložená data",

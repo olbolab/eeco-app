@@ -195,6 +195,8 @@
   "@seminarPrice": {"placeholders": {"price": {"type": "String"}}},
   "lockedGroup": "Доступно только группе: {groups}",
   "@lockedGroup": {"placeholders": {"groups": {"type": "String"}}},
+  "catRegistrationConfirmed": "Подтверждение записи",
+  "pointMissing": "Этой точки ещё нет в атласе.",
   "captureBlocked": "Содержимое скрыто, пока идёт запись экрана.",
   "unsupportedType": "Этот тип файла пока нельзя открыть в приложении.",
   "offlineBanner": "Нет сети: показаны сохранённые данные",
