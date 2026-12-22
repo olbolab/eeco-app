@@ -23,6 +23,7 @@ String notificationCategoryLabel(AppLocalizations l, String code) => switch (cod
       'schedule_change' => l.catScheduleChange,
       'seminar_cancelled' => l.catSeminarCancelled,
       'waitlist_promoted' => l.catWaitlistPromoted,
+      'registration_confirmed' => l.catRegistrationConfirmed,
       'system' => l.catSystem,
       _ => code,
     };

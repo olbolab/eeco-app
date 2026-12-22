@@ -318,7 +318,8 @@ ThemeData _build(_Palette p) {
     listTileTheme: ListTileThemeData(iconColor: p.primary),
     dialogTheme: DialogThemeData(backgroundColor: p.surface, surfaceTintColor: Colors.transparent),
     bottomSheetTheme: BottomSheetThemeData(backgroundColor: p.surface, surfaceTintColor: Colors.transparent),
-    tabBarTheme: TabBarThemeData(labelColor: p.primary, unselectedLabelColor: p.inkMuted, indicatorColor: p.primary),
+    // Вкладки стоять у синій шапці, тож підписи білі.
+    tabBarTheme: const TabBarThemeData(labelColor: Colors.white, unselectedLabelColor: Colors.white70, indicatorColor: EecoColors.yellow),
   );
 }
 

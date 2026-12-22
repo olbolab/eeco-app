@@ -178,7 +178,7 @@ class _ChangeCard extends StatelessWidget {
     if (v == null || v.isEmpty) return '—';
     if (i.field == 'date_start') {
       final d = DateTime.tryParse(v);
-      if (d != null) return _fmt(context, d);
+      if (d != null) return _fmt(context, d.toLocal());
     }
     return v;
   }
