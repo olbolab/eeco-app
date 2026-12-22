@@ -46,13 +46,15 @@ class MemoryTokenStore implements TokenStore {
 }
 
 class ApiClient {
-  ApiClient({required this.tokens, Dio? dio, this.onUnauthorized, this.deviceId = 'unknown', this.cache, this.onStale, this.onFresh})
+  ApiClient({required this.tokens, Dio? dio, this.onUnauthorized, this.deviceId = 'unknown', this.locale, this.cache, this.onStale, this.onFresh})
       : dio = dio ?? Dio(BaseOptions(baseUrl: AppConfig.apiBaseUrl, connectTimeout: const Duration(seconds: 10), receiveTimeout: const Duration(seconds: 20))) {
     if (kDemo) this.dio.httpClientAdapter = DemoAdapter();
     this.dio.interceptors.add(InterceptorsWrapper(onRequest: (o, h) async {
       final t = await tokens.read();
       if (t != null) o.headers['Authorization'] = 'Bearer $t';
       o.headers['X-Device-Id'] = deviceId;
+      final lang = await locale?.call();
+      if (lang != null) o.headers['X-App-Locale'] = lang;
       o.headers['Accept'] = 'application/json';
       h.next(o);
     }));
@@ -61,6 +63,8 @@ class ApiClient {
   final Dio dio;
   final TokenStore tokens;
   final String deviceId;
+  /// Мова інтерфейсу: нею сервер складає push і центр сповіщень.
+  final Future<String> Function()? locale;
   final void Function()? onUnauthorized;
   final CacheStore? cache;
   /// Ответ взят из локального кеша (нет сети) / получен с сервера — для индикатора «офлайн».

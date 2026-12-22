@@ -199,6 +199,10 @@
       }
     }
   },
+  "seminarPrice": "Price: {price}",
+  "@seminarPrice": {"placeholders": {"price": {"type": "String"}}},
+  "lockedGroup": "Available only to group: {groups}",
+  "@lockedGroup": {"placeholders": {"groups": {"type": "String"}}},
   "captureBlocked": "Content is hidden while the screen is being recorded.",
   "unsupportedType": "This file type cannot be viewed in the app yet.",
   "offlineBanner": "Offline: showing saved data",

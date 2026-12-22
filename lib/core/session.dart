@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'api.dart';
+import 'locale.dart';
 import 'offline_materials.dart';
 import 'secure_cache.dart';
 
@@ -29,6 +30,7 @@ final offlineMaterialsProvider = Provider<OfflineMaterials>((ref) => OfflineMate
 
 final apiProvider = Provider<ApiClient>((ref) => ApiClient(
       tokens: ref.watch(tokenStoreProvider),
+      locale: currentLocaleCode,
       cache: ref.watch(cacheStoreProvider),
       onStale: () => Future.microtask(() => ref.read(offlineFlagProvider.notifier).set(true)),
       onFresh: () => Future.microtask(() => ref.read(offlineFlagProvider.notifier).set(false)),
