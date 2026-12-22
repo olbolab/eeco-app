@@ -679,5 +679,11 @@
   "libraryLevelWord": "Poziom",
   "libraryNoLevel": "Bez poziomu",
   "libraryNoDirection": "Bez kierunku",
-  "libraryNoTopic": "Bez tematu"
+  "libraryNoTopic": "Bez tematu",
+  "studyHoursPending": "Godziny jeszcze niezaliczone",
+  "materialTypeImage": "Obraz",
+  "materialTypeVideo": "Wideo",
+  "materialTypeAudio": "Audio",
+  "materialTypeInteractive": "Materiał interaktywny",
+  "materialTypeText": "Tekst"
 }

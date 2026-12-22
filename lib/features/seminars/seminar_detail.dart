@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/retry_view.dart';
 import '../../core/mini_markdown.dart';
 import '../../core/api.dart';
 import '../../core/session.dart';
@@ -27,11 +28,9 @@ class SeminarDetailScreen extends ConsumerWidget {
       appBar: AppBar(title: Text(l.tabSeminars)),
       body: async.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(
-          child: e is ApiException && e.status == 404
-              ? Text(l.seminarGone, key: const Key('seminar-gone'))
-              : FilledButton(onPressed: () => ref.invalidate(seminarDetailProvider(id)), child: Text(l.retry)),
-        ),
+        error: (e, _) => e is ApiException && e.status == 404
+            ? Center(child: Text(l.seminarGone, key: const Key('seminar-gone')))
+            : RetryView(error: e, onRetry: () => ref.invalidate(seminarDetailProvider(id))),
         data: (s) => _Body(s),
       ),
     );

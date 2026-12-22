@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/retry_view.dart';
 import '../../l10n/app_localizations.dart';
 import 'seminars.dart';
 
@@ -89,7 +90,7 @@ class _SeminarMonthViewState extends ConsumerState<SeminarMonthView> {
           ]),
         ),
         if (async.isLoading) const LinearProgressIndicator(),
-        if (async.hasError) Center(child: FilledButton(onPressed: () => ref.invalidate(monthSeminarsProvider(month)), child: Text(l.retry))),
+        if (async.hasError) RetryView(error: async.error!, onRetry: () => ref.invalidate(monthSeminarsProvider(month))),
         if (selected != null) ..._dayList(context, items),
       ]),
     );
