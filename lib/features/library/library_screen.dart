@@ -149,11 +149,22 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     return switch (_mode) { LibraryMode.favorites => l.libraryNoFavorites, LibraryMode.recent => l.libraryNoRecent, LibraryMode.all => l.empty };
   }
 
+  /// Тип, автор, тема й теги: те, за чим матеріал шукають.
+  String _subtitle(Map<String, dynamic> m) {
+    final tags = (m['tags'] as List?)?.map((t) => '#$t').join(' ') ?? '';
+    final parts = <String>[
+      m['type'] as String,
+      if (m['author'] is String && (m['author'] as String).isNotEmpty) m['author'] as String,
+      if (m['topic'] is String && (m['topic'] as String).isNotEmpty) m['topic'] as String,
+    ];
+    return [parts.join(' · '), if (tags.isNotEmpty) tags].join('\n');
+  }
+
   Widget _tile(BuildContext context, AppLocalizations l, Map<String, dynamic> m, Set<int> offline) {
     final locked = m['locked'] == true;
     return ListTile(
       key: Key('material-${m['id']}'),
-      leading: Icon(locked ? Icons.lock_outline : switch (m['type']) { 'audio' => Icons.headphones_outlined, 'video' => Icons.play_circle_outline, 'image' || 'gif' => Icons.image_outlined, 'interactive' => Icons.touch_app_outlined, _ => Icons.description_outlined }),
+      leading: Icon(locked ? Icons.lock_outline : switch (m['type']) { 'audio' => Icons.headphones_outlined, 'video' => Icons.play_circle_outline, 'image' || 'gif' => Icons.image_outlined, 'interactive' => Icons.touch_app_outlined, 'text' => Icons.article_outlined, _ => Icons.description_outlined }),
       title: Row(children: [
         Flexible(child: Text(m['title'] as String)),
         if (m['is_new'] == true) ...[
@@ -166,7 +177,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
           ),
         ],
       ]),
-      subtitle: locked ? Text(_reason(l, m)) : Text(m['type'] as String),
+      subtitle: locked ? Text(_reason(l, m)) : Text(_subtitle(m), key: Key('material-sub-${m['id']}')),
       trailing: Row(mainAxisSize: MainAxisSize.min, children: [
         if (offline.contains(m['id'])) const Icon(Icons.download_done, key: Key('offline-mark')),
         if (!locked)
@@ -249,6 +260,9 @@ class _MaterialViewerState extends ConsumerState<MaterialViewer> {
     try {
       final g = await _api.post('/library/materials/$_id/access');
       final wm = g['watermark'] as Map;
+      if (widget.material['type'] == 'text') {
+        return _Loaded(Uint8List.fromList(utf8.encode((g['body'] as String?) ?? '')), wm['text'] as String, (wm['opacity'] as num).toDouble());
+      }
       final text = wm['text'] as String;
       final opacity = (wm['opacity'] as num).toDouble();
       // Видео не скачивается целиком: плеер читает его частями по ссылке.
@@ -303,7 +317,8 @@ class _MaterialViewerState extends ConsumerState<MaterialViewer> {
             'pdf' => ref.read(pdfViewBuilderProvider)(d.bytes, 'material-$_id.pdf'),
             'interactive' => ref.read(interactiveViewBuilderProvider)(utf8.decode(d.bytes)),
             'video' || 'audio' => ref.read(videoViewBuilderProvider)(d.url!),
-            _ => Center(child: Text(l.unsupportedType)), // text и прочие типы
+            'text' => SingleChildScrollView(key: const Key('text-material'), padding: const EdgeInsets.all(16), child: Text(utf8.decode(d.bytes), style: Theme.of(context).textTheme.bodyLarge)),
+            _ => Center(child: Text(l.unsupportedType)),
           };
           return Stack(children: [
             Positioned.fill(child: body),
