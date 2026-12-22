@@ -663,5 +663,16 @@
   "pdfPrevMatch": "Předchozí výskyt",
   "pdfNextMatch": "Další výskyt",
   "closeSearch": "Zavřít hledání",
-  "calcOpposite": "Protilehlý meridián"
+  "calcOpposite": "Protilehlý meridián",
+  "atlasAllAreas": "Všechny oblasti",
+  "pointRelated": "Související body",
+  "areaHead": "Hlava",
+  "areaNeck": "Krk",
+  "areaChest": "Hrudník",
+  "areaAbdomen": "Břicho",
+  "areaBack": "Záda",
+  "areaArm": "Paže",
+  "areaHand": "Ruka",
+  "areaLeg": "Noha",
+  "areaFoot": "Chodidlo"
 }

@@ -207,4 +207,31 @@ void main() {
     await t.pumpAndSettle();
     expect(find.byKey(const Key('time-now')), findsNothing);
   });
+
+  testWidgets('Б9: body-area chips filter the atlas and related points open from the card', (t) async {
+    t.view.physicalSize = const Size(390, 844);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    SharedPreferences.setMockInitialValues({'atlas_disclaimer_accepted': true});
+    final a = FakeAdapter({
+      'GET /me': (200, user),
+      'GET /notifications/unread-count': (200, {'count': 0}),
+      'GET /atlas/meridians?lang=uk': (200, {'data': [{'code': 'XX', 'element': 'wood', 'name': 'Тестовий', 'points': 2}]}),
+      'GET /atlas/categories?lang=uk': (200, {'data': <Object>[]}),
+      'GET /atlas/areas': (200, {'data': [{'code': 'hand', 'points': 1}]}),
+      'GET /atlas/points?lang=uk&area=hand': (200, {'data': [{'code': 'XX-1', 'name': 'Перша', 'body_area': 'hand'}]}),
+      'GET /atlas/points/XX-1?lang=uk': (200, {'code': 'XX-1', 'name': 'Перша', 'favorite': null, 'categories': <Object>[], 'images': <Object>[], 'related': [{'code': 'XX-2', 'name': 'Друга'}]}),
+      'GET /atlas/points/XX-2?lang=uk': (200, {'code': 'XX-2', 'name': 'Друга', 'favorite': null, 'categories': <Object>[], 'images': <Object>[]}),
+    });
+    await t.pumpWidget(appWith(a, token: 'tok', initial: '/atlas'));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('area:hand')));
+    await t.pumpAndSettle();
+    expect(a.calls, contains('GET /atlas/points?lang=uk&area=hand'));
+    await t.tap(find.byKey(const Key('point:XX-1')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('related:XX-2')));
+    await t.pumpAndSettle();
+    expect(a.calls, contains('GET /atlas/points/XX-2?lang=uk'));
+  });
 }

@@ -663,5 +663,16 @@
   "pdfPrevMatch": "Попередній збіг",
   "pdfNextMatch": "Наступний збіг",
   "closeSearch": "Закрити пошук",
-  "calcOpposite": "Протилежний меридіан"
+  "calcOpposite": "Протилежний меридіан",
+  "atlasAllAreas": "Усі ділянки",
+  "pointRelated": "Пов’язані точки",
+  "areaHead": "Голова",
+  "areaNeck": "Шия",
+  "areaChest": "Груди",
+  "areaAbdomen": "Живіт",
+  "areaBack": "Спина",
+  "areaArm": "Рука",
+  "areaHand": "Кисть",
+  "areaLeg": "Нога",
+  "areaFoot": "Стопа"
 }

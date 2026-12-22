@@ -663,5 +663,16 @@
   "pdfPrevMatch": "Предишно съвпадение",
   "pdfNextMatch": "Следващо съвпадение",
   "closeSearch": "Затвори търсенето",
-  "calcOpposite": "Противоположен меридиан"
+  "calcOpposite": "Противоположен меридиан",
+  "atlasAllAreas": "Всички области",
+  "pointRelated": "Свързани точки",
+  "areaHead": "Глава",
+  "areaNeck": "Шия",
+  "areaChest": "Гръден кош",
+  "areaAbdomen": "Корем",
+  "areaBack": "Гръб",
+  "areaArm": "Ръка",
+  "areaHand": "Длан",
+  "areaLeg": "Крак",
+  "areaFoot": "Стъпало"
 }

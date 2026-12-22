@@ -675,5 +675,16 @@
   "pdfPrevMatch": "Previous match",
   "pdfNextMatch": "Next match",
   "closeSearch": "Close search",
-  "calcOpposite": "Opposite meridian"
+  "calcOpposite": "Opposite meridian",
+  "atlasAllAreas": "All body areas",
+  "pointRelated": "Related points",
+  "areaHead": "Head",
+  "areaNeck": "Neck",
+  "areaChest": "Chest",
+  "areaAbdomen": "Abdomen",
+  "areaBack": "Back",
+  "areaArm": "Arm",
+  "areaHand": "Hand",
+  "areaLeg": "Leg",
+  "areaFoot": "Foot"
 }

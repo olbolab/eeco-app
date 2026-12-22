@@ -663,5 +663,16 @@
   "pdfPrevMatch": "Poprzednie trafienie",
   "pdfNextMatch": "Następne trafienie",
   "closeSearch": "Zamknij wyszukiwanie",
-  "calcOpposite": "Przeciwny meridian"
+  "calcOpposite": "Przeciwny meridian",
+  "atlasAllAreas": "Wszystkie okolice",
+  "pointRelated": "Powiązane punkty",
+  "areaHead": "Głowa",
+  "areaNeck": "Szyja",
+  "areaChest": "Klatka piersiowa",
+  "areaAbdomen": "Brzuch",
+  "areaBack": "Plecy",
+  "areaArm": "Ramię",
+  "areaHand": "Dłoń",
+  "areaLeg": "Noga",
+  "areaFoot": "Stopa"
 }
