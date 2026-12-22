@@ -658,5 +658,10 @@
   "pdfNightMode": "Night mode",
   "videoBack10": "Back 10 seconds",
   "videoForward10": "Forward 10 seconds",
-  "videoSpeed": "Playback speed"
+  "videoSpeed": "Playback speed",
+  "libraryStructure": "Structure",
+  "libraryLevelWord": "Level",
+  "libraryNoLevel": "No level",
+  "libraryNoDirection": "No direction",
+  "libraryNoTopic": "No topic"
 }

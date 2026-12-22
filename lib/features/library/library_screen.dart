@@ -18,6 +18,7 @@ import '../../core/retry_view.dart';
 import 'image_view.dart';
 import 'interactive_view.dart';
 import 'lock_text.dart';
+import 'library_tree.dart';
 import 'pdf_view.dart';
 import 'video_view.dart';
 
@@ -28,11 +29,13 @@ final offlineIdsProvider = FutureProvider.autoDispose<Set<int>>((ref) => ref.wat
 enum LibraryMode { all, favorites, recent }
 
 /// Запит до списку: категорія, рядок пошуку й режим. Record має порівняння за значенням, тож годиться як ключ family.
-typedef LibraryQuery = ({String? category, String q, LibraryMode mode});
+typedef LibraryQuery = ({String? category, String q, LibraryMode mode, int? level, String? topic});
 
 String libraryPath(LibraryQuery k) {
   final p = <String>[
     if (k.category != null) 'category=${Uri.encodeQueryComponent(k.category!)}',
+    if (k.level != null) 'level=${k.level}',
+    if (k.topic != null) 'topic=${Uri.encodeQueryComponent(k.topic!)}',
     if (k.q.trim().isNotEmpty) 'q=${Uri.encodeQueryComponent(k.q.trim())}',
     if (k.mode == LibraryMode.favorites) 'favorite=1',
     if (k.mode == LibraryMode.recent) 'recent=1',
@@ -43,8 +46,10 @@ String libraryPath(LibraryQuery k) {
 final libraryProvider = FutureProvider.autoDispose.family<List<Map<String, dynamic>>, LibraryQuery>((ref, k) => ref.watch(apiProvider).getList(libraryPath(k)));
 
 class LibraryScreen extends ConsumerStatefulWidget {
-  const LibraryScreen({super.key, this.category, this.title});
+  const LibraryScreen({super.key, this.category, this.title, this.level, this.topic});
   final String? category;
+  final int? level;
+  final String? topic;
   final String? title;
 
   @override
@@ -57,7 +62,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
   String _q = '';
   LibraryMode _mode = LibraryMode.all;
 
-  LibraryQuery get _key => (category: widget.category, q: _q, mode: _mode);
+  LibraryQuery get _key => (category: widget.category, q: _q, mode: _mode, level: widget.level, topic: widget.topic);
 
   @override
   void dispose() {
@@ -95,7 +100,15 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     final async = ref.watch(libraryProvider(_key));
     final offline = ref.watch(offlineIdsProvider).asData?.value ?? const <int>{};
     return Scaffold(
-      appBar: AppBar(title: Text(widget.title ?? l.tabMaterials)),
+      appBar: AppBar(title: Text(widget.title ?? l.tabMaterials), actions: [
+        if (widget.title == null)
+          IconButton(
+            key: const Key('library-tree'),
+            tooltip: l.libraryStructure,
+            icon: const Icon(Icons.account_tree_outlined),
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const LibraryTreeScreen())),
+          ),
+      ]),
       body: Column(children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),

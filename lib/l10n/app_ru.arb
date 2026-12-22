@@ -646,5 +646,10 @@
   "pdfNightMode": "Ночной режим",
   "videoBack10": "Назад на 10 секунд",
   "videoForward10": "Вперёд на 10 секунд",
-  "videoSpeed": "Скорость воспроизведения"
+  "videoSpeed": "Скорость воспроизведения",
+  "libraryStructure": "Структура",
+  "libraryLevelWord": "Уровень",
+  "libraryNoLevel": "Без уровня",
+  "libraryNoDirection": "Без направления",
+  "libraryNoTopic": "Без темы"
 }

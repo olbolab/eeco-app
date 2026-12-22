@@ -646,5 +646,10 @@
   "fiveCalculate": "Vypočítat",
   "fiveRulesPending": "Pravidla výpočtu připravuje college. Výsledek a vysvětlení se zde zobrazí po jejich načtení.",
   "fiveResultPoints": "Body",
-  "fiveResultWhy": "Jak byly body vybrány"
+  "fiveResultWhy": "Jak byly body vybrány",
+  "libraryStructure": "Struktura",
+  "libraryLevelWord": "Úroveň",
+  "libraryNoLevel": "Bez úrovně",
+  "libraryNoDirection": "Bez zaměření",
+  "libraryNoTopic": "Bez tématu"
 }

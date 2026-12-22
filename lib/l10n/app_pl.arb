@@ -646,5 +646,10 @@
   "fiveCalculate": "Oblicz",
   "fiveRulesPending": "Zasady obliczeń przygotowuje kolegium. Wynik i objaśnienie pojawią się tutaj po ich załadowaniu.",
   "fiveResultPoints": "Punkty",
-  "fiveResultWhy": "Jak wybrano punkty"
+  "fiveResultWhy": "Jak wybrano punkty",
+  "libraryStructure": "Struktura",
+  "libraryLevelWord": "Poziom",
+  "libraryNoLevel": "Bez poziomu",
+  "libraryNoDirection": "Bez kierunku",
+  "libraryNoTopic": "Bez tematu"
 }
