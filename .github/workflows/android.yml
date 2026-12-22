@@ -36,11 +36,16 @@ jobs:
         env: { PROD: '${{ secrets.ENV_PROD_JSON }}' }
         run: '[ -z "$PROD" ] || echo "$PROD" > env.prod.json'
 
-      - run: flutter build apk --release --dart-define-from-file=env.prod.json
-      - run: flutter build appbundle --release --dart-define-from-file=env.prod.json
+      - run: flutter build apk --release --obfuscate --split-debug-info=build/symbols --dart-define-from-file=env.prod.json
+      - run: flutter build appbundle --release --obfuscate --split-debug-info=build/symbols --dart-define-from-file=env.prod.json
       - uses: actions/upload-artifact@v4
         with:
           name: eeco-android
           path: |
             build/app/outputs/flutter-apk/app-release.apk
             build/app/outputs/bundle/release/app-release.aab
+      # Файли символів потрібні, щоб розшифрувати помилки з обфускованої збірки; зберігаємо окремо.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eeco-android-symbols
+          path: build/symbols

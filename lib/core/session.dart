@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'api.dart';
+import 'device_integrity.dart';
 import 'locale.dart';
 import 'offline_materials.dart';
 import 'secure_cache.dart';
@@ -26,6 +27,7 @@ class OfflineFlag extends Notifier<bool> {
 
 final offlineFlagProvider = NotifierProvider<OfflineFlag, bool>(OfflineFlag.new);
 
+final deviceIntegrityProvider = Provider<DeviceIntegrity>((ref) => const FileDeviceIntegrity());
 final offlineMaterialsProvider = Provider<OfflineMaterials>((ref) => OfflineMaterials(ref.watch(cacheStoreProvider)));
 
 final apiProvider = Provider<ApiClient>((ref) => ApiClient(

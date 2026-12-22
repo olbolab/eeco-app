@@ -255,7 +255,7 @@ class _MaterialViewerState extends ConsumerState<MaterialViewer> {
       if (isVideo) return _Loaded(Uint8List(0), text, opacity, url: g['url'] as String);
       final bytes = Uint8List.fromList((await _api.dio.get<List<int>>(g['url'] as String, options: Options(responseType: ResponseType.bytes))).data!);
       final o = g['offline'];
-      if (!kIsWeb && o is Map && o['allowed'] == true && o['ttl_days'] is int) {
+      if (!kIsWeb && o is Map && o['allowed'] == true && o['ttl_days'] is int && !await ref.read(deviceIntegrityProvider).compromised()) {
         await off.save(_id, bytes, ttlDays: o['ttl_days'] as int, text: text, opacity: opacity);
         ref.invalidate(offlineIdsProvider);
       }

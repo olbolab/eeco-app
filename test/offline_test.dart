@@ -2,7 +2,9 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:eeco_app/core/device_integrity.dart';
 import 'package:eeco_app/core/offline_materials.dart';
+import 'package:eeco_app/core/session.dart' show deviceIntegrityProvider;
 import 'package:eeco_app/core/secure_cache.dart';
 import 'package:eeco_app/features/library/library_screen.dart';
 import 'package:eeco_app/core/screen_protector.dart';
@@ -11,6 +13,11 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:material_ui/material_ui.dart';
 
 import 'helpers.dart';
+
+class _Rooted implements DeviceIntegrity {
+  @override
+  Future<bool> compromised() async => true;
+}
 
 const user = {'id': 1, 'first_name': 'Олена', 'last_name': 'П', 'phone': '+380671112233', 'roles': ['student']};
 
@@ -149,6 +156,8 @@ void main() {
       expect(cache.data.keys, isNot(contains('offline:5')));
       await t.pumpWidget(const SizedBox());
       await t.pump(const Duration(seconds: 1));
+      await t.pumpWidget(const SizedBox());
+      await t.pump(const Duration(seconds: 1));
     });
 
     testWidgets('401 wipes cache and offline copies', (t) async {
@@ -157,6 +166,21 @@ void main() {
       await t.pumpWidget(appWith(a, token: 'old', cache: cache));
       await t.pumpAndSettle();
       expect(cache.data, isEmpty);
+    });
+
+    testWidgets('rooted device: material opens but no offline copy is saved', (t) async {
+      final cache = MemoryCacheStore();
+      final online = FakeAdapter(Map.of(routes))..raw['GET http://x/file/5'] = [37, 80, 68, 70];
+      await t.pumpWidget(appWith(online, token: 'tok', cache: cache, extra: [...pdf(), deviceIntegrityProvider.overrideWithValue(_Rooted())]));
+      await t.pumpAndSettle();
+      await t.tap(find.byIcon(Icons.menu_book).last);
+      await t.pumpAndSettle();
+      await t.tap(find.text('Конспект'));
+      await t.pumpAndSettle();
+      expect(find.text('PDF:4'), findsOneWidget);
+      expect(cache.data.keys, isNot(contains('offline:5')));
+      await t.pumpWidget(const SizedBox());
+      await t.pump(const Duration(seconds: 1));
     });
   });
 }
