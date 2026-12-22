@@ -42,7 +42,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   String _message(ApiException e, AppLocalizations l) {
     if (e.isNetwork) return l.networkError;
     if (e.code == 'auth.invalid_code' || (e.status == 422 && _codeSent)) return l.invalidCode;
-    if (e.status == 422) return _byEmail ? l.emailInvalid : l.phoneHint;
+    if (e.status == 422) return _byEmail ? l.emailInvalid : l.phoneInvalid;
     return e.code.startsWith('http_') ? l.networkError : (e.message ?? l.networkError);
   }
 

@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/api.dart';
 import '../../core/locale.dart';
 import '../../core/session.dart';
+import '../../core/retry_view.dart';
 import '../../l10n/app_localizations.dart';
 
 class NewsItem {
@@ -90,7 +91,7 @@ class NewsScreen extends ConsumerWidget {
       appBar: AppBar(title: Text(l.tileNews)),
       body: async.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: FilledButton(onPressed: () => ref.invalidate(newsListProvider), child: Text(l.retry))),
+        error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(newsListProvider)),
         data: (s) => s.items.isEmpty
             ? Center(child: Text(l.newsEmpty))
             : RefreshIndicator(

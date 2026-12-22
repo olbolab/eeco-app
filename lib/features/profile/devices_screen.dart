@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/api.dart';
 import '../../core/session.dart';
+import '../../core/retry_view.dart';
 import '../../l10n/app_localizations.dart';
 
 class DeviceSession {
@@ -60,7 +61,7 @@ class DevicesScreen extends ConsumerWidget {
       appBar: AppBar(title: Text(l.devicesTitle)),
       body: async.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: FilledButton(onPressed: () => ref.invalidate(devicesProvider), child: Text(l.retry))),
+        error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(devicesProvider)),
         data: (items) => RefreshIndicator(
           onRefresh: () async => ref.invalidate(devicesProvider),
           child: ListView(children: [

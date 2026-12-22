@@ -22,7 +22,9 @@ class ApiException implements Exception {
 /// Повтор невдалих запитів (Riverpod): відмову сервера (4xx, крім 429) повторювати марно — екран показує її одразу.
 Duration? apiRetry(int count, Object error) {
   if (error is ApiException && error.status >= 400 && error.status < 500 && error.status != 429) return null;
-  return ProviderContainer.defaultRetry(count, error);
+  // Без мережі не крутимо індикатор десятки секунд: дві швидкі спроби, далі пояснення й кнопка «Повторити».
+  if (error is ApiException && error.isNetwork) return count >= 2 ? null : Duration(milliseconds: 300 * (count + 1));
+  return count >= 3 ? null : ProviderContainer.defaultRetry(count, error);
 }
 
 abstract class TokenStore {

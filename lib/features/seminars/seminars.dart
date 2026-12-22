@@ -299,7 +299,23 @@ class SeminarCard extends ConsumerWidget {
             s.onWaitlist ? l.onWaitlist : (s.pending ? l.registrationPending : (s.confirmed ? l.registrationConfirmed : seats)),
           ].whereType<String>().where((e) => e.isNotEmpty).join(' · '),
         ),
-        trailing: s.registered
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+          child: Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 8,
+            runSpacing: 4,
+            children: [
+              if (s.startsAt != null)
+                TextButton.icon(
+                  key: Key('calendar:${s.id}'),
+                  onPressed: () => _addToCalendar(context, ref),
+                  icon: const Icon(Icons.event, size: 18),
+                  label: Text(l.addToCalendar),
+                ),
+              s.registered
             ? (!s.canCancel
                   ? Text(
                       l.cancelClosed,
@@ -332,17 +348,9 @@ class SeminarCard extends ConsumerWidget {
                 ),
                 child: Text(s.joinsWaitlist ? l.joinWaitlist : (s.registrationMode == 'approval' ? l.requestRegistration : l.register)),
               )),
-        ),
-        if (s.startsAt != null)
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: TextButton.icon(
-              key: Key('calendar:${s.id}'),
-              onPressed: () => _addToCalendar(context, ref),
-              icon: const Icon(Icons.event, size: 18),
-              label: Text(l.addToCalendar),
-            ),
+            ],
           ),
+        ),
       ]),
     );
   }

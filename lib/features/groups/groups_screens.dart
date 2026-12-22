@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/session.dart';
+import '../../core/retry_view.dart';
 import '../../l10n/app_localizations.dart';
 import '../teacher/teacher_screens.dart' show announceDialog;
 
@@ -25,7 +26,7 @@ class MyGroupsScreen extends ConsumerWidget {
       appBar: AppBar(title: Text(l.groupsTitle)),
       body: ref.watch(myGroupsProvider).when(
             loading: () => const Center(child: CircularProgressIndicator()),
-            error: (e, _) => Center(child: FilledButton(onPressed: () => ref.invalidate(myGroupsProvider), child: Text(l.retry))),
+            error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(myGroupsProvider)),
             data: (d) {
               final groups = (d['data'] as List).cast<Map>();
               if (groups.isEmpty) return Center(child: Text(l.groupsEmpty, key: const Key('groups-empty')));
@@ -75,7 +76,7 @@ class TeacherGroupsScreen extends ConsumerWidget {
       appBar: AppBar(title: Text(l.groupsTitle)),
       body: ref.watch(teacherGroupsProvider).when(
             loading: () => const Center(child: CircularProgressIndicator()),
-            error: (e, _) => Center(child: FilledButton(onPressed: () => ref.invalidate(teacherGroupsProvider), child: Text(l.retry))),
+            error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(teacherGroupsProvider)),
             data: (d) {
               final groups = (d['data'] as List).cast<Map>();
               if (groups.isEmpty) return Center(child: Text(l.groupsEmpty, key: const Key('groups-empty')));
@@ -114,7 +115,7 @@ class TeacherGroupScreen extends ConsumerWidget {
       ]),
       body: ref.watch(_teacherGroupProvider(id)).when(
             loading: () => const Center(child: CircularProgressIndicator()),
-            error: (e, _) => Center(child: FilledButton(onPressed: () => ref.invalidate(_teacherGroupProvider(id)), child: Text(l.retry))),
+            error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(_teacherGroupProvider(id))),
             data: (g) {
               final members = (g['members'] as List).cast<Map>();
               return ListView(children: [

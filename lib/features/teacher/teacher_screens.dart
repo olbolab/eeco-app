@@ -9,6 +9,7 @@ import '../../core/api.dart';
 import '../../core/avatar.dart';
 import '../../core/file_pick.dart';
 import '../../core/session.dart';
+import '../../core/retry_view.dart';
 import '../../l10n/app_localizations.dart';
 import '../assignments/assignments_screen.dart' show fmtDue;
 import '../study/study_screen.dart' show fmtHours;
@@ -25,7 +26,7 @@ class TeacherHoursScreen extends ConsumerWidget {
       appBar: AppBar(title: Text(l.teacherHoursTitle)),
       body: ref.watch(teacherHoursProvider).when(
             loading: () => const Center(child: CircularProgressIndicator()),
-            error: (e, _) => Center(child: FilledButton(onPressed: () => ref.invalidate(teacherHoursProvider), child: Text(l.retry))),
+            error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(teacherHoursProvider)),
             data: (d) {
               final items = (d['items'] as List).cast<Map>();
               if (items.isEmpty) return Center(child: Text(l.teacherHoursEmpty, key: const Key('hours-empty')));
@@ -365,7 +366,7 @@ class TeacherAssignmentsScreen extends ConsumerWidget {
           title: Text(l.assignmentsNew),
           content: SingleChildScrollView(
             child: Column(mainAxisSize: MainAxisSize.min, children: [
-              TextField(key: const Key('assignment-title'), controller: title, maxLength: 160, decoration: InputDecoration(labelText: l.assignmentsName)),
+              TextField(key: const Key('assignment-title'), controller: title, maxLength: 160, onChanged: (_) => setS(() {}), decoration: InputDecoration(labelText: l.assignmentsName)),
               TextField(key: const Key('assignment-body'), controller: body, maxLength: 4000, minLines: 2, maxLines: 6, decoration: InputDecoration(labelText: l.assignmentsDescription)),
               Align(
                 alignment: Alignment.centerLeft,
@@ -384,7 +385,7 @@ class TeacherAssignmentsScreen extends ConsumerWidget {
           ),
           actions: [
             TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.cancel)),
-            FilledButton(key: const Key('assignment-create'), onPressed: () => Navigator.pop(ctx, true), child: Text(l.assignmentsCreate)),
+            FilledButton(key: const Key('assignment-create'), onPressed: title.text.trim().isEmpty ? null : () => Navigator.pop(ctx, true), child: Text(l.assignmentsCreate)),
           ],
         ),
       ),
@@ -430,7 +431,7 @@ class TeacherAssignmentsScreen extends ConsumerWidget {
       floatingActionButton: FloatingActionButton(key: const Key('assignment-add'), tooltip: l.assignmentsNew, onPressed: () => _create(context, ref), child: const Icon(Icons.add)),
       body: ref.watch(_teacherAssignmentsProvider(id)).when(
             loading: () => const Center(child: CircularProgressIndicator()),
-            error: (e, _) => Center(child: FilledButton(onPressed: () => ref.invalidate(_teacherAssignmentsProvider(id)), child: Text(l.retry))),
+            error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(_teacherAssignmentsProvider(id))),
             data: (items) => items.isEmpty
                 ? Center(child: Text(l.assignmentsEmpty, key: const Key('t-assignments-empty')))
                 : ListView(children: [
@@ -501,7 +502,7 @@ class TeacherFeedbackScreen extends ConsumerWidget {
       appBar: AppBar(title: Text(l.feedbackTitle)),
       body: ref.watch(_teacherFeedbackProvider(assignmentId)).when(
             loading: () => const Center(child: CircularProgressIndicator()),
-            error: (e, _) => Center(child: FilledButton(onPressed: () => ref.invalidate(_teacherFeedbackProvider(assignmentId)), child: Text(l.retry))),
+            error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(_teacherFeedbackProvider(assignmentId))),
             data: (items) => ListView(children: [
               for (final p in items)
                 ListTile(
@@ -571,7 +572,7 @@ class TeacherMaterialsScreen extends ConsumerWidget {
       floatingActionButton: FloatingActionButton(key: const Key('material-add'), tooltip: l.teacherMaterialUpload, onPressed: () => _upload(context, ref), child: const Icon(Icons.upload_file)),
       body: ref.watch(_teacherMaterialsProvider).when(
             loading: () => const Center(child: CircularProgressIndicator()),
-            error: (e, _) => Center(child: FilledButton(onPressed: () => ref.invalidate(_teacherMaterialsProvider), child: Text(l.retry))),
+            error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(_teacherMaterialsProvider)),
             data: (items) => items.isEmpty
                 ? Center(child: Text(l.teacherMaterialsEmpty, key: const Key('materials-empty')))
                 : ListView(children: [

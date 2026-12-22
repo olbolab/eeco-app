@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/session.dart';
+import '../../core/retry_view.dart';
 import '../../l10n/app_localizations.dart';
 
 final notificationsProvider = FutureProvider.autoDispose((ref) => ref.watch(apiProvider).getList('/notifications'));
@@ -27,7 +28,7 @@ class NotificationsScreen extends ConsumerWidget {
       ]),
       body: async.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: FilledButton(onPressed: () => ref.invalidate(notificationsProvider), child: Text(l.retry))),
+        error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(notificationsProvider)),
         data: (items) => items.isEmpty
             ? Center(child: Text(l.empty))
             : ListView(children: [

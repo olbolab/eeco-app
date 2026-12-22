@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/api.dart';
 import '../../core/session.dart';
+import '../../core/retry_view.dart';
 import '../../l10n/app_localizations.dart';
 
 final quizzesProvider = FutureProvider.autoDispose((ref) => ref.watch(apiProvider).getList('/me/quizzes'));
@@ -21,7 +22,7 @@ class QuizzesScreen extends ConsumerWidget {
       appBar: AppBar(title: Text(l.quizzesTitle)),
       body: ref.watch(quizzesProvider).when(
             loading: () => const Center(child: CircularProgressIndicator()),
-            error: (e, _) => Center(child: FilledButton(onPressed: () => ref.invalidate(quizzesProvider), child: Text(l.retry))),
+            error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(quizzesProvider)),
             data: (items) => items.isEmpty
                 ? Center(child: Text(l.quizzesEmpty, key: const Key('quizzes-empty')))
                 : RefreshIndicator(

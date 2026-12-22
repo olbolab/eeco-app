@@ -8,6 +8,7 @@ import '../../core/api.dart' show ApiException;
 import '../../core/locale.dart';
 import '../../core/session.dart';
 import '../../core/theme.dart';
+import '../../core/retry_view.dart';
 import '../../l10n/app_localizations.dart';
 
 /// «П'ять елементів» (напрям «акупунктура», модуль `five_elements`, за замовчуванням вимкнено).
@@ -63,7 +64,7 @@ class FiveElementsScreen extends ConsumerWidget {
         ),
         body: ref.watch(fiveElementsProvider).when(
               loading: () => const Center(child: CircularProgressIndicator()),
-              error: (e, _) => Center(child: FilledButton(onPressed: () => ref.invalidate(fiveElementsProvider), child: Text(l.retry))),
+              error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(fiveElementsProvider)),
               data: (d) => TabBarView(children: [_SchemeTab(data: d), _InfoTab(data: d), _CalcTab(data: d)]),
             ),
       ),

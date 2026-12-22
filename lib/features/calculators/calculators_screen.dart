@@ -9,7 +9,9 @@ import '../../core/calc_engine.dart';
 import '../../core/locale.dart';
 import '../../core/session.dart';
 import '../../core/theme.dart';
+import '../../core/retry_view.dart';
 import '../../l10n/app_localizations.dart';
+import '../atlas/atlas_screen.dart' show elementName;
 
 final calculatorsProvider = FutureProvider.autoDispose((ref) => ref.watch(apiProvider).getList('/calculators'));
 final calculatorProvider = FutureProvider.autoDispose.family<Map<String, dynamic>, String>((ref, code) => ref.watch(apiProvider).getMap('/calculators/$code'));
@@ -23,7 +25,7 @@ class CalculatorsScreen extends ConsumerWidget {
       appBar: AppBar(title: Text(l.calcTitle)),
       body: ref.watch(calculatorsProvider).when(
             loading: () => const Center(child: CircularProgressIndicator()),
-            error: (e, _) => Center(child: FilledButton(onPressed: () => ref.invalidate(calculatorsProvider), child: Text(l.retry))),
+            error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(calculatorsProvider)),
             data: (items) => items.isEmpty
                 ? Center(child: Padding(padding: const EdgeInsets.all(24), child: Text(l.calcEmpty, key: const Key('calc-empty'), textAlign: TextAlign.center)))
                 : ListView(children: [
@@ -105,7 +107,7 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
     String? say(String key, Map<String, dynamic> args) {
       final t = (texts[key] as Map?)?[lang] ?? (texts[key] as Map?)?['en'];
       if (t is! String) return null;
-      return args.entries.fold<String>(t, (s, e) => s.replaceAll('{${e.key}}', '${e.value ?? '—'}'));
+      return args.entries.fold<String>(t, (s, e) => s.replaceAll('{${e.key}}', e.value is String ? elementName(l, e.value as String) : '${e.value ?? '—'}'));
     }
 
     final outputs = (def['outputs'] as List? ?? []).cast<Map>();
@@ -215,7 +217,7 @@ class _OutputTile extends StatelessWidget {
       contentPadding: toneColor == null ? EdgeInsets.zero : const EdgeInsets.symmetric(horizontal: 12),
       leading: isElement ? ElementDot(color: ElementColors.standard.byCode(v), size: 20) : null,
       title: Text(toneColor == null ? baseTitle : '$baseTitle ${tone == 'plus' ? '(+)' : '(−)'}'),
-      subtitle: Text(isElement ? (elementLabels[v] ?? v) : '${v ?? '—'}', style: toneColor == null ? null : TextStyle(color: toneColor, fontWeight: FontWeight.w700, fontSize: 20)),
+      subtitle: Text(isElement ? (elementLabels[v] ?? elementName(AppLocalizations.of(context), v)) : '${v ?? '—'}', style: toneColor == null ? null : TextStyle(color: toneColor, fontWeight: FontWeight.w700, fontSize: 20)),
       trailing: isPoint ? const Icon(Icons.chevron_right) : null,
       onTap: isPoint ? () => context.push('/atlas/point/${Uri.encodeComponent(v)}') : null,
     );
