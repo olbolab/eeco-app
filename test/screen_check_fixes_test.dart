@@ -1,3 +1,4 @@
+import 'helpers.dart';
 import 'package:eeco_app/core/api.dart';
 import 'package:eeco_app/core/retry_view.dart';
 import 'package:eeco_app/features/seminars/seminars.dart';
@@ -42,7 +43,7 @@ void main() {
       addTearDown(t.view.reset);
       final s = Seminar(id: 7, title: 'Остеопатична практика, рівень 2', startsAt: DateTime(2027, 3, 14, 10), city: 'Київ', seatsLeft: 4, myRegistration: 'x', registrationStatus: 'confirmed', canCancel: true);
       t.platformDispatcher.localesTestValue = [Locale(lang)];
-      addTearDown(t.platformDispatcher.clearLocalesTestValue);
+      addTearDown(() => t.platformDispatcher.localesTestValue = const [Locale('uk')]);
       await t.pumpWidget(_app(ListView(children: [SeminarCard(s)])));
       await t.pumpAndSettle();
       expect(t.takeException(), isNull);
@@ -51,4 +52,12 @@ void main() {
       expect(find.byKey(const Key('cancel:7')), findsOneWidget);
     });
   }
+
+  testWidgets('a certificate that does not exist explains it instead of a bare Retry', (t) async {
+    final a = FakeAdapter({'GET /me/certificates/999/pdf': (404, {'code': 'not_found'})});
+    await t.pumpWidget(appWith(a, token: 'tok', initial: '/certificate/999'));
+    await t.pumpAndSettle();
+    expect(find.text('Цей запис недоступний або видалений'), findsOneWidget);
+    expect(find.text('Повторити'), findsNothing);
+  });
 }

@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/api.dart' show ApiException;
 import '../../core/retry_view.dart';
 import '../../core/session.dart';
 import '../../l10n/app_localizations.dart';
@@ -12,8 +13,14 @@ import '../library/library_screen.dart' show pdfViewBuilderProvider;
 final myCertificatesProvider = FutureProvider.autoDispose((ref) => ref.watch(apiProvider).getList('/me/certificates'));
 
 final _certPdfProvider = FutureProvider.autoDispose.family<Uint8List, int>((ref, id) async {
-  final res = await ref.watch(apiProvider).dio.get<List<int>>('/me/certificates/$id/pdf', options: Options(responseType: ResponseType.bytes));
-  return Uint8List.fromList(res.data!);
+  try {
+    final res = await ref.watch(apiProvider).dio.get<List<int>>('/me/certificates/$id/pdf', options: Options(responseType: ResponseType.bytes));
+    return Uint8List.fromList(res.data!);
+  } on DioException catch (e) {
+    // Не «немає мережі», а справжній статус сервера: 404 = такого сертифіката немає.
+    final status = e.response?.statusCode ?? 0;
+    throw ApiException(status, status == 0 ? 'network' : 'http_$status');
+  }
 });
 
 /// PDF сертификата: загружается с сервера по запросу и не кэшируется на устройстве.
