@@ -118,6 +118,7 @@ class _MyDataScreenState extends ConsumerState<MyDataScreen> {
         const SizedBox(height: 12),
         if (_analytics != null)
           SwitchListTile(key: const Key('analytics-consent'), contentPadding: EdgeInsets.zero, value: _analytics!, onChanged: _setAnalytics, title: Text(l.analyticsConsent), subtitle: Text(l.analyticsConsentSub)),
+        const SizedBox(height: 12),
         if (_pending)
           Text(l.myDataDeletePending, key: const Key('delete-pending'))
         else
