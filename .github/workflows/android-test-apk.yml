@@ -1,5 +1,7 @@
 name: Android test APK
-# Тестова збірка без секретів: підписана debug-ключем, адреса сервера задається вручну (для магазину не годиться).
+# Тестова збірка, адреса сервера задається вручну (для магазину не годиться).
+# Підпис: постійний тестовий ключ із секретів ANDROID_TEST_KEYSTORE_BASE64 (PKCS12) та ANDROID_TEST_KEYSTORE_PASSWORD,
+# щоб новий APK ставився поверх старого. Це НЕ ключ магазину (той окремий, у android.yml). Без секретів - debug-ключ.
 on:
   workflow_dispatch:
     inputs:
@@ -25,11 +27,28 @@ jobs:
       - uses: subosito/flutter-action@v2
         with: { channel: stable, cache: true }
       - run: flutter pub get
+      - name: Постійний тестовий ключ (якщо секрети задані)
+        env:
+          B64: ${{ secrets.ANDROID_TEST_KEYSTORE_BASE64 }}
+          PASS: ${{ secrets.ANDROID_TEST_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$B64" ] || [ -z "$PASS" ]; then
+            echo "::warning::Тестовий ключ не задано: APK підписано разовим debug-ключем, поверх старого не встановиться."
+            exit 0
+          fi
+          echo "$B64" | base64 -d > android/app/test.p12
+          ALIAS=$(keytool -J-Duser.language=en -list -v -storetype pkcs12 -keystore android/app/test.p12 -storepass:env PASS | sed -n 's/^Alias name: //p' | head -n 1)
+          [ -n "$ALIAS" ] || { echo "::error::У тестовому ключі не знайдено запису"; exit 1; }
+          printf 'storeFile=app/test.p12\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' "$PASS" "$ALIAS" "$PASS" > android/key.properties
       - name: Збірка APK
         run: |
           EXTRA=""
           if [ "${{ inputs.obfuscate }}" = "true" ]; then EXTRA="--obfuscate --split-debug-info=build/symbols"; fi
           flutter build apk --release --split-per-abi $EXTRA --dart-define=API_BASE_URL=${{ inputs.api_base_url }} --dart-define=DEMO=${{ inputs.demo }}
+      - name: Відбиток підпису
+        run: |
+          APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -n 1)
+          "$APKSIGNER" verify --print-certs build/app/outputs/flutter-apk/app-arm64-v8a-release.apk | grep "SHA-256"
       - uses: actions/upload-artifact@v4
         with:
           name: eeco-test-apk
