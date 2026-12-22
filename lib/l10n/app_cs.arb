@@ -674,5 +674,10 @@
   "areaArm": "Paže",
   "areaHand": "Ruka",
   "areaLeg": "Noha",
-  "areaFoot": "Chodidlo"
+  "areaFoot": "Chodidlo",
+  "libraryStructure": "Struktura",
+  "libraryLevelWord": "Úroveň",
+  "libraryNoLevel": "Bez úrovně",
+  "libraryNoDirection": "Bez zaměření",
+  "libraryNoTopic": "Bez tématu"
 }

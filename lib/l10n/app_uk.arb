@@ -674,5 +674,10 @@
   "areaArm": "Рука",
   "areaHand": "Кисть",
   "areaLeg": "Нога",
-  "areaFoot": "Стопа"
+  "areaFoot": "Стопа",
+  "libraryStructure": "Структура",
+  "libraryLevelWord": "Рівень",
+  "libraryNoLevel": "Без рівня",
+  "libraryNoDirection": "Без напряму",
+  "libraryNoTopic": "Без теми"
 }

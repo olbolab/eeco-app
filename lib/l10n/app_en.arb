@@ -686,5 +686,10 @@
   "areaArm": "Arm",
   "areaHand": "Hand",
   "areaLeg": "Leg",
-  "areaFoot": "Foot"
+  "areaFoot": "Foot",
+  "libraryStructure": "Structure",
+  "libraryLevelWord": "Level",
+  "libraryNoLevel": "No level",
+  "libraryNoDirection": "No direction",
+  "libraryNoTopic": "No topic"
 }

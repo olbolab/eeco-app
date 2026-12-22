@@ -11,10 +11,11 @@ Map<String, dynamic> m(int id, String title, {bool isNew = false, bool fav = fal
 
 void main() {
   test('libraryPath builds the same URL for the default view and encodes filters', () {
-    expect(libraryPath((category: null, q: '', mode: LibraryMode.all)), '/library/materials');
-    expect(libraryPath((category: 'teacher_presentations', q: '', mode: LibraryMode.all)), '/library/materials?category=teacher_presentations');
-    expect(libraryPath((category: null, q: ' a b&c ', mode: LibraryMode.favorites)), '/library/materials?q=a+b%26c&favorite=1');
-    expect(libraryPath((category: null, q: '', mode: LibraryMode.recent)), '/library/materials?recent=1');
+    expect(libraryPath((category: null, q: '', mode: LibraryMode.all, level: null, topic: null)), '/library/materials');
+    expect(libraryPath((category: 'teacher_presentations', q: '', mode: LibraryMode.all, level: null, topic: null)), '/library/materials?category=teacher_presentations');
+    expect(libraryPath((category: null, q: ' a b&c ', mode: LibraryMode.favorites, level: null, topic: null)), '/library/materials?q=a+b%26c&favorite=1');
+    expect(libraryPath((category: null, q: '', mode: LibraryMode.recent, level: null, topic: null)), '/library/materials?recent=1');
+    expect(libraryPath((category: 'craniosacral', q: '', mode: LibraryMode.all, level: 1, topic: 'Кістки & м')), '/library/materials?category=craniosacral&level=1&topic=%D0%9A%D1%96%D1%81%D1%82%D0%BA%D0%B8+%26+%D0%BC');
   });
 
   testWidgets('library: new badge, search, favorites toggle and filter, recent empty state', (t) async {
