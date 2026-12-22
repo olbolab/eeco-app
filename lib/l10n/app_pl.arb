@@ -674,5 +674,10 @@
   "areaArm": "Ramię",
   "areaHand": "Dłoń",
   "areaLeg": "Noga",
-  "areaFoot": "Stopa"
+  "areaFoot": "Stopa",
+  "libraryStructure": "Struktura",
+  "libraryLevelWord": "Poziom",
+  "libraryNoLevel": "Bez poziomu",
+  "libraryNoDirection": "Bez kierunku",
+  "libraryNoTopic": "Bez tematu"
 }
