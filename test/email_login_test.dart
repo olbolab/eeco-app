@@ -32,6 +32,7 @@ void main() {
     await t.pumpAndSettle();
     expect(find.byKey(const Key('switch-channel')), findsNothing); // після відправки коду канал не міняємо
     await t.enterText(find.byKey(const Key('code')), '000000');
+    await t.pump();
     await t.tap(find.byKey(const Key('submit')));
     await t.pumpAndSettle();
     expect(a.calls, containsAll(['POST /auth/email/request', 'POST /auth/email/verify']));

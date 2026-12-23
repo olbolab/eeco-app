@@ -111,7 +111,7 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
     final l = AppLocalizations.of(context);
     final async = ref.watch(calculatorProvider(widget.code));
     return Scaffold(
-      appBar: AppBar(title: Text(async.asData?.value['title'] as String? ?? widget.code)),
+      appBar: AppBar(title: Text(async.asData?.value['title'] as String? ?? l.calcTitle)),
       body: async.when(
         loading: () => const SkeletonList(),
         // 404: калькулятора з таким кодом ще немає (контент надає коледж): це не проблема мережі.
