@@ -73,12 +73,7 @@ class TeacherSeminarsScreen extends ConsumerWidget {
           .watch(teacherSeminarsProvider)
           .when(
             loading: () => const Center(child: CircularProgressIndicator()),
-            error: (e, _) => Center(
-              child: FilledButton(
-                onPressed: () => ref.invalidate(teacherSeminarsProvider),
-                child: Text(l.retry),
-              ),
-            ),
+            error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(teacherSeminarsProvider)),
             data: (items) => items.isEmpty
                 ? Center(
                     child: Text(
@@ -193,12 +188,7 @@ class _TeacherRosterState extends ConsumerState<TeacherRosterScreen> {
           .watch(_rosterProvider(widget.id))
           .when(
             loading: () => const Center(child: CircularProgressIndicator()),
-            error: (e, _) => Center(
-              child: FilledButton(
-                onPressed: () => ref.invalidate(_rosterProvider(widget.id)),
-                child: Text(l.retry),
-              ),
-            ),
+            error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(_rosterProvider(widget.id))),
             data: (d) {
               final canMark = (d['seminar'] as Map)['can_mark'] == true;
               final rows = (d['data'] as List).cast<Map>();
@@ -620,6 +610,7 @@ class AttendanceCodeScreen extends ConsumerStatefulWidget {
 class _AttendanceCodeState extends ConsumerState<AttendanceCodeScreen> {
   Map<String, dynamic>? _data;
   bool _notToday = false;
+  Object? _error;
   bool _failed = false;
   int _left = 0;
   Timer? _tick;
@@ -663,6 +654,7 @@ class _AttendanceCodeState extends ConsumerState<AttendanceCodeScreen> {
         _data = null;
         _notToday = e.code == 'attendance.code_not_today';
         _failed = !_notToday;
+        _error = e;
       });
     }
   }
@@ -687,7 +679,7 @@ class _AttendanceCodeState extends ConsumerState<AttendanceCodeScreen> {
               : _notToday
                   ? Text(l.attendanceCodeNotToday, key: const Key('attendance-code-not-today'), textAlign: TextAlign.center)
                   : _failed
-                      ? FilledButton(onPressed: _load, child: Text(l.retry))
+                      ? RetryView(error: _error!, onRetry: _load)
                       : const CircularProgressIndicator(),
         ),
       ),

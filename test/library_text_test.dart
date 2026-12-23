@@ -18,7 +18,7 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.byIcon(Icons.menu_book).last);
     await t.pumpAndSettle();
-    expect(find.text('text · Д-р Сатерленд · Кістки\n#череп #шви'), findsOneWidget);
+    expect(find.text('Текст · Д-р Сатерленд · Кістки\n#череп #шви'), findsOneWidget);
     await t.tap(find.text('Конспект'));
     await t.pumpAndSettle();
     expect(find.byKey(const Key('text-material')), findsOneWidget);

@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/retry_view.dart';
 import '../../core/api.dart';
 import '../../core/locale.dart';
 import '../../core/session.dart';
@@ -64,6 +65,7 @@ class _AlumniScreenState extends ConsumerState<AlumniScreen> {
   List<Map<String, dynamic>> _items = [];
   int? _next;
   bool _loading = true, _failed = false, _moreFailed = false;
+  Object? _error;
 
   @override
   void initState() {
@@ -92,8 +94,9 @@ class _AlumniScreenState extends ConsumerState<AlumniScreen> {
       if (me['eligible'] == true) {
         await _search();
       }
-    } on ApiException {
+    } on ApiException catch (e) {
       _failed = true;
+      _error = e;
     }
     if (mounted) setState(() => _loading = false);
   }
@@ -112,8 +115,9 @@ class _AlumniScreenState extends ConsumerState<AlumniScreen> {
       _items = [for (final e in res['data'] as List) Map<String, dynamic>.from(e as Map)];
       _next = res['next_cursor'] as int?;
       _failed = false;
-    } on ApiException {
+    } on ApiException catch (e) {
       _failed = true;
+      _error = e;
     }
     if (mounted) setState(() {});
   }
@@ -144,7 +148,7 @@ class _AlumniScreenState extends ConsumerState<AlumniScreen> {
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : (_me == null || (_failed && _items.isEmpty && !eligible))
-              ? Center(child: FilledButton(onPressed: _boot, child: Text(l.retry)))
+              ? RetryView(error: _error!, onRetry: _boot)
               : !eligible
                   ? Padding(padding: const EdgeInsets.all(24), child: Center(child: Text(l.alumniNotEligible, key: const Key('alumni-not-eligible'), textAlign: TextAlign.center)))
                   : ListView(padding: const EdgeInsets.only(bottom: 24), children: [
@@ -192,6 +196,7 @@ class AlumniDetailScreen extends ConsumerStatefulWidget {
 class _AlumniDetailScreenState extends ConsumerState<AlumniDetailScreen> {
   Map<String, dynamic>? _p;
   bool _gone = false, _failed = false;
+  Object? _error;
 
   @override
   void initState() {
@@ -204,6 +209,7 @@ class _AlumniDetailScreenState extends ConsumerState<AlumniDetailScreen> {
       final p = await ref.read(apiProvider).getMapFresh('/alumni/${widget.id}?lang=${ref.read(localeProvider).languageCode}');
       if (mounted) setState(() => _p = p);
     } on ApiException catch (e) {
+      _error = e;
       if (mounted) setState(() => e.status == 404 ? _gone = true : _failed = true);
     }
   }
@@ -299,9 +305,9 @@ class _AlumniDetailScreenState extends ConsumerState<AlumniDetailScreen> {
           ),
       ]),
       body: _gone
-          ? Center(child: Text(l.newsGone, key: const Key('alumni-gone')))
+          ? Center(child: Padding(padding: const EdgeInsets.all(24), child: Text(l.itemGone, key: const Key('alumni-gone'), textAlign: TextAlign.center)))
           : _failed
-              ? Center(child: FilledButton(onPressed: _load, child: Text(l.retry)))
+              ? RetryView(error: _error!, onRetry: _load)
               : p == null
                   ? const Center(child: CircularProgressIndicator())
                   : ListView(padding: const EdgeInsets.all(16), children: [
@@ -349,6 +355,7 @@ class _AlumniProfileScreenState extends ConsumerState<AlumniProfileScreen> {
   final _headline = TextEditingController(), _bio = TextEditingController(), _city = TextEditingController(), _country = TextEditingController(), _email = TextEditingController(), _phone = TextEditingController();
   Map<String, dynamic>? _me;
   bool _listed = true, _contact = false, _consent = false, _busy = false, _failed = false;
+  Object? _error;
 
   @override
   void initState() {
@@ -384,7 +391,8 @@ class _AlumniProfileScreenState extends ConsumerState<AlumniProfileScreen> {
           _consent = p['consent_current'] == true;
         }
       });
-    } on ApiException {
+    } on ApiException catch (e) {
+      _error = e;
       if (mounted) setState(() => _failed = true);
     }
   }
@@ -437,7 +445,7 @@ class _AlumniProfileScreenState extends ConsumerState<AlumniProfileScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(l.alumniMyProfile)),
       body: _failed
-          ? Center(child: FilledButton(onPressed: _load, child: Text(l.retry)))
+          ? RetryView(error: _error!, onRetry: _load)
           : me == null
               ? const Center(child: CircularProgressIndicator())
               : me['eligible'] != true
@@ -481,6 +489,7 @@ class AlumniRequestsScreen extends ConsumerStatefulWidget {
 class _AlumniRequestsScreenState extends ConsumerState<AlumniRequestsScreen> {
   Map<String, dynamic>? _res;
   bool _failed = false;
+  Object? _error;
 
   @override
   void initState() {
@@ -492,7 +501,8 @@ class _AlumniRequestsScreenState extends ConsumerState<AlumniRequestsScreen> {
     try {
       final r = await ref.read(apiProvider).getMapFresh('/alumni/requests');
       if (mounted) setState(() => _res = r);
-    } on ApiException {
+    } on ApiException catch (e) {
+      _error = e;
       if (mounted) setState(() => _failed = true);
     }
   }
@@ -523,7 +533,7 @@ class _AlumniRequestsScreenState extends ConsumerState<AlumniRequestsScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(l.alumniRequestsTitle)),
       body: _failed
-          ? Center(child: FilledButton(onPressed: _load, child: Text(l.retry)))
+          ? RetryView(error: _error!, onRetry: _load)
           : r == null
               ? const Center(child: CircularProgressIndicator())
               : (incoming.isEmpty && outgoing.isEmpty)
@@ -575,6 +585,7 @@ class AlumniBlocksScreen extends ConsumerStatefulWidget {
 class _AlumniBlocksScreenState extends ConsumerState<AlumniBlocksScreen> {
   List<Map<String, dynamic>>? _rows;
   bool _failed = false;
+  Object? _error;
 
   @override
   void initState() {
@@ -586,7 +597,8 @@ class _AlumniBlocksScreenState extends ConsumerState<AlumniBlocksScreen> {
     try {
       final r = await ref.read(apiProvider).getMapFresh('/alumni/blocks');
       if (mounted) setState(() => _rows = [for (final e in r['data'] as List) Map<String, dynamic>.from(e as Map)]);
-    } on ApiException {
+    } on ApiException catch (e) {
+      _error = e;
       if (mounted) setState(() => _failed = true);
     }
   }
@@ -608,7 +620,7 @@ class _AlumniBlocksScreenState extends ConsumerState<AlumniBlocksScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(l.alumniBlocksTitle)),
       body: _failed
-          ? Center(child: FilledButton(onPressed: _load, child: Text(l.retry)))
+          ? RetryView(error: _error!, onRetry: _load)
           : rows == null
               ? const Center(child: CircularProgressIndicator())
               : rows.isEmpty

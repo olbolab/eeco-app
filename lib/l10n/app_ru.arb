@@ -701,5 +701,11 @@
   "myDataEmailSent": "Отправлено на {email}",
   "myDataNoEmail": "В профиле нет e-mail. Добавьте его в контактах.",
   "analyticsConsent": "Разрешить аналитику",
-  "analyticsConsentSub": "Приложение будет записывать, открыли ли вы уведомление."
+  "analyticsConsentSub": "Приложение будет записывать, открыли ли вы уведомление.",
+  "studyHoursPending": "Часы ещё не зачтены",
+  "materialTypeImage": "Изображение",
+  "materialTypeVideo": "Видео",
+  "materialTypeAudio": "Аудио",
+  "materialTypeInteractive": "Интерактивный материал",
+  "materialTypeText": "Текст"
 }

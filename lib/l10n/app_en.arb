@@ -713,5 +713,11 @@
   "myDataEmailSent": "Sent to {email}",
   "myDataNoEmail": "Your profile has no e-mail. Add it under contacts.",
   "analyticsConsent": "Allow analytics",
-  "analyticsConsentSub": "The app will record whether you opened a notification."
+  "analyticsConsentSub": "The app will record whether you opened a notification.",
+  "studyHoursPending": "Hours not credited yet",
+  "materialTypeImage": "Image",
+  "materialTypeVideo": "Video",
+  "materialTypeAudio": "Audio",
+  "materialTypeInteractive": "Interactive",
+  "materialTypeText": "Text"
 }

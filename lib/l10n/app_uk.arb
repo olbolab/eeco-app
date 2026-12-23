@@ -709,5 +709,11 @@
   "@assignmentOpenFile": {"placeholders": {"name": {}}},
   "@seminarPrerequisites": {"placeholders": {"text": {}}},
   "@lockedSeminar": {"placeholders": {"names": {}}},
-  "@myDataEmailSent": {"placeholders": {"email": {}}}
+  "@myDataEmailSent": {"placeholders": {"email": {}}},
+  "studyHoursPending": "Години ще не зараховано",
+  "materialTypeImage": "Зображення",
+  "materialTypeVideo": "Відео",
+  "materialTypeAudio": "Аудіо",
+  "materialTypeInteractive": "Інтерактивний матеріал",
+  "materialTypeText": "Текст"
 }

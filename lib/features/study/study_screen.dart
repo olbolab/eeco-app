@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/retry_view.dart';
 import '../../core/location.dart';
 import '../../core/session.dart';
 import '../../core/api.dart';
@@ -36,12 +37,7 @@ class StudyScreen extends ConsumerWidget {
           .watch(studyProvider)
           .when(
             loading: () => const Center(child: CircularProgressIndicator()),
-            error: (e, _) => Center(
-              child: FilledButton(
-                onPressed: () => ref.invalidate(studyProvider),
-                child: Text(l.retry),
-              ),
-            ),
+            error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(studyProvider)),
             data: (d) {
               final items = (d['items'] as List).cast<Map>();
               final level = d['level'] as int;
@@ -329,6 +325,7 @@ class _Item extends StatelessWidget {
           ? null
           : l.studyHoursDone(fmtHours(num.tryParse('${i['hours']}') ?? 0))),
       if (archive) l.studyArchive,
+      if (i['uncounted'] == true) l.studyHoursPending,
     ];
     return Opacity(
       opacity: archive ? 0.6 : 1,

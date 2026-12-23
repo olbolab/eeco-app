@@ -160,11 +160,9 @@ class NewsDetailScreen extends ConsumerWidget {
       appBar: AppBar(title: Text(l.tileNews)),
       body: async.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(
-          child: e is ApiException && e.status == 404
-              ? Text(l.newsGone, key: const Key('news-gone'))
-              : FilledButton(onPressed: () => ref.invalidate(newsItemProvider(id)), child: Text(l.retry)),
-        ),
+        error: (e, _) => e is ApiException && e.status == 404
+            ? Center(child: Text(l.newsGone, key: const Key('news-gone')))
+            : RetryView(error: e, onRetry: () => ref.invalidate(newsItemProvider(id))),
         data: (n) => ListView(children: [
           if (n.imageUrl != null) Image.network(n.imageUrl!, width: double.infinity, fit: BoxFit.cover, errorBuilder: (_, _, _) => const SizedBox.shrink()),
           Padding(

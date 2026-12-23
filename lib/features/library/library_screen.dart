@@ -165,11 +165,22 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     return switch (_mode) { LibraryMode.favorites => l.libraryNoFavorites, LibraryMode.recent => l.libraryNoRecent, LibraryMode.all => l.empty };
   }
 
+  String _typeName(AppLocalizations l, String type) => switch (type) {
+        'pdf' => 'PDF',
+        'gif' => 'GIF',
+        'image' => l.materialTypeImage,
+        'video' => l.materialTypeVideo,
+        'audio' => l.materialTypeAudio,
+        'interactive' => l.materialTypeInteractive,
+        'text' => l.materialTypeText,
+        _ => type,
+      };
+
   /// Тип, автор, тема й теги: те, за чим матеріал шукають.
-  String _subtitle(Map<String, dynamic> m) {
+  String _subtitle(AppLocalizations l, Map<String, dynamic> m) {
     final tags = (m['tags'] as List?)?.map((t) => '#$t').join(' ') ?? '';
     final parts = <String>[
-      m['type'] as String,
+      _typeName(l, m['type'] as String),
       if (m['author'] is String && (m['author'] as String).isNotEmpty) m['author'] as String,
       if (m['topic'] is String && (m['topic'] as String).isNotEmpty) m['topic'] as String,
     ];
@@ -193,7 +204,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
           ),
         ],
       ]),
-      subtitle: locked ? Text(_reason(l, m)) : Text(_subtitle(m), key: Key('material-sub-${m['id']}')),
+      subtitle: locked ? Text(_reason(l, m)) : Text(_subtitle(l, m), key: Key('material-sub-${m['id']}')),
       trailing: Row(mainAxisSize: MainAxisSize.min, children: [
         if (offline.contains(m['id'])) const Icon(Icons.download_done, key: Key('offline-mark')),
         if (!locked)

@@ -701,5 +701,11 @@
   "myDataEmailSent": "Wysłano na {email}",
   "myDataNoEmail": "W profilu brak e-maila. Dodaj go w kontaktach.",
   "analyticsConsent": "Zezwól na analitykę",
-  "analyticsConsentSub": "Aplikacja zapisze, czy otwarto powiadomienie."
+  "analyticsConsentSub": "Aplikacja zapisze, czy otwarto powiadomienie.",
+  "studyHoursPending": "Godziny jeszcze niezaliczone",
+  "materialTypeImage": "Obraz",
+  "materialTypeVideo": "Wideo",
+  "materialTypeAudio": "Audio",
+  "materialTypeInteractive": "Materiał interaktywny",
+  "materialTypeText": "Tekst"
 }

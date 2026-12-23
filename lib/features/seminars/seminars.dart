@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/retry_view.dart';
 import '../../core/api.dart';
 import '../../core/session.dart';
 import '../../l10n/app_localizations.dart';
@@ -276,12 +277,7 @@ class _SeminarList extends ConsumerWidget {
     final async = ref.watch(seminarsProvider);
     return async.when(
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (e, _) => Center(
-        child: FilledButton(
-          onPressed: () => ref.invalidate(seminarsProvider),
-          child: Text(l.retry),
-        ),
-      ),
+      error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(seminarsProvider)),
       data: (items) => items.isEmpty
           ? Center(child: Text(l.empty))
           : RefreshIndicator(

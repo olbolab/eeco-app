@@ -701,5 +701,11 @@
   "myDataEmailSent": "Odesláno na {email}",
   "myDataNoEmail": "V profilu není e-mail. Přidejte jej v kontaktech.",
   "analyticsConsent": "Povolit analytiku",
-  "analyticsConsentSub": "Aplikace zaznamená, zda jste oznámení otevřeli."
+  "analyticsConsentSub": "Aplikace zaznamená, zda jste oznámení otevřeli.",
+  "studyHoursPending": "Hodiny zatím nezapočteny",
+  "materialTypeImage": "Obrázek",
+  "materialTypeVideo": "Video",
+  "materialTypeAudio": "Zvuk",
+  "materialTypeInteractive": "Interaktivní materiál",
+  "materialTypeText": "Text"
 }
