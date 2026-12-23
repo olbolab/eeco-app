@@ -175,6 +175,12 @@ abstract class AppLocalizations {
   /// **'+380...'**
   String get phoneHint;
 
+  /// No description provided for @phoneInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your phone number in international format, e.g. +380671234567.'**
+  String get phoneInvalid;
+
   /// No description provided for @sendCode.
   ///
   /// In en, this message translates to:
@@ -805,6 +811,18 @@ abstract class AppLocalizations {
   /// **'Retry'**
   String get retry;
 
+  /// No description provided for @itemGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This item is unavailable or has been removed'**
+  String get itemGone;
+
+  /// No description provided for @loadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load. Please try again.'**
+  String get loadFailed;
+
   /// No description provided for @searchTitle.
   ///
   /// In en, this message translates to:
@@ -1092,6 +1110,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sign out'**
   String get logout;
+
+  /// No description provided for @seminarPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price: {price}'**
+  String seminarPrice(String price);
+
+  /// No description provided for @lockedGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Available only to group: {groups}'**
+  String lockedGroup(String groups);
+
+  /// No description provided for @catRegistrationConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration confirmed'**
+  String get catRegistrationConfirmed;
+
+  /// No description provided for @pointMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'This point is not in the atlas yet.'**
+  String get pointMissing;
 
   /// No description provided for @captureBlocked.
   ///
@@ -1942,7 +1984,7 @@ abstract class AppLocalizations {
   /// No description provided for @attendanceCodeHint.
   ///
   /// In en, this message translates to:
-  /// **'Show this code to the participants. It changes every minute.'**
+  /// **'Show the QR code or the digits to participants. Both change every minute.'**
   String get attendanceCodeHint;
 
   /// No description provided for @attendanceCodeExpires.
@@ -1966,7 +2008,7 @@ abstract class AppLocalizations {
   /// No description provided for @attendanceCheckInHint.
   ///
   /// In en, this message translates to:
-  /// **'Enter the code shown by your teacher'**
+  /// **'Scan the teacher\'s QR code or enter the digits'**
   String get attendanceCheckInHint;
 
   /// No description provided for @attendanceCodeField.
@@ -2302,7 +2344,7 @@ abstract class AppLocalizations {
   /// No description provided for @alumniNotEligible.
   ///
   /// In en, this message translates to:
-  /// **'The alumni network is available to college graduates who have a certificate.'**
+  /// **'The alumni network is open to college graduates.'**
   String get alumniNotEligible;
 
   /// No description provided for @alumniSearchHint.
@@ -2668,7 +2710,7 @@ abstract class AppLocalizations {
   /// No description provided for @alumniErrNotEligible.
   ///
   /// In en, this message translates to:
-  /// **'Available to graduates with a certificate.'**
+  /// **'Available to graduates only.'**
   String get alumniErrNotEligible;
 
   /// No description provided for @alumniErrGeneric.
@@ -3162,6 +3204,480 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Playback speed'**
   String get videoSpeed;
+
+  /// No description provided for @filterDirection.
+  ///
+  /// In en, this message translates to:
+  /// **'Direction'**
+  String get filterDirection;
+
+  /// No description provided for @filterAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Only available to me'**
+  String get filterAvailable;
+
+  /// No description provided for @filterWithSeats.
+  ///
+  /// In en, this message translates to:
+  /// **'Only with free seats'**
+  String get filterWithSeats;
+
+  /// No description provided for @catMaterialNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New materials'**
+  String get catMaterialNew;
+
+  /// No description provided for @catMarketing.
+  ///
+  /// In en, this message translates to:
+  /// **'Offers and promotions (with your consent)'**
+  String get catMarketing;
+
+  /// No description provided for @catNewDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in from a new device'**
+  String get catNewDevice;
+
+  /// No description provided for @loadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Show more'**
+  String get loadMore;
+
+  /// No description provided for @pageGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This page is no longer available.'**
+  String get pageGone;
+
+  /// No description provided for @hoursByYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Hours by year'**
+  String get hoursByYear;
+
+  /// No description provided for @hoursByDirection.
+  ///
+  /// In en, this message translates to:
+  /// **'Hours by direction'**
+  String get hoursByDirection;
+
+  /// No description provided for @hoursNoDirection.
+  ///
+  /// In en, this message translates to:
+  /// **'No direction'**
+  String get hoursNoDirection;
+
+  /// No description provided for @pdfSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search in document'**
+  String get pdfSearch;
+
+  /// No description provided for @pdfNoMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No matches'**
+  String get pdfNoMatches;
+
+  /// No description provided for @pdfPrevMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous match'**
+  String get pdfPrevMatch;
+
+  /// No description provided for @pdfNextMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Next match'**
+  String get pdfNextMatch;
+
+  /// No description provided for @closeSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Close search'**
+  String get closeSearch;
+
+  /// No description provided for @calcOpposite.
+  ///
+  /// In en, this message translates to:
+  /// **'Opposite meridian'**
+  String get calcOpposite;
+
+  /// No description provided for @atlasAllAreas.
+  ///
+  /// In en, this message translates to:
+  /// **'All body areas'**
+  String get atlasAllAreas;
+
+  /// No description provided for @pointRelated.
+  ///
+  /// In en, this message translates to:
+  /// **'Related points'**
+  String get pointRelated;
+
+  /// No description provided for @areaHead.
+  ///
+  /// In en, this message translates to:
+  /// **'Head'**
+  String get areaHead;
+
+  /// No description provided for @areaNeck.
+  ///
+  /// In en, this message translates to:
+  /// **'Neck'**
+  String get areaNeck;
+
+  /// No description provided for @areaChest.
+  ///
+  /// In en, this message translates to:
+  /// **'Chest'**
+  String get areaChest;
+
+  /// No description provided for @areaAbdomen.
+  ///
+  /// In en, this message translates to:
+  /// **'Abdomen'**
+  String get areaAbdomen;
+
+  /// No description provided for @areaBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get areaBack;
+
+  /// No description provided for @areaArm.
+  ///
+  /// In en, this message translates to:
+  /// **'Arm'**
+  String get areaArm;
+
+  /// No description provided for @areaHand.
+  ///
+  /// In en, this message translates to:
+  /// **'Hand'**
+  String get areaHand;
+
+  /// No description provided for @areaLeg.
+  ///
+  /// In en, this message translates to:
+  /// **'Leg'**
+  String get areaLeg;
+
+  /// No description provided for @areaFoot.
+  ///
+  /// In en, this message translates to:
+  /// **'Foot'**
+  String get areaFoot;
+
+  /// No description provided for @libraryStructure.
+  ///
+  /// In en, this message translates to:
+  /// **'Structure'**
+  String get libraryStructure;
+
+  /// No description provided for @libraryLevelWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Level'**
+  String get libraryLevelWord;
+
+  /// No description provided for @libraryNoLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'No level'**
+  String get libraryNoLevel;
+
+  /// No description provided for @libraryNoDirection.
+  ///
+  /// In en, this message translates to:
+  /// **'No direction'**
+  String get libraryNoDirection;
+
+  /// No description provided for @libraryNoTopic.
+  ///
+  /// In en, this message translates to:
+  /// **'No topic'**
+  String get libraryNoTopic;
+
+  /// No description provided for @homeCabinetOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Educational platform'**
+  String get homeCabinetOver;
+
+  /// No description provided for @homeCabinet.
+  ///
+  /// In en, this message translates to:
+  /// **'My cabinet'**
+  String get homeCabinet;
+
+  /// No description provided for @homeCabinetSub.
+  ///
+  /// In en, this message translates to:
+  /// **'My study · Progress'**
+  String get homeCabinetSub;
+
+  /// No description provided for @offlineBannerAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline: data saved {date}'**
+  String offlineBannerAt(Object date);
+
+  /// No description provided for @aboutLicenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Open-source licences'**
+  String get aboutLicenses;
+
+  /// No description provided for @studyPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Study location: {place}'**
+  String studyPlace(Object place);
+
+  /// No description provided for @studyPlanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Seminars for level {level}'**
+  String studyPlanTitle(Object level);
+
+  /// No description provided for @planDone.
+  ///
+  /// In en, this message translates to:
+  /// **'completed'**
+  String get planDone;
+
+  /// No description provided for @planPlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'scheduled'**
+  String get planPlanned;
+
+  /// No description provided for @planNotStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'not started'**
+  String get planNotStarted;
+
+  /// No description provided for @studyGroupMaterials.
+  ///
+  /// In en, this message translates to:
+  /// **'Group materials'**
+  String get studyGroupMaterials;
+
+  /// No description provided for @calcVersionNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Algorithm version: {version}'**
+  String calcVersionNote(Object version);
+
+  /// No description provided for @newsWatchVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch video'**
+  String get newsWatchVideo;
+
+  /// No description provided for @assignmentAttach.
+  ///
+  /// In en, this message translates to:
+  /// **'Attach a file'**
+  String get assignmentAttach;
+
+  /// No description provided for @assignmentOpenFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachment: {name}'**
+  String assignmentOpenFile(Object name);
+
+  /// No description provided for @seminarPrerequisites.
+  ///
+  /// In en, this message translates to:
+  /// **'Prerequisites: {text}'**
+  String seminarPrerequisites(Object text);
+
+  /// No description provided for @lockedSeminar.
+  ///
+  /// In en, this message translates to:
+  /// **'Available after attending: {names}'**
+  String lockedSeminar(Object names);
+
+  /// No description provided for @myDataEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a copy by e-mail'**
+  String get myDataEmail;
+
+  /// No description provided for @myDataEmailSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to {email}'**
+  String myDataEmailSent(Object email);
+
+  /// No description provided for @myDataNoEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile has no e-mail. Add it under contacts.'**
+  String get myDataNoEmail;
+
+  /// No description provided for @analyticsConsent.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow analytics'**
+  String get analyticsConsent;
+
+  /// No description provided for @analyticsConsentSub.
+  ///
+  /// In en, this message translates to:
+  /// **'The app will record whether you opened a notification.'**
+  String get analyticsConsentSub;
+
+  /// No description provided for @studyHoursPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Hours not credited yet'**
+  String get studyHoursPending;
+
+  /// No description provided for @materialTypeImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Image'**
+  String get materialTypeImage;
+
+  /// No description provided for @materialTypeVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Video'**
+  String get materialTypeVideo;
+
+  /// No description provided for @materialTypeAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio'**
+  String get materialTypeAudio;
+
+  /// No description provided for @materialTypeInteractive.
+  ///
+  /// In en, this message translates to:
+  /// **'Interactive'**
+  String get materialTypeInteractive;
+
+  /// No description provided for @materialTypeText.
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get materialTypeText;
+
+  /// No description provided for @attendanceScanQr.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan QR code'**
+  String get attendanceScanQr;
+
+  /// No description provided for @attendanceScanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Point the camera at the teacher\'s QR code'**
+  String get attendanceScanHint;
+
+  /// No description provided for @attendanceScanNoCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera unavailable. Allow camera access in the phone settings or enter the digits.'**
+  String get attendanceScanNoCamera;
+
+  /// No description provided for @queuePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions waiting to be sent: {n}'**
+  String queuePending(int n);
+
+  /// No description provided for @queueSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved actions sent: {n}'**
+  String queueSent(int n);
+
+  /// No description provided for @queueRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Refused by the server: {n}. Please check these marks'**
+  String queueRejected(int n);
+
+  /// No description provided for @queueSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline: saved, will be sent later'**
+  String get queueSaved;
+
+  /// No description provided for @consentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Before you start'**
+  String get consentTitle;
+
+  /// No description provided for @consentIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Please read the privacy policy and terms of use. Analytics and marketing notifications are optional and off by default.'**
+  String get consentIntro;
+
+  /// No description provided for @consentTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'I have read and accept the terms of use and the privacy policy'**
+  String get consentTerms;
+
+  /// No description provided for @consentMarketing.
+  ///
+  /// In en, this message translates to:
+  /// **'Marketing notifications'**
+  String get consentMarketing;
+
+  /// No description provided for @consentMarketingSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Offers and news of the college. You can turn them off at any time.'**
+  String get consentMarketingSub;
+
+  /// No description provided for @consentChange.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change these choices later in Profile.'**
+  String get consentChange;
+
+  /// No description provided for @consentContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get consentContinue;
+
+  /// No description provided for @photoCropTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop photo'**
+  String get photoCropTitle;
+
+  /// No description provided for @photoCropHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Move and zoom the photo so the face is inside the square.'**
+  String get photoCropHint;
+
+  /// No description provided for @photoCropSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Use photo'**
+  String get photoCropSave;
+
+  /// No description provided for @photoCropCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get photoCropCancel;
 }
 
 class _AppLocalizationsDelegate
