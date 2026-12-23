@@ -12,6 +12,7 @@ import '../certificates/certificate_screen.dart';
 
 import 'package:go_router/go_router.dart';
 
+import '../../core/qr.dart';
 import '../../l10n/app_localizations.dart';
 import '../groups/groups_screens.dart' show myGroupsProvider;
 import '../library/group_materials.dart';
@@ -144,6 +145,7 @@ Widget _checkInCard(BuildContext context, WidgetRef ref, AppLocalizations l) => 
 
 Future<void> _checkIn(BuildContext context, WidgetRef ref, AppLocalizations l) async {
   final code = TextEditingController();
+  var scanned = false;
   final ok = await showDialog<bool>(
     context: context,
     builder: (ctx) => AlertDialog(
@@ -154,16 +156,36 @@ Future<void> _checkIn(BuildContext context, WidgetRef ref, AppLocalizations l) a
         autofocus: true,
         maxLength: 6,
         keyboardType: TextInputType.number,
-        decoration: InputDecoration(labelText: l.attendanceCodeField, helperText: l.attendanceCheckInHint),
+        decoration: InputDecoration(labelText: l.attendanceCodeField, helperText: l.attendanceCheckInHint, helperMaxLines: 3),
       ),
       actions: [
+        OutlinedButton.icon(
+          key: const Key('checkin-scan'),
+          icon: const Icon(Icons.qr_code_scanner),
+          label: Text(l.attendanceScanQr),
+          onPressed: () {
+            scanned = true;
+            Navigator.pop(ctx, true);
+          },
+        ),
         TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.cancel)),
         FilledButton(key: const Key('checkin-send'), onPressed: () => Navigator.pop(ctx, true), child: Text(l.attendanceCheckIn)),
       ],
     ),
   );
-  final value = code.text.trim();
-  if (ok != true || value.length != 6 || !context.mounted) return;
+  var value = code.text.trim();
+  if (ok != true || !context.mounted) return;
+  if (scanned) {
+    final raw = await ref.read(qrScanProvider)(context);
+    if (raw == null || !context.mounted) return;
+    final fromQr = attendanceCodeFromQr(raw);
+    if (fromQr == null) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.attendanceCodeInvalid)));
+      return;
+    }
+    value = fromQr;
+  }
+  if (value.length != 6) return;
   String msg;
   Future<void> send([GeoPoint? at]) => ref.read(apiProvider).post('/me/attendance/code', {'code': value, if (at != null) ...{'lat': at.lat, 'lng': at.lng}});
   try {

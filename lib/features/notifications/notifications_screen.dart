@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/api.dart';
 import '../../core/session.dart';
 import '../../core/retry_view.dart';
+import '../../core/queued_notice.dart';
 import '../../l10n/app_localizations.dart';
 
 final notificationsProvider = FutureProvider.autoDispose((ref) => ref.watch(apiProvider).getList('/notifications'));
@@ -21,6 +22,21 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
   final List<Map<String, dynamic>> _older = [];
   bool _noMore = false;
   bool _loading = false;
+
+  /// Позначає прочитаним одне сповіщення або всі ([id] = null); без мережі — відкладено.
+  Future<void> _read(Object? id) async {
+    final api = ref.read(apiProvider);
+    final sent = await api.sendOrQueue('POST', id == null ? '/notifications/read-all' : '/notifications/$id/read');
+    if (!sent) {
+      await api.patchCache('/notifications', (json) {
+        for (final n in json['data'] as List) {
+          if (id == null || n['id'] == id) n['read'] = true;
+        }
+      });
+    }
+    if (!sent && mounted) showQueued(context);
+    ref.invalidate(notificationsProvider);
+  }
 
   Future<void> _loadMore(List<Map<String, dynamic>> first) async {
     final last = (_older.isNotEmpty ? _older.last : first.last)['id'];
@@ -51,8 +67,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
       appBar: AppBar(title: Text(l.notifications), actions: [
         TextButton(
           onPressed: () async {
-            await ref.read(apiProvider).post('/notifications/read-all');
-            ref.invalidate(notificationsProvider);
+            await _read(null);
           },
           child: Text(l.markAllRead),
         ),
@@ -73,8 +88,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                       title: Text(n['title'] as String, style: TextStyle(fontWeight: n['read'] == true ? FontWeight.normal : FontWeight.bold)),
                       subtitle: Text(n['body'] as String),
                       onTap: () async {
-                        await ref.read(apiProvider).post('/notifications/${n['id']}/read');
-                        ref.invalidate(notificationsProvider);
+                        await _read(n['id']);
                       },
                     ),
                   if (first.length >= 100 && !_noMore)

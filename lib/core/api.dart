@@ -6,6 +6,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import 'config.dart';
 import 'demo.dart';
+import 'offline_queue.dart';
 import 'secure_cache.dart';
 
 /// Ошибка API в формате problem+json (поле `code` стабильно, текст для пользователя берётся из l10n по коду).
@@ -58,7 +59,7 @@ class MemoryTokenStore implements TokenStore {
 String? apiAppVersion;
 
 class ApiClient {
-  ApiClient({required this.tokens, Dio? dio, this.onUnauthorized, this.deviceId = 'unknown', this.locale, this.cache, this.onStale, this.onFresh})
+  ApiClient({required this.tokens, Dio? dio, this.onUnauthorized, this.deviceId = 'unknown', this.locale, this.cache, this.onStale, this.onFresh, this.onQueue})
       : dio = dio ?? Dio(BaseOptions(baseUrl: AppConfig.apiBaseUrl, connectTimeout: const Duration(seconds: 10), receiveTimeout: const Duration(seconds: 20))) {
     if (kDemo) this.dio.httpClientAdapter = DemoAdapter();
     this.dio.interceptors.add(InterceptorsWrapper(onRequest: (o, h) async {
@@ -86,6 +87,10 @@ class ApiClient {
   final void Function(DateTime? savedAt)? onStale;
   final void Function()? onFresh;
 
+  /// Стан черги відкладених дій: скільки чекає, скільки надіслано й скільки відхилено.
+  final void Function(int pending, int sent, int rejected)? onQueue;
+  late final OfflineQueue? queue = cache == null ? null : OfflineQueue(cache: cache!, dio: dio, onChanged: onQueue);
+
   Future<T> _call<T>(Future<Response<dynamic>> Function() f, T Function(dynamic) map) async {
     try {
       final r = await f();
@@ -103,6 +108,8 @@ class ApiClient {
   Future<T> _cachedGet<T>(String p, T Function(dynamic) map) async {
     final key = 'get:$p';
     try {
+      // Спершу відкладені дії, щоб свіжа відповідь уже їх враховувала.
+      if (await queue?.flush() == false) throw ApiException(0, 'network');
       final r = await _call(() => dio.get(p), (d) => d);
       onFresh?.call();
       await cache?.write(key, utf8.encode(jsonEncode(r)));
@@ -116,6 +123,31 @@ class ApiClient {
       onStale?.call(at == null ? null : DateTime.tryParse(utf8.decode(at)));
       return map(jsonDecode(utf8.decode(b)));
     }
+  }
+
+  /// Дія, яку можна виконати пізніше: без мережі стає в чергу. `true` — сервер уже прийняв, `false` — відкладено.
+  /// Відмову сервера, як і в інших запитах, кидає [ApiException]. [key] — що змінює дія (типово адреса).
+  Future<bool> sendOrQueue(String method, String p, {Object? body, String? key}) async {
+    final k = key ?? p;
+    try {
+      await _call(() => dio.request<dynamic>(p, data: body, options: Options(method: method)), (_) {});
+      await queue?.forget(k);
+      return true;
+    } on ApiException catch (e) {
+      if (!e.isNetwork || queue == null) rethrow;
+      await queue!.add((key: k, method: method, path: p, body: body));
+      return false;
+    }
+  }
+
+  /// Править збережену відповідь GET [p], щоб без мережі екран показував уже зроблену дію.
+  Future<void> patchCache(String p, void Function(Map<String, dynamic> json) edit) async {
+    final key = 'get:$p';
+    final b = await cache?.read(key);
+    if (b == null) return;
+    final json = jsonDecode(utf8.decode(b)) as Map<String, dynamic>;
+    edit(json);
+    await cache!.write(key, utf8.encode(jsonEncode(json)));
   }
 
   Future<Map<String, dynamic>> getMap(String p) => _cachedGet(p, (d) => Map<String, dynamic>.from(d as Map));

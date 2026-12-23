@@ -139,6 +139,11 @@ class _Shell extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final offline = ref.watch(offlineFlagProvider);
     final savedAt = ref.watch(offlineDateProvider);
+    final pending = ref.watch(queueStateProvider.select((q) => q.pending));
+    ref.listen(queueStateProvider, (_, q) {
+      if (q.sent + q.rejected == 0) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text([if (q.sent > 0) l.queueSent(q.sent), if (q.rejected > 0) l.queueRejected(q.rejected)].join('. '))));
+    });
     // «Назад» з будь-якої вкладки, окрім «Головної», веде на «Головну»; закриває застосунок лише вона.
     return PopScope(
       canPop: shell.currentIndex == 0,
@@ -148,8 +153,21 @@ class _Shell extends ConsumerWidget {
       child: Scaffold(
       body: Column(children: [
         Expanded(child: shell),
-        if (offline)
-          Container(key: const Key('offline-banner'), width: double.infinity, color: EecoColors.yellow, padding: const EdgeInsets.all(6), child: Text(savedAt == null ? l.offlineBanner : l.offlineBannerAt(DateFormat.yMMMd(Localizations.localeOf(context).toString()).add_Hm().format(savedAt)), textAlign: TextAlign.center, style: const TextStyle(color: EecoColors.ink, fontWeight: FontWeight.w500))),
+        if (offline || pending > 0)
+          Container(
+            key: const Key('offline-banner'),
+            width: double.infinity,
+            color: EecoColors.yellow,
+            padding: const EdgeInsets.all(6),
+            child: Text(
+              [
+                if (offline) savedAt == null ? l.offlineBanner : l.offlineBannerAt(DateFormat.yMMMd(Localizations.localeOf(context).toString()).add_Hm().format(savedAt)),
+                if (pending > 0) l.queuePending(pending),
+              ].join('\n'),
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: EecoColors.ink, fontWeight: FontWeight.w500),
+            ),
+          ),
       ]),
       bottomNavigationBar: NavigationBar(
         selectedIndex: shell.currentIndex,

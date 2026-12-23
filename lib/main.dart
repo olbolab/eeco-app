@@ -7,7 +7,9 @@ import 'core/app_lock.dart';
 import 'core/bootstrap.dart';
 import 'core/locale.dart';
 import 'core/push.dart';
+import 'core/remote_l10n.dart';
 import 'core/router.dart';
+import 'core/texts.dart';
 import 'core/theme.dart';
 import 'core/theme_mode.dart';
 import 'core/web_test.dart';
@@ -32,8 +34,14 @@ class EecoApp extends ConsumerWidget {
       darkTheme: eecoDarkTheme(),
       themeMode: ref.watch(themeModeProvider),
       locale: ref.watch(localeProvider),
-      supportedLocales: AppLocalizations.supportedLocales,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: [
+        ...AppLocalizations.supportedLocales,
+        for (final l in ref.watch(bootstrapProvider).asData?.value.languages ?? const []) Locale(l.code),
+      ],
+      localizationsDelegates: [
+        RemoteL10nDelegate(ref.watch(textOverridesProvider).asData?.value ?? TextOverrides.empty),
+        ...AppLocalizations.localizationsDelegates.skip(1), // перший — вбудований делегат, його замінює наш
+      ],
       routerConfig: ref.watch(routerProvider),
       builder: (context, child) => WebTestBanner(
         child: UpdateGate(child: AppLockGate(lockScreen: (_) => const LockScreen(), child: child ?? const SizedBox.shrink())),

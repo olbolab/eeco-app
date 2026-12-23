@@ -10,6 +10,8 @@ import '../../core/avatar.dart';
 import '../../core/file_pick.dart';
 import '../../core/session.dart';
 import '../../core/retry_view.dart';
+import '../../core/qr.dart';
+import '../../core/queued_notice.dart';
 import '../../l10n/app_localizations.dart';
 import '../assignments/assignments_screen.dart' show fmtDue;
 import '../study/study_screen.dart' show fmtHours;
@@ -122,38 +124,38 @@ class TeacherRosterScreen extends ConsumerStatefulWidget {
 }
 
 class _TeacherRosterState extends ConsumerState<TeacherRosterScreen> {
-  Future<void> _mark(int userId, String status) async {
+  /// Відмітка відвідування: без мережі стає в чергу, а збережений список одразу показує її.
+  Future<void> _attendance(String path, Map<String, Object?> body, String key, void Function(Map<String, dynamic> row) edit) async {
     final l = AppLocalizations.of(context);
     try {
-      await ref.read(apiProvider).putMap(
-        '/teacher/seminars/${widget.id}/attendance',
-        {'user_id': userId, 'status': status},
-      );
+      final api = ref.read(apiProvider);
+      final sent = await api.sendOrQueue('PUT', '/teacher/seminars/${widget.id}/$path', body: body, key: key);
+      if (!sent) {
+        await api.patchCache('/teacher/seminars/${widget.id}/roster', (json) {
+          for (final row in (json['data'] as List).cast<Map<String, dynamic>>()) {
+            if (row['user_id'] == body['user_id']) edit(row);
+          }
+        });
+      }
+      if (!sent && mounted) showQueued(context);
       ref.invalidate(_rosterProvider(widget.id));
     } on ApiException {
-      if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(l.attendanceFailed)));
-      }
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.attendanceFailed)));
     }
   }
 
+  Future<void> _mark(int userId, String status) =>
+      _attendance('attendance', {'user_id': userId, 'status': status}, 'attendance:${widget.id}:$userId', (row) => row['status'] = status);
+
   /// Отметка одного дня многодневного семинара: нет отметки → был → не был → нет отметки.
-  Future<void> _markDay(int userId, String day, bool? current) async {
-    final l = AppLocalizations.of(context);
+  Future<void> _markDay(int userId, String day, bool? current) {
     final next = current == null ? true : (current ? false : null);
-    try {
-      await ref.read(apiProvider).putMap(
-        '/teacher/seminars/${widget.id}/attendance-day',
-        {'user_id': userId, 'day': day, 'present': next},
-      );
-      ref.invalidate(_rosterProvider(widget.id));
-    } on ApiException {
-      if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(l.attendanceFailed)));
-      }
-    }
+    return _attendance('attendance-day', {'user_id': userId, 'day': day, 'present': next}, 'attendance:${widget.id}:$userId:$day', (row) {
+      row['days'] = [
+        for (final m in (row['days'] as List? ?? const [])) if (m['date'] != day) m,
+        if (next != null) {'date': day, 'present': next},
+      ];
+    });
   }
 
   /// Результат экзамена: «сдан / не сдан»; снятие выбора возвращает «ожидает».
@@ -666,12 +668,14 @@ class _AttendanceCodeState extends ConsumerState<AttendanceCodeScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(l.attendanceCodeTitle)),
       body: Center(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
           child: code != null
               ? Column(mainAxisSize: MainAxisSize.min, children: [
                   Text(l.attendanceCodeHint, textAlign: TextAlign.center),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 16),
+                  QrView(attendanceQrData(code), key: const Key('attendance-qr')),
+                  const SizedBox(height: 16),
                   Text('${code.substring(0, 3)} ${code.substring(3)}', key: const Key('attendance-code'), style: Theme.of(context).textTheme.displayLarge?.copyWith(fontWeight: FontWeight.bold, letterSpacing: 4)),
                   const SizedBox(height: 16),
                   Text(l.attendanceCodeExpires(_left)),

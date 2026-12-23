@@ -36,6 +36,15 @@ class OfflineDate extends Notifier<DateTime?> {
 
 final offlineDateProvider = NotifierProvider<OfflineDate, DateTime?>(OfflineDate.new);
 
+/// Черга відкладених дій для інтерфейсу: скільки чекає і підсумок останнього надсилання.
+class QueueState extends Notifier<({int pending, int sent, int rejected})> {
+  @override
+  ({int pending, int sent, int rejected}) build() => (pending: 0, sent: 0, rejected: 0);
+  void set(int pending, int sent, int rejected) => state = (pending: pending, sent: sent, rejected: rejected);
+}
+
+final queueStateProvider = NotifierProvider<QueueState, ({int pending, int sent, int rejected})>(QueueState.new);
+
 final deviceIntegrityProvider = Provider<DeviceIntegrity>((ref) => const FileDeviceIntegrity());
 final offlineMaterialsProvider = Provider<OfflineMaterials>((ref) => OfflineMaterials(ref.watch(cacheStoreProvider)));
 
@@ -48,6 +57,7 @@ final apiProvider = Provider<ApiClient>((ref) => ApiClient(
         ref.read(offlineFlagProvider.notifier).set(true);
       }),
       onFresh: () => Future.microtask(() => ref.read(offlineFlagProvider.notifier).set(false)),
+      onQueue: (pending, sent, rejected) => Future.microtask(() => ref.read(queueStateProvider.notifier).set(pending, sent, rejected)),
       onUnauthorized: () => ref.read(sessionProvider.notifier).signedOut(),
     ));
 
@@ -105,6 +115,7 @@ class SessionNotifier extends Notifier<Session> {
     await ref.read(apiProvider).tokens.clear();
     // Кеш и офлайн-материалы принадлежат вошедшему пользователю — при выходе стираются полностью.
     await ref.read(cacheStoreProvider).clear();
+    ref.read(queueStateProvider.notifier).set(0, 0, 0);
     state = const Session(loading: false);
   }
 }

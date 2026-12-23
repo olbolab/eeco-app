@@ -13,6 +13,7 @@ import '../../core/locale.dart';
 import '../../core/session.dart';
 import '../../core/theme.dart';
 import '../../core/retry_view.dart';
+import '../../core/queued_notice.dart';
 import '../../l10n/app_localizations.dart';
 import 'atlas_map_screen.dart' show atlas2dEnabled;
 import '../../core/disclaimer.dart';
@@ -277,17 +278,20 @@ class PointScreen extends ConsumerWidget {
 }
 
 extension on PointScreen {
-  Future<void> _toggle(BuildContext context, WidgetRef ref, bool isFav) async {
+  /// Обране й нотатка: без мережі стають у чергу, а збережена картка точки одразу показує зміну.
+  Future<void> _favorite(BuildContext context, WidgetRef ref, Map<String, dynamic>? favorite, {Map<String, dynamic>? body}) async {
     final api = ref.read(apiProvider);
     final path = '/me/atlas/favorites/${Uri.encodeComponent(code)}';
-    if (isFav) {
-      await api.delete(path);
-    } else {
-      await api.putMap(path, {});
+    final sent = await api.sendOrQueue(favorite == null ? 'DELETE' : 'PUT', path, body: favorite == null ? null : body);
+    if (!sent) {
+      if (context.mounted) showQueued(context);
+      await api.patchCache('/atlas/points/${Uri.encodeComponent(code)}?lang=${ref.read(localeProvider).languageCode}', (json) => json['favorite'] = favorite);
     }
     ref.invalidate(pointProvider(code));
     ref.invalidate(favoritesProvider);
   }
+
+  Future<void> _toggle(BuildContext context, WidgetRef ref, bool isFav) => _favorite(context, ref, isFav ? null : <String, dynamic>{'note': null}, body: const {});
 
   Future<void> _editNote(BuildContext context, WidgetRef ref, String? current) async {
     final l = AppLocalizations.of(context);
@@ -303,10 +307,8 @@ extension on PointScreen {
         ],
       ),
     );
-    if (saved == null) return;
-    await ref.read(apiProvider).putMap('/me/atlas/favorites/${Uri.encodeComponent(code)}', {'note': saved});
-    ref.invalidate(pointProvider(code));
-    ref.invalidate(favoritesProvider);
+    if (saved == null || !context.mounted) return;
+    await _favorite(context, ref, {'note': saved}, body: {'note': saved});
   }
 }
 
