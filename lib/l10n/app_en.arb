@@ -741,5 +741,10 @@
   "photoCropTitle": "Crop photo",
   "photoCropHint": "Move and zoom the photo so the face is inside the square.",
   "photoCropSave": "Use photo",
-  "photoCropCancel": "Cancel"
+  "photoCropCancel": "Cancel",
+  "tileBranch": "My branch",
+  "pushPromptTitle": "Turn on notifications?",
+  "pushPromptText": "We will tell you about schedule changes, new materials and replies to your requests.",
+  "pushPromptAllow": "Turn on",
+  "pushPromptLater": "Later"
 }

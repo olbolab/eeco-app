@@ -1950,4 +1950,20 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get photoCropCancel => 'Скасувати';
+
+  @override
+  String get tileBranch => 'Моя філія';
+
+  @override
+  String get pushPromptTitle => 'Увімкнути сповіщення?';
+
+  @override
+  String get pushPromptText =>
+      'Повідомимо про зміни розкладу, нові матеріали й відповіді на ваші заявки.';
+
+  @override
+  String get pushPromptAllow => 'Увімкнути';
+
+  @override
+  String get pushPromptLater => 'Пізніше';
 }

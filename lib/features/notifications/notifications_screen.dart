@@ -69,12 +69,10 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
     final async = ref.watch(notificationsProvider);
     return Scaffold(
       appBar: AppBar(title: Text(l.notifications), actions: [
-        TextButton(
-          onPressed: () async {
-            await _read(null);
-          },
-          child: Text(l.markAllRead),
-        ),
+        if (MediaQuery.textScalerOf(context).scale(1) > 1.3)
+          IconButton(tooltip: l.markAllRead, icon: const Icon(Icons.done_all), onPressed: () => _read(null))
+        else
+          TextButton(onPressed: () => _read(null), child: Text(l.markAllRead)),
       ]),
       body: async.when(
         loading: () => const SkeletonList(),

@@ -33,7 +33,7 @@ class ProfileScreen extends ConsumerWidget {
     final u = ref.watch(sessionProvider).user;
     final name = [u?['first_name'], u?['last_name']].whereType<String>().join(' ');
     final locale = ref.watch(localeProvider).languageCode;
-    final languages = {
+    final languages = <String, String>{
       'uk': 'Українська', 'ru': 'Русский', 'bg': 'Български', 'en': 'English', 'cs': 'Čeština', 'pl': 'Polski',
       // додані в адмінці без випуску застосунку
       for (final x in ref.watch(bootstrapProvider).asData?.value.languages ?? const []) x.code: x.name,
@@ -49,28 +49,18 @@ class ProfileScreen extends ConsumerWidget {
           trailing: const Icon(Icons.photo_camera_outlined),
           onTap: () => _photo(context, ref, u?['photo_url'] != null),
         ),
-        ListTile(
-          title: Text(l.language),
-          trailing: DropdownButton<String>(
-            value: languages.containsKey(locale) ? locale : null,
-            items: [
-              for (final e in languages.entries) DropdownMenuItem(value: e.key, child: Text(e.value)),
-            ],
-            onChanged: (v) => v == null ? null : _setLanguage(ref, v),
-          ),
+        _ChoiceTile<String>(
+          title: l.language,
+          value: languages.containsKey(locale) ? locale : null,
+          options: languages,
+          onChanged: (v) => _setLanguage(ref, v),
         ),
-        ListTile(
+        _ChoiceTile<ThemeMode>(
           key: const Key('theme-mode'),
-          title: Text(l.themeTitle),
-          trailing: DropdownButton<ThemeMode>(
-            value: ref.watch(themeModeProvider),
-            items: [
-              DropdownMenuItem(value: ThemeMode.system, child: Text(l.themeSystem)),
-              DropdownMenuItem(value: ThemeMode.light, child: Text(l.themeLight)),
-              DropdownMenuItem(value: ThemeMode.dark, child: Text(l.themeDark)),
-            ],
-            onChanged: (v) => v == null ? null : ref.read(themeModeProvider.notifier).set(v),
-          ),
+          title: l.themeTitle,
+          value: ref.watch(themeModeProvider),
+          options: {ThemeMode.system: l.themeSystem, ThemeMode.light: l.themeLight, ThemeMode.dark: l.themeDark},
+          onChanged: (v) => ref.read(themeModeProvider.notifier).set(v),
         ),
         ListTile(key: const Key('name-change'), leading: const Icon(Icons.badge_outlined), title: Text(l.nameChangeTitle), onTap: () => context.push('/name')),
         ListTile(key: const Key('contact'), leading: const Icon(Icons.alternate_email), title: Text(l.contactTitle), onTap: () => context.push('/contact')),
@@ -128,5 +118,26 @@ class ProfileScreen extends ConsumerWidget {
       msg = l.profilePhotoFailed;
     }
     if (msg != null && context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+  }
+}
+
+/// Рядок налаштування з випадним списком. З великим системним шрифтом список переїжджає під назву.
+class _ChoiceTile<T> extends StatelessWidget {
+  const _ChoiceTile({super.key, required this.title, required this.value, required this.options, required this.onChanged});
+  final String title;
+  final T? value;
+  final Map<T, String> options;
+  final ValueChanged<T> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final large = MediaQuery.textScalerOf(context).scale(1) > 1.3;
+    final list = DropdownButton<T>(
+      value: value,
+      isExpanded: large,
+      items: [for (final e in options.entries) DropdownMenuItem(value: e.key, child: Text(e.value, overflow: TextOverflow.ellipsis))],
+      onChanged: (v) => v == null ? null : onChanged(v),
+    );
+    return ListTile(title: Text(title), subtitle: large ? list : null, trailing: large ? null : list);
   }
 }

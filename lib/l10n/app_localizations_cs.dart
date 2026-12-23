@@ -1951,4 +1951,20 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get photoCropCancel => 'Zrušit';
+
+  @override
+  String get tileBranch => 'Moje pobočka';
+
+  @override
+  String get pushPromptTitle => 'Zapnout oznámení?';
+
+  @override
+  String get pushPromptText =>
+      'Dáme vám vědět o změnách rozvrhu, nových materiálech a odpovědích na vaše žádosti.';
+
+  @override
+  String get pushPromptAllow => 'Zapnout';
+
+  @override
+  String get pushPromptLater => 'Později';
 }

@@ -15,6 +15,10 @@ class FakeGateway implements PushGateway {
   @override
   Future<String?> start() async => token;
   @override
+  Future<bool> needsPermission() async => false;
+  @override
+  Future<bool> requestPermission() async => true;
+  @override
   Stream<String> get tokenRefreshed => tokens.stream;
   @override
   Stream<PushMessage> get foreground => fg.stream;

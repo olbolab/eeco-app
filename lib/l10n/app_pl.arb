@@ -729,5 +729,10 @@
   "photoCropTitle": "Przycinanie zdjęcia",
   "photoCropHint": "Przesuń i powiększ zdjęcie tak, aby twarz była wewnątrz kwadratu.",
   "photoCropSave": "Użyj zdjęcia",
-  "photoCropCancel": "Anuluj"
+  "photoCropCancel": "Anuluj",
+  "tileBranch": "Mój oddział",
+  "pushPromptTitle": "Włączyć powiadomienia?",
+  "pushPromptText": "Poinformujemy o zmianach w harmonogramie, nowych materiałach i odpowiedziach na Twoje zgłoszenia.",
+  "pushPromptAllow": "Włącz",
+  "pushPromptLater": "Później"
 }

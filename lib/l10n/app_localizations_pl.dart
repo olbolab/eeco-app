@@ -1957,4 +1957,20 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get photoCropCancel => 'Anuluj';
+
+  @override
+  String get tileBranch => 'Mój oddział';
+
+  @override
+  String get pushPromptTitle => 'Włączyć powiadomienia?';
+
+  @override
+  String get pushPromptText =>
+      'Poinformujemy o zmianach w harmonogramie, nowych materiałach i odpowiedziach na Twoje zgłoszenia.';
+
+  @override
+  String get pushPromptAllow => 'Włącz';
+
+  @override
+  String get pushPromptLater => 'Później';
 }

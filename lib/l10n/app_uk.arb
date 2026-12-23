@@ -737,5 +737,10 @@
   "photoCropTitle": "Обрізання фото",
   "photoCropHint": "Посуньте й наблизьте фото так, щоб обличчя було всередині квадрата.",
   "photoCropSave": "Використати фото",
-  "photoCropCancel": "Скасувати"
+  "photoCropCancel": "Скасувати",
+  "tileBranch": "Моя філія",
+  "pushPromptTitle": "Увімкнути сповіщення?",
+  "pushPromptText": "Повідомимо про зміни розкладу, нові матеріали й відповіді на ваші заявки.",
+  "pushPromptAllow": "Увімкнути",
+  "pushPromptLater": "Пізніше"
 }

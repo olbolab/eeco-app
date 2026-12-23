@@ -1956,4 +1956,20 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get photoCropCancel => 'Отказ';
+
+  @override
+  String get tileBranch => 'Моят клон';
+
+  @override
+  String get pushPromptTitle => 'Да включим ли известията?';
+
+  @override
+  String get pushPromptText =>
+      'Ще ви съобщаваме за промени в графика, нови материали и отговори на вашите заявки.';
+
+  @override
+  String get pushPromptAllow => 'Включи';
+
+  @override
+  String get pushPromptLater => 'По-късно';
 }

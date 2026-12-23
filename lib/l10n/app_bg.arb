@@ -729,5 +729,10 @@
   "photoCropTitle": "Изрязване на снимка",
   "photoCropHint": "Преместете и увеличете снимката, така че лицето да е в квадрата.",
   "photoCropSave": "Използвай снимката",
-  "photoCropCancel": "Отказ"
+  "photoCropCancel": "Отказ",
+  "tileBranch": "Моят клон",
+  "pushPromptTitle": "Да включим ли известията?",
+  "pushPromptText": "Ще ви съобщаваме за промени в графика, нови материали и отговори на вашите заявки.",
+  "pushPromptAllow": "Включи",
+  "pushPromptLater": "По-късно"
 }
