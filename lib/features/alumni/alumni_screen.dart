@@ -549,9 +549,8 @@ class _AlumniRequestsScreenState extends ConsumerState<AlumniRequestsScreen> {
                               Text('${q['name'] ?? ''}', style: Theme.of(context).textTheme.titleSmall),
                               Padding(padding: const EdgeInsets.symmetric(vertical: 6), child: Text('${q['message']}')),
                               if (q['status'] == 'pending')
-                                Row(children: [
+                                Wrap(spacing: 8, runSpacing: 4, children: [
                                   FilledButton(key: Key('alumni-accept:${q['id']}'), onPressed: () => _decide(q['id'] as int, true), child: Text(l.alumniAccept)),
-                                  const SizedBox(width: 8),
                                   OutlinedButton(key: Key('alumni-decline:${q['id']}'), onPressed: () => _decide(q['id'] as int, false), child: Text(l.alumniDecline)),
                                 ])
                               else

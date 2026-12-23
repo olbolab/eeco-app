@@ -159,6 +159,9 @@ class _PdfReaderState extends State<PdfReader> {
           initialPageNumber: snap.data!.$1,
           params: PdfViewerParams(
             backgroundColor: Colors.grey.shade300,
+            // Пошкоджений чи не PDF-файл: без цього студент бачить технічний текст помилки.
+            errorBannerBuilder: (context, error, stackTrace, documentRef) =>
+                Center(child: Padding(padding: const EdgeInsets.all(24), child: Text(l.materialUnavailable, key: const Key('pdf-error'), textAlign: TextAlign.center))),
             onViewerReady: _onReady,
             onPageChanged: _savePage,
             pagePaintCallbacks: [_search.pageTextMatchPaintCallback],

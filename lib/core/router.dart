@@ -178,7 +178,10 @@ class _Shell extends ConsumerWidget {
             ),
           ),
       ]),
-      bottomNavigationBar: NavigationBar(
+      // Чотири вкладки на вузькому екрані: підписи з дуже великим шрифтом переносяться по літері.
+      bottomNavigationBar: MediaQuery.withClampedTextScaling(
+        maxScaleFactor: 1.15,
+        child: NavigationBar(
         selectedIndex: shell.currentIndex,
         onDestinationSelected: (i) => shell.goBranch(i, initialLocation: i == shell.currentIndex),
         destinations: [
@@ -187,6 +190,7 @@ class _Shell extends ConsumerWidget {
           NavigationDestination(icon: const Icon(Icons.menu_book), label: l.tabMaterials),
           NavigationDestination(icon: const Icon(Icons.person_outline), label: l.tabProfile),
         ],
+      ),
       ),
       ),
     );

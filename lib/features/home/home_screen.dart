@@ -99,7 +99,8 @@ class HomeScreen extends ConsumerWidget {
           padding: const EdgeInsets.all(16),
           sliver: SliverGrid(
         gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-          maxCrossAxisExtent: 200,
+          // Великий шрифт на вузькому екрані: одна колонка, інакше назви плиток рвуться посеред слова.
+          maxCrossAxisExtent: 200 * MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 2.0),
           mainAxisExtent: 128 * MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 2.0),
           mainAxisSpacing: 12,
           crossAxisSpacing: 12,
