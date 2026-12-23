@@ -1918,4 +1918,42 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get queueSaved => 'Без мрежа: запазено, ще се изпрати по-късно';
+
+  @override
+  String get consentTitle => 'Преди да започнете';
+
+  @override
+  String get consentIntro =>
+      'Прочетете политиката за поверителност и условията за ползване. Анализът и маркетинговите известия са по желание и по подразбиране са изключени.';
+
+  @override
+  String get consentTerms =>
+      'Прочетох и приемам условията за ползване и политиката за поверителност';
+
+  @override
+  String get consentMarketing => 'Маркетингови известия';
+
+  @override
+  String get consentMarketingSub =>
+      'Предложения и новини на колежа. Можете да ги изключите по всяко време.';
+
+  @override
+  String get consentChange =>
+      'Тези избори можете да промените по-късно в профила.';
+
+  @override
+  String get consentContinue => 'Продължи';
+
+  @override
+  String get photoCropTitle => 'Изрязване на снимка';
+
+  @override
+  String get photoCropHint =>
+      'Преместете и увеличете снимката, така че лицето да е в квадрата.';
+
+  @override
+  String get photoCropSave => 'Използвай снимката';
+
+  @override
+  String get photoCropCancel => 'Отказ';
 }

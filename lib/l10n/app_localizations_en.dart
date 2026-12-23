@@ -1917,4 +1917,41 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get queueSaved => 'Offline: saved, will be sent later';
+
+  @override
+  String get consentTitle => 'Before you start';
+
+  @override
+  String get consentIntro =>
+      'Please read the privacy policy and terms of use. Analytics and marketing notifications are optional and off by default.';
+
+  @override
+  String get consentTerms =>
+      'I have read and accept the terms of use and the privacy policy';
+
+  @override
+  String get consentMarketing => 'Marketing notifications';
+
+  @override
+  String get consentMarketingSub =>
+      'Offers and news of the college. You can turn them off at any time.';
+
+  @override
+  String get consentChange => 'You can change these choices later in Profile.';
+
+  @override
+  String get consentContinue => 'Continue';
+
+  @override
+  String get photoCropTitle => 'Crop photo';
+
+  @override
+  String get photoCropHint =>
+      'Move and zoom the photo so the face is inside the square.';
+
+  @override
+  String get photoCropSave => 'Use photo';
+
+  @override
+  String get photoCropCancel => 'Cancel';
 }

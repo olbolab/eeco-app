@@ -74,7 +74,19 @@ String bodyAreaLabel(AppLocalizations l, String code) => switch (code) {
 
 final pointsProvider = FutureProvider.autoDispose.family<List<Map<String, dynamic>>, ({String? meridian, String q, String? category, String? area})>((ref, f) {
   final params = <String, String>{'lang': _lang(ref), if (f.meridian != null) 'meridian': f.meridian!, if (f.q.trim().isNotEmpty) 'q': f.q.trim(), if (f.category != null) 'category': f.category!, if (f.area != null) 'area': f.area!};
-  return _orOffline(ref, () => ref.watch(apiProvider).getList('/atlas/points?${Uri(queryParameters: params).query}'), (o, lang) => o.points(lang, meridian: f.meridian, category: f.category, area: f.area, q: f.q));
+  // Сервер віддає точки сторінками по 200: дочитуємо наступні (до 10 сторінок), поки сторінка повна.
+  Future<List<Map<String, dynamic>>> pages() async {
+    final api = ref.watch(apiProvider);
+    final all = <Map<String, dynamic>>[];
+    for (var page = 1; page <= 10; page++) {
+      final rows = await api.getList('/atlas/points?${Uri(queryParameters: {...params, if (page > 1) 'page': '$page'}).query}');
+      all.addAll(rows);
+      if (rows.length < 200) break;
+    }
+    return all;
+  }
+
+  return _orOffline(ref, pages, (o, lang) => o.points(lang, meridian: f.meridian, category: f.category, area: f.area, q: f.q));
 });
 
 final pointProvider = FutureProvider.autoDispose.family<Map<String, dynamic>, String>(

@@ -730,5 +730,16 @@
   "@queueSent": {"placeholders": {"n": {"type": "int"}}},
   "queueRejected": "Refused by the server: {n}. Please check these marks",
   "@queueRejected": {"placeholders": {"n": {"type": "int"}}},
-  "queueSaved": "Offline: saved, will be sent later"
+  "queueSaved": "Offline: saved, will be sent later",
+  "consentTitle": "Before you start",
+  "consentIntro": "Please read the privacy policy and terms of use. Analytics and marketing notifications are optional and off by default.",
+  "consentTerms": "I have read and accept the terms of use and the privacy policy",
+  "consentMarketing": "Marketing notifications",
+  "consentMarketingSub": "Offers and news of the college. You can turn them off at any time.",
+  "consentChange": "You can change these choices later in Profile.",
+  "consentContinue": "Continue",
+  "photoCropTitle": "Crop photo",
+  "photoCropHint": "Move and zoom the photo so the face is inside the square.",
+  "photoCropSave": "Use photo",
+  "photoCropCancel": "Cancel"
 }

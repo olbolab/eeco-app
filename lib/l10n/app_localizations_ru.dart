@@ -1915,4 +1915,41 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get queueSaved => 'Без сети: сохранено, отправится позже';
+
+  @override
+  String get consentTitle => 'Перед началом';
+
+  @override
+  String get consentIntro =>
+      'Прочитайте политику конфиденциальности и условия использования. Аналитика и маркетинговые уведомления необязательны и по умолчанию выключены.';
+
+  @override
+  String get consentTerms =>
+      'Я прочитал(а) условия использования и политику конфиденциальности и принимаю их';
+
+  @override
+  String get consentMarketing => 'Маркетинговые уведомления';
+
+  @override
+  String get consentMarketingSub =>
+      'Предложения и новости колледжа. Их можно отключить в любой момент.';
+
+  @override
+  String get consentChange => 'Эти выборы можно изменить позже в профиле.';
+
+  @override
+  String get consentContinue => 'Продолжить';
+
+  @override
+  String get photoCropTitle => 'Обрезка фото';
+
+  @override
+  String get photoCropHint =>
+      'Сдвиньте и приблизьте фото так, чтобы лицо было внутри квадрата.';
+
+  @override
+  String get photoCropSave => 'Использовать фото';
+
+  @override
+  String get photoCropCancel => 'Отмена';
 }

@@ -1914,4 +1914,41 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get queueSaved => 'Bez sítě: uloženo, odešle se později';
+
+  @override
+  String get consentTitle => 'Než začnete';
+
+  @override
+  String get consentIntro =>
+      'Přečtěte si zásady ochrany osobních údajů a podmínky používání. Analytika a marketingová oznámení jsou nepovinné a ve výchozím stavu vypnuté.';
+
+  @override
+  String get consentTerms =>
+      'Přečetl(a) jsem podmínky používání a zásady ochrany osobních údajů a souhlasím s nimi';
+
+  @override
+  String get consentMarketing => 'Marketingová oznámení';
+
+  @override
+  String get consentMarketingSub =>
+      'Nabídky a novinky koleje. Můžete je kdykoli vypnout.';
+
+  @override
+  String get consentChange => 'Tyto volby můžete později změnit v profilu.';
+
+  @override
+  String get consentContinue => 'Pokračovat';
+
+  @override
+  String get photoCropTitle => 'Oříznutí fotografie';
+
+  @override
+  String get photoCropHint =>
+      'Posuňte a přibližte fotografii tak, aby byl obličej uvnitř čtverce.';
+
+  @override
+  String get photoCropSave => 'Použít fotografii';
+
+  @override
+  String get photoCropCancel => 'Zrušit';
 }

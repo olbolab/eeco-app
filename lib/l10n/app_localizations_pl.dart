@@ -1920,4 +1920,41 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get queueSaved => 'Brak sieci: zapisano, zostanie wysłane później';
+
+  @override
+  String get consentTitle => 'Zanim zaczniesz';
+
+  @override
+  String get consentIntro =>
+      'Przeczytaj politykę prywatności i warunki korzystania. Analityka i powiadomienia marketingowe są opcjonalne i domyślnie wyłączone.';
+
+  @override
+  String get consentTerms =>
+      'Przeczytałem(-am) warunki korzystania i politykę prywatności i je akceptuję';
+
+  @override
+  String get consentMarketing => 'Powiadomienia marketingowe';
+
+  @override
+  String get consentMarketingSub =>
+      'Oferty i wiadomości kolegium. Możesz je wyłączyć w każdej chwili.';
+
+  @override
+  String get consentChange => 'Te wybory możesz później zmienić w profilu.';
+
+  @override
+  String get consentContinue => 'Dalej';
+
+  @override
+  String get photoCropTitle => 'Przycinanie zdjęcia';
+
+  @override
+  String get photoCropHint =>
+      'Przesuń i powiększ zdjęcie tak, aby twarz była wewnątrz kwadratu.';
+
+  @override
+  String get photoCropSave => 'Użyj zdjęcia';
+
+  @override
+  String get photoCropCancel => 'Anuluj';
 }

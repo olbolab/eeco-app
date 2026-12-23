@@ -3618,6 +3618,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Offline: saved, will be sent later'**
   String get queueSaved;
+
+  /// No description provided for @consentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Before you start'**
+  String get consentTitle;
+
+  /// No description provided for @consentIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Please read the privacy policy and terms of use. Analytics and marketing notifications are optional and off by default.'**
+  String get consentIntro;
+
+  /// No description provided for @consentTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'I have read and accept the terms of use and the privacy policy'**
+  String get consentTerms;
+
+  /// No description provided for @consentMarketing.
+  ///
+  /// In en, this message translates to:
+  /// **'Marketing notifications'**
+  String get consentMarketing;
+
+  /// No description provided for @consentMarketingSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Offers and news of the college. You can turn them off at any time.'**
+  String get consentMarketingSub;
+
+  /// No description provided for @consentChange.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change these choices later in Profile.'**
+  String get consentChange;
+
+  /// No description provided for @consentContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get consentContinue;
+
+  /// No description provided for @photoCropTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop photo'**
+  String get photoCropTitle;
+
+  /// No description provided for @photoCropHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Move and zoom the photo so the face is inside the square.'**
+  String get photoCropHint;
+
+  /// No description provided for @photoCropSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Use photo'**
+  String get photoCropSave;
+
+  /// No description provided for @photoCropCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get photoCropCancel;
 }
 
 class _AppLocalizationsDelegate

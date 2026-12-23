@@ -1634,6 +1634,39 @@ class RemoteLocalizations extends AppLocalizations {
   String get queueSaved => strings['queueSaved'] ?? base.queueSaved;
 
   @override
+  String get consentTitle => strings['consentTitle'] ?? base.consentTitle;
+
+  @override
+  String get consentIntro => strings['consentIntro'] ?? base.consentIntro;
+
+  @override
+  String get consentTerms => strings['consentTerms'] ?? base.consentTerms;
+
+  @override
+  String get consentMarketing => strings['consentMarketing'] ?? base.consentMarketing;
+
+  @override
+  String get consentMarketingSub => strings['consentMarketingSub'] ?? base.consentMarketingSub;
+
+  @override
+  String get consentChange => strings['consentChange'] ?? base.consentChange;
+
+  @override
+  String get consentContinue => strings['consentContinue'] ?? base.consentContinue;
+
+  @override
+  String get photoCropTitle => strings['photoCropTitle'] ?? base.photoCropTitle;
+
+  @override
+  String get photoCropHint => strings['photoCropHint'] ?? base.photoCropHint;
+
+  @override
+  String get photoCropSave => strings['photoCropSave'] ?? base.photoCropSave;
+
+  @override
+  String get photoCropCancel => strings['photoCropCancel'] ?? base.photoCropCancel;
+
+  @override
   String seatsLeft(int count) {
     final fromServer = strings['seatsLeft'];
     return fromServer == null ? base.seatsLeft(count) : _fill(fromServer, {'count': count});

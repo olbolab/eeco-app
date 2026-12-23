@@ -1913,4 +1913,41 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get queueSaved => 'Без мережі: збережено, надішлеться пізніше';
+
+  @override
+  String get consentTitle => 'Перед початком';
+
+  @override
+  String get consentIntro =>
+      'Прочитайте політику конфіденційності та умови користування. Аналітика й маркетингові сповіщення необов\'язкові й типово вимкнені.';
+
+  @override
+  String get consentTerms =>
+      'Я прочитав(ла) умови користування та політику конфіденційності й приймаю їх';
+
+  @override
+  String get consentMarketing => 'Маркетингові сповіщення';
+
+  @override
+  String get consentMarketingSub =>
+      'Пропозиції та новини коледжу. Їх можна вимкнути будь-коли.';
+
+  @override
+  String get consentChange => 'Ці вибори можна змінити пізніше в профілі.';
+
+  @override
+  String get consentContinue => 'Продовжити';
+
+  @override
+  String get photoCropTitle => 'Обрізання фото';
+
+  @override
+  String get photoCropHint =>
+      'Посуньте й наблизьте фото так, щоб обличчя було всередині квадрата.';
+
+  @override
+  String get photoCropSave => 'Використати фото';
+
+  @override
+  String get photoCropCancel => 'Скасувати';
 }

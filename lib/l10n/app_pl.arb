@@ -718,5 +718,16 @@
   "@queueSent": {"placeholders": {"n": {"type": "int"}}},
   "queueRejected": "Serwer odrzucił: {n}. Sprawdź te oznaczenia",
   "@queueRejected": {"placeholders": {"n": {"type": "int"}}},
-  "queueSaved": "Brak sieci: zapisano, zostanie wysłane później"
+  "queueSaved": "Brak sieci: zapisano, zostanie wysłane później",
+  "consentTitle": "Zanim zaczniesz",
+  "consentIntro": "Przeczytaj politykę prywatności i warunki korzystania. Analityka i powiadomienia marketingowe są opcjonalne i domyślnie wyłączone.",
+  "consentTerms": "Przeczytałem(-am) warunki korzystania i politykę prywatności i je akceptuję",
+  "consentMarketing": "Powiadomienia marketingowe",
+  "consentMarketingSub": "Oferty i wiadomości kolegium. Możesz je wyłączyć w każdej chwili.",
+  "consentChange": "Te wybory możesz później zmienić w profilu.",
+  "consentContinue": "Dalej",
+  "photoCropTitle": "Przycinanie zdjęcia",
+  "photoCropHint": "Przesuń i powiększ zdjęcie tak, aby twarz była wewnątrz kwadratu.",
+  "photoCropSave": "Użyj zdjęcia",
+  "photoCropCancel": "Anuluj"
 }
