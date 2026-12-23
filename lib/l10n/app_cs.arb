@@ -739,5 +739,9 @@
   "myDataMistake": "Nahlásit chybu v mých údajích",
   "myDataMistakeHint": "Co je špatně a jak to má být",
   "myDataMistakeSend": "Odeslat",
-  "myDataMistakeSent": "Děkujeme. Správce to zkontroluje a opraví."
+  "myDataMistakeSent": "Děkujeme. Správce to zkontroluje a opraví.",
+  "remindWeek": "Týden před seminářem",
+  "remindDay": "Den před seminářem",
+  "videoPlay": "Přehrát",
+  "videoPause": "Pozastavit"
 }

@@ -1231,6 +1231,10 @@ class AppLocalizationsBg extends AppLocalizations {
   String get materialUnavailable => 'Този материал в момента не е достъпен';
 
   @override
+  String get materialNoOfflineCopy =>
+      'Няма връзка, а този материал не е запазен за преглед без мрежа. Отворете го с интернет: ако администраторът е разрешил офлайн копие, той ще се запази и до него в списъка ще се появи значка за запазване.';
+
+  @override
   String get alumniTitle => 'Мрежа на възпитаниците';
 
   @override
@@ -1985,4 +1989,16 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get myDataMistakeSent =>
       'Благодарим. Администратор ще провери и поправи.';
+
+  @override
+  String get remindWeek => 'Седмица преди семинара';
+
+  @override
+  String get remindDay => 'Ден преди семинара';
+
+  @override
+  String get videoPlay => 'Пусни';
+
+  @override
+  String get videoPause => 'Пауза';
 }

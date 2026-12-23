@@ -1229,6 +1229,10 @@ class AppLocalizationsCs extends AppLocalizations {
   String get materialUnavailable => 'Tento materiál momentálně není dostupný';
 
   @override
+  String get materialNoOfflineCopy =>
+      'Není připojení a tento materiál není uložen pro zobrazení bez sítě. Otevřete jej s internetem: pokud správce povolil offline kopii, uloží se a v seznamu se vedle něj objeví ikona uložení.';
+
+  @override
   String get alumniTitle => 'Síť absolventů';
 
   @override
@@ -1979,4 +1983,16 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get myDataMistakeSent => 'Děkujeme. Správce to zkontroluje a opraví.';
+
+  @override
+  String get remindWeek => 'Týden před seminářem';
+
+  @override
+  String get remindDay => 'Den před seminářem';
+
+  @override
+  String get videoPlay => 'Přehrát';
+
+  @override
+  String get videoPause => 'Pozastavit';
 }

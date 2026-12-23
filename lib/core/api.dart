@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
@@ -58,6 +59,9 @@ class MemoryTokenStore implements TokenStore {
 /// Версія застосунку для сервера (статистика за версіями). Виставляється під час запуску; у тестах порожня й не передається.
 String? apiAppVersion;
 
+/// Платформа для сервера: правила «кому показувати розділ» і список пристроїв.
+String apiPlatform() => kIsWeb ? 'web' : (defaultTargetPlatform == TargetPlatform.iOS ? 'ios' : 'android');
+
 class ApiClient {
   ApiClient({required this.tokens, Dio? dio, this.onUnauthorized, this.deviceId = 'unknown', this.locale, this.cache, this.onStale, this.onFresh, this.onQueue})
       : dio = dio ?? Dio(BaseOptions(baseUrl: AppConfig.apiBaseUrl, connectTimeout: const Duration(seconds: 10), receiveTimeout: const Duration(seconds: 20))) {
@@ -66,6 +70,7 @@ class ApiClient {
       final t = await tokens.read();
       if (t != null) o.headers['Authorization'] = 'Bearer $t';
       o.headers['X-Device-Id'] = deviceId;
+      o.headers['X-Platform'] = apiPlatform();
       final lang = await locale?.call();
       if (lang != null) o.headers['X-App-Locale'] = lang;
       final v = apiAppVersion;

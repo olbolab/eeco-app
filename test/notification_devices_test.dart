@@ -34,6 +34,28 @@ void main() {
     expect(tester(t, 'notif:reminder').value, isFalse);
   });
 
+  testWidgets('reminder times are chosen separately and hide when reminders are off', (t) async {
+    final a = FakeAdapter({
+      'GET /me': (200, user),
+      'GET /me/notification-settings': (200, {'data': cats(), 'reminders': {'7d': true, '1d': true}}),
+      'PUT /me/notification-settings': (200, {'data': cats()}),
+    });
+    await t.pumpWidget(appWith(a, token: 'tok', initial: '/settings/notifications'));
+    await t.pumpAndSettle();
+    expect(tester(t, 'notif:reminder_7d').value, isTrue);
+    a.routes['GET /me/notification-settings'] = (200, {'data': cats(), 'reminders': {'7d': false, '1d': true}});
+    await t.tap(find.byKey(const Key('notif:reminder_7d')));
+    await t.pumpAndSettle();
+    expect(a.bodies['PUT /me/notification-settings'], {'prefs': {'reminder_7d': false}});
+    expect(tester(t, 'notif:reminder_7d').value, isFalse);
+    expect(tester(t, 'notif:reminder_1d').value, isTrue);
+
+    a.routes['GET /me/notification-settings'] = (200, {'data': cats(reminder: false), 'reminders': {'7d': false, '1d': true}});
+    await t.tap(find.byKey(const Key('notif:reminder')));
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('notif:reminder_1d')), findsNothing);
+  });
+
   testWidgets('a failed save puts the switch back', (t) async {
     final a = FakeAdapter({
       'GET /me': (200, user),

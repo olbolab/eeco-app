@@ -160,7 +160,7 @@ class _AlumniScreenState extends ConsumerState<AlumniScreen> {
                             Expanded(child: TextField(key: const Key('alumni-city'), controller: _city, onSubmitted: (_) => _search(), decoration: InputDecoration(hintText: l.alumniCityHint))),
                             const SizedBox(width: 12),
                             Expanded(child: TextField(key: const Key('alumni-country'), controller: _country, maxLength: 2, textCapitalization: TextCapitalization.characters, onSubmitted: (_) => _search(), decoration: InputDecoration(hintText: l.alumniCountryHint, counterText: ''))),
-                            IconButton(key: const Key('alumni-search'), icon: const Icon(Icons.search), onPressed: _search),
+                            IconButton(key: const Key('alumni-search'), tooltip: l.searchTitle, icon: const Icon(Icons.search), onPressed: _search),
                           ]),
                         ]),
                       ),

@@ -751,5 +751,9 @@
   "myDataMistake": "Report a mistake in my data",
   "myDataMistakeHint": "What is wrong and what it should be",
   "myDataMistakeSend": "Send",
-  "myDataMistakeSent": "Thank you. An administrator will check and correct it."
+  "myDataMistakeSent": "Thank you. An administrator will check and correct it.",
+  "remindWeek": "A week before the seminar",
+  "remindDay": "A day before the seminar",
+  "videoPlay": "Play",
+  "videoPause": "Pause"
 }

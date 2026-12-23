@@ -2341,6 +2341,12 @@ abstract class AppLocalizations {
   /// **'This material is currently unavailable'**
   String get materialUnavailable;
 
+  /// No description provided for @materialNoOfflineCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection, and this material is not saved for offline viewing. Open it while online: if the administrator allowed an offline copy, it will be saved and a saved icon will appear next to it in the list.'**
+  String get materialNoOfflineCopy;
+
   /// No description provided for @alumniTitle.
   ///
   /// In en, this message translates to:
@@ -3738,6 +3744,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Thank you. An administrator will check and correct it.'**
   String get myDataMistakeSent;
+
+  /// No description provided for @remindWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'A week before the seminar'**
+  String get remindWeek;
+
+  /// No description provided for @remindDay.
+  ///
+  /// In en, this message translates to:
+  /// **'A day before the seminar'**
+  String get remindDay;
+
+  /// No description provided for @videoPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get videoPlay;
+
+  /// No description provided for @videoPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get videoPause;
 }
 
 class _AppLocalizationsDelegate

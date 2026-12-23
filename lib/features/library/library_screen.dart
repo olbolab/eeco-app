@@ -124,6 +124,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                   ? null
                   : IconButton(
                       key: const Key('library-search-clear'),
+                      tooltip: MaterialLocalizations.of(context).clearButtonTooltip,
                       icon: const Icon(Icons.close),
                       onPressed: () {
                         _search.clear();

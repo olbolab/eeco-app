@@ -77,6 +77,7 @@ class HomeScreen extends ConsumerWidget {
         ),
         IconButton(
           key: const Key('bell'),
+          tooltip: l.notifications,
           icon: Badge(isLabelVisible: unread > 0, label: Text(unread > 99 ? '99+' : '$unread'), child: const Icon(Icons.notifications_none)),
           onPressed: () => context.push('/notifications').then((_) => ref.invalidate(unreadCountProvider)),
         ),

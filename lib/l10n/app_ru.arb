@@ -739,5 +739,9 @@
   "myDataMistake": "Сообщить об ошибке в моих данных",
   "myDataMistakeHint": "Что именно неверно и как должно быть",
   "myDataMistakeSend": "Отправить",
-  "myDataMistakeSent": "Спасибо. Администратор проверит и исправит."
+  "myDataMistakeSent": "Спасибо. Администратор проверит и исправит.",
+  "remindWeek": "За неделю до семинара",
+  "remindDay": "За сутки до семинара",
+  "videoPlay": "Воспроизвести",
+  "videoPause": "Пауза"
 }
