@@ -3714,6 +3714,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Later'**
   String get pushPromptLater;
+
+  /// No description provided for @myDataMistake.
+  ///
+  /// In en, this message translates to:
+  /// **'Report a mistake in my data'**
+  String get myDataMistake;
+
+  /// No description provided for @myDataMistakeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What is wrong and what it should be'**
+  String get myDataMistakeHint;
+
+  /// No description provided for @myDataMistakeSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get myDataMistakeSend;
+
+  /// No description provided for @myDataMistakeSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you. An administrator will check and correct it.'**
+  String get myDataMistakeSent;
 }
 
 class _AppLocalizationsDelegate

@@ -734,5 +734,9 @@
   "pushPromptTitle": "Включить уведомления?",
   "pushPromptText": "Сообщим об изменениях расписания, новых материалах и ответах на ваши заявки.",
   "pushPromptAllow": "Включить",
-  "pushPromptLater": "Позже"
+  "pushPromptLater": "Позже",
+  "myDataMistake": "Сообщить об ошибке в моих данных",
+  "myDataMistakeHint": "Что именно неверно и как должно быть",
+  "myDataMistakeSend": "Отправить",
+  "myDataMistakeSent": "Спасибо. Администратор проверит и исправит."
 }

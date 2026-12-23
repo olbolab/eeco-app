@@ -120,6 +120,22 @@ void main() {
     final title = find.descendant(of: tile, matching: find.byType(Text)).first;
     expect(t.getSize(title).width, greaterThan(200));
   });
+
+  testWidgets('a mistake in my data can be reported from "My data"', (t) async {
+    final a = adapter('');
+    a.routes['GET /me/data-requests'] = (200, <Object>[]);
+    a.routes['POST /me/data-correction'] = (201, {'id': 1, 'status': 'new'});
+    await t.pumpWidget(appWith(a, token: 'tok', initial: '/my-data'));
+    await t.pumpAndSettle();
+    await t.scrollUntilVisible(find.byKey(const Key('report-mistake')), 200, scrollable: find.byType(Scrollable).first);
+    await t.tap(find.byKey(const Key('report-mistake')));
+    await t.pumpAndSettle();
+    await t.enterText(find.byKey(const Key('mistake-text')), 'Не той рік');
+    await t.pump();
+    await t.tap(find.byKey(const Key('mistake-send')));
+    await t.pumpAndSettle();
+    expect(a.bodies['POST /me/data-correction'], {'note': 'Не той рік'});
+  });
 }
 
 /// Дозвіл ще не наданий: токен з'являється лише після явного запиту.

@@ -734,5 +734,9 @@
   "pushPromptTitle": "Да включим ли известията?",
   "pushPromptText": "Ще ви съобщаваме за промени в графика, нови материали и отговори на вашите заявки.",
   "pushPromptAllow": "Включи",
-  "pushPromptLater": "По-късно"
+  "pushPromptLater": "По-късно",
+  "myDataMistake": "Съобщете за грешка в моите данни",
+  "myDataMistakeHint": "Какво не е вярно и как трябва да бъде",
+  "myDataMistakeSend": "Изпрати",
+  "myDataMistakeSent": "Благодарим. Администратор ще провери и поправи."
 }

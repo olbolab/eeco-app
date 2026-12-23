@@ -1972,4 +1972,17 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get pushPromptLater => 'По-късно';
+
+  @override
+  String get myDataMistake => 'Съобщете за грешка в моите данни';
+
+  @override
+  String get myDataMistakeHint => 'Какво не е вярно и как трябва да бъде';
+
+  @override
+  String get myDataMistakeSend => 'Изпрати';
+
+  @override
+  String get myDataMistakeSent =>
+      'Благодарим. Администратор ще провери и поправи.';
 }

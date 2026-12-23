@@ -734,5 +734,9 @@
   "pushPromptTitle": "Zapnout oznámení?",
   "pushPromptText": "Dáme vám vědět o změnách rozvrhu, nových materiálech a odpovědích na vaše žádosti.",
   "pushPromptAllow": "Zapnout",
-  "pushPromptLater": "Později"
+  "pushPromptLater": "Později",
+  "myDataMistake": "Nahlásit chybu v mých údajích",
+  "myDataMistakeHint": "Co je špatně a jak to má být",
+  "myDataMistakeSend": "Odeslat",
+  "myDataMistakeSent": "Děkujeme. Správce to zkontroluje a opraví."
 }

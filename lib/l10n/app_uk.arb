@@ -742,5 +742,9 @@
   "pushPromptTitle": "Увімкнути сповіщення?",
   "pushPromptText": "Повідомимо про зміни розкладу, нові матеріали й відповіді на ваші заявки.",
   "pushPromptAllow": "Увімкнути",
-  "pushPromptLater": "Пізніше"
+  "pushPromptLater": "Пізніше",
+  "myDataMistake": "Повідомити про помилку в моїх даних",
+  "myDataMistakeHint": "Що саме неправильно і як має бути",
+  "myDataMistakeSend": "Надіслати",
+  "myDataMistakeSent": "Дякуємо. Адміністратор перевірить і виправить."
 }

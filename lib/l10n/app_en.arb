@@ -746,5 +746,9 @@
   "pushPromptTitle": "Turn on notifications?",
   "pushPromptText": "We will tell you about schedule changes, new materials and replies to your requests.",
   "pushPromptAllow": "Turn on",
-  "pushPromptLater": "Later"
+  "pushPromptLater": "Later",
+  "myDataMistake": "Report a mistake in my data",
+  "myDataMistakeHint": "What is wrong and what it should be",
+  "myDataMistakeSend": "Send",
+  "myDataMistakeSent": "Thank you. An administrator will check and correct it."
 }

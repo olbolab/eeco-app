@@ -1973,4 +1973,17 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get pushPromptLater => 'Później';
+
+  @override
+  String get myDataMistake => 'Zgłoś błąd w moich danych';
+
+  @override
+  String get myDataMistakeHint => 'Co jest nieprawidłowe i jak powinno być';
+
+  @override
+  String get myDataMistakeSend => 'Wyślij';
+
+  @override
+  String get myDataMistakeSent =>
+      'Dziękujemy. Administrator sprawdzi i poprawi.';
 }

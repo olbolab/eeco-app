@@ -1967,4 +1967,16 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get pushPromptLater => 'Později';
+
+  @override
+  String get myDataMistake => 'Nahlásit chybu v mých údajích';
+
+  @override
+  String get myDataMistakeHint => 'Co je špatně a jak to má být';
+
+  @override
+  String get myDataMistakeSend => 'Odeslat';
+
+  @override
+  String get myDataMistakeSent => 'Děkujeme. Správce to zkontroluje a opraví.';
 }

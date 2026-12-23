@@ -1682,6 +1682,18 @@ class RemoteLocalizations extends AppLocalizations {
   String get pushPromptLater => strings['pushPromptLater'] ?? base.pushPromptLater;
 
   @override
+  String get myDataMistake => strings['myDataMistake'] ?? base.myDataMistake;
+
+  @override
+  String get myDataMistakeHint => strings['myDataMistakeHint'] ?? base.myDataMistakeHint;
+
+  @override
+  String get myDataMistakeSend => strings['myDataMistakeSend'] ?? base.myDataMistakeSend;
+
+  @override
+  String get myDataMistakeSent => strings['myDataMistakeSent'] ?? base.myDataMistakeSent;
+
+  @override
   String seatsLeft(int count) {
     final fromServer = strings['seatsLeft'];
     return fromServer == null ? base.seatsLeft(count) : _fill(fromServer, {'count': count});

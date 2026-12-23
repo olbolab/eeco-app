@@ -1968,4 +1968,16 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get pushPromptLater => 'Позже';
+
+  @override
+  String get myDataMistake => 'Сообщить об ошибке в моих данных';
+
+  @override
+  String get myDataMistakeHint => 'Что именно неверно и как должно быть';
+
+  @override
+  String get myDataMistakeSend => 'Отправить';
+
+  @override
+  String get myDataMistakeSent => 'Спасибо. Администратор проверит и исправит.';
 }
