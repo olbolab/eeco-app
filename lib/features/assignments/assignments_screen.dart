@@ -8,6 +8,7 @@ import '../../core/retry_view.dart';
 import '../../core/queued_notice.dart';
 import '../../l10n/app_localizations.dart';
 import '../seminars/seminars.dart' show urlOpenerProvider;
+import '../../core/skeleton.dart';
 
 final assignmentsProvider = FutureProvider.autoDispose((ref) => ref.watch(apiProvider).getList('/me/assignments'));
 
@@ -54,7 +55,7 @@ class AssignmentsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l.assignmentsTitle)),
       body: ref.watch(assignmentsProvider).when(
-            loading: () => const Center(child: CircularProgressIndicator()),
+            loading: () => const SkeletonList(),
             error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(assignmentsProvider)),
             data: (items) => items.isEmpty
                 ? Center(child: Text(l.assignmentsEmpty, key: const Key('assignments-empty')))

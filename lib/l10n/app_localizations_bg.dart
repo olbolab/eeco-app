@@ -46,6 +46,10 @@ class AppLocalizationsBg extends AppLocalizations {
   String get phoneHint => '+359...';
 
   @override
+  String get phoneInvalid =>
+      'Въведете телефонния номер в международен формат, например +380671234567.';
+
+  @override
   String get sendCode => 'Изпрати код';
 
   @override
@@ -197,6 +201,9 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get soon => 'Скоро';
+
+  @override
+  String get loadingLabel => 'Зареждане…';
 
   @override
   String get register => 'Запиши се';
@@ -381,6 +388,12 @@ class AppLocalizationsBg extends AppLocalizations {
   String get retry => 'Опитай отново';
 
   @override
+  String get itemGone => 'Този запис не е наличен или е изтрит';
+
+  @override
+  String get loadFailed => 'Не успяхме да заредим. Опитайте отново.';
+
+  @override
   String get searchTitle => 'Търсене';
 
   @override
@@ -536,6 +549,22 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get logout => 'Изход';
+
+  @override
+  String seminarPrice(String price) {
+    return 'Цена: $price';
+  }
+
+  @override
+  String lockedGroup(String groups) {
+    return 'Достъпно само за група: $groups';
+  }
+
+  @override
+  String get catRegistrationConfirmed => 'Потвърждение на записването';
+
+  @override
+  String get pointMissing => 'Тази точка още я няма в атласа.';
 
   @override
   String get captureBlocked =>
@@ -1003,7 +1032,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get attendanceCodeHint =>
-      'Покажете този код на участниците. Сменя се всяка минута.';
+      'Покажете QR кода или кода на участниците. Те се сменят всяка минута.';
 
   @override
   String attendanceCodeExpires(int s) {
@@ -1019,7 +1048,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get attendanceCheckInHint =>
-      'Въведете кода, който показва преподавателят';
+      'Сканирайте QR кода на преподавателя или въведете кода';
 
   @override
   String get attendanceCodeField => 'Код';
@@ -1206,7 +1235,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get alumniNotEligible =>
-      'Мрежата на възпитаниците е достъпна за завършилите колежа, които имат сертификат.';
+      'Мрежата на випускниците е достъпна за випускниците на колежа.';
 
   @override
   String get alumniSearchHint => 'Търсене по име или заглавие';
@@ -1398,7 +1427,7 @@ class AppLocalizationsBg extends AppLocalizations {
   String get alumniErrTooMany => 'Твърде много заявки днес. Опитайте утре.';
 
   @override
-  String get alumniErrNotEligible => 'Достъпно за възпитаници със сертификат.';
+  String get alumniErrNotEligible => 'Достъпно само за випускници.';
 
   @override
   String get alumniErrGeneric =>
@@ -1408,69 +1437,71 @@ class AppLocalizationsBg extends AppLocalizations {
   String get tileAlumni => 'Възпитаници';
 
   @override
-  String get tileCourses => 'Courses';
+  String get tileCourses => 'Курсове';
 
   @override
-  String get coursesTitle => 'Online courses';
+  String get coursesTitle => 'Онлайн курсове';
 
   @override
-  String get coursesEmpty => 'No courses yet';
+  String get coursesEmpty => 'Все още няма курсове';
 
   @override
-  String get courseCompleted => 'Course completed';
+  String get courseCompleted => 'Курсът е завършен';
 
   @override
-  String get courseContinue => 'Continue';
+  String get courseContinue => 'Продължи';
 
   @override
   String courseMinutes(int n) {
-    return '$n min';
+    return '$n мин';
   }
 
   @override
   String courseHoursCredit(String h) {
-    return 'Study hours for completion: $h';
+    return 'Учебни часове за завършване: $h';
   }
 
   @override
-  String get courseLockRole => 'This course is not available for your role';
+  String get courseLockRole => 'Този курс не е достъпен за вашата роля';
 
   @override
-  String get courseLockLevel => 'This course opens at a higher study level';
+  String get courseLockLevel =>
+      'Този курс се отваря на по-високо ниво на обучение';
 
   @override
-  String get courseLockBranch => 'This course is not available for your branch';
+  String get courseLockBranch => 'Този курс не е достъпен за вашия клон';
 
   @override
-  String get courseLockedGeneric => 'This course is not available to you yet';
+  String get courseLockedGeneric => 'Този курс още не е достъпен за вас';
 
   @override
-  String get courseSaveFailed => 'Could not save progress. Try again.';
+  String get courseSaveFailed =>
+      'Напредъкът не можа да се запази. Опитайте отново.';
 
   @override
-  String get lessonTypeText => 'Text';
+  String get lessonTypeText => 'Текст';
 
   @override
-  String get lessonTypeVideo => 'Video';
+  String get lessonTypeVideo => 'Видео';
 
   @override
-  String get lessonTypeFile => 'File';
+  String get lessonTypeFile => 'Файл';
 
   @override
-  String get lessonOpenVideo => 'Watch video';
+  String get lessonOpenVideo => 'Гледай видеото';
 
   @override
-  String get lessonOpenFile => 'Open file';
+  String get lessonOpenFile => 'Отвори файла';
 
   @override
-  String get lessonMarkDone => 'Mark as completed';
+  String get lessonMarkDone => 'Отбележи като преминат';
 
   @override
-  String get lessonDone => 'Completed (tap to undo)';
+  String get lessonDone => 'Преминат (докоснете, за да отмените)';
 
   @override
   String courseProgress(int done, int total) {
-    return 'Completed $done of $total';
+    return 'Преминати $done от $total';
   }
 
   @override
@@ -1657,4 +1688,234 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get videoSpeed => 'Скорост на възпроизвеждане';
+
+  @override
+  String get filterDirection => 'Направление';
+
+  @override
+  String get filterAvailable => 'Само достъпните за мен';
+
+  @override
+  String get filterWithSeats => 'Само със свободни места';
+
+  @override
+  String get catMaterialNew => 'Нови материали';
+
+  @override
+  String get catMarketing => 'Предложения и промоции (с ваше съгласие)';
+
+  @override
+  String get catNewDevice => 'Вход от ново устройство';
+
+  @override
+  String get loadMore => 'Покажи още';
+
+  @override
+  String get pageGone => 'Тази страница вече не съществува.';
+
+  @override
+  String get hoursByYear => 'Часове по години';
+
+  @override
+  String get hoursByDirection => 'Часове по направления';
+
+  @override
+  String get hoursNoDirection => 'Без направление';
+
+  @override
+  String get pdfSearch => 'Търсене в документа';
+
+  @override
+  String get pdfNoMatches => 'Няма резултати';
+
+  @override
+  String get pdfPrevMatch => 'Предишно съвпадение';
+
+  @override
+  String get pdfNextMatch => 'Следващо съвпадение';
+
+  @override
+  String get closeSearch => 'Затвори търсенето';
+
+  @override
+  String get calcOpposite => 'Противоположен меридиан';
+
+  @override
+  String get atlasAllAreas => 'Всички области';
+
+  @override
+  String get pointRelated => 'Свързани точки';
+
+  @override
+  String get areaHead => 'Глава';
+
+  @override
+  String get areaNeck => 'Шия';
+
+  @override
+  String get areaChest => 'Гръден кош';
+
+  @override
+  String get areaAbdomen => 'Корем';
+
+  @override
+  String get areaBack => 'Гръб';
+
+  @override
+  String get areaArm => 'Ръка';
+
+  @override
+  String get areaHand => 'Длан';
+
+  @override
+  String get areaLeg => 'Крак';
+
+  @override
+  String get areaFoot => 'Стъпало';
+
+  @override
+  String get libraryStructure => 'Структура';
+
+  @override
+  String get libraryLevelWord => 'Ниво';
+
+  @override
+  String get libraryNoLevel => 'Без ниво';
+
+  @override
+  String get libraryNoDirection => 'Без направление';
+
+  @override
+  String get libraryNoTopic => 'Без тема';
+
+  @override
+  String get homeCabinetOver => 'Образователна платформа';
+
+  @override
+  String get homeCabinet => 'Личен кабинет';
+
+  @override
+  String get homeCabinetSub => 'Моето обучение · Напредък';
+
+  @override
+  String offlineBannerAt(Object date) {
+    return 'Няма мрежа: данни, запазени на $date';
+  }
+
+  @override
+  String get aboutLicenses => 'Лицензи на библиотеки';
+
+  @override
+  String studyPlace(Object place) {
+    return 'Място на обучение: $place';
+  }
+
+  @override
+  String studyPlanTitle(Object level) {
+    return 'Семинари за ниво $level';
+  }
+
+  @override
+  String get planDone => 'преминат';
+
+  @override
+  String get planPlanned => 'планиран';
+
+  @override
+  String get planNotStarted => 'незапочнат';
+
+  @override
+  String get studyGroupMaterials => 'Материали на групата';
+
+  @override
+  String calcVersionNote(Object version) {
+    return 'Версия на алгоритъма: $version';
+  }
+
+  @override
+  String get newsWatchVideo => 'Гледайте видеото';
+
+  @override
+  String get assignmentAttach => 'Прикачи файл';
+
+  @override
+  String assignmentOpenFile(Object name) {
+    return 'Прикачен файл: $name';
+  }
+
+  @override
+  String seminarPrerequisites(Object text) {
+    return 'Предварителни курсове: $text';
+  }
+
+  @override
+  String lockedSeminar(Object names) {
+    return 'Достъпно след посещение на семинар: $names';
+  }
+
+  @override
+  String get myDataEmail => 'Изпрати копие по e-mail';
+
+  @override
+  String myDataEmailSent(Object email) {
+    return 'Изпратено до $email';
+  }
+
+  @override
+  String get myDataNoEmail =>
+      'В профила няма e-mail. Добавете го в контактите.';
+
+  @override
+  String get analyticsConsent => 'Разреши анализ';
+
+  @override
+  String get analyticsConsentSub =>
+      'Приложението ще записва дали сте отворили известие.';
+
+  @override
+  String get studyHoursPending => 'Часовете още не са зачетени';
+
+  @override
+  String get materialTypeImage => 'Изображение';
+
+  @override
+  String get materialTypeVideo => 'Видео';
+
+  @override
+  String get materialTypeAudio => 'Аудио';
+
+  @override
+  String get materialTypeInteractive => 'Интерактивен материал';
+
+  @override
+  String get materialTypeText => 'Текст';
+
+  @override
+  String get attendanceScanQr => 'Сканирай QR кода';
+
+  @override
+  String get attendanceScanHint =>
+      'Насочете камерата към QR кода на преподавателя';
+
+  @override
+  String get attendanceScanNoCamera =>
+      'Камерата не е достъпна. Разрешете достъпа в настройките на телефона или въведете кода.';
+
+  @override
+  String queuePending(int n) {
+    return 'Действия, чакащи изпращане: $n';
+  }
+
+  @override
+  String queueSent(int n) {
+    return 'Изпратени запазени действия: $n';
+  }
+
+  @override
+  String queueRejected(int n) {
+    return 'Сървърът отхвърли: $n. Проверете тези отметки';
+  }
+
+  @override
+  String get queueSaved => 'Без мрежа: запазено, ще се изпрати по-късно';
 }

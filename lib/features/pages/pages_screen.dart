@@ -6,6 +6,7 @@ import '../../core/mini_markdown.dart';
 import '../../core/retry_view.dart';
 import '../../core/session.dart';
 import '../../l10n/app_localizations.dart';
+import '../../core/skeleton.dart';
 
 /// Вільні сторінки з адмінки («Сторінки»), які позначені «показувати в меню»: назви для списку в розділі «Про застосунок».
 final menuPagesProvider = FutureProvider.autoDispose<List<({String slug, String title})>>((ref) async {
@@ -30,7 +31,7 @@ class StaticPageScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(async.asData?.value['title'] as String? ?? '')),
       body: async.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => const SkeletonList(),
         error: (e, _) => e is ApiException && e.status == 404
             ? Center(child: Text(l.pageGone, key: const Key('page-gone')))
             : RetryView(error: e, onRetry: () => ref.invalidate(pageProvider(slug))),

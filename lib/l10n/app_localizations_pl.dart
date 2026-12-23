@@ -46,6 +46,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get phoneHint => '+48...';
 
   @override
+  String get phoneInvalid =>
+      'Wpisz numer telefonu w formacie międzynarodowym, na przykład +380671234567.';
+
+  @override
   String get sendCode => 'Wyślij kod';
 
   @override
@@ -197,6 +201,9 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get soon => 'Wkrótce';
+
+  @override
+  String get loadingLabel => 'Ładowanie…';
 
   @override
   String get register => 'Zapisz się';
@@ -381,6 +388,12 @@ class AppLocalizationsPl extends AppLocalizations {
   String get retry => 'Spróbuj ponownie';
 
   @override
+  String get itemGone => 'Ten wpis jest niedostępny lub został usunięty';
+
+  @override
+  String get loadFailed => 'Nie udało się wczytać. Spróbuj ponownie.';
+
+  @override
   String get searchTitle => 'Szukaj';
 
   @override
@@ -537,6 +550,22 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get logout => 'Wyloguj się';
+
+  @override
+  String seminarPrice(String price) {
+    return 'Cena: $price';
+  }
+
+  @override
+  String lockedGroup(String groups) {
+    return 'Dostępne tylko dla grupy: $groups';
+  }
+
+  @override
+  String get catRegistrationConfirmed => 'Potwierdzenie zapisu';
+
+  @override
+  String get pointMissing => 'Tego punktu nie ma jeszcze w atlasie.';
 
   @override
   String get captureBlocked =>
@@ -1003,7 +1032,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get attendanceCodeHint =>
-      'Pokaż ten kod uczestnikom. Zmienia się co minutę.';
+      'Pokaż uczestnikom kod QR lub cyfry. Zmieniają się co minutę.';
 
   @override
   String attendanceCodeExpires(int s) {
@@ -1018,7 +1047,8 @@ class AppLocalizationsPl extends AppLocalizations {
   String get attendanceCheckIn => 'Zaznacz moją obecność';
 
   @override
-  String get attendanceCheckInHint => 'Wpisz kod pokazany przez wykładowcę';
+  String get attendanceCheckInHint =>
+      'Zeskanuj kod QR wykładowcy lub wpisz cyfry';
 
   @override
   String get attendanceCodeField => 'Kod';
@@ -1205,7 +1235,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get alumniNotEligible =>
-      'Sieć absolwentów jest dostępna dla absolwentów kolegium posiadających certyfikat.';
+      'Sieć absolwentów jest dostępna dla absolwentów kolegium.';
 
   @override
   String get alumniSearchHint =>
@@ -1398,8 +1428,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get alumniErrTooMany => 'Zbyt wiele próśb dzisiaj. Spróbuj jutro.';
 
   @override
-  String get alumniErrNotEligible =>
-      'Dostępne dla absolwentów posiadających certyfikat.';
+  String get alumniErrNotEligible => 'Dostępne tylko dla absolwentów.';
 
   @override
   String get alumniErrGeneric =>
@@ -1409,19 +1438,19 @@ class AppLocalizationsPl extends AppLocalizations {
   String get tileAlumni => 'Absolwenci';
 
   @override
-  String get tileCourses => 'Courses';
+  String get tileCourses => 'Kursy';
 
   @override
-  String get coursesTitle => 'Online courses';
+  String get coursesTitle => 'Kursy online';
 
   @override
-  String get coursesEmpty => 'No courses yet';
+  String get coursesEmpty => 'Brak kursów';
 
   @override
-  String get courseCompleted => 'Course completed';
+  String get courseCompleted => 'Kurs ukończony';
 
   @override
-  String get courseContinue => 'Continue';
+  String get courseContinue => 'Kontynuuj';
 
   @override
   String courseMinutes(int n) {
@@ -1430,48 +1459,52 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String courseHoursCredit(String h) {
-    return 'Study hours for completion: $h';
+    return 'Godziny nauki za ukończenie: $h';
   }
 
   @override
-  String get courseLockRole => 'This course is not available for your role';
+  String get courseLockRole => 'Ten kurs nie jest dostępny dla Twojej roli';
 
   @override
-  String get courseLockLevel => 'This course opens at a higher study level';
+  String get courseLockLevel =>
+      'Ten kurs otwiera się na wyższym poziomie nauki';
 
   @override
-  String get courseLockBranch => 'This course is not available for your branch';
+  String get courseLockBranch =>
+      'Ten kurs nie jest dostępny dla Twojego oddziału';
 
   @override
-  String get courseLockedGeneric => 'This course is not available to you yet';
+  String get courseLockedGeneric =>
+      'Ten kurs nie jest jeszcze dla Ciebie dostępny';
 
   @override
-  String get courseSaveFailed => 'Could not save progress. Try again.';
+  String get courseSaveFailed =>
+      'Nie udało się zapisać postępu. Spróbuj ponownie.';
 
   @override
-  String get lessonTypeText => 'Text';
+  String get lessonTypeText => 'Tekst';
 
   @override
-  String get lessonTypeVideo => 'Video';
+  String get lessonTypeVideo => 'Wideo';
 
   @override
-  String get lessonTypeFile => 'File';
+  String get lessonTypeFile => 'Plik';
 
   @override
-  String get lessonOpenVideo => 'Watch video';
+  String get lessonOpenVideo => 'Obejrzyj wideo';
 
   @override
-  String get lessonOpenFile => 'Open file';
+  String get lessonOpenFile => 'Otwórz plik';
 
   @override
-  String get lessonMarkDone => 'Mark as completed';
+  String get lessonMarkDone => 'Oznacz jako ukończone';
 
   @override
-  String get lessonDone => 'Completed (tap to undo)';
+  String get lessonDone => 'Ukończone (dotknij, aby cofnąć)';
 
   @override
   String courseProgress(int done, int total) {
-    return 'Completed $done of $total';
+    return 'Ukończono $done z $total';
   }
 
   @override
@@ -1659,4 +1692,232 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get videoSpeed => 'Prędkość odtwarzania';
+
+  @override
+  String get filterDirection => 'Kierunek';
+
+  @override
+  String get filterAvailable => 'Tylko dostępne dla mnie';
+
+  @override
+  String get filterWithSeats => 'Tylko z wolnymi miejscami';
+
+  @override
+  String get catMaterialNew => 'Nowe materiały';
+
+  @override
+  String get catMarketing => 'Oferty i promocje (za Twoją zgodą)';
+
+  @override
+  String get catNewDevice => 'Logowanie z nowego urządzenia';
+
+  @override
+  String get loadMore => 'Pokaż więcej';
+
+  @override
+  String get pageGone => 'Ta strona nie jest już dostępna.';
+
+  @override
+  String get hoursByYear => 'Godziny według lat';
+
+  @override
+  String get hoursByDirection => 'Godziny według kierunków';
+
+  @override
+  String get hoursNoDirection => 'Bez kierunku';
+
+  @override
+  String get pdfSearch => 'Szukaj w dokumencie';
+
+  @override
+  String get pdfNoMatches => 'Brak wyników';
+
+  @override
+  String get pdfPrevMatch => 'Poprzednie trafienie';
+
+  @override
+  String get pdfNextMatch => 'Następne trafienie';
+
+  @override
+  String get closeSearch => 'Zamknij wyszukiwanie';
+
+  @override
+  String get calcOpposite => 'Przeciwny meridian';
+
+  @override
+  String get atlasAllAreas => 'Wszystkie okolice';
+
+  @override
+  String get pointRelated => 'Powiązane punkty';
+
+  @override
+  String get areaHead => 'Głowa';
+
+  @override
+  String get areaNeck => 'Szyja';
+
+  @override
+  String get areaChest => 'Klatka piersiowa';
+
+  @override
+  String get areaAbdomen => 'Brzuch';
+
+  @override
+  String get areaBack => 'Plecy';
+
+  @override
+  String get areaArm => 'Ramię';
+
+  @override
+  String get areaHand => 'Dłoń';
+
+  @override
+  String get areaLeg => 'Noga';
+
+  @override
+  String get areaFoot => 'Stopa';
+
+  @override
+  String get libraryStructure => 'Struktura';
+
+  @override
+  String get libraryLevelWord => 'Poziom';
+
+  @override
+  String get libraryNoLevel => 'Bez poziomu';
+
+  @override
+  String get libraryNoDirection => 'Bez kierunku';
+
+  @override
+  String get libraryNoTopic => 'Bez tematu';
+
+  @override
+  String get homeCabinetOver => 'Platforma edukacyjna';
+
+  @override
+  String get homeCabinet => 'Panel osobisty';
+
+  @override
+  String get homeCabinetSub => 'Moja nauka · Postępy';
+
+  @override
+  String offlineBannerAt(Object date) {
+    return 'Brak sieci: dane zapisane $date';
+  }
+
+  @override
+  String get aboutLicenses => 'Licencje bibliotek';
+
+  @override
+  String studyPlace(Object place) {
+    return 'Miejsce nauki: $place';
+  }
+
+  @override
+  String studyPlanTitle(Object level) {
+    return 'Seminaria na poziom $level';
+  }
+
+  @override
+  String get planDone => 'ukończone';
+
+  @override
+  String get planPlanned => 'zaplanowane';
+
+  @override
+  String get planNotStarted => 'nierozpoczęte';
+
+  @override
+  String get studyGroupMaterials => 'Materiały grupy';
+
+  @override
+  String calcVersionNote(Object version) {
+    return 'Wersja algorytmu: $version';
+  }
+
+  @override
+  String get newsWatchVideo => 'Obejrzyj wideo';
+
+  @override
+  String get assignmentAttach => 'Załącz plik';
+
+  @override
+  String assignmentOpenFile(Object name) {
+    return 'Załącznik: $name';
+  }
+
+  @override
+  String seminarPrerequisites(Object text) {
+    return 'Wymagane wcześniejsze kursy: $text';
+  }
+
+  @override
+  String lockedSeminar(Object names) {
+    return 'Dostępne po udziale w seminarium: $names';
+  }
+
+  @override
+  String get myDataEmail => 'Wyślij kopię e-mailem';
+
+  @override
+  String myDataEmailSent(Object email) {
+    return 'Wysłano na $email';
+  }
+
+  @override
+  String get myDataNoEmail => 'W profilu brak e-maila. Dodaj go w kontaktach.';
+
+  @override
+  String get analyticsConsent => 'Zezwól na analitykę';
+
+  @override
+  String get analyticsConsentSub =>
+      'Aplikacja zapisze, czy otwarto powiadomienie.';
+
+  @override
+  String get studyHoursPending => 'Godziny jeszcze niezaliczone';
+
+  @override
+  String get materialTypeImage => 'Obraz';
+
+  @override
+  String get materialTypeVideo => 'Wideo';
+
+  @override
+  String get materialTypeAudio => 'Audio';
+
+  @override
+  String get materialTypeInteractive => 'Materiał interaktywny';
+
+  @override
+  String get materialTypeText => 'Tekst';
+
+  @override
+  String get attendanceScanQr => 'Skanuj kod QR';
+
+  @override
+  String get attendanceScanHint => 'Skieruj aparat na kod QR wykładowcy';
+
+  @override
+  String get attendanceScanNoCamera =>
+      'Aparat jest niedostępny. Zezwól na dostęp w ustawieniach telefonu lub wpisz cyfry.';
+
+  @override
+  String queuePending(int n) {
+    return 'Działania czekające na wysłanie: $n';
+  }
+
+  @override
+  String queueSent(int n) {
+    return 'Wysłano zapisane działania: $n';
+  }
+
+  @override
+  String queueRejected(int n) {
+    return 'Serwer odrzucił: $n. Sprawdź te oznaczenia';
+  }
+
+  @override
+  String get queueSaved => 'Brak sieci: zapisano, zostanie wysłane później';
 }

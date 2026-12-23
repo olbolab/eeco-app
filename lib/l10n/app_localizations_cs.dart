@@ -46,6 +46,10 @@ class AppLocalizationsCs extends AppLocalizations {
   String get phoneHint => '+420...';
 
   @override
+  String get phoneInvalid =>
+      'Zadejte telefonní číslo v mezinárodním formátu, například +380671234567.';
+
+  @override
   String get sendCode => 'Poslat kód';
 
   @override
@@ -197,6 +201,9 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get soon => 'Již brzy';
+
+  @override
+  String get loadingLabel => 'Načítání…';
 
   @override
   String get register => 'Přihlásit se';
@@ -381,6 +388,12 @@ class AppLocalizationsCs extends AppLocalizations {
   String get retry => 'Zkusit znovu';
 
   @override
+  String get itemGone => 'Tento záznam není dostupný nebo byl odstraněn';
+
+  @override
+  String get loadFailed => 'Nepodařilo se načíst. Zkuste to znovu.';
+
+  @override
   String get searchTitle => 'Hledání';
 
   @override
@@ -537,6 +550,22 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get logout => 'Odhlásit se';
+
+  @override
+  String seminarPrice(String price) {
+    return 'Cena: $price';
+  }
+
+  @override
+  String lockedGroup(String groups) {
+    return 'Dostupné jen pro skupinu: $groups';
+  }
+
+  @override
+  String get catRegistrationConfirmed => 'Potvrzení přihlášky';
+
+  @override
+  String get pointMissing => 'Tento bod v atlasu zatím není.';
 
   @override
   String get captureBlocked => 'Obsah je skrytý, dokud se nahrává obrazovka.';
@@ -1002,7 +1031,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get attendanceCodeHint =>
-      'Ukažte tento kód účastníkům. Mění se každou minutu.';
+      'Ukažte účastníkům QR kód nebo číslice. Mění se každou minutu.';
 
   @override
   String attendanceCodeExpires(int s) {
@@ -1016,7 +1045,8 @@ class AppLocalizationsCs extends AppLocalizations {
   String get attendanceCheckIn => 'Označit moji přítomnost';
 
   @override
-  String get attendanceCheckInHint => 'Zadejte kód, který ukazuje lektor';
+  String get attendanceCheckInHint =>
+      'Naskenujte QR kód lektora nebo zadejte číslice';
 
   @override
   String get attendanceCodeField => 'Kód';
@@ -1203,7 +1233,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get alumniNotEligible =>
-      'Síť absolventů je dostupná absolventům college, kteří mají certifikát.';
+      'Síť absolventů je přístupná absolventům koleje.';
 
   @override
   String get alumniSearchHint => 'Hledat podle jména nebo nadpisu';
@@ -1394,7 +1424,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get alumniErrTooMany => 'Dnes příliš mnoho žádostí. Zkuste to zítra.';
 
   @override
-  String get alumniErrNotEligible => 'Dostupné absolventům s certifikátem.';
+  String get alumniErrNotEligible => 'Dostupné pouze absolventům.';
 
   @override
   String get alumniErrGeneric =>
@@ -1404,19 +1434,19 @@ class AppLocalizationsCs extends AppLocalizations {
   String get tileAlumni => 'Absolventi';
 
   @override
-  String get tileCourses => 'Courses';
+  String get tileCourses => 'Kurzy';
 
   @override
-  String get coursesTitle => 'Online courses';
+  String get coursesTitle => 'Online kurzy';
 
   @override
-  String get coursesEmpty => 'No courses yet';
+  String get coursesEmpty => 'Zatím nejsou žádné kurzy';
 
   @override
-  String get courseCompleted => 'Course completed';
+  String get courseCompleted => 'Kurz dokončen';
 
   @override
-  String get courseContinue => 'Continue';
+  String get courseContinue => 'Pokračovat';
 
   @override
   String courseMinutes(int n) {
@@ -1425,23 +1455,24 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String courseHoursCredit(String h) {
-    return 'Study hours for completion: $h';
+    return 'Studijní hodiny za dokončení: $h';
   }
 
   @override
-  String get courseLockRole => 'This course is not available for your role';
+  String get courseLockRole => 'Tento kurz není dostupný pro vaši roli';
 
   @override
-  String get courseLockLevel => 'This course opens at a higher study level';
+  String get courseLockLevel => 'Tento kurz se otevře na vyšší úrovni studia';
 
   @override
-  String get courseLockBranch => 'This course is not available for your branch';
+  String get courseLockBranch => 'Tento kurz není dostupný pro vaši pobočku';
 
   @override
-  String get courseLockedGeneric => 'This course is not available to you yet';
+  String get courseLockedGeneric => 'Tento kurz zatím není pro vás dostupný';
 
   @override
-  String get courseSaveFailed => 'Could not save progress. Try again.';
+  String get courseSaveFailed =>
+      'Průběh se nepodařilo uložit. Zkuste to znovu.';
 
   @override
   String get lessonTypeText => 'Text';
@@ -1450,23 +1481,23 @@ class AppLocalizationsCs extends AppLocalizations {
   String get lessonTypeVideo => 'Video';
 
   @override
-  String get lessonTypeFile => 'File';
+  String get lessonTypeFile => 'Soubor';
 
   @override
-  String get lessonOpenVideo => 'Watch video';
+  String get lessonOpenVideo => 'Přehrát video';
 
   @override
-  String get lessonOpenFile => 'Open file';
+  String get lessonOpenFile => 'Otevřít soubor';
 
   @override
-  String get lessonMarkDone => 'Mark as completed';
+  String get lessonMarkDone => 'Označit jako dokončené';
 
   @override
-  String get lessonDone => 'Completed (tap to undo)';
+  String get lessonDone => 'Dokončeno (klepnutím zrušíte)';
 
   @override
   String courseProgress(int done, int total) {
-    return 'Completed $done of $total';
+    return 'Dokončeno $done z $total';
   }
 
   @override
@@ -1654,4 +1685,233 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get videoSpeed => 'Rychlost přehrávání';
+
+  @override
+  String get filterDirection => 'Obor';
+
+  @override
+  String get filterAvailable => 'Jen dostupné pro mě';
+
+  @override
+  String get filterWithSeats => 'Jen s volnými místy';
+
+  @override
+  String get catMaterialNew => 'Nové materiály';
+
+  @override
+  String get catMarketing => 'Nabídky a akce (s vaším souhlasem)';
+
+  @override
+  String get catNewDevice => 'Přihlášení z nového zařízení';
+
+  @override
+  String get loadMore => 'Zobrazit další';
+
+  @override
+  String get pageGone => 'Tato stránka už není k dispozici.';
+
+  @override
+  String get hoursByYear => 'Hodiny podle let';
+
+  @override
+  String get hoursByDirection => 'Hodiny podle oborů';
+
+  @override
+  String get hoursNoDirection => 'Bez oboru';
+
+  @override
+  String get pdfSearch => 'Hledat v dokumentu';
+
+  @override
+  String get pdfNoMatches => 'Nic nenalezeno';
+
+  @override
+  String get pdfPrevMatch => 'Předchozí výskyt';
+
+  @override
+  String get pdfNextMatch => 'Další výskyt';
+
+  @override
+  String get closeSearch => 'Zavřít hledání';
+
+  @override
+  String get calcOpposite => 'Protilehlý meridián';
+
+  @override
+  String get atlasAllAreas => 'Všechny oblasti';
+
+  @override
+  String get pointRelated => 'Související body';
+
+  @override
+  String get areaHead => 'Hlava';
+
+  @override
+  String get areaNeck => 'Krk';
+
+  @override
+  String get areaChest => 'Hrudník';
+
+  @override
+  String get areaAbdomen => 'Břicho';
+
+  @override
+  String get areaBack => 'Záda';
+
+  @override
+  String get areaArm => 'Paže';
+
+  @override
+  String get areaHand => 'Ruka';
+
+  @override
+  String get areaLeg => 'Noha';
+
+  @override
+  String get areaFoot => 'Chodidlo';
+
+  @override
+  String get libraryStructure => 'Struktura';
+
+  @override
+  String get libraryLevelWord => 'Úroveň';
+
+  @override
+  String get libraryNoLevel => 'Bez úrovně';
+
+  @override
+  String get libraryNoDirection => 'Bez zaměření';
+
+  @override
+  String get libraryNoTopic => 'Bez tématu';
+
+  @override
+  String get homeCabinetOver => 'Vzdělávací platforma';
+
+  @override
+  String get homeCabinet => 'Osobní kabinet';
+
+  @override
+  String get homeCabinetSub => 'Moje studium · Pokrok';
+
+  @override
+  String offlineBannerAt(Object date) {
+    return 'Bez sítě: data uložena $date';
+  }
+
+  @override
+  String get aboutLicenses => 'Licence knihoven';
+
+  @override
+  String studyPlace(Object place) {
+    return 'Místo studia: $place';
+  }
+
+  @override
+  String studyPlanTitle(Object level) {
+    return 'Semináře pro úroveň $level';
+  }
+
+  @override
+  String get planDone => 'absolvováno';
+
+  @override
+  String get planPlanned => 'naplánováno';
+
+  @override
+  String get planNotStarted => 'nezahájeno';
+
+  @override
+  String get studyGroupMaterials => 'Materiály skupiny';
+
+  @override
+  String calcVersionNote(Object version) {
+    return 'Verze algoritmu: $version';
+  }
+
+  @override
+  String get newsWatchVideo => 'Přehrát video';
+
+  @override
+  String get assignmentAttach => 'Přiložit soubor';
+
+  @override
+  String assignmentOpenFile(Object name) {
+    return 'Příloha: $name';
+  }
+
+  @override
+  String seminarPrerequisites(Object text) {
+    return 'Předchozí kurzy: $text';
+  }
+
+  @override
+  String lockedSeminar(Object names) {
+    return 'Dostupné po účasti na semináři: $names';
+  }
+
+  @override
+  String get myDataEmail => 'Poslat kopii e-mailem';
+
+  @override
+  String myDataEmailSent(Object email) {
+    return 'Odesláno na $email';
+  }
+
+  @override
+  String get myDataNoEmail =>
+      'V profilu není e-mail. Přidejte jej v kontaktech.';
+
+  @override
+  String get analyticsConsent => 'Povolit analytiku';
+
+  @override
+  String get analyticsConsentSub =>
+      'Aplikace zaznamená, zda jste oznámení otevřeli.';
+
+  @override
+  String get studyHoursPending => 'Hodiny zatím nezapočteny';
+
+  @override
+  String get materialTypeImage => 'Obrázek';
+
+  @override
+  String get materialTypeVideo => 'Video';
+
+  @override
+  String get materialTypeAudio => 'Zvuk';
+
+  @override
+  String get materialTypeInteractive => 'Interaktivní materiál';
+
+  @override
+  String get materialTypeText => 'Text';
+
+  @override
+  String get attendanceScanQr => 'Naskenovat QR kód';
+
+  @override
+  String get attendanceScanHint => 'Namiřte fotoaparát na QR kód lektora';
+
+  @override
+  String get attendanceScanNoCamera =>
+      'Fotoaparát není dostupný. Povolte přístup v nastavení telefonu nebo zadejte číslice.';
+
+  @override
+  String queuePending(int n) {
+    return 'Akce čekající na odeslání: $n';
+  }
+
+  @override
+  String queueSent(int n) {
+    return 'Uložené akce odeslány: $n';
+  }
+
+  @override
+  String queueRejected(int n) {
+    return 'Server odmítl: $n. Zkontrolujte tyto záznamy';
+  }
+
+  @override
+  String get queueSaved => 'Bez sítě: uloženo, odešle se později';
 }

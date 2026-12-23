@@ -8,6 +8,7 @@ import '../../core/locale.dart';
 import '../../core/session.dart';
 import '../../l10n/app_localizations.dart';
 import '../library/library_screen.dart';
+import '../../core/skeleton.dart';
 
 /// Найкоротший запит, який сервер шукає (ієрогліф — достатньо одного знака, як на сервері).
 bool searchQueryOk(String q) {
@@ -124,7 +125,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
       body: !ok
           ? Center(child: Padding(padding: const EdgeInsets.all(24), child: Text(l.searchMinChars, textAlign: TextAlign.center)))
           : ref.watch(searchProvider(_q)).when(
-                loading: () => const Center(child: CircularProgressIndicator()),
+                loading: () => const SkeletonList(),
                 error: (e, _) => Center(
                   child: Column(mainAxisSize: MainAxisSize.min, children: [
                     Text(l.searchFailed, textAlign: TextAlign.center),

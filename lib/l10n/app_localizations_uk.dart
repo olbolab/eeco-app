@@ -46,6 +46,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String get phoneHint => '+380...';
 
   @override
+  String get phoneInvalid =>
+      'Введіть номер телефону в міжнародному форматі, наприклад +380671234567.';
+
+  @override
   String get sendCode => 'Отримати код';
 
   @override
@@ -197,6 +201,9 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get soon => 'Скоро';
+
+  @override
+  String get loadingLabel => 'Завантаження…';
 
   @override
   String get register => 'Записатися';
@@ -380,6 +387,12 @@ class AppLocalizationsUk extends AppLocalizations {
   String get retry => 'Повторити';
 
   @override
+  String get itemGone => 'Цей запис недоступний або видалений';
+
+  @override
+  String get loadFailed => 'Не вдалося завантажити. Спробуйте ще раз.';
+
+  @override
   String get searchTitle => 'Пошук';
 
   @override
@@ -535,6 +548,22 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get logout => 'Вийти';
+
+  @override
+  String seminarPrice(String price) {
+    return 'Вартість: $price';
+  }
+
+  @override
+  String lockedGroup(String groups) {
+    return 'Доступно лише групі: $groups';
+  }
+
+  @override
+  String get catRegistrationConfirmed => 'Підтвердження запису';
+
+  @override
+  String get pointMissing => 'Цієї точки ще немає в атласі.';
 
   @override
   String get captureBlocked => 'Вміст приховано, поки триває запис екрана.';
@@ -819,7 +848,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get myDataIntro =>
-      'Ви можете отримати копію своїх даних або подати запит на їх видалення. Адміністратор колледжу опрацює запит; деякі навчальні записи ми зобов’язані зберігати за законом.';
+      'Ви можете отримати копію своїх даних або подати запит на їх видалення. Адміністратор коледжу опрацює запит; деякі навчальні записи ми зобов’язані зберігати за законом.';
 
   @override
   String get myDataCopy => 'Скопіювати мої дані (JSON)';
@@ -1000,7 +1029,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get attendanceCodeHint =>
-      'Покажіть цей код учасникам. Він змінюється щохвилини.';
+      'Покажіть QR-код або код учасникам. Вони змінюються щохвилини.';
 
   @override
   String attendanceCodeExpires(int s) {
@@ -1014,7 +1043,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get attendanceCheckIn => 'Відмітити присутність';
 
   @override
-  String get attendanceCheckInHint => 'Введіть код, який показує викладач';
+  String get attendanceCheckInHint =>
+      'Відскануйте QR-код викладача або введіть код';
 
   @override
   String get attendanceCodeField => 'Код';
@@ -1201,7 +1231,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get alumniNotEligible =>
-      'Мережа випускників доступна випускникам коледжу, які мають сертифікат.';
+      'Мережа випускників доступна випускникам коледжу.';
 
   @override
   String get alumniSearchHint => 'Пошук за ім\'ям або заголовком';
@@ -1392,7 +1422,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get alumniErrTooMany => 'Забагато звернень за добу. Спробуйте завтра.';
 
   @override
-  String get alumniErrNotEligible => 'Доступно випускникам із сертифікатом.';
+  String get alumniErrNotEligible => 'Доступно лише випускникам.';
 
   @override
   String get alumniErrGeneric =>
@@ -1654,4 +1684,233 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get videoSpeed => 'Швидкість відтворення';
+
+  @override
+  String get filterDirection => 'Напрям';
+
+  @override
+  String get filterAvailable => 'Лише доступні мені';
+
+  @override
+  String get filterWithSeats => 'Лише з вільними місцями';
+
+  @override
+  String get catMaterialNew => 'Нові матеріали';
+
+  @override
+  String get catMarketing => 'Пропозиції та акції (за вашою згодою)';
+
+  @override
+  String get catNewDevice => 'Вхід з нового пристрою';
+
+  @override
+  String get loadMore => 'Показати ще';
+
+  @override
+  String get pageGone => 'Цієї сторінки більше немає.';
+
+  @override
+  String get hoursByYear => 'Години за роками';
+
+  @override
+  String get hoursByDirection => 'Години за напрямами';
+
+  @override
+  String get hoursNoDirection => 'Без напряму';
+
+  @override
+  String get pdfSearch => 'Пошук у документі';
+
+  @override
+  String get pdfNoMatches => 'Нічого не знайдено';
+
+  @override
+  String get pdfPrevMatch => 'Попередній збіг';
+
+  @override
+  String get pdfNextMatch => 'Наступний збіг';
+
+  @override
+  String get closeSearch => 'Закрити пошук';
+
+  @override
+  String get calcOpposite => 'Протилежний меридіан';
+
+  @override
+  String get atlasAllAreas => 'Усі ділянки';
+
+  @override
+  String get pointRelated => 'Пов’язані точки';
+
+  @override
+  String get areaHead => 'Голова';
+
+  @override
+  String get areaNeck => 'Шия';
+
+  @override
+  String get areaChest => 'Груди';
+
+  @override
+  String get areaAbdomen => 'Живіт';
+
+  @override
+  String get areaBack => 'Спина';
+
+  @override
+  String get areaArm => 'Рука';
+
+  @override
+  String get areaHand => 'Кисть';
+
+  @override
+  String get areaLeg => 'Нога';
+
+  @override
+  String get areaFoot => 'Стопа';
+
+  @override
+  String get libraryStructure => 'Структура';
+
+  @override
+  String get libraryLevelWord => 'Рівень';
+
+  @override
+  String get libraryNoLevel => 'Без рівня';
+
+  @override
+  String get libraryNoDirection => 'Без напряму';
+
+  @override
+  String get libraryNoTopic => 'Без теми';
+
+  @override
+  String get homeCabinetOver => 'Освітня платформа';
+
+  @override
+  String get homeCabinet => 'Особистий кабінет';
+
+  @override
+  String get homeCabinetSub => 'Моє навчання · Навчальний прогрес';
+
+  @override
+  String offlineBannerAt(Object date) {
+    return 'Немає мережі: дані збережено $date';
+  }
+
+  @override
+  String get aboutLicenses => 'Ліцензії бібліотек';
+
+  @override
+  String studyPlace(Object place) {
+    return 'Місце навчання: $place';
+  }
+
+  @override
+  String studyPlanTitle(Object level) {
+    return 'Семінари для рівня $level';
+  }
+
+  @override
+  String get planDone => 'пройдено';
+
+  @override
+  String get planPlanned => 'заплановано';
+
+  @override
+  String get planNotStarted => 'не розпочато';
+
+  @override
+  String get studyGroupMaterials => 'Матеріали групи';
+
+  @override
+  String calcVersionNote(Object version) {
+    return 'Версія алгоритму: $version';
+  }
+
+  @override
+  String get newsWatchVideo => 'Дивитися відео';
+
+  @override
+  String get assignmentAttach => 'Прикріпити файл';
+
+  @override
+  String assignmentOpenFile(Object name) {
+    return 'Вкладення: $name';
+  }
+
+  @override
+  String seminarPrerequisites(Object text) {
+    return 'Попередні курси: $text';
+  }
+
+  @override
+  String lockedSeminar(Object names) {
+    return 'Доступно після відвідування семінару: $names';
+  }
+
+  @override
+  String get myDataEmail => 'Надіслати копію на e-mail';
+
+  @override
+  String myDataEmailSent(Object email) {
+    return 'Надіслано на $email';
+  }
+
+  @override
+  String get myDataNoEmail =>
+      'У профілі немає e-mail. Додайте його в контактах.';
+
+  @override
+  String get analyticsConsent => 'Дозволити аналітику';
+
+  @override
+  String get analyticsConsentSub =>
+      'Застосунок записуватиме, чи відкрили ви сповіщення.';
+
+  @override
+  String get studyHoursPending => 'Години ще не зараховано';
+
+  @override
+  String get materialTypeImage => 'Зображення';
+
+  @override
+  String get materialTypeVideo => 'Відео';
+
+  @override
+  String get materialTypeAudio => 'Аудіо';
+
+  @override
+  String get materialTypeInteractive => 'Інтерактивний матеріал';
+
+  @override
+  String get materialTypeText => 'Текст';
+
+  @override
+  String get attendanceScanQr => 'Сканувати QR-код';
+
+  @override
+  String get attendanceScanHint => 'Наведіть камеру на QR-код викладача';
+
+  @override
+  String get attendanceScanNoCamera =>
+      'Камера недоступна. Дозвольте доступ до камери в налаштуваннях телефона або введіть код.';
+
+  @override
+  String queuePending(int n) {
+    return 'Дій у черзі на надсилання: $n';
+  }
+
+  @override
+  String queueSent(int n) {
+    return 'Надіслано збережені дії: $n';
+  }
+
+  @override
+  String queueRejected(int n) {
+    return 'Сервер не прийняв: $n. Перевірте ці відмітки';
+  }
+
+  @override
+  String get queueSaved => 'Без мережі: збережено, надішлеться пізніше';
 }

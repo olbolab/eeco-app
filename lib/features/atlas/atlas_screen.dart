@@ -17,6 +17,7 @@ import '../../core/queued_notice.dart';
 import '../../l10n/app_localizations.dart';
 import 'atlas_map_screen.dart' show atlas2dEnabled;
 import '../../core/disclaimer.dart';
+import '../../core/skeleton.dart';
 
 export '../../core/theme.dart' show elementColor, parseHexColor;
 
@@ -155,7 +156,7 @@ class _Meridians extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     return ref.watch(meridiansProvider).when(
-          loading: () => const Center(child: CircularProgressIndicator()),
+          loading: () => const SkeletonList(),
           error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(meridiansProvider)),
           data: (items) => items.isEmpty
               ? Center(child: Padding(padding: const EdgeInsets.all(24), child: Text(l.atlasEmpty, key: const Key('atlas-empty'), textAlign: TextAlign.center)))
@@ -183,7 +184,7 @@ class _Points extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     return ref.watch(pointsProvider((meridian: meridian, q: q, category: category, area: area))).when(
-          loading: () => const Center(child: CircularProgressIndicator()),
+          loading: () => const SkeletonList(),
           error: (e, _) => Center(child: Text(l.networkError)),
           data: (items) => items.isEmpty
               ? Center(child: Text(l.atlasNoResults))
@@ -219,7 +220,7 @@ class PointScreen extends ConsumerWidget {
           ),
       ]),
       body: ref.watch(pointProvider(code)).when(
-            loading: () => const Center(child: CircularProgressIndicator()),
+            loading: () => const SkeletonList(),
             error: (e, _) => Center(
               child: e is ApiException && e.status == 404
                   ? Text(l.pointMissing, key: const Key('point-missing'))
@@ -361,7 +362,7 @@ class FavoritesScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l.atlasFavorites)),
       body: ref.watch(favoritesProvider).when(
-            loading: () => const Center(child: CircularProgressIndicator()),
+            loading: () => const SkeletonList(),
             error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(favoritesProvider)),
             data: (items) => items.isEmpty
                 ? Center(child: Padding(padding: const EdgeInsets.all(24), child: Text(l.atlasFavoritesEmpty, key: const Key('fav-empty'), textAlign: TextAlign.center)))

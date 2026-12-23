@@ -12,6 +12,7 @@ import '../../core/locale.dart';
 import '../../core/session.dart';
 import '../../core/retry_view.dart';
 import '../../l10n/app_localizations.dart';
+import '../../core/skeleton.dart';
 
 /// 2D-атлас (етап 3): карти зі зображенням і розміткою. Модуль `atlas2d` вимкнено за замовчуванням;
 /// вміст (зображення, точки, підписи) постачає коледж, до цього — лише демо-карти з позначкою.
@@ -67,7 +68,7 @@ class AtlasMapsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l.atlasMaps)),
       body: ref.watch(atlasMapsProvider).when(
-            loading: () => const Center(child: CircularProgressIndicator()),
+            loading: () => const SkeletonList(),
             error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(atlasMapsProvider)),
             data: (items) => items.isEmpty
                 ? Center(child: Padding(padding: const EdgeInsets.all(24), child: Text(l.atlasMapsEmpty, key: const Key('maps-empty'), textAlign: TextAlign.center)))
@@ -113,13 +114,13 @@ class _AtlasMapScreenState extends ConsumerState<AtlasMapScreen> {
         IconButton(key: const Key('map-reset'), tooltip: l.atlasMapResetZoom, icon: const Icon(Icons.zoom_out_map), onPressed: () => _ctrl.value = Matrix4.identity()),
       ]),
       body: map.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => const SkeletonList(),
         error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(atlasMapProvider(widget.code))),
         data: (m) => Column(children: [
           if (m['demo'] == true) Container(key: const Key('map-demo'), width: double.infinity, color: Colors.amber.shade200, padding: const EdgeInsets.all(8), child: Text(l.atlasMapDemoNotice, style: const TextStyle(color: Colors.black87), textAlign: TextAlign.center)),
           Expanded(
             child: img.when(
-              loading: () => const Center(child: CircularProgressIndicator()),
+              loading: () => const SkeletonList(),
               error: (e, _) => Center(child: Text(l.networkError)),
               data: (bytes) => _Viewer(bytes: bytes, map: m, controller: _ctrl, onOpen: _open),
             ),

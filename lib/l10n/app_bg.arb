@@ -54,6 +54,7 @@
   "tileCalculators": "Калкулатори",
   "tileBioclock": "Биологичен часовник",
   "soon": "Скоро",
+  "loadingLabel": "Зареждане…",
   "register": "Запиши се",
   "cancelRegistration": "Откажи записването",
   "joinWaitlist": "Запишете се в резервния списък",

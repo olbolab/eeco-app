@@ -21,6 +21,7 @@ import 'lock_text.dart';
 import 'library_tree.dart';
 import 'pdf_view.dart';
 import 'video_view.dart';
+import '../../core/skeleton.dart';
 
 /// Материалы с действующей офлайн-копией.
 final offlineIdsProvider = FutureProvider.autoDispose<Set<int>>((ref) => ref.watch(offlineMaterialsProvider).available());
@@ -146,7 +147,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
         ),
         Expanded(
           child: async.when(
-            loading: () => const Center(child: CircularProgressIndicator()),
+            loading: () => const SkeletonList(),
             error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(libraryProvider(_key))),
             data: (items) => items.isEmpty
                 ? Center(child: Padding(padding: const EdgeInsets.all(24), child: Text(_emptyText(l), key: const Key('library-empty'), textAlign: TextAlign.center)))
@@ -352,7 +353,7 @@ class _MaterialViewerState extends ConsumerState<MaterialViewer> {
           return Stack(children: [
             Positioned.fill(child: body),
             // Для PDF знак накладывается всегда: если сервер не смог проштамповать файл (X-Watermarked: client), защита остаётся.
-            Positioned.fill(child: IgnorePointer(child: CustomPaint(key: const Key('watermark'), painter: WatermarkPainter(d.text, d.opacity)))),
+            Positioned.fill(child: IgnorePointer(child: DriftingWatermark(text: d.text, opacity: d.opacity))),
           ]);
         },
       ),
@@ -368,11 +369,52 @@ class _Loaded {
   final double opacity;
 }
 
-/// Диагональная плитка с именем читателя поверх содержимого (для видео и PDF, которые сервер не смог проштамповать).
-class WatermarkPainter extends CustomPainter {
-  WatermarkPainter(this.text, this.opacity);
+/// Водяний знак, що повільно зміщується (ТЗ 09 §4.1): фото екрана в різні моменти не збігається знаком у тому самому місці,
+/// тож його не вирізати однією маскою. Якщо в системі ввімкнено «зменшити рух», знак нерухомий.
+class DriftingWatermark extends StatefulWidget {
+  const DriftingWatermark({super.key, required this.text, required this.opacity});
   final String text;
   final double opacity;
+
+  @override
+  State<DriftingWatermark> createState() => _DriftingWatermarkState();
+}
+
+class _DriftingWatermarkState extends State<DriftingWatermark> {
+  Timer? _timer;
+  Offset _shift = Offset.zero;
+
+  /// Крок зсуву раз на секунду, пікселів: плитка повертається на місце за кілька хвилин.
+  static const _step = Offset(2, 1.5);
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _timer?.cancel();
+    _timer = null;
+    if (!MediaQuery.disableAnimationsOf(context)) {
+      _timer = Timer.periodic(const Duration(seconds: 1), (_) => setState(() => _shift += _step));
+    }
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => CustomPaint(key: const Key('watermark'), painter: WatermarkPainter(widget.text, widget.opacity, _shift));
+}
+
+/// Діагональна плитка з іменем читача поверх вмісту (для відео й PDF, які сервер не зміг проштампувати).
+class WatermarkPainter extends CustomPainter {
+  WatermarkPainter(this.text, this.opacity, [this.shift = Offset.zero]);
+  final String text;
+  final double opacity;
+
+  /// Зсув сітки; береться за модулем кроку плитки, тож малюнок періодичний і без стрибків.
+  final Offset shift;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -380,10 +422,12 @@ class WatermarkPainter extends CustomPainter {
       text: TextSpan(text: text, style: TextStyle(color: Color.fromRGBO(200, 200, 200, opacity * 2), fontSize: 14)),
       textDirection: TextDirection.ltr,
     )..layout();
+    final stepX = tp.width + 50, stepY = tp.height + 70;
     canvas.save();
     canvas.rotate(-0.5);
-    for (double y = -size.width; y < size.height + size.width; y += tp.height + 70) {
-      for (double x = -size.width; x < size.width * 2; x += tp.width + 50) {
+    canvas.translate(shift.dx % stepX, shift.dy % stepY);
+    for (double y = -size.width - stepY; y < size.height + size.width; y += stepY) {
+      for (double x = -size.width - stepX; x < size.width * 2; x += stepX) {
         tp.paint(canvas, Offset(x, y));
       }
     }
@@ -391,5 +435,5 @@ class WatermarkPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant WatermarkPainter old) => old.text != text || old.opacity != opacity;
+  bool shouldRepaint(covariant WatermarkPainter old) => old.text != text || old.opacity != opacity || old.shift != shift;
 }

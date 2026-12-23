@@ -82,6 +82,9 @@ class HomeScreen extends ConsumerWidget {
       body: CustomScrollView(slivers: [
         SliverToBoxAdapter(
           child: Column(children: [
+            for (final b in boot.banners)
+              if (b.roles.isEmpty || b.roles.any(roles.contains))
+                _BannerCard(banner: b, route: b.route == null ? null : tiles.where((t) => t.id == b.route).firstOrNull),
             if (tiles.any((t) => t.id == 'study')) const _CabinetCard(),
             if (boot.blockEnabled('next_seminar')) const _NextSeminarBlock(),
             if (boot.blockEnabled('news_carousel') && boot.stateOf('news') != 'off') _NewsBlock(limit: boot.blockLimit('news_carousel')),
@@ -137,6 +140,42 @@ class _Tile {
   /// Модуль у режимі «превʼю»: плитка видима, але веде не в розділ, а на «скоро».
   _Tile asPreview() => _Tile(id, title, icon, null);
   _Tile withIcon(IconData? other) => other == null ? this : _Tile(id, title, other, route, push: push);
+}
+
+/// Банер-оголошення над плитками. Натискання веде в розділ, якщо він доступний і не в режимі «скоро».
+class _BannerCard extends StatelessWidget {
+  const _BannerCard({required this.banner, this.route});
+  final HomeBanner banner;
+  final _Tile? route;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final (bg, fg, icon) = switch (banner.style) {
+      'warning' => (scheme.errorContainer, scheme.onErrorContainer, Icons.warning_amber_rounded),
+      'success' => (scheme.primaryContainer, scheme.onPrimaryContainer, Icons.campaign_outlined),
+      _ => (scheme.secondaryContainer, scheme.onSecondaryContainer, Icons.info_outline),
+    };
+    final target = route?.route;
+    return Card(
+      key: Key('banner:${banner.id}'),
+      color: bg,
+      margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: target == null ? null : () => route!.push ? context.push(target) : context.go(target),
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Icon(icon, color: fg),
+            const SizedBox(width: 12),
+            Expanded(child: Text(banner.textFor(Localizations.localeOf(context).languageCode), style: TextStyle(color: fg))),
+            if (target != null) Icon(Icons.chevron_right, color: fg),
+          ]),
+        ),
+      ),
+    );
+  }
 }
 
 /// Значки, які можна вибрати для плитки в адмінці.

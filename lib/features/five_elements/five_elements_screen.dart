@@ -10,6 +10,7 @@ import '../../core/session.dart';
 import '../../core/theme.dart';
 import '../../core/retry_view.dart';
 import '../../l10n/app_localizations.dart';
+import '../../core/skeleton.dart';
 
 /// «П'ять елементів» (напрям «акупунктура», модуль `five_elements`, за замовчуванням вимкнено).
 /// Довідка, інтерактивна схема й оболонка розрахунку. Медичних правил розрахунку тут немає: їх завантажує сервер, коли коледж їх надасть.
@@ -63,7 +64,7 @@ class FiveElementsScreen extends ConsumerWidget {
           bottom: TabBar(tabs: [Tab(key: const Key('five-tab:scheme'), text: l.fiveTabScheme), Tab(key: const Key('five-tab:info'), text: l.fiveTabInfo), Tab(key: const Key('five-tab:calc'), text: l.fiveTabCalc)]),
         ),
         body: ref.watch(fiveElementsProvider).when(
-              loading: () => const Center(child: CircularProgressIndicator()),
+              loading: () => const SkeletonList(),
               error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(fiveElementsProvider)),
               data: (d) => TabBarView(children: [_SchemeTab(data: d), _InfoTab(data: d), _CalcTab(data: d)]),
             ),

@@ -31,6 +31,8 @@ class _ImageViewState extends State<ImageView> with SingleTickerProviderStateMix
         : (Matrix4.identity()
           ..translateByDouble(-_tap.dx * (_zoomed - 1), -_tap.dy * (_zoomed - 1), 0, 1)
           ..scaleByDouble(_zoomed, _zoomed, 1, 1));
+    // «Зменшити рух» у системі: наближення без плавної анімації.
+    _anim.duration = MediaQuery.disableAnimationsOf(context) ? Duration.zero : const Duration(milliseconds: 200);
     final tween = Matrix4Tween(begin: from, end: to).animate(CurvedAnimation(parent: _anim, curve: Curves.easeOut));
     void tick() => _t.value = tween.value;
     _anim

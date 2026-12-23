@@ -7,6 +7,7 @@ import '../../core/session.dart';
 import '../../core/retry_view.dart';
 import '../../l10n/app_localizations.dart';
 import '../teacher/teacher_screens.dart' show announceDialog;
+import '../../core/skeleton.dart';
 
 final myGroupsProvider = FutureProvider.autoDispose((ref) => ref.watch(apiProvider).getMap('/me/groups'));
 final teacherGroupsProvider = FutureProvider.autoDispose((ref) => ref.watch(apiProvider).getMap('/teacher/groups'));
@@ -25,7 +26,7 @@ class MyGroupsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l.groupsTitle)),
       body: ref.watch(myGroupsProvider).when(
-            loading: () => const Center(child: CircularProgressIndicator()),
+            loading: () => const SkeletonList(),
             error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(myGroupsProvider)),
             data: (d) {
               final groups = (d['data'] as List).cast<Map>();
@@ -75,7 +76,7 @@ class TeacherGroupsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l.groupsTitle)),
       body: ref.watch(teacherGroupsProvider).when(
-            loading: () => const Center(child: CircularProgressIndicator()),
+            loading: () => const SkeletonList(),
             error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(teacherGroupsProvider)),
             data: (d) {
               final groups = (d['data'] as List).cast<Map>();
@@ -114,7 +115,7 @@ class TeacherGroupScreen extends ConsumerWidget {
         ),
       ]),
       body: ref.watch(_teacherGroupProvider(id)).when(
-            loading: () => const Center(child: CircularProgressIndicator()),
+            loading: () => const SkeletonList(),
             error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(_teacherGroupProvider(id))),
             data: (g) {
               final members = (g['members'] as List).cast<Map>();

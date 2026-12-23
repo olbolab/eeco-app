@@ -9,6 +9,7 @@ import '../../core/session.dart';
 import '../../l10n/app_localizations.dart';
 import 'seminar_filters.dart';
 import 'seminars.dart';
+import '../../core/skeleton.dart';
 
 /// Картка семінару: дати, місце з кнопкою «Відкрити на карті», викладач, опис і блок «Зміни» (ТЗ M4-3, M4-9).
 final seminarDetailProvider = FutureProvider.autoDispose.family<Seminar, int>((ref, id) async {
@@ -27,7 +28,7 @@ class SeminarDetailScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l.tabSeminars)),
       body: async.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => const SkeletonList(),
         error: (e, _) => e is ApiException && e.status == 404
             ? Center(child: Text(l.seminarGone, key: const Key('seminar-gone')))
             : RetryView(error: e, onRetry: () => ref.invalidate(seminarDetailProvider(id))),
