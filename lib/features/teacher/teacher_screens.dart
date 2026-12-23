@@ -38,7 +38,10 @@ class TeacherHoursScreen extends ConsumerWidget {
                 for (final i in items)
                   ListTile(
                     title: Text((i['title'] as String?) ?? '—'),
-                    subtitle: Text([i['date'], if (i['city'] != null) i['city']].join(' · ')),
+                    subtitle: Text([
+                      if (i['date'] != null) DateFormat.yMMMd(Localizations.localeOf(context).toString()).format(DateTime.parse(i['date'] as String)),
+                      if (i['city'] != null) i['city'],
+                    ].join(' · ')),
                     trailing: Text(fmtHours(i['hours'] as num)),
                   ),
               ]);
@@ -199,6 +202,46 @@ class _TeacherRosterState extends ConsumerState<TeacherRosterScreen> {
                   .cast<String>();
               final today = (d['seminar'] as Map)['today'] as String? ?? '';
               final exams = (d['exams'] as List? ?? const []).cast<Map>();
+              Widget details(Map r) => Text(
+                [
+                  '…${r['phone_tail']}',
+                  switch (r['certificate']) {
+                        'issued' => l.certIssued,
+                        'missing_number' => l.certMissingNumber,
+                        _ => null,
+                      } ??
+                      '',
+                ].where((e) => e.isNotEmpty).join(' · '),
+              );
+              Widget mark(Map r) => SegmentedButton<String>(
+                showSelectedIcon: false,
+                emptySelectionAllowed: true,
+                segments: [
+                  ButtonSegment(
+                    value: 'visited',
+                    icon: const Icon(Icons.check, key: Key('v')),
+                    tooltip: l.attendanceVisited,
+                  ),
+                  ButtonSegment(
+                    value: 'missed',
+                    icon: const Icon(Icons.close),
+                    tooltip: l.attendanceMissed,
+                  ),
+                ],
+                selected: {
+                  if (r['status'] == 'visited' ||
+                      r['status'] == 'missed')
+                    r['status'] as String,
+                },
+                onSelectionChanged:
+                    !canMark || r['status'] == 'repeatedly'
+                    ? null
+                    : (v) => _mark(
+                        r['user_id'] as int,
+                        v.isEmpty ? 'wait' : v.first,
+                      ),
+              );
+              final compact = MediaQuery.sizeOf(context).width / MediaQuery.textScalerOf(context).scale(1) < 300;
               return ListView(
                 children: [
                   ListTile(
@@ -220,45 +263,10 @@ class _TeacherRosterState extends ConsumerState<TeacherRosterScreen> {
                       key: Key('student:${r['user_id']}'),
                       leading: UserAvatar(name: r['name'] as String, url: r['photo_url'] as String?),
                       title: Text(r['name'] as String),
-                      subtitle: Text(
-                        [
-                          '…${r['phone_tail']}',
-                          switch (r['certificate']) {
-                                'issued' => l.certIssued,
-                                'missing_number' => l.certMissingNumber,
-                                _ => null,
-                              } ??
-                              '',
-                        ].where((e) => e.isNotEmpty).join(' · '),
-                      ),
-                      trailing: SegmentedButton<String>(
-                        showSelectedIcon: false,
-                        emptySelectionAllowed: true,
-                        segments: [
-                          ButtonSegment(
-                            value: 'visited',
-                            icon: const Icon(Icons.check, key: Key('v')),
-                            tooltip: l.attendanceVisited,
-                          ),
-                          ButtonSegment(
-                            value: 'missed',
-                            icon: const Icon(Icons.close),
-                            tooltip: l.attendanceMissed,
-                          ),
-                        ],
-                        selected: {
-                          if (r['status'] == 'visited' ||
-                              r['status'] == 'missed')
-                            r['status'] as String,
-                        },
-                        onSelectionChanged:
-                            !canMark || r['status'] == 'repeatedly'
-                            ? null
-                            : (v) => _mark(
-                                r['user_id'] as int,
-                                v.isEmpty ? 'wait' : v.first,
-                              ),
-                      ),
+                      subtitle: compact
+                          ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [details(r), const SizedBox(height: 4), mark(r)])
+                          : details(r),
+                      trailing: compact ? null : mark(r),
                     ),
                     if (days.length > 1)
                       Padding(
