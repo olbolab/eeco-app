@@ -154,21 +154,23 @@ void main() {
     expect(await t.runAsync(() => crop(ctx, raw)), same(raw));
 
     Future<PickedFile?>? result;
-    await t.runAsync(() async => result = crop(ctx, PickedFile('p.jpg', png)));
-    await t.pumpAndSettle();
+    Future<void> open() async {
+      result = crop(ctx, PickedFile('p.jpg', png));
+      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
+      await t.pumpAndSettle();
+    }
+
+    await open();
     expect(find.byKey(const Key('crop-area')), findsOneWidget);
     await t.tap(find.byKey(const Key('crop-cancel')));
     await t.pumpAndSettle();
     expect(await result, isNull);
 
-    await t.runAsync(() async => result = crop(ctx, PickedFile('p.jpg', png)));
+    await open();
+    await t.tap(find.byKey(const Key('crop-save')));
+    await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 500)));
     await t.pumpAndSettle();
-    await t.runAsync(() async {
-      await t.tap(find.byKey(const Key('crop-save')));
-      await Future<void>.delayed(const Duration(milliseconds: 300));
-    });
-    await t.pumpAndSettle();
-    final out = await result;
+    final out = await t.runAsync(() => result!);
     expect(out!.name, 'p.png');
     expect(out.bytes.sublist(1, 4), [80, 78, 71]); // сигнатура PNG
     final codec = await t.runAsync(() => ui.instantiateImageCodec(out.bytes));

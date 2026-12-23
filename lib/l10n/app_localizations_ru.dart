@@ -46,6 +46,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get phoneHint => '+380...';
 
   @override
+  String get phoneInvalid =>
+      'Введите номер телефона в международном формате, например +380671234567.';
+
+  @override
   String get sendCode => 'Получить код';
 
   @override
@@ -381,6 +385,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get retry => 'Повторить';
 
   @override
+  String get itemGone => 'Эта запись недоступна или удалена';
+
+  @override
+  String get loadFailed => 'Не удалось загрузить. Попробуйте ещё раз.';
+
+  @override
   String get searchTitle => 'Поиск';
 
   @override
@@ -537,6 +547,22 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get logout => 'Выйти';
+
+  @override
+  String seminarPrice(String price) {
+    return 'Стоимость: $price';
+  }
+
+  @override
+  String lockedGroup(String groups) {
+    return 'Доступно только группе: $groups';
+  }
+
+  @override
+  String get catRegistrationConfirmed => 'Подтверждение записи';
+
+  @override
+  String get pointMissing => 'Этой точки ещё нет в атласе.';
 
   @override
   String get captureBlocked => 'Содержимое скрыто, пока идёт запись экрана.';
@@ -1002,7 +1028,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get attendanceCodeHint =>
-      'Покажите этот код участникам. Он меняется каждую минуту.';
+      'Покажите QR-код или код участникам. Они меняются каждую минуту.';
 
   @override
   String attendanceCodeExpires(int s) {
@@ -1017,7 +1043,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get attendanceCheckInHint =>
-      'Введите код, который показывает преподаватель';
+      'Отсканируйте QR-код преподавателя или введите код';
 
   @override
   String get attendanceCodeField => 'Код';
@@ -1204,7 +1230,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get alumniNotEligible =>
-      'Сеть выпускников доступна выпускникам колледжа, у которых есть сертификат.';
+      'Сеть выпускников доступна выпускникам колледжа.';
 
   @override
   String get alumniSearchHint => 'Поиск по имени или заголовку';
@@ -1396,7 +1422,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Слишком много обращений за сутки. Попробуйте завтра.';
 
   @override
-  String get alumniErrNotEligible => 'Доступно выпускникам с сертификатом.';
+  String get alumniErrNotEligible => 'Доступно только выпускникам.';
 
   @override
   String get alumniErrGeneric =>
@@ -1658,4 +1684,269 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get videoSpeed => 'Скорость воспроизведения';
+
+  @override
+  String get filterDirection => 'Направление';
+
+  @override
+  String get filterAvailable => 'Только доступные мне';
+
+  @override
+  String get filterWithSeats => 'Только со свободными местами';
+
+  @override
+  String get catMaterialNew => 'Новые материалы';
+
+  @override
+  String get catMarketing => 'Предложения и акции (с вашего согласия)';
+
+  @override
+  String get catNewDevice => 'Вход с нового устройства';
+
+  @override
+  String get loadMore => 'Показать ещё';
+
+  @override
+  String get pageGone => 'Этой страницы больше нет.';
+
+  @override
+  String get hoursByYear => 'Часы по годам';
+
+  @override
+  String get hoursByDirection => 'Часы по направлениям';
+
+  @override
+  String get hoursNoDirection => 'Без направления';
+
+  @override
+  String get pdfSearch => 'Поиск в документе';
+
+  @override
+  String get pdfNoMatches => 'Ничего не найдено';
+
+  @override
+  String get pdfPrevMatch => 'Предыдущее совпадение';
+
+  @override
+  String get pdfNextMatch => 'Следующее совпадение';
+
+  @override
+  String get closeSearch => 'Закрыть поиск';
+
+  @override
+  String get calcOpposite => 'Противоположный меридиан';
+
+  @override
+  String get atlasAllAreas => 'Все области';
+
+  @override
+  String get pointRelated => 'Связанные точки';
+
+  @override
+  String get areaHead => 'Голова';
+
+  @override
+  String get areaNeck => 'Шея';
+
+  @override
+  String get areaChest => 'Грудь';
+
+  @override
+  String get areaAbdomen => 'Живот';
+
+  @override
+  String get areaBack => 'Спина';
+
+  @override
+  String get areaArm => 'Рука';
+
+  @override
+  String get areaHand => 'Кисть';
+
+  @override
+  String get areaLeg => 'Нога';
+
+  @override
+  String get areaFoot => 'Стопа';
+
+  @override
+  String get libraryStructure => 'Структура';
+
+  @override
+  String get libraryLevelWord => 'Уровень';
+
+  @override
+  String get libraryNoLevel => 'Без уровня';
+
+  @override
+  String get libraryNoDirection => 'Без направления';
+
+  @override
+  String get libraryNoTopic => 'Без темы';
+
+  @override
+  String get homeCabinetOver => 'Образовательная платформа';
+
+  @override
+  String get homeCabinet => 'Личный кабинет';
+
+  @override
+  String get homeCabinetSub => 'Моё обучение · Учебный прогресс';
+
+  @override
+  String offlineBannerAt(Object date) {
+    return 'Нет сети: данные сохранены $date';
+  }
+
+  @override
+  String get aboutLicenses => 'Лицензии библиотек';
+
+  @override
+  String studyPlace(Object place) {
+    return 'Место обучения: $place';
+  }
+
+  @override
+  String studyPlanTitle(Object level) {
+    return 'Семинары для уровня $level';
+  }
+
+  @override
+  String get planDone => 'пройден';
+
+  @override
+  String get planPlanned => 'запланирован';
+
+  @override
+  String get planNotStarted => 'не начат';
+
+  @override
+  String get studyGroupMaterials => 'Материалы группы';
+
+  @override
+  String calcVersionNote(Object version) {
+    return 'Версия алгоритма: $version';
+  }
+
+  @override
+  String get newsWatchVideo => 'Смотреть видео';
+
+  @override
+  String get assignmentAttach => 'Прикрепить файл';
+
+  @override
+  String assignmentOpenFile(Object name) {
+    return 'Вложение: $name';
+  }
+
+  @override
+  String seminarPrerequisites(Object text) {
+    return 'Предварительные курсы: $text';
+  }
+
+  @override
+  String lockedSeminar(Object names) {
+    return 'Доступно после посещения семинара: $names';
+  }
+
+  @override
+  String get myDataEmail => 'Отправить копию на e-mail';
+
+  @override
+  String myDataEmailSent(Object email) {
+    return 'Отправлено на $email';
+  }
+
+  @override
+  String get myDataNoEmail => 'В профиле нет e-mail. Добавьте его в контактах.';
+
+  @override
+  String get analyticsConsent => 'Разрешить аналитику';
+
+  @override
+  String get analyticsConsentSub =>
+      'Приложение будет записывать, открыли ли вы уведомление.';
+
+  @override
+  String get studyHoursPending => 'Часы ещё не зачтены';
+
+  @override
+  String get materialTypeImage => 'Изображение';
+
+  @override
+  String get materialTypeVideo => 'Видео';
+
+  @override
+  String get materialTypeAudio => 'Аудио';
+
+  @override
+  String get materialTypeInteractive => 'Интерактивный материал';
+
+  @override
+  String get materialTypeText => 'Текст';
+
+  @override
+  String get attendanceScanQr => 'Сканировать QR-код';
+
+  @override
+  String get attendanceScanHint => 'Наведите камеру на QR-код преподавателя';
+
+  @override
+  String get attendanceScanNoCamera =>
+      'Камера недоступна. Разрешите доступ к камере в настройках телефона или введите код.';
+
+  @override
+  String queuePending(int n) {
+    return 'Действий в очереди на отправку: $n';
+  }
+
+  @override
+  String queueSent(int n) {
+    return 'Отправлены сохранённые действия: $n';
+  }
+
+  @override
+  String queueRejected(int n) {
+    return 'Сервер не принял: $n. Проверьте эти отметки';
+  }
+
+  @override
+  String get queueSaved => 'Без сети: сохранено, отправится позже';
+
+  @override
+  String get consentTitle => 'Перед началом';
+
+  @override
+  String get consentIntro =>
+      'Прочитайте политику конфиденциальности и условия использования. Аналитика и маркетинговые уведомления необязательны и по умолчанию выключены.';
+
+  @override
+  String get consentTerms =>
+      'Я прочитал(а) условия использования и политику конфиденциальности и принимаю их';
+
+  @override
+  String get consentMarketing => 'Маркетинговые уведомления';
+
+  @override
+  String get consentMarketingSub =>
+      'Предложения и новости колледжа. Их можно отключить в любой момент.';
+
+  @override
+  String get consentChange => 'Эти выборы можно изменить позже в профиле.';
+
+  @override
+  String get consentContinue => 'Продолжить';
+
+  @override
+  String get photoCropTitle => 'Обрезка фото';
+
+  @override
+  String get photoCropHint =>
+      'Сдвиньте и приблизьте фото так, чтобы лицо было внутри квадрата.';
+
+  @override
+  String get photoCropSave => 'Использовать фото';
+
+  @override
+  String get photoCropCancel => 'Отмена';
 }

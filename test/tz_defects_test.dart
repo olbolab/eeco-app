@@ -9,11 +9,11 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
-  test('перший запуск бере мову телефона, а не українську', () {
+  test('перший запуск бере мову телефона, а без підтримуваної — англійську', () {
     expect(deviceLocale([const Locale('pl', 'PL')]).languageCode, 'pl');
     expect(deviceLocale([const Locale('de', 'DE'), const Locale('cs', 'CZ')]).languageCode, 'cs');
-    // Жодна мова телефона не підтримується — типова мова збірки.
-    expect(deviceLocale([const Locale('de', 'DE')]).languageCode, 'uk');
+    // Жодна мова телефона не підтримується: англійська (рішення власника 23.12.2026).
+    expect(deviceLocale([const Locale('de', 'DE')]).languageCode, 'en');
   });
 
   test('серверу йде вибрана мова, а без вибору — мова телефона', () async {
