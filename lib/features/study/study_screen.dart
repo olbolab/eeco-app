@@ -156,7 +156,7 @@ Future<void> _checkIn(BuildContext context, WidgetRef ref, AppLocalizations l) a
         autofocus: true,
         maxLength: 6,
         keyboardType: TextInputType.number,
-        decoration: InputDecoration(labelText: l.attendanceCodeField, helperText: l.attendanceCheckInHint),
+        decoration: InputDecoration(labelText: l.attendanceCodeField, helperText: l.attendanceCheckInHint, helperMaxLines: 3),
       ),
       actions: [
         OutlinedButton.icon(
