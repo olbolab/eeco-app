@@ -691,5 +691,11 @@
   "libraryLevelWord": "Level",
   "libraryNoLevel": "No level",
   "libraryNoDirection": "No direction",
-  "libraryNoTopic": "No topic"
+  "libraryNoTopic": "No topic",
+  "studyHoursPending": "Hours not credited yet",
+  "materialTypeImage": "Image",
+  "materialTypeVideo": "Video",
+  "materialTypeAudio": "Audio",
+  "materialTypeInteractive": "Interactive",
+  "materialTypeText": "Text"
 }

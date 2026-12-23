@@ -679,5 +679,11 @@
   "libraryLevelWord": "Úroveň",
   "libraryNoLevel": "Bez úrovně",
   "libraryNoDirection": "Bez zaměření",
-  "libraryNoTopic": "Bez tématu"
+  "libraryNoTopic": "Bez tématu",
+  "studyHoursPending": "Hodiny zatím nezapočteny",
+  "materialTypeImage": "Obrázek",
+  "materialTypeVideo": "Video",
+  "materialTypeAudio": "Zvuk",
+  "materialTypeInteractive": "Interaktivní materiál",
+  "materialTypeText": "Text"
 }

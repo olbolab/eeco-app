@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../core/retry_view.dart';
 import '../../core/session.dart';
 import '../../l10n/app_localizations.dart';
 
@@ -172,8 +173,8 @@ class _FiltersSheetState extends ConsumerState<_FiltersSheet> {
       child: opts.when(
         loading: () => const SizedBox(height: 160, child: Center(child: CircularProgressIndicator())),
         error: (e, _) => SizedBox(
-          height: 160,
-          child: Center(child: FilledButton(onPressed: () => ref.invalidate(seminarFilterOptionsProvider), child: Text(l.retry))),
+          height: 240,
+          child: RetryView(error: e, onRetry: () => ref.invalidate(seminarFilterOptionsProvider)),
         ),
         data: (o) {
           final cities = o.cities.where((c) => f.country == null || c.parentId == f.country).toList();

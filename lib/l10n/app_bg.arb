@@ -679,5 +679,11 @@
   "libraryLevelWord": "Ниво",
   "libraryNoLevel": "Без ниво",
   "libraryNoDirection": "Без направление",
-  "libraryNoTopic": "Без тема"
+  "libraryNoTopic": "Без тема",
+  "studyHoursPending": "Часовете още не са зачетени",
+  "materialTypeImage": "Изображение",
+  "materialTypeVideo": "Видео",
+  "materialTypeAudio": "Аудио",
+  "materialTypeInteractive": "Интерактивен материал",
+  "materialTypeText": "Текст"
 }

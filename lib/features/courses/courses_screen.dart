@@ -99,11 +99,9 @@ class CourseScreen extends ConsumerWidget {
           loading: () => Scaffold(appBar: AppBar(), body: const Center(child: CircularProgressIndicator())),
           error: (e, _) => Scaffold(
             appBar: AppBar(),
-            body: Center(
-              child: e is ApiException && e.status == 403
-                  ? Text(_lockText(l, e.code), key: const Key('course-locked'))
-                  : FilledButton(onPressed: () => ref.invalidate(courseProvider(id)), child: Text(l.retry)),
-            ),
+            body: e is ApiException && e.status == 403
+                ? Center(child: Text(_lockText(l, e.code), key: const Key('course-locked')))
+                : RetryView(error: e, onRetry: () => ref.invalidate(courseProvider(id))),
           ),
           data: (c) {
             final resume = c['resume_lesson_id'] as int?;
@@ -172,7 +170,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
     final key = (course: widget.courseId, lesson: widget.lessonId);
     return ref.watch(lessonProvider(key)).when(
           loading: () => Scaffold(appBar: AppBar(), body: const Center(child: CircularProgressIndicator())),
-          error: (e, _) => Scaffold(appBar: AppBar(), body: Center(child: FilledButton(onPressed: () => ref.invalidate(lessonProvider(key)), child: Text(l.retry)))),
+          error: (e, _) => Scaffold(appBar: AppBar(), body: RetryView(error: e, onRetry: () => ref.invalidate(lessonProvider(key)))),
           data: (x) {
             final done = _done ?? x['done'] == true;
             final video = x['video'] as Map?;
