@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/api.dart';
 import '../../core/app_lock.dart';
 import '../../core/avatar.dart';
+import '../../core/bootstrap.dart';
 import '../../core/file_pick.dart';
 import '../../core/locale.dart';
 import '../../core/session.dart';
@@ -31,6 +32,11 @@ class ProfileScreen extends ConsumerWidget {
     final u = ref.watch(sessionProvider).user;
     final name = [u?['first_name'], u?['last_name']].whereType<String>().join(' ');
     final locale = ref.watch(localeProvider).languageCode;
+    final languages = {
+      'uk': 'Українська', 'ru': 'Русский', 'bg': 'Български', 'en': 'English', 'cs': 'Čeština', 'pl': 'Polski',
+      // додані в адмінці без випуску застосунку
+      for (final x in ref.watch(bootstrapProvider).asData?.value.languages ?? const []) x.code: x.name,
+    };
     return Scaffold(
       appBar: AppBar(title: Text(l.tabProfile)),
       body: ListView(children: [
@@ -45,14 +51,9 @@ class ProfileScreen extends ConsumerWidget {
         ListTile(
           title: Text(l.language),
           trailing: DropdownButton<String>(
-            value: locale,
-            items: const [
-              DropdownMenuItem(value: 'uk', child: Text('Українська')),
-              DropdownMenuItem(value: 'ru', child: Text('Русский')),
-              DropdownMenuItem(value: 'bg', child: Text('Български')),
-              DropdownMenuItem(value: 'en', child: Text('English')),
-              DropdownMenuItem(value: 'cs', child: Text('Čeština')),
-              DropdownMenuItem(value: 'pl', child: Text('Polski')),
+            value: languages.containsKey(locale) ? locale : null,
+            items: [
+              for (final e in languages.entries) DropdownMenuItem(value: e.key, child: Text(e.value)),
             ],
             onChanged: (v) => v == null ? null : _setLanguage(ref, v),
           ),

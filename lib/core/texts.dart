@@ -6,11 +6,14 @@ import 'session.dart';
 /// Правки рядків з адмінки («Тексти й переклади», група `ui.*`): `GET /texts?lang=xx` → {ключ: текст}.
 /// Ключ — назва рядка в .arb (наприклад `appTitle`). Немає правки або сервер недоступний — діє вбудований переклад.
 class TextOverrides {
-  const TextOverrides(this.strings);
+  const TextOverrides(this.strings, {this.lang});
   final Map<String, String> strings;
+
+  /// Мова, для якої сервер дав ці рядки.
+  final String? lang;
   static const empty = TextOverrides({});
 
-  factory TextOverrides.fromJson(Map<String, dynamic> j) => TextOverrides({
+  factory TextOverrides.fromJson(Map<String, dynamic> j) => TextOverrides(lang: j['lang'] as String?, {
         for (final e in ((j['strings'] as Map?) ?? const {}).entries)
           if (e.value is String && (e.value as String).trim().isNotEmpty) '${e.key}': e.value as String,
       });

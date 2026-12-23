@@ -9,8 +9,11 @@ import 'theme.dart';
 
 /// Відповідь `GET /app/bootstrap`: мінімальна версія, стани модулів, склад головного екрана.
 class Bootstrap {
-  const Bootstrap({this.minVersion = const {}, this.modules = const {}, this.tiles = const [], this.blocks = const [], this.emailLogin = false, this.directionsEnabled = false, this.directionSections = const {}, this.onboarding = true});
+  const Bootstrap({this.minVersion = const {}, this.modules = const {}, this.tiles = const [], this.blocks = const [], this.emailLogin = false, this.directionsEnabled = false, this.directionSections = const {}, this.onboarding = true, this.languages = const []});
   final Map<String, String> minVersion;
+
+  /// Мови інтерфейсу, додані в адмінці без випуску застосунку.
+  final List<({String code, String name})> languages;
 
   /// Чи показувати екрани знайомства при першому запуску (перемикач в адмінці).
   final bool onboarding;
@@ -44,6 +47,7 @@ class Bootstrap {
       emailLogin: ((j['auth'] as Map?)?['email_login']) == true,
       directionsEnabled: ((j['directions'] as Map?)?['enabled']) == true,
       onboarding: j['onboarding'] != false,
+      languages: [for (final x in (j['languages'] as List?) ?? const []) (code: '${x['code']}', name: '${x['name']}')],
       directionSections: {
         for (final e in (((j['directions'] as Map?)?['sections']) as Map? ?? const {}).entries)
           '${e.key}': [for (final x in (e.value as List? ?? const [])) Map<String, dynamic>.from(x as Map)],
