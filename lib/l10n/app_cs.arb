@@ -469,6 +469,7 @@
     }
   },
   "materialUnavailable": "Tento materiál momentálně není dostupný",
+  "materialNoOfflineCopy": "Není připojení a tento materiál není uložen pro zobrazení bez sítě. Otevřete jej s internetem: pokud správce povolil offline kopii, uloží se a v seznamu se vedle něj objeví ikona uložení.",
   "tileCourses": "Kurzy",
   "coursesTitle": "Online kurzy",
   "coursesEmpty": "Zatím nejsou žádné kurzy",

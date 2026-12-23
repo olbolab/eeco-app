@@ -490,6 +490,7 @@
     }
   },
   "materialUnavailable": "This material is currently unavailable",
+  "materialNoOfflineCopy": "No connection, and this material is not saved for offline viewing. Open it while online: if the administrator allowed an offline copy, it will be saved and a saved icon will appear next to it in the list.",
   "alumniTitle": "Alumni network",
   "alumniNotEligible": "The alumni network is open to college graduates.",
   "alumniSearchHint": "Search by name or headline",

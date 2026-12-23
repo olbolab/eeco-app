@@ -348,7 +348,7 @@ class _MaterialViewerState extends ConsumerState<MaterialViewer> {
 
   Future<_Loaded> _fromOffline(OfflineMaterials off) async {
     final c = await off.load(_id);
-    if (c == null) throw ApiException(0, 'network');
+    if (c == null) throw const _NoOfflineCopy();
     return _Loaded(c.bytes, c.watermarkText, c.watermarkOpacity);
   }
 
@@ -364,6 +364,9 @@ class _MaterialViewerState extends ConsumerState<MaterialViewer> {
           if (snap.connectionState != ConnectionState.done) return const Center(child: CircularProgressIndicator());
           if (snap.hasError) {
             final err = snap.error;
+            if (err is _NoOfflineCopy) {
+              return Center(child: Padding(padding: const EdgeInsets.all(24), child: Text(l.materialNoOfflineCopy, key: const Key('no-offline-copy'), textAlign: TextAlign.center)));
+            }
             final offline = err is! ApiException || err.isNetwork;
             return Center(child: Text(offline ? l.networkError : l.materialUnavailable));
           }
@@ -386,6 +389,11 @@ class _MaterialViewerState extends ConsumerState<MaterialViewer> {
       ),
     );
   }
+}
+
+/// Мережі немає, а копії для перегляду без мережі в цього матеріалу теж немає.
+class _NoOfflineCopy implements Exception {
+  const _NoOfflineCopy();
 }
 
 class _Loaded {
