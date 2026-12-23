@@ -1040,6 +1040,9 @@ class RemoteLocalizations extends AppLocalizations {
   String get materialUnavailable => strings['materialUnavailable'] ?? base.materialUnavailable;
 
   @override
+  String get materialNoOfflineCopy => strings['materialNoOfflineCopy'] ?? base.materialNoOfflineCopy;
+
+  @override
   String get alumniTitle => strings['alumniTitle'] ?? base.alumniTitle;
 
   @override
