@@ -722,5 +722,12 @@
   "materialTypeText": "Text",
   "attendanceScanQr": "Scan QR code",
   "attendanceScanHint": "Point the camera at the teacher's QR code",
-  "attendanceScanNoCamera": "Camera unavailable. Allow camera access in the phone settings or enter the digits."
+  "attendanceScanNoCamera": "Camera unavailable. Allow camera access in the phone settings or enter the digits.",
+  "queuePending": "Actions waiting to be sent: {n}",
+  "@queuePending": {"placeholders": {"n": {"type": "int"}}},
+  "queueSent": "Saved actions sent: {n}",
+  "@queueSent": {"placeholders": {"n": {"type": "int"}}},
+  "queueRejected": "Refused by the server: {n}. Please check these marks",
+  "@queueRejected": {"placeholders": {"n": {"type": "int"}}},
+  "queueSaved": "Offline: saved, will be sent later"
 }

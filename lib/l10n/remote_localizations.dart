@@ -1628,6 +1628,9 @@ class RemoteLocalizations extends AppLocalizations {
   String get attendanceScanNoCamera => strings['attendanceScanNoCamera'] ?? base.attendanceScanNoCamera;
 
   @override
+  String get queueSaved => strings['queueSaved'] ?? base.queueSaved;
+
+  @override
   String seatsLeft(int count) {
     final fromServer = strings['seatsLeft'];
     return fromServer == null ? base.seatsLeft(count) : _fill(fromServer, {'count': count});
@@ -1877,5 +1880,23 @@ class RemoteLocalizations extends AppLocalizations {
   String myDataEmailSent(Object email) {
     final fromServer = strings['myDataEmailSent'];
     return fromServer == null ? base.myDataEmailSent(email) : _fill(fromServer, {'email': email});
+  }
+
+  @override
+  String queuePending(int n) {
+    final fromServer = strings['queuePending'];
+    return fromServer == null ? base.queuePending(n) : _fill(fromServer, {'n': n});
+  }
+
+  @override
+  String queueSent(int n) {
+    final fromServer = strings['queueSent'];
+    return fromServer == null ? base.queueSent(n) : _fill(fromServer, {'n': n});
+  }
+
+  @override
+  String queueRejected(int n) {
+    final fromServer = strings['queueRejected'];
+    return fromServer == null ? base.queueRejected(n) : _fill(fromServer, {'n': n});
   }
 }

@@ -710,5 +710,12 @@
   "materialTypeText": "Text",
   "attendanceScanQr": "Naskenovat QR kód",
   "attendanceScanHint": "Namiřte fotoaparát na QR kód lektora",
-  "attendanceScanNoCamera": "Fotoaparát není dostupný. Povolte přístup v nastavení telefonu nebo zadejte číslice."
+  "attendanceScanNoCamera": "Fotoaparát není dostupný. Povolte přístup v nastavení telefonu nebo zadejte číslice.",
+  "queuePending": "Akce čekající na odeslání: {n}",
+  "@queuePending": {"placeholders": {"n": {"type": "int"}}},
+  "queueSent": "Uložené akce odeslány: {n}",
+  "@queueSent": {"placeholders": {"n": {"type": "int"}}},
+  "queueRejected": "Server odmítl: {n}. Zkontrolujte tyto záznamy",
+  "@queueRejected": {"placeholders": {"n": {"type": "int"}}},
+  "queueSaved": "Bez sítě: uloženo, odešle se později"
 }

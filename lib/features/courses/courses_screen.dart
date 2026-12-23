@@ -8,6 +8,7 @@ import '../../core/mini_markdown.dart';
 import '../../core/session.dart';
 import '../../core/theme.dart';
 import '../../core/retry_view.dart';
+import '../../core/queued_notice.dart';
 import '../../l10n/app_localizations.dart';
 import '../library/lock_text.dart';
 import '../library/library_screen.dart';
@@ -155,8 +156,9 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
     final l = AppLocalizations.of(context);
     setState(() => _busy = true);
     try {
-      await ref.read(apiProvider).put('/courses/${widget.courseId}/lessons/${widget.lessonId}/progress', {'completed': done});
+      final sent = await ref.read(apiProvider).sendOrQueue('PUT', '/courses/${widget.courseId}/lessons/${widget.lessonId}/progress', body: {'completed': done});
       if (mounted) setState(() => _done = done);
+      if (!sent && mounted) showQueued(context);
     } on ApiException {
       if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.courseSaveFailed)));
     } finally {

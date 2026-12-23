@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/api.dart';
 import '../../core/session.dart';
 import '../../core/retry_view.dart';
+import '../../core/queued_notice.dart';
 import '../../l10n/app_localizations.dart';
 import '../seminars/seminars.dart' show urlOpenerProvider;
 
@@ -31,11 +32,16 @@ class AssignmentsScreen extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     try {
       final path = '/me/assignments/${a['id']}/done';
-      if (done) {
-        await ref.read(apiProvider).put(path, {});
-      } else {
-        await ref.read(apiProvider).delete(path);
+      final api = ref.read(apiProvider);
+      final sent = await api.sendOrQueue(done ? 'PUT' : 'DELETE', path, body: done ? <String, dynamic>{} : null);
+      if (!sent) {
+        await api.patchCache('/me/assignments', (json) {
+          for (final x in json['data'] as List) {
+            if (x['id'] == a['id']) x['done'] = done;
+          }
+        });
       }
+      if (!sent && context.mounted) showQueued(context);
       ref.invalidate(assignmentsProvider);
     } on ApiException {
       if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.assignmentsFailed)));

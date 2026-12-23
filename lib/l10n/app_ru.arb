@@ -710,5 +710,12 @@
   "materialTypeText": "Текст",
   "attendanceScanQr": "Сканировать QR-код",
   "attendanceScanHint": "Наведите камеру на QR-код преподавателя",
-  "attendanceScanNoCamera": "Камера недоступна. Разрешите доступ к камере в настройках телефона или введите код."
+  "attendanceScanNoCamera": "Камера недоступна. Разрешите доступ к камере в настройках телефона или введите код.",
+  "queuePending": "Действий в очереди на отправку: {n}",
+  "@queuePending": {"placeholders": {"n": {"type": "int"}}},
+  "queueSent": "Отправлены сохранённые действия: {n}",
+  "@queueSent": {"placeholders": {"n": {"type": "int"}}},
+  "queueRejected": "Сервер не принял: {n}. Проверьте эти отметки",
+  "@queueRejected": {"placeholders": {"n": {"type": "int"}}},
+  "queueSaved": "Без сети: сохранено, отправится позже"
 }

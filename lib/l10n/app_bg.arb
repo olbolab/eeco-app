@@ -710,5 +710,12 @@
   "materialTypeText": "Текст",
   "attendanceScanQr": "Сканирай QR кода",
   "attendanceScanHint": "Насочете камерата към QR кода на преподавателя",
-  "attendanceScanNoCamera": "Камерата не е достъпна. Разрешете достъпа в настройките на телефона или въведете кода."
+  "attendanceScanNoCamera": "Камерата не е достъпна. Разрешете достъпа в настройките на телефона или въведете кода.",
+  "queuePending": "Действия, чакащи изпращане: {n}",
+  "@queuePending": {"placeholders": {"n": {"type": "int"}}},
+  "queueSent": "Изпратени запазени действия: {n}",
+  "@queueSent": {"placeholders": {"n": {"type": "int"}}},
+  "queueRejected": "Сървърът отхвърли: {n}. Проверете тези отметки",
+  "@queueRejected": {"placeholders": {"n": {"type": "int"}}},
+  "queueSaved": "Без мрежа: запазено, ще се изпрати по-късно"
 }
