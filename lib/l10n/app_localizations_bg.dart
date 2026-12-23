@@ -221,6 +221,12 @@ class AppLocalizationsBg extends AppLocalizations {
   String get cancelClosed => 'Отказът е затворен';
 
   @override
+  String get seminarCancelled => 'Семинарът е отменен';
+
+  @override
+  String get seminarClosed => 'Семинарът е закрит';
+
+  @override
   String get registered => 'Вие сте записани';
 
   @override

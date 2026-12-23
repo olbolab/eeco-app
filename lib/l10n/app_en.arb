@@ -69,6 +69,8 @@
   "joinWaitlist": "Join the waiting list",
   "onWaitlist": "You are on the waiting list",
   "cancelClosed": "Cancellation is closed",
+  "seminarCancelled": "Seminar cancelled",
+  "seminarClosed": "Seminar closed",
   "registered": "You are registered",
   "lockTitle": "EECO is locked",
   "lockUnlock": "Unlock",

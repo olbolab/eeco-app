@@ -221,6 +221,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get cancelClosed => 'Отмена закрыта';
 
   @override
+  String get seminarCancelled => 'Семинар отменён';
+
+  @override
+  String get seminarClosed => 'Семинар закрыт';
+
+  @override
   String get registered => 'Вы записаны';
 
   @override

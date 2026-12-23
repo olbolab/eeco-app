@@ -221,6 +221,12 @@ class AppLocalizationsPl extends AppLocalizations {
   String get cancelClosed => 'Anulowanie jest zamknięte';
 
   @override
+  String get seminarCancelled => 'Seminarium odwołane';
+
+  @override
+  String get seminarClosed => 'Seminarium zamknięte';
+
+  @override
   String get registered => 'Jesteś zapisany';
 
   @override

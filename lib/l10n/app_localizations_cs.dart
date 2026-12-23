@@ -221,6 +221,12 @@ class AppLocalizationsCs extends AppLocalizations {
   String get cancelClosed => 'Zrušení je uzavřeno';
 
   @override
+  String get seminarCancelled => 'Seminář byl zrušen';
+
+  @override
+  String get seminarClosed => 'Seminář je uzavřen';
+
+  @override
   String get registered => 'Jste přihlášeni';
 
   @override

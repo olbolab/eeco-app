@@ -221,6 +221,12 @@ class AppLocalizationsUk extends AppLocalizations {
   String get cancelClosed => 'Скасування закрите';
 
   @override
+  String get seminarCancelled => 'Семінар скасовано';
+
+  @override
+  String get seminarClosed => 'Семінар закрито';
+
+  @override
   String get registered => 'Ви записані';
 
   @override
