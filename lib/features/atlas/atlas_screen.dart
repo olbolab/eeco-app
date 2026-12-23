@@ -4,7 +4,6 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/api.dart' show ApiException, apiRetry;
 import '../../core/atlas_offline.dart';
@@ -18,6 +17,7 @@ import '../../l10n/app_localizations.dart';
 import 'atlas_map_screen.dart' show atlas2dEnabled;
 import '../../core/disclaimer.dart';
 import '../../core/skeleton.dart';
+import '../seminars/seminars.dart' show urlOpenerProvider;
 
 export '../../core/theme.dart' show elementColor, parseHexColor;
 
@@ -280,7 +280,7 @@ class PointScreen extends ConsumerWidget {
                       contentPadding: EdgeInsets.zero,
                       leading: const Icon(Icons.play_circle_outline),
                       title: Text((v['caption'] as String?) ?? (v['url'] as String)),
-                      onTap: () => launchUrl(Uri.parse(v['url'] as String), mode: LaunchMode.externalApplication),
+                      onTap: () => ref.read(urlOpenerProvider)(Uri.parse(v['url'] as String)),
                     ),
                 ],
               ]);

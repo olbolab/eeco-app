@@ -226,8 +226,12 @@ final monthSeminarsProvider = FutureProvider.autoDispose.family<List<Seminar>, D
   return _loadSeminarPages(ref, q, f);
 });
 
+/// Схеми, які можна відкрити назовні. Посилання приходять із сервера (відео, календар, запис онлайн); `intent:`, `file:`,
+/// `content:`, `market:` та інші схеми запускали б чужі програми або читали б файли телефона.
+bool externalUrlAllowed(Uri u) => const {'https', 'http', 'mailto', 'tel'}.contains(u.scheme.toLowerCase());
+
 /// Відкриває посилання назовні (календар телефона); у тестах підміняється.
-final urlOpenerProvider = Provider<Future<bool> Function(Uri)>((ref) => (u) => launchUrl(u, mode: LaunchMode.externalApplication));
+final urlOpenerProvider = Provider<Future<bool> Function(Uri)>((ref) => (u) async => externalUrlAllowed(u) && await launchUrl(u, mode: LaunchMode.externalApplication));
 
 enum SeminarsView { list, month }
 
