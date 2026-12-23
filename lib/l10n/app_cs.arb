@@ -60,6 +60,8 @@
   "joinWaitlist": "Zařadit na seznam náhradníků",
   "onWaitlist": "Jste na seznamu náhradníků",
   "cancelClosed": "Zrušení je uzavřeno",
+  "seminarCancelled": "Seminář byl zrušen",
+  "seminarClosed": "Seminář je uzavřen",
   "registered": "Jste přihlášeni",
   "lockTitle": "EECO je uzamčeno",
   "lockUnlock": "Odemknout",

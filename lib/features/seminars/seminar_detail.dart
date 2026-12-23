@@ -62,7 +62,7 @@ class _Body extends ConsumerWidget {
     final facts = <String?>[
       if (s.type != null) seminarTypeLabel(l, s.type!),
       if (s.hours != null && s.hours != '0') l.seminarHoursLine(s.hours!),
-      s.onWaitlist ? l.onWaitlist : (s.pending ? l.registrationPending : (s.confirmed ? l.registrationConfirmed : seats)),
+      s.cancelled ? l.seminarCancelled : (s.closed ? l.seminarClosed : (s.onWaitlist ? l.onWaitlist : (s.pending ? l.registrationPending : (s.confirmed ? l.registrationConfirmed : seats)))),
     ].whereType<String>().toList();
     return ListView(padding: const EdgeInsets.all(16), children: [
       Text(s.title, key: const Key('seminar-title'), style: t.headlineSmall),
@@ -176,6 +176,7 @@ class _Action extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
+    if (!s.active) return const SizedBox.shrink(); // скасований чи закритий семінар: запис і скасування недоступні
     if (s.registered) {
       return !s.canCancel
           ? Text(l.cancelClosed, key: const Key('detail-cancel-closed'))

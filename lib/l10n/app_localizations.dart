@@ -517,6 +517,18 @@ abstract class AppLocalizations {
   /// **'Cancellation is closed'**
   String get cancelClosed;
 
+  /// No description provided for @seminarCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Seminar cancelled'**
+  String get seminarCancelled;
+
+  /// No description provided for @seminarClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Seminar closed'**
+  String get seminarClosed;
+
   /// No description provided for @registered.
   ///
   /// In en, this message translates to:

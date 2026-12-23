@@ -221,6 +221,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cancelClosed => 'Cancellation is closed';
 
   @override
+  String get seminarCancelled => 'Seminar cancelled';
+
+  @override
+  String get seminarClosed => 'Seminar closed';
+
+  @override
   String get registered => 'You are registered';
 
   @override

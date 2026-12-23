@@ -218,6 +218,12 @@ class RemoteLocalizations extends AppLocalizations {
   String get cancelClosed => strings['cancelClosed'] ?? base.cancelClosed;
 
   @override
+  String get seminarCancelled => strings['seminarCancelled'] ?? base.seminarCancelled;
+
+  @override
+  String get seminarClosed => strings['seminarClosed'] ?? base.seminarClosed;
+
+  @override
   String get registered => strings['registered'] ?? base.registered;
 
   @override

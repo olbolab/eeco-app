@@ -69,6 +69,8 @@
   "joinWaitlist": "Встать в резервный список",
   "onWaitlist": "Вы в резервном списке",
   "cancelClosed": "Отмена закрыта",
+  "seminarCancelled": "Семинар отменён",
+  "seminarClosed": "Семинар закрыт",
   "registered": "Вы записаны",
   "lockTitle": "EECO заблокировано",
   "lockUnlock": "Разблокировать",

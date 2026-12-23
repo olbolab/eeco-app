@@ -21,6 +21,7 @@ class Seminar {
     this.city,
     this.seatsLeft,
     this.myRegistration,
+    this.status = 'active',
     this.registrationStatus,
     this.registrationMode,
     this.minLevel,
@@ -55,6 +56,8 @@ class Seminar {
   final bool eligible;
   final bool canCancel;
   final String? type;
+  /// Стан семінару: active | closed | reject (скасований). Скасований чи закритий семінар лишається у списку записаного студента.
+  final String status;
   final String? hours;
   /// Ціна участі; null — не вказана (порожня або нульова в адмінці).
   final num? price;
@@ -74,6 +77,9 @@ class Seminar {
   final List<SeminarChange> changes;
   bool get onWaitlist => registrationStatus == 'waitlist';
   bool get registered => myRegistration != null;
+  bool get cancelled => status == 'reject';
+  bool get closed => status == 'closed';
+  bool get active => status == 'active';
   bool get pending => registrationStatus == 'pending';
   bool get confirmed => registrationStatus == 'confirmed';
   /// Запис потрапляє в резерв: місць немає або семінар працює в режимі резерву.
@@ -112,6 +118,7 @@ class Seminar {
     minLevel: j['min_level'] as int?,
     eligible: j['eligible'] as bool? ?? true,
     type: j['type'] as String?,
+    status: (j['status'] as String?) ?? 'active',
     hours: j['hours']?.toString(),
     price: _price(j['price']),
     currency: (j['price'] as Map?)?['currency'] as String?,
@@ -319,7 +326,7 @@ class SeminarCard extends ConsumerWidget {
             date,
             s.city,
             s.priceText(Localizations.localeOf(context).toString()),
-            s.onWaitlist ? l.onWaitlist : (s.pending ? l.registrationPending : (s.confirmed ? l.registrationConfirmed : seats)),
+            s.cancelled ? l.seminarCancelled : (s.closed ? l.seminarClosed : (s.onWaitlist ? l.onWaitlist : (s.pending ? l.registrationPending : (s.confirmed ? l.registrationConfirmed : seats)))),
           ].whereType<String>().where((e) => e.isNotEmpty).join(' · '),
         ),
         ),
@@ -331,14 +338,16 @@ class SeminarCard extends ConsumerWidget {
             spacing: 8,
             runSpacing: 4,
             children: [
-              if (s.startsAt != null)
+              if (s.startsAt != null && s.active)
                 TextButton.icon(
                   key: Key('calendar:${s.id}'),
                   onPressed: () => _addToCalendar(context, ref),
                   icon: const Icon(Icons.event, size: 18),
                   label: Text(l.addToCalendar),
                 ),
-              s.registered
+              !s.active
+            ? const SizedBox.shrink() // скасований чи закритий семінар: дій немає, стан видно в підписі
+            : s.registered
             ? (!s.canCancel
                   ? Text(
                       l.cancelClosed,
