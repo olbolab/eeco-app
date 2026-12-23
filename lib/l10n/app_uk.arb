@@ -411,11 +411,11 @@
   "teacherMaterialStatusPublished": "Опубліковано",
   "teacherMaterialStatusDraft": "Чернетка",
   "attendanceCodeTitle": "Код відмітки",
-  "attendanceCodeHint": "Покажіть цей код учасникам. Він змінюється щохвилини.",
+  "attendanceCodeHint": "Покажіть QR-код або код учасникам. Вони змінюються щохвилини.",
   "attendanceCodeExpires": "Новий код через {s} с",
   "attendanceCodeNotToday": "Код доступний лише в день семінару",
   "attendanceCheckIn": "Відмітити присутність",
-  "attendanceCheckInHint": "Введіть код, який показує викладач",
+  "attendanceCheckInHint": "Відскануйте QR-код викладача або введіть код",
   "attendanceCodeField": "Код",
   "attendanceCheckInOk": "Присутність відмічено",
   "attendanceCodeInvalid": "Невірний або застарілий код",
@@ -715,5 +715,8 @@
   "materialTypeVideo": "Відео",
   "materialTypeAudio": "Аудіо",
   "materialTypeInteractive": "Інтерактивний матеріал",
-  "materialTypeText": "Текст"
+  "materialTypeText": "Текст",
+  "attendanceScanQr": "Сканувати QR-код",
+  "attendanceScanHint": "Наведіть камеру на QR-код викладача",
+  "attendanceScanNoCamera": "Камера недоступна. Дозвольте доступ до камери в налаштуваннях телефона або введіть код."
 }

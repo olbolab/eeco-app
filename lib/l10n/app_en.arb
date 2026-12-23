@@ -419,12 +419,12 @@
   "teacherMaterialStatusPublished": "Published",
   "teacherMaterialStatusDraft": "Draft",
   "attendanceCodeTitle": "Attendance code",
-  "attendanceCodeHint": "Show this code to the participants. It changes every minute.",
+  "attendanceCodeHint": "Show the QR code or the digits to participants. Both change every minute.",
   "attendanceCodeExpires": "New code in {s} s",
   "@attendanceCodeExpires": {"placeholders": {"s": {"type": "int"}}},
   "attendanceCodeNotToday": "The code is available only on a seminar day",
   "attendanceCheckIn": "Mark my attendance",
-  "attendanceCheckInHint": "Enter the code shown by your teacher",
+  "attendanceCheckInHint": "Scan the teacher's QR code or enter the digits",
   "attendanceCodeField": "Code",
   "attendanceCheckInOk": "Attendance marked",
   "attendanceCodeInvalid": "Wrong or expired code",
@@ -719,5 +719,8 @@
   "materialTypeVideo": "Video",
   "materialTypeAudio": "Audio",
   "materialTypeInteractive": "Interactive",
-  "materialTypeText": "Text"
+  "materialTypeText": "Text",
+  "attendanceScanQr": "Scan QR code",
+  "attendanceScanHint": "Point the camera at the teacher's QR code",
+  "attendanceScanNoCamera": "Camera unavailable. Allow camera access in the phone settings or enter the digits."
 }

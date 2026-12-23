@@ -55,6 +55,8 @@ dependencies:
   local_auth: ^3.0.4
   package_info_plus: ^10.2.2
   geolocator: ^14.2.0
+  qr: ^4.0.1
+  mobile_scanner: ^7.5.1
 
 dev_dependencies:
   flutter_test:

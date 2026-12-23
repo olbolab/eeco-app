@@ -411,11 +411,11 @@
   "teacherMaterialStatusPublished": "Опубликовано",
   "teacherMaterialStatusDraft": "Черновик",
   "attendanceCodeTitle": "Код отметки",
-  "attendanceCodeHint": "Покажите этот код участникам. Он меняется каждую минуту.",
+  "attendanceCodeHint": "Покажите QR-код или код участникам. Они меняются каждую минуту.",
   "attendanceCodeExpires": "Новый код через {s} с",
   "attendanceCodeNotToday": "Код доступен только в день семинара",
   "attendanceCheckIn": "Отметить присутствие",
-  "attendanceCheckInHint": "Введите код, который показывает преподаватель",
+  "attendanceCheckInHint": "Отсканируйте QR-код преподавателя или введите код",
   "attendanceCodeField": "Код",
   "attendanceCheckInOk": "Присутствие отмечено",
   "attendanceCodeInvalid": "Неверный или устаревший код",
@@ -707,5 +707,8 @@
   "materialTypeVideo": "Видео",
   "materialTypeAudio": "Аудио",
   "materialTypeInteractive": "Интерактивный материал",
-  "materialTypeText": "Текст"
+  "materialTypeText": "Текст",
+  "attendanceScanQr": "Сканировать QR-код",
+  "attendanceScanHint": "Наведите камеру на QR-код преподавателя",
+  "attendanceScanNoCamera": "Камера недоступна. Разрешите доступ к камере в настройках телефона или введите код."
 }

@@ -402,11 +402,11 @@
   "teacherMaterialStatusPublished": "Zveřejněno",
   "teacherMaterialStatusDraft": "Koncept",
   "attendanceCodeTitle": "Kód docházky",
-  "attendanceCodeHint": "Ukažte tento kód účastníkům. Mění se každou minutu.",
+  "attendanceCodeHint": "Ukažte účastníkům QR kód nebo číslice. Mění se každou minutu.",
   "attendanceCodeExpires": "Nový kód za {s} s",
   "attendanceCodeNotToday": "Kód je dostupný jen v den semináře",
   "attendanceCheckIn": "Označit moji přítomnost",
-  "attendanceCheckInHint": "Zadejte kód, který ukazuje lektor",
+  "attendanceCheckInHint": "Naskenujte QR kód lektora nebo zadejte číslice",
   "attendanceCodeField": "Kód",
   "attendanceCheckInOk": "Přítomnost označena",
   "attendanceCodeInvalid": "Chybný nebo prošlý kód",
@@ -707,5 +707,8 @@
   "materialTypeVideo": "Video",
   "materialTypeAudio": "Zvuk",
   "materialTypeInteractive": "Interaktivní materiál",
-  "materialTypeText": "Text"
+  "materialTypeText": "Text",
+  "attendanceScanQr": "Naskenovat QR kód",
+  "attendanceScanHint": "Namiřte fotoaparát na QR kód lektora",
+  "attendanceScanNoCamera": "Fotoaparát není dostupný. Povolte přístup v nastavení telefonu nebo zadejte číslice."
 }

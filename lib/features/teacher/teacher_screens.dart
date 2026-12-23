@@ -10,6 +10,7 @@ import '../../core/avatar.dart';
 import '../../core/file_pick.dart';
 import '../../core/session.dart';
 import '../../core/retry_view.dart';
+import '../../core/qr.dart';
 import '../../l10n/app_localizations.dart';
 import '../assignments/assignments_screen.dart' show fmtDue;
 import '../study/study_screen.dart' show fmtHours;
@@ -666,12 +667,14 @@ class _AttendanceCodeState extends ConsumerState<AttendanceCodeScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(l.attendanceCodeTitle)),
       body: Center(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
           child: code != null
               ? Column(mainAxisSize: MainAxisSize.min, children: [
                   Text(l.attendanceCodeHint, textAlign: TextAlign.center),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 16),
+                  QrView(attendanceQrData(code), key: const Key('attendance-qr')),
+                  const SizedBox(height: 16),
                   Text('${code.substring(0, 3)} ${code.substring(3)}', key: const Key('attendance-code'), style: Theme.of(context).textTheme.displayLarge?.copyWith(fontWeight: FontWeight.bold, letterSpacing: 4)),
                   const SizedBox(height: 16),
                   Text(l.attendanceCodeExpires(_left)),

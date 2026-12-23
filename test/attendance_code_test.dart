@@ -1,3 +1,4 @@
+import 'package:eeco_app/core/qr.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -34,6 +35,7 @@ void main() {
     await t.tap(find.byKey(const Key('t-code')));
     await t.pumpAndSettle();
     expect(find.text('123 456'), findsOneWidget);
+    expect(t.widget<QrView>(find.byKey(const Key('attendance-qr'))).data, 'eeco-attendance:123456');
     await t.pumpWidget(const SizedBox()); // закрыть экран: таймер отсчёта должен остановиться
   });
 
@@ -62,5 +64,25 @@ void main() {
     await t.tap(find.byKey(const Key('checkin-send')));
     await t.pumpAndSettle();
     expect(a.bodies['POST /me/attendance/code'], {'code': '123456'});
+  });
+
+  testWidgets('student scans the teacher QR code; a foreign QR is refused', (t) async {
+    phone(t);
+    var raw = 'https://example.org';
+    final a = FakeAdapter(base('student', extra: {'POST /me/attendance/code': (200, {'seminar_id': 5, 'title': 'Тестовий семінар', 'day': '2026-12-18'})}));
+    await t.pumpWidget(appWith(a, token: 'tok', initial: '/study', extra: [qrScanProvider.overrideWithValue((_) async => raw)]));
+    await t.pumpAndSettle();
+    Future<void> scan() async {
+      await t.tap(find.byKey(const Key('study-checkin')));
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const Key('checkin-scan')));
+      await t.pumpAndSettle();
+    }
+
+    await scan();
+    expect(a.bodies['POST /me/attendance/code'], isNull);
+    raw = attendanceQrData('654321');
+    await scan();
+    expect(a.bodies['POST /me/attendance/code'], {'code': '654321'});
   });
 }

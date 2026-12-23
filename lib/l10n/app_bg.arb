@@ -402,11 +402,11 @@
   "teacherMaterialStatusPublished": "Публикуван",
   "teacherMaterialStatusDraft": "Чернова",
   "attendanceCodeTitle": "Код за отбелязване",
-  "attendanceCodeHint": "Покажете този код на участниците. Сменя се всяка минута.",
+  "attendanceCodeHint": "Покажете QR кода или кода на участниците. Те се сменят всяка минута.",
   "attendanceCodeExpires": "Нов код след {s} с",
   "attendanceCodeNotToday": "Кодът е наличен само в деня на семинара",
   "attendanceCheckIn": "Отбелязване на присъствие",
-  "attendanceCheckInHint": "Въведете кода, който показва преподавателят",
+  "attendanceCheckInHint": "Сканирайте QR кода на преподавателя или въведете кода",
   "attendanceCodeField": "Код",
   "attendanceCheckInOk": "Присъствието е отбелязано",
   "attendanceCodeInvalid": "Грешен или изтекъл код",
@@ -707,5 +707,8 @@
   "materialTypeVideo": "Видео",
   "materialTypeAudio": "Аудио",
   "materialTypeInteractive": "Интерактивен материал",
-  "materialTypeText": "Текст"
+  "materialTypeText": "Текст",
+  "attendanceScanQr": "Сканирай QR кода",
+  "attendanceScanHint": "Насочете камерата към QR кода на преподавателя",
+  "attendanceScanNoCamera": "Камерата не е достъпна. Разрешете достъпа в настройките на телефона или въведете кода."
 }
