@@ -14,6 +14,7 @@ import '../features/pages/pages_screen.dart';
 import '../features/alumni/alumni_screen.dart';
 import '../features/five_elements/five_elements_screen.dart';
 import '../features/news/news_screen.dart';
+import '../features/onboarding/consent_screen.dart';
 import '../features/onboarding/onboarding_screen.dart';
 import '../features/splash/splash_screen.dart';
 import '../features/calculators/calculators_screen.dart';
@@ -37,6 +38,7 @@ import '../features/quizzes/quizzes_screen.dart';
 import '../features/groups/groups_screens.dart';
 import '../features/teacher/teacher_screens.dart';
 import '../l10n/app_localizations.dart';
+import 'consent.dart';
 import 'directions.dart';
 import 'push.dart' show locationForDeeplink;
 import 'session.dart';
@@ -48,6 +50,7 @@ final initialRouteProvider = Provider<String>((_) => '/splash');
 final routerProvider = Provider<GoRouter>((ref) {
   final refresh = ValueNotifier<int>(0);
   ref.listen(sessionProvider, (_, _) => refresh.value++);
+  ref.listen(consentProvider, (_, _) => refresh.value++);
   return GoRouter(
     initialLocation: ref.read(initialRouteProvider),
     refreshListenable: refresh,
@@ -59,6 +62,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       final at = state.matchedLocation;
       if (at == '/splash') return null;
       if (!s.signedIn) return at == '/login' || at == '/onboarding' ? null : '/login';
+      // Екран згод: при першому вході й після зміни версії текстів; тексти документів доступні з нього.
+      final consent = ref.read(consentProvider);
+      if (consent == false && at != '/consents' && !at.startsWith('/about/')) return '/consents';
+      if (at == '/consents' && consent != false) return ref.read(directionProvider) == null ? '/directions' : '/home';
       if (at == '/login') return ref.read(directionProvider) == null ? '/directions' : '/home';
       return null;
     },
@@ -69,6 +76,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/osteopathy/library/:category', builder: (_, st) => LibraryScreen(category: st.pathParameters['category'], title: st.extra as String?)),
       GoRoute(path: '/onboarding', builder: (_, _) => const OnboardingScreen()),
       GoRoute(path: '/login', builder: (_, _) => const LoginScreen()),
+      GoRoute(path: '/consents', builder: (_, _) => const ConsentScreen()),
       GoRoute(path: '/search', builder: (_, _) => const SearchScreen()),
       GoRoute(path: '/notifications', builder: (_, _) => const NotificationsScreen()),
       GoRoute(path: '/seminars/:id', builder: (_, st) => SeminarDetailScreen(id: int.parse(st.pathParameters['id']!))),

@@ -717,5 +717,16 @@
   "@queueSent": {"placeholders": {"n": {"type": "int"}}},
   "queueRejected": "Server odmítl: {n}. Zkontrolujte tyto záznamy",
   "@queueRejected": {"placeholders": {"n": {"type": "int"}}},
-  "queueSaved": "Bez sítě: uloženo, odešle se později"
+  "queueSaved": "Bez sítě: uloženo, odešle se později",
+  "consentTitle": "Než začnete",
+  "consentIntro": "Přečtěte si zásady ochrany osobních údajů a podmínky používání. Analytika a marketingová oznámení jsou nepovinné a ve výchozím stavu vypnuté.",
+  "consentTerms": "Přečetl(a) jsem podmínky používání a zásady ochrany osobních údajů a souhlasím s nimi",
+  "consentMarketing": "Marketingová oznámení",
+  "consentMarketingSub": "Nabídky a novinky koleje. Můžete je kdykoli vypnout.",
+  "consentChange": "Tyto volby můžete později změnit v profilu.",
+  "consentContinue": "Pokračovat",
+  "photoCropTitle": "Oříznutí fotografie",
+  "photoCropHint": "Posuňte a přibližte fotografii tak, aby byl obličej uvnitř čtverce.",
+  "photoCropSave": "Použít fotografii",
+  "photoCropCancel": "Zrušit"
 }

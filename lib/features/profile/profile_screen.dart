@@ -7,6 +7,7 @@ import '../../core/app_lock.dart';
 import '../../core/avatar.dart';
 import '../../core/bootstrap.dart';
 import '../../core/file_pick.dart';
+import '../../core/photo_crop.dart';
 import '../../core/locale.dart';
 import '../../core/session.dart';
 import '../../core/theme_mode.dart';
@@ -115,7 +116,9 @@ class ProfileScreen extends ConsumerWidget {
       if (action == 'remove') {
         await ref.read(apiProvider).delete('/me/photo');
       } else {
-        final file = await ref.read(filePickProvider)(const ['jpg', 'jpeg', 'png']);
+        final picked = await ref.read(filePickProvider)(const ['jpg', 'jpeg', 'png']);
+        if (picked == null || !context.mounted) return;
+        final file = await ref.read(photoCropProvider)(context, picked);
         if (file == null) return;
         await ref.read(apiProvider).postFile('/me/photo', field: 'photo', filename: file.name, bytes: file.bytes);
         msg = l.profilePhotoSaved;
