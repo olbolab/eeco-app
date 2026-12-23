@@ -4,7 +4,6 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/api.dart' show ApiException, apiRetry;
@@ -16,6 +15,7 @@ import '../../core/theme.dart';
 import '../../core/retry_view.dart';
 import '../../l10n/app_localizations.dart';
 import 'atlas_map_screen.dart' show atlas2dEnabled;
+import '../../core/disclaimer.dart';
 
 export '../../core/theme.dart' show elementColor, parseHexColor;
 
@@ -79,7 +79,6 @@ final pointProvider = FutureProvider.autoDispose.family<Map<String, dynamic>, St
     (ref, code) => _orOffline(ref, () => ref.watch(apiProvider).getMap('/atlas/points/${Uri.encodeComponent(code)}?lang=${_lang(ref)}'), (o, lang) => o.point(lang, code)),
     retry: apiRetry);
 
-const _disclaimerKey = 'atlas_disclaimer_accepted';
 
 
 class AtlasScreen extends ConsumerStatefulWidget {
@@ -98,24 +97,7 @@ class _AtlasScreenState extends ConsumerState<AtlasScreen> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _disclaimer());
-  }
-
-  /// Учебный дисклеймер показывается один раз (M0-9); повторно доступен через профиль позже.
-  Future<void> _disclaimer() async {
-    final prefs = await SharedPreferences.getInstance();
-    if (prefs.getBool(_disclaimerKey) == true || !mounted) return;
-    final l = AppLocalizations.of(context);
-    await showDialog<void>(
-      context: context,
-      barrierDismissible: false,
-      builder: (c) => AlertDialog(
-        title: Text(l.disclaimerTitle),
-        content: Text(l.disclaimerText),
-        actions: [FilledButton(key: const Key('disclaimer-accept'), onPressed: () => Navigator.of(c).pop(), child: Text(l.disclaimerAccept))],
-      ),
-    );
-    await prefs.setBool(_disclaimerKey, true);
+    WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? disclaimerOnce(context) : null);
   }
 
   @override
@@ -176,7 +158,7 @@ class _Meridians extends ConsumerWidget {
           error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(meridiansProvider)),
           data: (items) => items.isEmpty
               ? Center(child: Padding(padding: const EdgeInsets.all(24), child: Text(l.atlasEmpty, key: const Key('atlas-empty'), textAlign: TextAlign.center)))
-              : ListView(children: [
+              : RefreshIndicator(onRefresh: () async => ref.invalidate(meridiansProvider), child: ListView(physics: const AlwaysScrollableScrollPhysics(), children: [
                   for (final m in items)
                     ListTile(
                       key: Key('meridian:${m['code']}'),
@@ -185,7 +167,7 @@ class _Meridians extends ConsumerWidget {
                       subtitle: Text([if (m['kind'] == 'extraordinary') l.vesselExtraordinary, l.atlasPointsCount(m['points'] as int? ?? 0)].join(' · ')),
                       onTap: () => context.push('/atlas/meridian/${m['code']}'),
                     ),
-                ]),
+                ])),
         );
   }
 }
@@ -204,7 +186,7 @@ class _Points extends ConsumerWidget {
           error: (e, _) => Center(child: Text(l.networkError)),
           data: (items) => items.isEmpty
               ? Center(child: Text(l.atlasNoResults))
-              : ListView(children: [
+              : RefreshIndicator(onRefresh: () async => ref.invalidate(pointsProvider), child: ListView(physics: const AlwaysScrollableScrollPhysics(), children: [
                   for (final p in items)
                     ListTile(
                       key: Key('point:${p['code']}'),
@@ -212,7 +194,7 @@ class _Points extends ConsumerWidget {
                       subtitle: Text([p['pinyin'], p['hanzi']].whereType<String>().join(' · ')),
                       onTap: () => context.push('/atlas/point/${p['code']}'),
                     ),
-                ]),
+                ])),
         );
   }
 }

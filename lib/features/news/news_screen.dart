@@ -8,12 +8,14 @@ import '../../core/locale.dart';
 import '../../core/session.dart';
 import '../../core/retry_view.dart';
 import '../../l10n/app_localizations.dart';
+import '../../core/mini_markdown.dart';
+import '../seminars/seminars.dart' show urlOpenerProvider;
 
 class NewsItem {
-  const NewsItem({required this.id, required this.title, this.summary, this.imageUrl, this.pinned = false, this.publishedAt, this.cursor, this.body});
+  const NewsItem({required this.id, required this.title, this.summary, this.imageUrl, this.pinned = false, this.publishedAt, this.cursor, this.body, this.videoUrl});
   final int id;
   final String title;
-  final String? summary, imageUrl, cursor, body;
+  final String? summary, imageUrl, cursor, body, videoUrl;
   final bool pinned;
   final DateTime? publishedAt;
 
@@ -26,6 +28,7 @@ class NewsItem {
         publishedAt: j['published_at'] == null ? null : DateTime.parse(j['published_at'] as String).toLocal(),
         cursor: j['cursor'] as String?,
         body: j['body'] as String?,
+        videoUrl: j['video_url'] as String?,
       );
 }
 
@@ -169,7 +172,17 @@ class NewsDetailScreen extends ConsumerWidget {
               const SizedBox(height: 4),
               Text(_date(context, n.publishedAt), style: Theme.of(context).textTheme.bodySmall),
               const SizedBox(height: 16),
-              SelectableText(n.body ?? n.summary ?? '', key: const Key('news-body')),
+              SelectionArea(child: KeyedSubtree(key: const Key('news-body'), child: MiniMarkdown(n.body ?? n.summary ?? ''))),
+              if (n.videoUrl != null && n.videoUrl!.startsWith('https://'))
+                Padding(
+                  padding: const EdgeInsets.only(top: 16),
+                  child: FilledButton.icon(
+                    key: const Key('news-video'),
+                    onPressed: () => ref.read(urlOpenerProvider)(Uri.parse(n.videoUrl!)),
+                    icon: const Icon(Icons.play_circle_outline),
+                    label: Text(l.newsWatchVideo),
+                  ),
+                ),
             ]),
           ),
         ]),

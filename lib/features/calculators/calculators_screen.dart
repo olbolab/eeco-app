@@ -13,6 +13,7 @@ import '../../core/theme.dart';
 import '../../core/retry_view.dart';
 import '../../l10n/app_localizations.dart';
 import '../atlas/atlas_screen.dart' show elementName;
+import '../../core/disclaimer.dart';
 
 final calculatorsProvider = FutureProvider.autoDispose((ref) => ref.watch(apiProvider).getList('/calculators'));
 final calculatorProvider = FutureProvider.autoDispose.family<Map<String, dynamic>, String>((ref, code) => ref.watch(apiProvider).getMap('/calculators/$code'));
@@ -83,6 +84,7 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? disclaimerOnce(context) : null);
     _tick = Timer.periodic(const Duration(seconds: 20), (_) {
       if (!mounted) return;
       final now = _nowHm();
@@ -234,6 +236,8 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
         if (clock != null) ..._meridianInfo(context, def, run.at(clock['id'] as String), lang),
         for (final e in run.explain)
           if (say(e.key, e.args) != null) Padding(padding: const EdgeInsets.only(top: 8), child: Text(say(e.key, e.args)!)),
+        if (c['version'] != null)
+          Padding(padding: const EdgeInsets.only(top: 12), child: Text(l.calcVersionNote(c['version'] as Object), key: const Key('calc-version'), style: Theme.of(context).textTheme.bodySmall)),
       ],
     ]);
   }

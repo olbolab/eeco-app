@@ -9,13 +9,16 @@ import 'theme.dart';
 
 /// Відповідь `GET /app/bootstrap`: мінімальна версія, стани модулів, склад головного екрана.
 class Bootstrap {
-  const Bootstrap({this.minVersion = const {}, this.modules = const {}, this.tiles = const [], this.blocks = const [], this.emailLogin = false, this.directionsEnabled = false, this.directionSections = const {}});
+  const Bootstrap({this.minVersion = const {}, this.modules = const {}, this.tiles = const [], this.blocks = const [], this.emailLogin = false, this.directionsEnabled = false, this.directionSections = const {}, this.onboarding = true});
   final Map<String, String> minVersion;
+
+  /// Чи показувати екрани знайомства при першому запуску (перемикач в адмінці).
+  final bool onboarding;
 
   /// Модуль: true (увімкнено), 'preview' (з позначкою «скоро») або false (вимкнено). Невідомий модуль вважається увімкненим,
   /// крім `news`, `atlas2d`, `courses`, `alumni` і `five_elements` (етап 3): вони з'являються лише коли їх явно ввімкнули в адмінці.
   final Map<String, Object?> modules;
-  final List<({String id, bool visible})> tiles;
+  final List<({String id, bool visible, String? icon, List<String> roles})> tiles;
   final List<({String type, bool enabled, int limit})> blocks;
 
   /// Вхід за кодом на e-mail увімкнено на сервері (`auth.email_login`); SMS лишається основним.
@@ -36,10 +39,11 @@ class Bootstrap {
     return Bootstrap(
       minVersion: {for (final e in ((j['min_version'] as Map?) ?? const {}).entries) '${e.key}': '${e.value}'},
       modules: Map<String, Object?>.from((j['modules'] as Map?) ?? const {}),
-      tiles: [for (final t in (home['tiles'] as List?) ?? const []) (id: t['id'] as String, visible: t['visible'] as bool? ?? true)],
+      tiles: [for (final t in (home['tiles'] as List?) ?? const []) (id: t['id'] as String, visible: t['visible'] as bool? ?? true, icon: t['icon'] as String?, roles: [for (final r in (t['roles'] as List?) ?? const []) '$r'])],
       blocks: [for (final b in (home['blocks'] as List?) ?? const []) (type: b['type'] as String, enabled: b['enabled'] as bool? ?? false, limit: (b['limit'] as num?)?.toInt() ?? 3)],
       emailLogin: ((j['auth'] as Map?)?['email_login']) == true,
       directionsEnabled: ((j['directions'] as Map?)?['enabled']) == true,
+      onboarding: j['onboarding'] != false,
       directionSections: {
         for (final e in (((j['directions'] as Map?)?['sections']) as Map? ?? const {}).entries)
           '${e.key}': [for (final x in (e.value as List? ?? const [])) Map<String, dynamic>.from(x as Map)],

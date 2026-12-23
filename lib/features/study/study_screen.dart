@@ -13,6 +13,9 @@ import '../certificates/certificate_screen.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../groups/groups_screens.dart' show myGroupsProvider;
+import '../library/group_materials.dart';
+import '../seminars/seminar_filters.dart' show seminarTypeLabel;
 
 String fmtHours(num n) =>
     n % 1 == 0 ? n.toInt().toString() : n.toStringAsFixed(1);
@@ -83,8 +86,21 @@ class StudyScreen extends ConsumerWidget {
                         _Graduate(g),
                       ],
                     ],
+                    if (d['card'] case final Map card when card['city'] != null || card['country'] != null)
+                      Padding(
+                        padding: const EdgeInsets.only(top: _gap),
+                        child: Card(
+                          child: ListTile(
+                            key: const Key('study-place'),
+                            leading: const Icon(Icons.place_outlined),
+                            title: Text(l.studyPlace([card['country'], card['city']].whereType<Object>().join(', '))),
+                          ),
+                        ),
+                      ),
+                    if (d['plan'] case final Map plan) Padding(padding: const EdgeInsets.only(top: _gap), child: _Plan(plan)),
                     const SizedBox(height: _gap),
                     _checkInCard(context, ref, l),
+                    ..._groupMaterials(context, ref, l),
                     ..._assignments(context, ref, l),
                     ..._quizzes(context, ref, l),
                     ..._certs(context, ref, l),
@@ -173,6 +189,51 @@ Future<void> _checkIn(BuildContext context, WidgetRef ref, AppLocalizations l) a
     };
   }
   if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+}
+
+/// «Матеріали групи»: видно лише учасникам навчальних груп.
+List<Widget> _groupMaterials(BuildContext context, WidgetRef ref, AppLocalizations l) {
+  final groups = ref.watch(myGroupsProvider).asData?.value['data'] as List?;
+  if (groups == null || groups.isEmpty) return const [];
+  return [
+    _Spaced(Card(
+      child: ListTile(
+        key: const Key('study-group-materials'),
+        leading: Icon(Icons.folder_shared_outlined, color: Theme.of(context).colorScheme.primary),
+        title: Text(l.studyGroupMaterials),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const GroupMaterialsScreen())),
+      ),
+    )),
+  ];
+}
+
+/// Семінари наступного рівня програми: пройдено / заплановано / не розпочато (M5-1).
+class _Plan extends StatelessWidget {
+  const _Plan(this.plan);
+  final Map plan;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return Card(
+      key: const Key('study-plan'),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Padding(padding: const EdgeInsets.fromLTRB(16, 8, 16, 0), child: Text(l.studyPlanTitle('${plan['level']}'), style: Theme.of(context).textTheme.titleSmall)),
+          for (final i in (plan['items'] as List).cast<Map>())
+            ListTile(
+              key: Key('plan:${i['type']}'),
+              dense: true,
+              leading: Icon(switch (i['state']) { 'done' => Icons.check_circle, 'planned' => Icons.event, _ => Icons.radio_button_unchecked }),
+              title: Text(seminarTypeLabel(l, '${i['type']}')),
+              subtitle: Text(switch (i['state']) { 'done' => l.planDone, 'planned' => l.planPlanned, _ => l.planNotStarted }),
+            ),
+        ]),
+      ),
+    );
+  }
 }
 
 /// Вход в задания викладачів: карточка видна, только если у студента есть хоть одно задание.

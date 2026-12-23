@@ -11,6 +11,7 @@ import '../../l10n/app_localizations.dart';
 import '../news/news_screen.dart';
 import '../notifications/notifications_screen.dart';
 import '../seminars/seminars.dart';
+import '../study/study_screen.dart' show studyProvider;
 
 /// Плитки главной (концепт 2×3). Состав задаётся локально; позже — из home_layout.json (контент без релиза).
 class HomeScreen extends ConsumerWidget {
@@ -29,7 +30,8 @@ class HomeScreen extends ConsumerWidget {
     if (dir != null && !ref.watch(allowedDirectionsProvider).contains(dir.code)) {
       WidgetsBinding.instance.addPostFrameCallback((_) => context.mounted ? context.go('/directions') : null);
     }
-    final isTeacher = ((ref.watch(sessionProvider).user?['roles'] as List?) ?? const []).contains('teacher');
+    final roles = ((ref.watch(sessionProvider).user?['roles'] as List?) ?? const []).cast<Object?>();
+    final isTeacher = roles.contains('teacher');
     // Плитки, доступні цьому напряму й ролі; склад, порядок і стан модулів накладає bootstrap (адмінка).
     final all = <String, _Tile>{
       if (has('schedule')) 'schedule': _Tile('schedule', l.tileSchedule, Icons.event, '/seminars'),
@@ -49,10 +51,13 @@ class HomeScreen extends ConsumerWidget {
     final tiles = <_Tile>[
       for (final id in order)
         if (all[id] case final t? when (boot.tiles.where((x) => x.id == id).firstOrNull?.visible ?? true) && boot.stateOf(id) != 'off')
-          boot.stateOf(id) == 'preview' ? t.asPreview() : t,
+          if (_allowed(boot, id, roles)) (boot.stateOf(id) == 'preview' ? t.asPreview() : t).withIcon(_icons[boot.tiles.where((x) => x.id == id).firstOrNull?.icon]),
     ];
     return Scaffold(
-      appBar: AppBar(title: Text(ref.tr('appTitle', l.appTitle)), actions: [
+      appBar: AppBar(title: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+        Text(ref.tr('appTitle', l.appTitle)),
+        Text('College of Osteopathy EECO', key: const Key('college-subtitle'), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w400)),
+      ]), actions: [
         if (dir != null)
           IconButton(
             key: const Key('switch-direction'),
@@ -77,6 +82,7 @@ class HomeScreen extends ConsumerWidget {
       body: CustomScrollView(slivers: [
         SliverToBoxAdapter(
           child: Column(children: [
+            if (tiles.any((t) => t.id == 'study')) const _CabinetCard(),
             if (boot.blockEnabled('next_seminar')) const _NextSeminarBlock(),
             if (boot.blockEnabled('news_carousel') && boot.stateOf('news') != 'off') _NewsBlock(limit: boot.blockLimit('news_carousel')),
           ]),
@@ -130,6 +136,53 @@ class _Tile {
 
   /// Модуль у режимі «превʼю»: плитка видима, але веде не в розділ, а на «скоро».
   _Tile asPreview() => _Tile(id, title, icon, null);
+  _Tile withIcon(IconData? other) => other == null ? this : _Tile(id, title, other, route, push: push);
+}
+
+/// Значки, які можна вибрати для плитки в адмінці.
+const _icons = <String?, IconData>{
+  'calendar': Icons.event, 'book': Icons.menu_book, 'school': Icons.school, 'body': Icons.accessibility_new, 'calculate': Icons.calculate,
+  'clock': Icons.schedule, 'news': Icons.newspaper, 'people': Icons.groups, 'star': Icons.star_outline, 'video': Icons.play_circle_outline,
+  'spa': Icons.spa_outlined, 'info': Icons.info_outline,
+};
+
+/// Плитка «лише для ролей»: порожній перелік ролей означає «усім».
+bool _allowed(Bootstrap boot, String id, List<Object?> mine) {
+  final only = boot.tiles.where((x) => x.id == id).firstOrNull?.roles ?? const <String>[];
+  return only.isEmpty || only.any(mine.contains);
+}
+
+/// Велика картка «Особистий кабінет» з прогресом програми (M2-2).
+class _CabinetCard extends ConsumerWidget {
+  const _CabinetCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final percent = (((ref.watch(studyProvider).asData?.value['card'] as Map?)?['hours'] as Map?)?['percent'] as num?)?.toDouble();
+    return Card(
+      margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        key: const Key('cabinet-card'),
+        onTap: () => context.push('/study'),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(l.homeCabinetOver, style: theme.textTheme.labelSmall),
+            const SizedBox(height: 2),
+            Text(l.homeCabinet, style: theme.textTheme.titleLarge?.copyWith(color: theme.colorScheme.primary)),
+            Text(l.homeCabinetSub, style: theme.textTheme.bodySmall),
+            if (percent != null) ...[
+              const SizedBox(height: 10),
+              LinearProgressIndicator(key: const Key('cabinet-progress'), value: percent / 100),
+            ],
+          ]),
+        ),
+      ),
+    );
+  }
 }
 
 /// Найближчий семінар, на який користувач записаний.

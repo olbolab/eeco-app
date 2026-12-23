@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/session.dart';
 import '../../l10n/app_localizations.dart';
+import '../../core/api.dart';
 
 /// Права на свои данные: копия данных (без кэширования на устройстве) и заявка на удаление.
 class MyDataScreen extends ConsumerStatefulWidget {
@@ -17,6 +18,7 @@ class MyDataScreen extends ConsumerStatefulWidget {
 
 class _MyDataScreenState extends ConsumerState<MyDataScreen> {
   bool _pending = false, _busy = false;
+  bool? _analytics;
 
   @override
   void initState() {
@@ -29,6 +31,10 @@ class _MyDataScreenState extends ConsumerState<MyDataScreen> {
       final r = await ref.read(apiProvider).dio.get('/me/data-requests');
       final list = (r.data as List).cast<Map>();
       if (mounted) setState(() => _pending = list.any((e) => e['status'] == 'new'));
+    } catch (_) {}
+    try {
+      final c = await ref.read(apiProvider).getMapFresh('/me/consents');
+      if (mounted) setState(() => _analytics = c['analytics'] == true);
     } catch (_) {}
   }
 
@@ -45,6 +51,29 @@ class _MyDataScreenState extends ConsumerState<MyDataScreen> {
       if (mounted) _say(l.retry);
     } finally {
       if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _email() async {
+    final l = AppLocalizations.of(context);
+    setState(() => _busy = true);
+    try {
+      final r = await ref.read(apiProvider).post('/me/data-export/email');
+      if (mounted) _say(l.myDataEmailSent('${r['sent_to']}'));
+    } on ApiException catch (e) {
+      if (mounted) _say(e.code == 'export.no_email' ? l.myDataNoEmail : l.retry);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _setAnalytics(bool v) async {
+    final l = AppLocalizations.of(context);
+    try {
+      await ref.read(apiProvider).putMap('/me/consents', {'analytics': v});
+      if (mounted) setState(() => _analytics = v);
+    } on ApiException {
+      if (mounted) _say(l.retry);
     }
   }
 
@@ -84,6 +113,11 @@ class _MyDataScreenState extends ConsumerState<MyDataScreen> {
         Text(l.myDataIntro),
         const SizedBox(height: 16),
         OutlinedButton.icon(key: const Key('copy-data'), onPressed: _busy ? null : _copy, icon: const Icon(Icons.copy), label: Text(l.myDataCopy)),
+        const SizedBox(height: 12),
+        OutlinedButton.icon(key: const Key('email-data'), onPressed: _busy ? null : _email, icon: const Icon(Icons.mail_outline), label: Text(l.myDataEmail)),
+        const SizedBox(height: 12),
+        if (_analytics != null)
+          SwitchListTile(key: const Key('analytics-consent'), contentPadding: EdgeInsets.zero, value: _analytics!, onChanged: _setAnalytics, title: Text(l.analyticsConsent), subtitle: Text(l.analyticsConsentSub)),
         const SizedBox(height: 12),
         if (_pending)
           Text(l.myDataDeletePending, key: const Key('delete-pending'))
