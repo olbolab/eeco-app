@@ -739,5 +739,9 @@
   "myDataMistake": "Zgłoś błąd w moich danych",
   "myDataMistakeHint": "Co jest nieprawidłowe i jak powinno być",
   "myDataMistakeSend": "Wyślij",
-  "myDataMistakeSent": "Dziękujemy. Administrator sprawdzi i poprawi."
+  "myDataMistakeSent": "Dziękujemy. Administrator sprawdzi i poprawi.",
+  "remindWeek": "Tydzień przed seminarium",
+  "remindDay": "Dzień przed seminarium",
+  "videoPlay": "Odtwórz",
+  "videoPause": "Pauza"
 }

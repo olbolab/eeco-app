@@ -1231,6 +1231,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get materialUnavailable => 'Ten materiał jest obecnie niedostępny';
 
   @override
+  String get materialNoOfflineCopy =>
+      'Brak połączenia, a ten materiał nie jest zapisany do przeglądania bez sieci. Otwórz go z internetem: jeśli administrator zezwolił na kopię offline, zostanie zapisany, a obok na liście pojawi się ikona zapisu.';
+
+  @override
   String get alumniTitle => 'Sieć absolwentów';
 
   @override
@@ -1986,4 +1990,16 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get myDataMistakeSent =>
       'Dziękujemy. Administrator sprawdzi i poprawi.';
+
+  @override
+  String get remindWeek => 'Tydzień przed seminarium';
+
+  @override
+  String get remindDay => 'Dzień przed seminarium';
+
+  @override
+  String get videoPlay => 'Odtwórz';
+
+  @override
+  String get videoPause => 'Pauza';
 }

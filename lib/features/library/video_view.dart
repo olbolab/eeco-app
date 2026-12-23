@@ -103,6 +103,7 @@ class _VideoViewState extends State<VideoView> {
         ),
         IconButton(
           key: const Key('play'),
+          tooltip: v.isPlaying ? l.videoPause : l.videoPlay,
           iconSize: 48,
           icon: Icon(v.isPlaying ? Icons.pause_circle : Icons.play_circle),
           onPressed: () => v.isPlaying ? _c.pause() : _c.play(),

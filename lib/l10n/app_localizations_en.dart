@@ -1230,6 +1230,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get materialUnavailable => 'This material is currently unavailable';
 
   @override
+  String get materialNoOfflineCopy =>
+      'No connection, and this material is not saved for offline viewing. Open it while online: if the administrator allowed an offline copy, it will be saved and a saved icon will appear next to it in the list.';
+
+  @override
   String get alumniTitle => 'Alumni network';
 
   @override
@@ -1983,4 +1987,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get myDataMistakeSent =>
       'Thank you. An administrator will check and correct it.';
+
+  @override
+  String get remindWeek => 'A week before the seminar';
+
+  @override
+  String get remindDay => 'A day before the seminar';
+
+  @override
+  String get videoPlay => 'Play';
+
+  @override
+  String get videoPause => 'Pause';
 }

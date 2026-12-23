@@ -114,6 +114,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
           if (_ctrl.text.isNotEmpty)
             IconButton(
               key: const Key('global-search-clear'),
+              tooltip: MaterialLocalizations.of(context).clearButtonTooltip,
               icon: const Icon(Icons.clear),
               onPressed: () {
                 _ctrl.clear();

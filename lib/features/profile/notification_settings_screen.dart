@@ -35,8 +35,15 @@ String notificationCategoryLabel(AppLocalizations l, String code) => switch (cod
 List<NotificationCategory> _parse(List<Map<String, dynamic>> rows) =>
     rows.map((e) => NotificationCategory(e['category'] as String, e['enabled'] as bool, e['required'] as bool? ?? false)).toList();
 
-final notificationSettingsProvider = FutureProvider.autoDispose<List<NotificationCategory>>((ref) async {
-  return _parse(await ref.watch(apiProvider).getList('/me/notification-settings'));
+/// Категорії та строки нагадувань (`7d`, `1d`); старий сервер строків не віддає.
+typedef NotificationSettings = ({List<NotificationCategory> categories, Map<String, bool> reminders});
+
+final notificationSettingsProvider = FutureProvider.autoDispose<NotificationSettings>((ref) async {
+  final m = await ref.watch(apiProvider).getMap('/me/notification-settings');
+  return (
+    categories: _parse([for (final r in m['data'] as List) Map<String, dynamic>.from(r as Map)]),
+    reminders: {for (final e in ((m['reminders'] as Map?) ?? const {}).entries) '${e.key}': e.value == true},
+  );
 });
 
 /// Категорії сповіщень: необов'язкові вмикаються й вимикаються, обов'язкові показані як «завжди увімкнено».
@@ -73,9 +80,9 @@ class _NotificationSettingsScreenState extends ConsumerState<NotificationSetting
       body: async.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(notificationSettingsProvider)),
-        data: (items) => ListView(children: [
+        data: (s) => ListView(children: [
           Padding(padding: const EdgeInsets.fromLTRB(16, 12, 16, 8), child: Text(l.notificationSettingsNote, style: Theme.of(context).textTheme.bodySmall)),
-          for (final c in items)
+          for (final c in s.categories) ...[
             c.required
                 ? ListTile(
                     key: Key('notif:${c.code}'),
@@ -89,6 +96,17 @@ class _NotificationSettingsScreenState extends ConsumerState<NotificationSetting
                     value: _pending[c.code] ?? c.enabled,
                     onChanged: (v) => _toggle(c.code, v),
                   ),
+            if (c.code == 'reminder' && (_pending[c.code] ?? c.enabled))
+              for (final t in s.reminders.entries)
+                SwitchListTile(
+                  key: Key('notif:reminder_${t.key}'),
+                  contentPadding: const EdgeInsetsDirectional.only(start: 40, end: 24),
+                  dense: true,
+                  title: Text(t.key == '7d' ? l.remindWeek : l.remindDay),
+                  value: _pending['reminder_${t.key}'] ?? t.value,
+                  onChanged: (v) => _toggle('reminder_${t.key}', v),
+                ),
+          ],
         ]),
       ),
     );

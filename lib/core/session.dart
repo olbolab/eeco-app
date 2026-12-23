@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'api.dart';
@@ -94,7 +93,7 @@ class SessionNotifier extends Notifier<Session> {
       _signIn('/auth/email/verify', {'email': email}, code, deviceId, platform);
 
   Future<void> _signIn(String path, Map<String, Object?> who, String code, String deviceId, String? platform) async {
-    platform ??= kIsWeb ? 'web' : 'android';
+    platform ??= apiPlatform();
     final api = ref.read(apiProvider);
     final r = await api.post(path, {...who, 'code': code, 'device': {'id': deviceId, 'platform': platform}});
     await api.tokens.write(r['access_token'] as String);

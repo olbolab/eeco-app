@@ -1697,6 +1697,18 @@ class RemoteLocalizations extends AppLocalizations {
   String get myDataMistakeSent => strings['myDataMistakeSent'] ?? base.myDataMistakeSent;
 
   @override
+  String get remindWeek => strings['remindWeek'] ?? base.remindWeek;
+
+  @override
+  String get remindDay => strings['remindDay'] ?? base.remindDay;
+
+  @override
+  String get videoPlay => strings['videoPlay'] ?? base.videoPlay;
+
+  @override
+  String get videoPause => strings['videoPause'] ?? base.videoPause;
+
+  @override
   String seatsLeft(int count) {
     final fromServer = strings['seatsLeft'];
     return fromServer == null ? base.seatsLeft(count) : _fill(fromServer, {'count': count});
