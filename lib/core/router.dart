@@ -77,6 +77,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/onboarding', builder: (_, _) => const OnboardingScreen()),
       GoRoute(path: '/login', builder: (_, _) => const LoginScreen()),
       GoRoute(path: '/consents', builder: (_, _) => const ConsentScreen()),
+      GoRoute(path: '/material/:id', builder: (_, st) => MaterialLinkScreen(id: int.tryParse(st.pathParameters['id']!) ?? 0)),
       GoRoute(path: '/search', builder: (_, _) => const SearchScreen()),
       GoRoute(path: '/notifications', builder: (_, _) => const NotificationsScreen()),
       GoRoute(path: '/seminars/:id', builder: (_, st) => SeminarDetailScreen(id: int.parse(st.pathParameters['id']!))),

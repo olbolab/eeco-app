@@ -1,12 +1,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/api.dart';
+import '../../core/push.dart' show openDeeplink;
 import '../../core/session.dart';
 import '../../core/retry_view.dart';
 import '../../core/queued_notice.dart';
 import '../../l10n/app_localizations.dart';
 import '../../core/skeleton.dart';
+import '../seminars/seminars.dart' show urlOpenerProvider;
 
 final notificationsProvider = FutureProvider.autoDispose((ref) => ref.watch(apiProvider).getList('/notifications'));
 
@@ -89,7 +92,10 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                       title: Text(n['title'] as String, style: TextStyle(fontWeight: n['read'] == true ? FontWeight.normal : FontWeight.bold)),
                       subtitle: Text(n['body'] as String),
                       onTap: () async {
+                        final router = GoRouter.of(context);
+                        final openUrl = ref.read(urlOpenerProvider);
                         await _read(n['id']);
+                        await openDeeplink(router, openUrl, n['deeplink'] as String?, push: true);
                       },
                     ),
                   if (first.length >= 100 && !_noMore)

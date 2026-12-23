@@ -26,6 +26,8 @@ void main() {
     expect(locationForDeeplink('eeco://calculators/a%20b'), '/calculators');
     expect(locationForDeeplink('https://evil.example/study'), '/notifications');
     expect(locationForDeeplink('eeco://nonsense'), '/notifications');
+    expect(locationForDeeplink('eeco://material/7'), '/material/7');
+    expect(locationForDeeplink('eeco://material/abc'), '/library');
     expect(locationForDeeplink('::not a uri::'), '/notifications');
   });
 

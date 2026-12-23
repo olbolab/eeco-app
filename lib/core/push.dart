@@ -4,8 +4,10 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../features/notifications/notifications_screen.dart';
+import '../features/seminars/seminars.dart' show urlOpenerProvider;
 import 'api.dart';
 import 'router.dart';
 import 'session.dart';
@@ -82,6 +84,8 @@ String locationForDeeplink(String? link) {
       return arg != null && RegExp(r'^\d+$').hasMatch(arg) ? '/seminars/$arg' : '/seminars';
     case 'library':
       return '/library';
+    case 'material':
+      return arg != null && RegExp(r'^\d+$').hasMatch(arg) ? '/material/$arg' : '/library';
     case 'assignments':
       return '/assignments';
     case 'study':
@@ -109,6 +113,23 @@ String locationForDeeplink(String? link) {
       return arg != null && RegExp(r'^\d+$').hasMatch(arg) ? '/certificate/$arg' : '/study';
   }
   return '/notifications';
+}
+
+/// Відкриває посилання зі сповіщення: https — у браузері, eeco:// — відповідний екран. [push] зберігає «Назад».
+Future<void> openDeeplink(GoRouter router, Future<bool> Function(Uri) openUrl, String? link, {bool push = false}) async {
+  if (link != null && link.startsWith('https://')) {
+    final u = Uri.tryParse(link);
+    if (u != null) await openUrl(u);
+    return;
+  }
+  final to = locationForDeeplink(link);
+  // Вкладки нижнього меню відкриваються переходом, а не поверх поточного екрана.
+  const tabs = ['/home', '/seminars', '/library', '/profile'];
+  if (push && !tabs.contains(to) && to != '/notifications') {
+    router.push(to);
+  } else if (!push || to != '/notifications') {
+    router.go(to);
+  }
 }
 
 /// Подключает push, пока пользователь вошёл: токен → сервер, свежие сообщения → список, нажатие → нужный экран.
@@ -155,7 +176,7 @@ final pushControllerProvider = Provider<void>((ref) {
         report(m, 'opened');
         ref.invalidate(notificationsProvider);
         ref.invalidate(unreadCountProvider);
-        ref.read(routerProvider).go(locationForDeeplink(m.deeplink));
+        openDeeplink(ref.read(routerProvider), ref.read(urlOpenerProvider), m.deeplink);
       }));
   }
 
