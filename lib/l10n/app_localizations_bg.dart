@@ -203,6 +203,9 @@ class AppLocalizationsBg extends AppLocalizations {
   String get soon => 'Скоро';
 
   @override
+  String get loadingLabel => 'Зареждане…';
+
+  @override
   String get register => 'Запиши се';
 
   @override

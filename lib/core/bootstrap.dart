@@ -9,7 +9,7 @@ import 'theme.dart';
 
 /// Відповідь `GET /app/bootstrap`: мінімальна версія, стани модулів, склад головного екрана.
 class Bootstrap {
-  const Bootstrap({this.minVersion = const {}, this.modules = const {}, this.tiles = const [], this.blocks = const [], this.emailLogin = false, this.directionsEnabled = false, this.directionSections = const {}, this.onboarding = true, this.languages = const []});
+  const Bootstrap({this.minVersion = const {}, this.modules = const {}, this.tiles = const [], this.blocks = const [], this.banners = const [], this.emailLogin = false, this.directionsEnabled = false, this.directionSections = const {}, this.onboarding = true, this.languages = const []});
   final Map<String, String> minVersion;
 
   /// Мови інтерфейсу, додані в адмінці без випуску застосунку.
@@ -23,6 +23,9 @@ class Bootstrap {
   final Map<String, Object?> modules;
   final List<({String id, bool visible, String? icon, List<String> roles})> tiles;
   final List<({String type, bool enabled, int limit})> blocks;
+
+  /// Оголошення над плитками (адмінка → «Банери головного екрана»): сервер віддає лише ті, що діють сьогодні.
+  final List<HomeBanner> banners;
 
   /// Вхід за кодом на e-mail увімкнено на сервері (`auth.email_login`); SMS лишається основним.
   final bool emailLogin;
@@ -44,6 +47,7 @@ class Bootstrap {
       modules: Map<String, Object?>.from((j['modules'] as Map?) ?? const {}),
       tiles: [for (final t in (home['tiles'] as List?) ?? const []) (id: t['id'] as String, visible: t['visible'] as bool? ?? true, icon: t['icon'] as String?, roles: [for (final r in (t['roles'] as List?) ?? const []) '$r'])],
       blocks: [for (final b in (home['blocks'] as List?) ?? const []) (type: b['type'] as String, enabled: b['enabled'] as bool? ?? false, limit: (b['limit'] as num?)?.toInt() ?? 3)],
+      banners: [for (final b in (home['banners'] as List?) ?? const []) if (b is Map) ?HomeBanner.parse(b)],
       emailLogin: ((j['auth'] as Map?)?['email_login']) == true,
       directionsEnabled: ((j['directions'] as Map?)?['enabled']) == true,
       onboarding: j['onboarding'] != false,
@@ -66,6 +70,29 @@ class Bootstrap {
 
   bool blockEnabled(String type) => blocks.any((b) => b.type == type && b.enabled);
   int blockLimit(String type) => blocks.where((b) => b.type == type).map((b) => b.limit).firstOrNull ?? 3;
+}
+
+/// Банер головного екрана: текст мовами (українська завжди є), стиль, куди веде натискання, для яких ролей.
+class HomeBanner {
+  const HomeBanner({required this.id, required this.style, required this.text, this.route, this.roles = const []});
+  final String id;
+
+  /// info | success | warning
+  final String style;
+  final Map<String, String> text;
+
+  /// Ідентифікатор плитки, на яку веде натискання (наприклад `news`).
+  final String? route;
+  final List<String> roles;
+
+  static HomeBanner? parse(Map b) {
+    final text = {for (final e in ((b['text'] as Map?) ?? const {}).entries) if ('${e.value}'.trim().isNotEmpty) '${e.key}': '${e.value}'};
+    if (text.isEmpty) return null;
+    return HomeBanner(id: '${b['id']}', style: '${b['style'] ?? 'info'}', text: text, route: b['route'] as String?, roles: [for (final r in (b['roles'] as List?) ?? const []) '$r']);
+  }
+
+  /// Текст мовою інтерфейсу; немає такої — англійською, потім українською.
+  String textFor(String lang) => text[lang] ?? text['uk'] ?? text.values.first;
 }
 
 final bootstrapProvider = FutureProvider<Bootstrap>((ref) async {

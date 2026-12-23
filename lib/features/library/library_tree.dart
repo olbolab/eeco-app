@@ -5,6 +5,7 @@ import '../../core/retry_view.dart';
 import '../../core/session.dart';
 import '../../l10n/app_localizations.dart';
 import 'library_screen.dart';
+import '../../core/skeleton.dart';
 
 /// Структура бібліотеки «напрям → рівень → тема» з кількістю доступних матеріалів.
 final libraryTreeProvider = FutureProvider.autoDispose<List<Map<String, dynamic>>>((ref) => ref.watch(apiProvider).getList('/library/tree'));
@@ -19,7 +20,7 @@ class LibraryTreeScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l.libraryStructure)),
       body: async.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => const SkeletonList(),
         error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(libraryTreeProvider)),
         data: (dirs) => dirs.isEmpty
             ? Center(child: Text(l.empty, key: const Key('tree-empty')))

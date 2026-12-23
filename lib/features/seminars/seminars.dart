@@ -10,6 +10,7 @@ import '../../core/session.dart';
 import '../../l10n/app_localizations.dart';
 import 'seminar_filters.dart';
 import 'seminar_month.dart';
+import '../../core/skeleton.dart';
 
 class Seminar {
   Seminar({
@@ -276,7 +277,7 @@ class _SeminarList extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final async = ref.watch(seminarsProvider);
     return async.when(
-      loading: () => const Center(child: CircularProgressIndicator()),
+      loading: () => const SkeletonList(),
       error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(seminarsProvider)),
       data: (items) => items.isEmpty
           ? Center(child: Text(l.empty))

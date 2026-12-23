@@ -63,6 +63,7 @@
   "tileCalculators": "Калькуляторы",
   "tileBioclock": "Биочасы",
   "soon": "Скоро",
+  "loadingLabel": "Загрузка…",
   "register": "Записаться",
   "cancelRegistration": "Отменить запись",
   "joinWaitlist": "Встать в резервный список",

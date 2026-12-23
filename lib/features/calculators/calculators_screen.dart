@@ -14,6 +14,7 @@ import '../../core/retry_view.dart';
 import '../../l10n/app_localizations.dart';
 import '../atlas/atlas_screen.dart' show elementName;
 import '../../core/disclaimer.dart';
+import '../../core/skeleton.dart';
 
 final calculatorsProvider = FutureProvider.autoDispose((ref) => ref.watch(apiProvider).getList('/calculators'));
 final calculatorProvider = FutureProvider.autoDispose.family<Map<String, dynamic>, String>((ref, code) => ref.watch(apiProvider).getMap('/calculators/$code'));
@@ -26,7 +27,7 @@ class CalculatorsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l.calcTitle)),
       body: ref.watch(calculatorsProvider).when(
-            loading: () => const Center(child: CircularProgressIndicator()),
+            loading: () => const SkeletonList(),
             error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(calculatorsProvider)),
             data: (items) => items.isEmpty
                 ? Center(child: Padding(padding: const EdgeInsets.all(24), child: Text(l.calcEmpty, key: const Key('calc-empty'), textAlign: TextAlign.center)))
@@ -112,7 +113,7 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(async.asData?.value['title'] as String? ?? widget.code)),
       body: async.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => const SkeletonList(),
         // 404: калькулятора з таким кодом ще немає (контент надає коледж): це не проблема мережі.
         error: (e, _) => Center(child: Text(e is ApiException && !e.isNetwork ? l.soon : l.networkError)),
         data: (c) => _body(context, l, c),

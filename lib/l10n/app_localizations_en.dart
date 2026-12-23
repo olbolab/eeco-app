@@ -203,6 +203,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get soon => 'Coming soon';
 
   @override
+  String get loadingLabel => 'Loading…';
+
+  @override
   String get register => 'Register';
 
   @override

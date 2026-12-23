@@ -203,6 +203,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get soon => 'Скоро';
 
   @override
+  String get loadingLabel => 'Завантаження…';
+
+  @override
   String get register => 'Записатися';
 
   @override

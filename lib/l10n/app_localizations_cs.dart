@@ -203,6 +203,9 @@ class AppLocalizationsCs extends AppLocalizations {
   String get soon => 'Již brzy';
 
   @override
+  String get loadingLabel => 'Načítání…';
+
+  @override
   String get register => 'Přihlásit se';
 
   @override

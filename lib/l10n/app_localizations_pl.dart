@@ -203,6 +203,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get soon => 'Wkrótce';
 
   @override
+  String get loadingLabel => 'Ładowanie…';
+
+  @override
   String get register => 'Zapisz się';
 
   @override

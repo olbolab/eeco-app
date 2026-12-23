@@ -17,6 +17,7 @@ import '../../l10n/app_localizations.dart';
 import '../groups/groups_screens.dart' show myGroupsProvider;
 import '../library/group_materials.dart';
 import '../seminars/seminar_filters.dart' show seminarTypeLabel;
+import '../../core/skeleton.dart';
 
 String fmtHours(num n) =>
     n % 1 == 0 ? n.toInt().toString() : n.toStringAsFixed(1);
@@ -37,7 +38,7 @@ class StudyScreen extends ConsumerWidget {
       body: ref
           .watch(studyProvider)
           .when(
-            loading: () => const Center(child: CircularProgressIndicator()),
+            loading: () => const SkeletonList(),
             error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(studyProvider)),
             data: (d) {
               final items = (d['items'] as List).cast<Map>();

@@ -7,6 +7,7 @@ import 'core/app_lock.dart';
 import 'core/bootstrap.dart';
 import 'core/locale.dart';
 import 'core/push.dart';
+import 'core/reduce_motion.dart';
 import 'core/remote_l10n.dart';
 import 'core/router.dart';
 import 'core/texts.dart';
@@ -43,8 +44,10 @@ class EecoApp extends ConsumerWidget {
         ...AppLocalizations.localizationsDelegates.skip(1), // перший — вбудований делегат, його замінює наш
       ],
       routerConfig: ref.watch(routerProvider),
-      builder: (context, child) => WebTestBanner(
-        child: UpdateGate(child: AppLockGate(lockScreen: (_) => const LockScreen(), child: child ?? const SizedBox.shrink())),
+      builder: (context, child) => ReduceMotion(
+        child: WebTestBanner(
+          child: UpdateGate(child: AppLockGate(lockScreen: (_) => const LockScreen(), child: child ?? const SizedBox.shrink())),
+        ),
       ),
     );
   }

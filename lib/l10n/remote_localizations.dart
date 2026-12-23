@@ -200,6 +200,9 @@ class RemoteLocalizations extends AppLocalizations {
   String get soon => strings['soon'] ?? base.soon;
 
   @override
+  String get loadingLabel => strings['loadingLabel'] ?? base.loadingLabel;
+
+  @override
   String get register => strings['register'] ?? base.register;
 
   @override

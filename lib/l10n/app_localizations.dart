@@ -481,6 +481,12 @@ abstract class AppLocalizations {
   /// **'Coming soon'**
   String get soon;
 
+  /// No description provided for @loadingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading…'**
+  String get loadingLabel;
+
   /// No description provided for @register.
   ///
   /// In en, this message translates to:

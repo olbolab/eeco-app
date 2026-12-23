@@ -10,6 +10,7 @@ import '../../core/retry_view.dart';
 import '../../l10n/app_localizations.dart';
 import '../../core/mini_markdown.dart';
 import '../seminars/seminars.dart' show urlOpenerProvider;
+import '../../core/skeleton.dart';
 
 class NewsItem {
   const NewsItem({required this.id, required this.title, this.summary, this.imageUrl, this.pinned = false, this.publishedAt, this.cursor, this.body, this.videoUrl});
@@ -93,7 +94,7 @@ class NewsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l.tileNews)),
       body: async.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => const SkeletonList(),
         error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(newsListProvider)),
         data: (s) => s.items.isEmpty
             ? Center(child: Text(l.newsEmpty))
@@ -159,7 +160,7 @@ class NewsDetailScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l.tileNews)),
       body: async.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => const SkeletonList(),
         error: (e, _) => e is ApiException && e.status == 404
             ? Center(child: Text(l.newsGone, key: const Key('news-gone')))
             : RetryView(error: e, onRetry: () => ref.invalidate(newsItemProvider(id))),

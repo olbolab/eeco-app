@@ -5,6 +5,7 @@ import '../../core/retry_view.dart';
 import '../../core/session.dart';
 import '../../l10n/app_localizations.dart';
 import 'library_screen.dart' show MaterialViewer;
+import '../../core/skeleton.dart';
 
 final groupMaterialsProvider = FutureProvider.autoDispose((ref) => ref.watch(apiProvider).getList('/library/materials?group=1'));
 
@@ -18,7 +19,7 @@ class GroupMaterialsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l.studyGroupMaterials)),
       body: ref.watch(groupMaterialsProvider).when(
-            loading: () => const Center(child: CircularProgressIndicator()),
+            loading: () => const SkeletonList(),
             error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(groupMaterialsProvider)),
             data: (items) => RefreshIndicator(
               onRefresh: () async => ref.invalidate(groupMaterialsProvider),

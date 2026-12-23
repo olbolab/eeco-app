@@ -6,6 +6,7 @@ import '../../core/session.dart';
 import '../../core/retry_view.dart';
 import '../../core/queued_notice.dart';
 import '../../l10n/app_localizations.dart';
+import '../../core/skeleton.dart';
 
 final notificationsProvider = FutureProvider.autoDispose((ref) => ref.watch(apiProvider).getList('/notifications'));
 
@@ -73,7 +74,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
         ),
       ]),
       body: async.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => const SkeletonList(),
         error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(notificationsProvider)),
         data: (first) {
           final items = [...first, ..._older];

@@ -13,6 +13,7 @@ import '../../l10n/app_localizations.dart';
 import '../library/lock_text.dart';
 import '../library/library_screen.dart';
 import '../seminars/seminars.dart' show urlOpenerProvider;
+import '../../core/skeleton.dart';
 
 final coursesProvider = FutureProvider.autoDispose((ref) {
   final lang = ref.watch(localeProvider).languageCode;
@@ -54,7 +55,7 @@ class CoursesScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(alumni ? l.alumniCoursesTitle : l.coursesTitle)),
       body: ref.watch(provider).when(
-            loading: () => const Center(child: CircularProgressIndicator()),
+            loading: () => const SkeletonList(),
             error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(provider)),
             data: (items) => items.isEmpty
                 ? Center(child: Text(l.coursesEmpty, key: const Key('courses-empty')))

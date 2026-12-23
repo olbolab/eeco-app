@@ -15,6 +15,7 @@ import '../../core/queued_notice.dart';
 import '../../l10n/app_localizations.dart';
 import '../assignments/assignments_screen.dart' show fmtDue;
 import '../study/study_screen.dart' show fmtHours;
+import '../../core/skeleton.dart';
 
 final teacherHoursProvider = FutureProvider.autoDispose((ref) => ref.watch(apiProvider).getMap('/teacher/hours'));
 
@@ -27,7 +28,7 @@ class TeacherHoursScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l.teacherHoursTitle)),
       body: ref.watch(teacherHoursProvider).when(
-            loading: () => const Center(child: CircularProgressIndicator()),
+            loading: () => const SkeletonList(),
             error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(teacherHoursProvider)),
             data: (d) {
               final items = (d['items'] as List).cast<Map>();
@@ -74,7 +75,7 @@ class TeacherSeminarsScreen extends ConsumerWidget {
       body: ref
           .watch(teacherSeminarsProvider)
           .when(
-            loading: () => const Center(child: CircularProgressIndicator()),
+            loading: () => const SkeletonList(),
             error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(teacherSeminarsProvider)),
             data: (items) => items.isEmpty
                 ? Center(
@@ -189,7 +190,7 @@ class _TeacherRosterState extends ConsumerState<TeacherRosterScreen> {
       body: ref
           .watch(_rosterProvider(widget.id))
           .when(
-            loading: () => const Center(child: CircularProgressIndicator()),
+            loading: () => const SkeletonList(),
             error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(_rosterProvider(widget.id))),
             data: (d) {
               final canMark = (d['seminar'] as Map)['can_mark'] == true;
@@ -440,7 +441,7 @@ class TeacherAssignmentsScreen extends ConsumerWidget {
       appBar: AppBar(title: Text(l.assignmentsTitle)),
       floatingActionButton: FloatingActionButton(key: const Key('assignment-add'), tooltip: l.assignmentsNew, onPressed: () => _create(context, ref), child: const Icon(Icons.add)),
       body: ref.watch(_teacherAssignmentsProvider(id)).when(
-            loading: () => const Center(child: CircularProgressIndicator()),
+            loading: () => const SkeletonList(),
             error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(_teacherAssignmentsProvider(id))),
             data: (items) => items.isEmpty
                 ? Center(child: Text(l.assignmentsEmpty, key: const Key('t-assignments-empty')))
@@ -511,7 +512,7 @@ class TeacherFeedbackScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l.feedbackTitle)),
       body: ref.watch(_teacherFeedbackProvider(assignmentId)).when(
-            loading: () => const Center(child: CircularProgressIndicator()),
+            loading: () => const SkeletonList(),
             error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(_teacherFeedbackProvider(assignmentId))),
             data: (items) => ListView(children: [
               for (final p in items)
@@ -581,7 +582,7 @@ class TeacherMaterialsScreen extends ConsumerWidget {
       appBar: AppBar(title: Text(l.teacherMaterials)),
       floatingActionButton: FloatingActionButton(key: const Key('material-add'), tooltip: l.teacherMaterialUpload, onPressed: () => _upload(context, ref), child: const Icon(Icons.upload_file)),
       body: ref.watch(_teacherMaterialsProvider).when(
-            loading: () => const Center(child: CircularProgressIndicator()),
+            loading: () => const SkeletonList(),
             error: (e, _) => RetryView(error: e, onRetry: () => ref.invalidate(_teacherMaterialsProvider)),
             data: (items) => items.isEmpty
                 ? Center(child: Text(l.teacherMaterialsEmpty, key: const Key('materials-empty')))
