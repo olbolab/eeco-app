@@ -469,6 +469,7 @@
     }
   },
   "materialUnavailable": "Ten materiał jest obecnie niedostępny",
+  "materialNoOfflineCopy": "Brak połączenia, a ten materiał nie jest zapisany do przeglądania bez sieci. Otwórz go z internetem: jeśli administrator zezwolił na kopię offline, zostanie zapisany, a obok na liście pojawi się ikona zapisu.",
   "tileCourses": "Kursy",
   "coursesTitle": "Kursy online",
   "coursesEmpty": "Brak kursów",

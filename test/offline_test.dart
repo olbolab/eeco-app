@@ -182,5 +182,32 @@ void main() {
       await t.pumpWidget(const SizedBox());
       await t.pump(const Duration(seconds: 1));
     });
+
+    testWidgets('offline copy not allowed: without network the viewer explains why nothing opens', (t) async {
+      final cache = MemoryCacheStore();
+      final noCopy = {...routes, 'POST /library/materials/5/access': (200, {'url': 'http://x/file/5', 'watermark': {'text': 'Олена П · #1', 'opacity': 0.12}, 'offline': {'allowed': false, 'ttl_days': 30}})};
+      final online = FakeAdapter(Map.of(noCopy))..raw['GET http://x/file/5'] = [37, 80, 68, 70];
+      await t.pumpWidget(appWith(online, token: 'tok', cache: cache, extra: pdf()));
+      await t.pumpAndSettle();
+      await t.tap(find.byIcon(Icons.menu_book).last);
+      await t.pumpAndSettle();
+      await t.tap(find.text('Конспект'));
+      await t.pumpAndSettle();
+      expect(cache.data.keys, isNot(contains('offline:5')));
+      await t.pumpWidget(const SizedBox());
+      await t.pump(const Duration(seconds: 1));
+
+      final off = FakeAdapter(Map.of(noCopy))..offline = true;
+      await t.pumpWidget(appWith(off, token: 'tok', cache: cache, extra: pdf()));
+      await t.pumpAndSettle();
+      await t.tap(find.byIcon(Icons.menu_book).last);
+      await t.pumpAndSettle();
+      await t.tap(find.text('Конспект'));
+      await t.pumpAndSettle();
+      expect(find.byKey(const Key('no-offline-copy')), findsOneWidget);
+      expect(find.textContaining('не збережено для перегляду без мережі'), findsOneWidget);
+      await t.pumpWidget(const SizedBox());
+      await t.pump(const Duration(seconds: 1));
+    });
   });
 }
