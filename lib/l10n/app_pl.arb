@@ -729,5 +729,14 @@
   "photoCropTitle": "Przycinanie zdjęcia",
   "photoCropHint": "Przesuń i powiększ zdjęcie tak, aby twarz była wewnątrz kwadratu.",
   "photoCropSave": "Użyj zdjęcia",
-  "photoCropCancel": "Anuluj"
+  "photoCropCancel": "Anuluj",
+  "tileBranch": "Mój oddział",
+  "pushPromptTitle": "Włączyć powiadomienia?",
+  "pushPromptText": "Poinformujemy o zmianach w harmonogramie, nowych materiałach i odpowiedziach na Twoje zgłoszenia.",
+  "pushPromptAllow": "Włącz",
+  "pushPromptLater": "Później",
+  "myDataMistake": "Zgłoś błąd w moich danych",
+  "myDataMistakeHint": "Co jest nieprawidłowe i jak powinno być",
+  "myDataMistakeSend": "Wyślij",
+  "myDataMistakeSent": "Dziękujemy. Administrator sprawdzi i poprawi."
 }

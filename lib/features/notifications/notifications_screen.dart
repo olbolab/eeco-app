@@ -1,12 +1,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/api.dart';
+import '../../core/push.dart' show openDeeplink;
 import '../../core/session.dart';
 import '../../core/retry_view.dart';
 import '../../core/queued_notice.dart';
 import '../../l10n/app_localizations.dart';
 import '../../core/skeleton.dart';
+import '../seminars/seminars.dart' show urlOpenerProvider;
 
 final notificationsProvider = FutureProvider.autoDispose((ref) => ref.watch(apiProvider).getList('/notifications'));
 
@@ -66,12 +69,10 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
     final async = ref.watch(notificationsProvider);
     return Scaffold(
       appBar: AppBar(title: Text(l.notifications), actions: [
-        TextButton(
-          onPressed: () async {
-            await _read(null);
-          },
-          child: Text(l.markAllRead),
-        ),
+        if (MediaQuery.textScalerOf(context).scale(1) > 1.3)
+          IconButton(tooltip: l.markAllRead, icon: const Icon(Icons.done_all), onPressed: () => _read(null))
+        else
+          TextButton(onPressed: () => _read(null), child: Text(l.markAllRead)),
       ]),
       body: async.when(
         loading: () => const SkeletonList(),
@@ -89,7 +90,10 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                       title: Text(n['title'] as String, style: TextStyle(fontWeight: n['read'] == true ? FontWeight.normal : FontWeight.bold)),
                       subtitle: Text(n['body'] as String),
                       onTap: () async {
+                        final router = GoRouter.of(context);
+                        final openUrl = ref.read(urlOpenerProvider);
                         await _read(n['id']);
+                        await openDeeplink(router, openUrl, n['deeplink'] as String?, push: true);
                       },
                     ),
                   if (first.length >= 100 && !_noMore)

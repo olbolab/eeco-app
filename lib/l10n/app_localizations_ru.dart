@@ -1952,4 +1952,32 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get photoCropCancel => 'Отмена';
+
+  @override
+  String get tileBranch => 'Мой филиал';
+
+  @override
+  String get pushPromptTitle => 'Включить уведомления?';
+
+  @override
+  String get pushPromptText =>
+      'Сообщим об изменениях расписания, новых материалах и ответах на ваши заявки.';
+
+  @override
+  String get pushPromptAllow => 'Включить';
+
+  @override
+  String get pushPromptLater => 'Позже';
+
+  @override
+  String get myDataMistake => 'Сообщить об ошибке в моих данных';
+
+  @override
+  String get myDataMistakeHint => 'Что именно неверно и как должно быть';
+
+  @override
+  String get myDataMistakeSend => 'Отправить';
+
+  @override
+  String get myDataMistakeSent => 'Спасибо. Администратор проверит и исправит.';
 }

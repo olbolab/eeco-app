@@ -1957,4 +1957,33 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get photoCropCancel => 'Anuluj';
+
+  @override
+  String get tileBranch => 'Mój oddział';
+
+  @override
+  String get pushPromptTitle => 'Włączyć powiadomienia?';
+
+  @override
+  String get pushPromptText =>
+      'Poinformujemy o zmianach w harmonogramie, nowych materiałach i odpowiedziach na Twoje zgłoszenia.';
+
+  @override
+  String get pushPromptAllow => 'Włącz';
+
+  @override
+  String get pushPromptLater => 'Później';
+
+  @override
+  String get myDataMistake => 'Zgłoś błąd w moich danych';
+
+  @override
+  String get myDataMistakeHint => 'Co jest nieprawidłowe i jak powinno być';
+
+  @override
+  String get myDataMistakeSend => 'Wyślij';
+
+  @override
+  String get myDataMistakeSent =>
+      'Dziękujemy. Administrator sprawdzi i poprawi.';
 }

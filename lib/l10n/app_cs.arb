@@ -729,5 +729,14 @@
   "photoCropTitle": "Oříznutí fotografie",
   "photoCropHint": "Posuňte a přibližte fotografii tak, aby byl obličej uvnitř čtverce.",
   "photoCropSave": "Použít fotografii",
-  "photoCropCancel": "Zrušit"
+  "photoCropCancel": "Zrušit",
+  "tileBranch": "Moje pobočka",
+  "pushPromptTitle": "Zapnout oznámení?",
+  "pushPromptText": "Dáme vám vědět o změnách rozvrhu, nových materiálech a odpovědích na vaše žádosti.",
+  "pushPromptAllow": "Zapnout",
+  "pushPromptLater": "Později",
+  "myDataMistake": "Nahlásit chybu v mých údajích",
+  "myDataMistakeHint": "Co je špatně a jak to má být",
+  "myDataMistakeSend": "Odeslat",
+  "myDataMistakeSent": "Děkujeme. Správce to zkontroluje a opraví."
 }

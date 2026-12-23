@@ -3684,6 +3684,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cancel'**
   String get photoCropCancel;
+
+  /// No description provided for @tileBranch.
+  ///
+  /// In en, this message translates to:
+  /// **'My branch'**
+  String get tileBranch;
+
+  /// No description provided for @pushPromptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on notifications?'**
+  String get pushPromptTitle;
+
+  /// No description provided for @pushPromptText.
+  ///
+  /// In en, this message translates to:
+  /// **'We will tell you about schedule changes, new materials and replies to your requests.'**
+  String get pushPromptText;
+
+  /// No description provided for @pushPromptAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get pushPromptAllow;
+
+  /// No description provided for @pushPromptLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get pushPromptLater;
+
+  /// No description provided for @myDataMistake.
+  ///
+  /// In en, this message translates to:
+  /// **'Report a mistake in my data'**
+  String get myDataMistake;
+
+  /// No description provided for @myDataMistakeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What is wrong and what it should be'**
+  String get myDataMistakeHint;
+
+  /// No description provided for @myDataMistakeSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get myDataMistakeSend;
+
+  /// No description provided for @myDataMistakeSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you. An administrator will check and correct it.'**
+  String get myDataMistakeSent;
 }
 
 class _AppLocalizationsDelegate

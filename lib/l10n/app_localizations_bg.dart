@@ -1956,4 +1956,33 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get photoCropCancel => 'Отказ';
+
+  @override
+  String get tileBranch => 'Моят клон';
+
+  @override
+  String get pushPromptTitle => 'Да включим ли известията?';
+
+  @override
+  String get pushPromptText =>
+      'Ще ви съобщаваме за промени в графика, нови материали и отговори на вашите заявки.';
+
+  @override
+  String get pushPromptAllow => 'Включи';
+
+  @override
+  String get pushPromptLater => 'По-късно';
+
+  @override
+  String get myDataMistake => 'Съобщете за грешка в моите данни';
+
+  @override
+  String get myDataMistakeHint => 'Какво не е вярно и как трябва да бъде';
+
+  @override
+  String get myDataMistakeSend => 'Изпрати';
+
+  @override
+  String get myDataMistakeSent =>
+      'Благодарим. Администратор ще провери и поправи.';
 }

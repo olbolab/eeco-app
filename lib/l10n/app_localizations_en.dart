@@ -1954,4 +1954,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get photoCropCancel => 'Cancel';
+
+  @override
+  String get tileBranch => 'My branch';
+
+  @override
+  String get pushPromptTitle => 'Turn on notifications?';
+
+  @override
+  String get pushPromptText =>
+      'We will tell you about schedule changes, new materials and replies to your requests.';
+
+  @override
+  String get pushPromptAllow => 'Turn on';
+
+  @override
+  String get pushPromptLater => 'Later';
+
+  @override
+  String get myDataMistake => 'Report a mistake in my data';
+
+  @override
+  String get myDataMistakeHint => 'What is wrong and what it should be';
+
+  @override
+  String get myDataMistakeSend => 'Send';
+
+  @override
+  String get myDataMistakeSent =>
+      'Thank you. An administrator will check and correct it.';
 }

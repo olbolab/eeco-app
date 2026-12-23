@@ -205,7 +205,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
           ),
         ],
       ]),
-      subtitle: locked ? Text(_reason(l, m)) : Text(_subtitle(l, m), key: Key('material-sub-${m['id']}')),
+      subtitle: locked ? Text(lockReason(l, m)) : Text(_subtitle(l, m), key: Key('material-sub-${m['id']}')),
       trailing: Row(mainAxisSize: MainAxisSize.min, children: [
         if (offline.contains(m['id'])) const Icon(Icons.download_done, key: Key('offline-mark')),
         if (!locked)
@@ -220,18 +220,45 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
       onTap: locked ? null : () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => MaterialViewer(material: m))).then((_) => ref.invalidate(libraryProvider)),
     );
   }
+}
 
-  String _reason(AppLocalizations l, Map<String, dynamic> m) {
-    final meta = m['lock_meta'];
-    if (meta is! Map) return l.locked;
-    final level = meta['required_level'];
-    if (level is int) return levelLockText(l, level);
-    final seminars = meta['seminars'];
-    if (seminars is List && seminars.isNotEmpty) return l.lockedSeminar(seminars.join(', '));
-    final groups = meta['groups'];
-    if (groups is List && groups.isNotEmpty) return l.lockedGroup(groups.join(', '));
-    return l.locked;
+/// Матеріал за посиланням зі сповіщення (eeco://material/7). Права перевіряє сервер: закритий показує причину.
+class MaterialLinkScreen extends ConsumerWidget {
+  const MaterialLinkScreen({super.key, required this.id});
+  final int id;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    Widget page(Widget body) => Scaffold(appBar: AppBar(title: Text(l.tabMaterials)), body: body);
+    return ref.watch(materialByIdProvider(id)).when(
+          loading: () => page(const SkeletonList()),
+          error: (e, _) => page(RetryView(error: e, onRetry: () => ref.invalidate(materialByIdProvider(id)))),
+          data: (rows) {
+            final m = rows.where((x) => x['id'] == id).firstOrNull;
+            if (m == null) return page(Center(key: const Key('material-missing'), child: Text(l.empty)));
+            if (m['locked'] == true) {
+              return page(ListTile(key: const Key('material-locked'), leading: const Icon(Icons.lock_outline), title: Text(m['title'] as String), subtitle: Text(lockReason(l, m))));
+            }
+            return MaterialViewer(material: m);
+          },
+        );
   }
+}
+
+final materialByIdProvider = FutureProvider.autoDispose.family<List<Map<String, dynamic>>, int>((ref, id) => ref.watch(apiProvider).getList('/library/materials?id=$id'));
+
+/// Чому матеріал закрито (за lock_meta сервера).
+String lockReason(AppLocalizations l, Map<String, dynamic> m) {
+  final meta = m['lock_meta'];
+  if (meta is! Map) return l.locked;
+  final level = meta['required_level'];
+  if (level is int) return levelLockText(l, level);
+  final seminars = meta['seminars'];
+  if (seminars is List && seminars.isNotEmpty) return l.lockedSeminar(seminars.join(', '));
+  final groups = meta['groups'];
+  if (groups is List && groups.isNotEmpty) return l.lockedGroup(groups.join(', '));
+  return l.locked;
 }
 
 /// Как показать PDF. В тестах подменяется (pdfrx требует нативную библиотеку).

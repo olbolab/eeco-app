@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/bootstrap.dart';
+import '../../core/config.dart';
+import '../../core/push.dart' show pushPromptProvider;
 import '../../core/directions.dart';
 import '../../core/session.dart';
 import '../../core/texts.dart';
@@ -46,6 +48,8 @@ class HomeScreen extends ConsumerWidget {
       'news': _Tile('news', l.tileNews, Icons.newspaper, '/news', push: true),
       'alumni': _Tile('alumni', l.tileAlumni, Icons.groups, '/alumni', push: true),
       if (isTeacher) 'teacher': _Tile('teacher', l.tileTeacher, Icons.how_to_reg, '/teacher', push: true),
+      // Керування філією — у веб-панелі (ТЗ 03 §2): плитка лише відкриває її в браузері.
+      if (roles.any(_isCoordinator)) 'branch': _Tile('branch', l.tileBranch, Icons.apartment, adminUrl),
     };
     final order = [for (final t in boot.tiles) t.id, ...all.keys.where((k) => !boot.tiles.any((t) => t.id == k))];
     final tiles = <_Tile>[
@@ -73,7 +77,7 @@ class HomeScreen extends ConsumerWidget {
         ),
         IconButton(
           key: const Key('bell'),
-          icon: Badge(isLabelVisible: unread > 0, label: Text('$unread'), child: const Icon(Icons.notifications_none)),
+          icon: Badge(isLabelVisible: unread > 0, label: Text(unread > 99 ? '99+' : '$unread'), child: const Icon(Icons.notifications_none)),
           onPressed: () => context.push('/notifications').then((_) => ref.invalidate(unreadCountProvider)),
         ),
       ]),
@@ -82,6 +86,7 @@ class HomeScreen extends ConsumerWidget {
       body: CustomScrollView(slivers: [
         SliverToBoxAdapter(
           child: Column(children: [
+            if (ref.watch(pushPromptProvider)) const _PushPromptCard(),
             for (final b in boot.banners)
               if (b.roles.isEmpty || b.roles.any(roles.contains))
                 _BannerCard(banner: b, route: b.route == null ? null : tiles.where((t) => t.id == b.route).firstOrNull),
@@ -104,8 +109,8 @@ class HomeScreen extends ConsumerWidget {
             Card(
               clipBehavior: Clip.antiAlias,
               child: InkWell(
-                key: Key('tile:${t.route ?? t.id}'),
-                onTap: t.route == null ? () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.soon))) : () => t.push ? context.push(t.route!) : context.go(t.route!),
+                key: Key('tile:${t.route == adminUrl ? t.id : t.route ?? t.id}'),
+                onTap: t.route == null ? () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.soon))) : () => t.route == adminUrl ? ref.read(urlOpenerProvider)(Uri.parse(adminUrl)) : (t.push ? context.push(t.route!) : context.go(t.route!)),
                 child: Padding(
                   padding: const EdgeInsets.all(14),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
@@ -189,6 +194,40 @@ const _icons = <String?, IconData>{
 bool _allowed(Bootstrap boot, String id, List<Object?> mine) {
   final only = boot.tiles.where((x) => x.id == id).firstOrNull?.roles ?? const <String>[];
   return only.isEmpty || only.any(mine.contains);
+}
+
+bool _isCoordinator(Object? role) => role == 'branch_coordinator' || role == 'country_coordinator' || (role is String && role.startsWith('moderator_'));
+
+/// Адреса веб-панелі: той самий сервер, що й API.
+final adminUrl = AppConfig.apiBaseUrl.replaceFirst(RegExp(r'/api/v1/?$'), '/admin');
+
+/// Пояснення перед системним запитом дозволу на сповіщення.
+class _PushPromptCard extends ConsumerWidget {
+  const _PushPromptCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    return Card(
+      key: const Key('push-prompt'),
+      margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 6),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(l.pushPromptTitle, style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600)),
+          const SizedBox(height: 4),
+          Text(l.pushPromptText),
+          Align(
+            alignment: Alignment.centerRight,
+            child: Wrap(spacing: 8, children: [
+              TextButton(key: const Key('push-later'), onPressed: () => ref.read(pushPromptProvider.notifier).later(), child: Text(l.pushPromptLater)),
+              FilledButton(key: const Key('push-allow'), onPressed: () => ref.read(pushPromptProvider.notifier).allow(), child: Text(l.pushPromptAllow)),
+            ]),
+          ),
+        ]),
+      ),
+    );
+  }
 }
 
 /// Велика картка «Особистий кабінет» з прогресом програми (M2-2).

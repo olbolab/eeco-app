@@ -77,6 +77,21 @@ class _MyDataScreenState extends ConsumerState<MyDataScreen> {
     }
   }
 
+  Future<void> _report() async {
+    final l = AppLocalizations.of(context);
+    final text = await showDialog<String>(context: context, builder: (_) => const _MistakeDialog());
+    if (text == null) return;
+    setState(() => _busy = true);
+    try {
+      await ref.read(apiProvider).post('/me/data-correction', {'note': text});
+      if (mounted) _say(l.myDataMistakeSent);
+    } on ApiException {
+      if (mounted) _say(l.retry);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
   Future<void> _delete() async {
     final l = AppLocalizations.of(context);
     final ok = await showDialog<bool>(
@@ -119,11 +134,52 @@ class _MyDataScreenState extends ConsumerState<MyDataScreen> {
         if (_analytics != null)
           SwitchListTile(key: const Key('analytics-consent'), contentPadding: EdgeInsets.zero, value: _analytics!, onChanged: _setAnalytics, title: Text(l.analyticsConsent), subtitle: Text(l.analyticsConsentSub)),
         const SizedBox(height: 12),
+        OutlinedButton.icon(key: const Key('report-mistake'), onPressed: _busy ? null : _report, icon: const Icon(Icons.report_gmailerrorred_outlined), label: Text(l.myDataMistake)),
+        const SizedBox(height: 12),
         if (_pending)
           Text(l.myDataDeletePending, key: const Key('delete-pending'))
         else
           OutlinedButton.icon(key: const Key('delete-data'), onPressed: _busy ? null : _delete, icon: const Icon(Icons.delete_outline), label: Text(l.myDataDelete)),
       ]),
+    );
+  }
+}
+
+class _MistakeDialog extends StatefulWidget {
+  const _MistakeDialog();
+  @override
+  State<_MistakeDialog> createState() => _MistakeDialogState();
+}
+
+class _MistakeDialogState extends State<_MistakeDialog> {
+  final _text = TextEditingController();
+
+  @override
+  void dispose() {
+    _text.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return AlertDialog(
+      title: Text(l.myDataMistake),
+      scrollable: true,
+      content: TextField(
+        key: const Key('mistake-text'),
+        controller: _text,
+        autofocus: true,
+        minLines: 3,
+        maxLines: 6,
+        maxLength: 1000,
+        decoration: InputDecoration(labelText: l.myDataMistakeHint, alignLabelWithHint: true),
+        onChanged: (_) => setState(() {}),
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(l.cancel)),
+        FilledButton(key: const Key('mistake-send'), onPressed: _text.text.trim().isEmpty ? null : () => Navigator.pop(context, _text.text.trim()), child: Text(l.myDataMistakeSend)),
+      ],
     );
   }
 }
