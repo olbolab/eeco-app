@@ -332,11 +332,12 @@ class SeminarCard extends ConsumerWidget {
         ),
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-          child: Wrap(
-            alignment: WrapAlignment.spaceBetween,
-            crossAxisAlignment: WrapCrossAlignment.center,
+          // Дії картки: в один рядок, якщо вміщаються; інакше стовпчиком, обидві праворуч (Wrap центрував їх по-різному).
+          child: OverflowBar(
+            alignment: MainAxisAlignment.spaceBetween,
+            overflowAlignment: OverflowBarAlignment.end,
             spacing: 8,
-            runSpacing: 4,
+            overflowSpacing: 4,
             children: [
               if (s.startsAt != null && s.active)
                 TextButton.icon(
