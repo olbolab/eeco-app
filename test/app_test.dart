@@ -21,6 +21,7 @@ void main() {
     await t.tap(find.byKey(const Key('submit')));
     await t.pumpAndSettle();
     await t.enterText(find.byKey(const Key('code')), '000000');
+    await t.pump();
     await t.tap(find.byKey(const Key('submit')));
     await t.pumpAndSettle();
 
@@ -44,6 +45,11 @@ void main() {
     await t.tap(find.byKey(const Key('submit')));
     await t.pumpAndSettle();
     await t.enterText(find.byKey(const Key('code')), '1111');
+    await t.pumpAndSettle();
+    // неповний код на сервер не відправляється: кнопка неактивна, поки не введено всі цифри
+    expect(t.widget<FilledButton>(find.byKey(const Key('submit'))).onPressed, isNull);
+    await t.enterText(find.byKey(const Key('code')), '111111');
+    await t.pumpAndSettle();
     await t.tap(find.byKey(const Key('submit')));
     await t.pumpAndSettle();
     expect(find.text('Невірний або прострочений код'), findsOneWidget);

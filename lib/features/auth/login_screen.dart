@@ -85,13 +85,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   ),
                 if (_codeSent) ...[
                   const SizedBox(height: 12),
-                  TextField(key: const Key('code'), controller: _code, keyboardType: TextInputType.number, maxLength: kOtpCodeLength, inputFormatters: [FilteringTextInputFormatter.digitsOnly], decoration: InputDecoration(labelText: byEmail ? l.codeEmailLabel : l.codeLabel)),
+                  TextField(key: const Key('code'), controller: _code, keyboardType: TextInputType.number, maxLength: kOtpCodeLength, inputFormatters: [FilteringTextInputFormatter.digitsOnly], onChanged: (_) => setState(() {}), decoration: InputDecoration(labelText: byEmail ? l.codeEmailLabel : l.codeLabel)),
                 ],
                 if (_error != null) Padding(padding: const EdgeInsets.only(top: 8), child: Text(_error!, key: const Key('error'), style: TextStyle(color: Theme.of(context).colorScheme.error))),
                 const SizedBox(height: 16),
                 FilledButton(
                   key: const Key('submit'),
-                  onPressed: _busy
+                  onPressed: _busy || (_codeSent && _code.text.trim().length < kOtpCodeLength)
                       ? null
                       : () => _run(() async {
                             if (!_codeSent) {
