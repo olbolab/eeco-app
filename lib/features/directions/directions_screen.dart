@@ -17,6 +17,14 @@ class DirectionsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final allowed = ref.watch(allowedDirectionsProvider);
+    // Єдиний доступний напрям (директор 24.12.2026: на першому етапі лише остеопатія): екран вибору пропускаємо.
+    if (allowed.length == 1) {
+      WidgetsBinding.instance.addPostFrameCallback((_) async {
+        await ref.read(directionProvider.notifier).choose(allowed.first);
+        if (context.mounted) context.go('/home');
+      });
+      return const Scaffold(body: SizedBox.shrink(key: Key('direction-auto')));
+    }
     return Scaffold(
       body: SafeArea(
         child: ListView(padding: const EdgeInsets.all(20), children: [
