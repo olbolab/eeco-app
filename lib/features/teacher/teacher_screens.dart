@@ -193,6 +193,7 @@ class _TeacherRosterState extends ConsumerState<TeacherRosterScreen> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    final assistant = isAssistantOnly(ref);
     return Scaffold(
       appBar: AppBar(title: Text(l.teacherTitle), actions: [
         IconButton(key: const Key('t-code'), tooltip: l.attendanceCodeTitle, icon: const Icon(Icons.pin_outlined), onPressed: () => context.push('/teacher/seminar/${widget.id}/code')),
