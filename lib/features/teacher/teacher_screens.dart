@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/api.dart';
 import '../../core/avatar.dart';
+import '../../core/bootstrap.dart';
 import '../../core/file_pick.dart';
 import '../../core/session.dart';
 import '../../core/retry_view.dart';
@@ -60,6 +61,12 @@ final _rosterProvider = FutureProvider.autoDispose
           ref.watch(apiProvider).getMap('/teacher/seminars/$id/roster'),
     );
 
+/// Асистент без ролі викладача: бачить учасників призначених семінарів і відмічає присутність; контактів, оцінок, оголошень і матеріалів немає.
+bool isAssistantOnly(WidgetRef ref) {
+  final roles = ((ref.watch(sessionProvider).user?['roles'] as List?) ?? const []).cast<Object?>();
+  return roles.contains('assistant') && !roles.contains('teacher');
+}
+
 /// Кабинет преподавателя: список собственных семинаров.
 class TeacherSeminarsScreen extends ConsumerWidget {
   const TeacherSeminarsScreen({super.key});
@@ -68,9 +75,11 @@ class TeacherSeminarsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final loc = Localizations.localeOf(context).toString();
+    final assistant = isAssistantOnly(ref);
+    final groupsOn = ref.watch(bootstrapProvider).asData?.value.stateOf('groups') != 'off';
     return Scaffold(
-      appBar: AppBar(title: Text(l.teacherTitle), actions: [
-        IconButton(key: const Key('t-groups'), tooltip: l.groupsTitle, icon: const Icon(Icons.groups_outlined), onPressed: () => context.push('/teacher/groups')),
+      appBar: AppBar(title: Text(l.teacherTitle), actions: assistant ? const [] : [
+        if (groupsOn) IconButton(key: const Key('t-groups'), tooltip: l.groupsTitle, icon: const Icon(Icons.groups_outlined), onPressed: () => context.push('/teacher/groups')),
         IconButton(key: const Key('t-materials'), tooltip: l.teacherMaterials, icon: const Icon(Icons.upload_file), onPressed: () => context.push('/teacher/materials')),
         IconButton(key: const Key('t-presentations'), tooltip: l.teacherPresentations, icon: const Icon(Icons.slideshow), onPressed: () => context.push('/teacher/presentations', extra: l.teacherPresentations)),
         IconButton(key: const Key('t-hours'), tooltip: l.teacherHoursTitle, icon: const Icon(Icons.schedule), onPressed: () => context.push('/teacher/hours')),
@@ -187,8 +196,8 @@ class _TeacherRosterState extends ConsumerState<TeacherRosterScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(l.teacherTitle), actions: [
         IconButton(key: const Key('t-code'), tooltip: l.attendanceCodeTitle, icon: const Icon(Icons.pin_outlined), onPressed: () => context.push('/teacher/seminar/${widget.id}/code')),
-        IconButton(key: const Key('t-assignments'), tooltip: l.assignmentsTitle, icon: const Icon(Icons.assignment_outlined), onPressed: () => context.push('/teacher/seminar/${widget.id}/assignments')),
-        IconButton(key: const Key('t-announce'), tooltip: l.teacherAnnounce, icon: const Icon(Icons.campaign_outlined), onPressed: _announce),
+        if (!assistant) IconButton(key: const Key('t-assignments'), tooltip: l.assignmentsTitle, icon: const Icon(Icons.assignment_outlined), onPressed: () => context.push('/teacher/seminar/${widget.id}/assignments')),
+        if (!assistant) IconButton(key: const Key('t-announce'), tooltip: l.teacherAnnounce, icon: const Icon(Icons.campaign_outlined), onPressed: _announce),
       ]),
       body: ref
           .watch(_rosterProvider(widget.id))
@@ -201,10 +210,10 @@ class _TeacherRosterState extends ConsumerState<TeacherRosterScreen> {
               final days = ((d['seminar'] as Map)['days'] as List? ?? const [])
                   .cast<String>();
               final today = (d['seminar'] as Map)['today'] as String? ?? '';
-              final exams = (d['exams'] as List? ?? const []).cast<Map>();
+              final exams = isAssistantOnly(ref) ? const <Map>[] : (d['exams'] as List? ?? const []).cast<Map>();
               Widget details(Map r) => Text(
                 [
-                  '…${r['phone_tail']}',
+                  if (r['phone_tail'] != null) '…${r['phone_tail']}',
                   switch (r['certificate']) {
                         'issued' => l.certIssued,
                         'missing_number' => l.certMissingNumber,

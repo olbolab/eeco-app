@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/bootstrap.dart';
 import '../../core/retry_view.dart';
 import '../../core/location.dart';
 import '../../core/session.dart';
@@ -216,6 +217,7 @@ Future<void> _checkIn(BuildContext context, WidgetRef ref, AppLocalizations l) a
 
 /// «Матеріали групи»: видно лише учасникам навчальних груп.
 List<Widget> _groupMaterials(BuildContext context, WidgetRef ref, AppLocalizations l) {
+  if (ref.watch(bootstrapProvider).asData?.value.stateOf('groups') == 'off') return const [];
   final groups = ref.watch(myGroupsProvider).asData?.value['data'] as List?;
   if (groups == null || groups.isEmpty) return const [];
   return [

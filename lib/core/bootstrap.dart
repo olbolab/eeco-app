@@ -65,7 +65,7 @@ class Bootstrap {
     if (v == 'preview') return 'preview';
     if (v == false) return 'off';
     if (v == true) return 'on';
-    return const {'news', 'atlas2d', 'courses', 'alumni', 'five_elements'}.contains(module) ? 'off' : 'on';
+    return const {'news', 'atlas2d', 'courses', 'alumni', 'five_elements', 'groups'}.contains(module) ? 'off' : 'on';
   }
 
   bool blockEnabled(String type) => blocks.any((b) => b.type == type && b.enabled);

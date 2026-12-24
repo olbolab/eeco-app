@@ -218,7 +218,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get onWaitlist => 'Jesteś na liście rezerwowej';
 
   @override
-  String get cancelClosed => 'Anulowanie jest zamknięte';
+  String get cancelClosed => 'Aby anulować zapis lub przenieść udział, skontaktuj się z koordynatorem';
 
   @override
   String get seminarCancelled => 'Seminarium odwołane';

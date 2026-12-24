@@ -218,7 +218,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get onWaitlist => 'Ви в резервному списку';
 
   @override
-  String get cancelClosed => 'Скасування закрите';
+  String get cancelClosed => 'Щоб скасувати запис або перенести участь, зверніться до координатора';
 
   @override
   String get seminarCancelled => 'Семінар скасовано';
