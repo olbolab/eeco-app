@@ -218,7 +218,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get onWaitlist => 'Jste na seznamu náhradníků';
 
   @override
-  String get cancelClosed => 'Chcete-li zrušit přihlášku nebo přesunout účast, kontaktujte koordinátora';
+  String get cancelClosed => 'Zrušení je uzavřeno';
 
   @override
   String get seminarCancelled => 'Seminář byl zrušen';

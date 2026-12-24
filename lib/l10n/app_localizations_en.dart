@@ -218,7 +218,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onWaitlist => 'You are on the waiting list';
 
   @override
-  String get cancelClosed => 'To cancel your registration or move your participation, please contact your coordinator';
+  String get cancelClosed => 'Cancellation is closed';
 
   @override
   String get seminarCancelled => 'Seminar cancelled';
