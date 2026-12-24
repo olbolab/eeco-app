@@ -38,7 +38,8 @@ void main() {
     expect(a.calls, containsAll(['POST /auth/email/request', 'POST /auth/email/verify']));
     expect(a.calls, isNot(contains('POST /auth/otp/request')));
     expect(a.bodies['POST /auth/email/request'], {'email': 'olena@example.com'});
-    expect(find.byKey(const Key('direction:osteopathy')), findsOneWidget);
+    expect(find.byKey(const Key('direction:osteopathy')), findsNothing); // єдиний напрям обрано автоматично
+    expect(find.byKey(const Key('tile:/seminars')), findsOneWidget);
   });
 
   testWidgets('can switch back to phone login', (t) async {

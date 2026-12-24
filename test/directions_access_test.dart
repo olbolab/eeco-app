@@ -45,8 +45,9 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     await t.pumpWidget(appWith(FakeAdapter(routes(directions: ['acupuncture'])), token: 'tok', initial: '/directions'));
     await t.pumpAndSettle();
-    expect(find.byKey(const Key('direction:acupuncture')), findsOneWidget);
+    // єдиний дозволений напрям обирається сам, екран вибору не показується
     expect(find.byKey(const Key('direction:osteopathy')), findsNothing);
+    expect(find.byKey(const Key('tile:/seminars')), findsOneWidget);
   });
 
   testWidgets('no allowed directions shows a message', (t) async {
@@ -99,7 +100,8 @@ void main() {
     SharedPreferences.setMockInitialValues({'direction': 'osteopathy'});
     await t.pumpWidget(appWith(FakeAdapter(routes(directions: ['acupuncture'])), token: 'tok'));
     await t.pumpAndSettle();
-    expect(find.byKey(const Key('direction:acupuncture')), findsOneWidget);
+    // повертає на вибір, але лишився один дозволений напрям: він обирається сам
     expect(find.byKey(const Key('direction:osteopathy')), findsNothing);
+    expect(find.byKey(const Key('tile:/seminars')), findsOneWidget);
   });
 }

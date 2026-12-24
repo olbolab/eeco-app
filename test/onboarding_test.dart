@@ -46,6 +46,6 @@ void main() {
     await t.tap(find.byKey(const Key('splash')));
     await t.pumpAndSettle();
     expect(find.byKey(const Key('onb-next')), findsNothing);
-    expect(find.byKey(const Key('direction:osteopathy')), findsOneWidget);
+    expect(find.byKey(const Key('tile:/seminars')), findsOneWidget); // єдиний напрям обрано автоматично
   });
 }

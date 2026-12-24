@@ -29,8 +29,13 @@ class HomeScreen extends ConsumerWidget {
     final osteo = boot.directionsEnabled && dir?.code == 'osteopathy';
     bool has(String f) => dir == null || (dir.features.contains(f) && !(osteo && f == 'atlas'));
     // Обраний напрям, до якого в користувача немає доступу (змінили права або акаунт): повертаємо на вибір напряму.
-    if (dir != null && !ref.watch(allowedDirectionsProvider).contains(dir.code)) {
-      WidgetsBinding.instance.addPostFrameCallback((_) => context.mounted ? context.go('/directions') : null);
+    final allowedDirs = ref.watch(allowedDirectionsProvider);
+    if (dir != null && !allowedDirs.contains(dir.code)) {
+      // Лишився один дозволений напрям: переходимо на нього без екрана вибору.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!context.mounted) return;
+        allowedDirs.length == 1 ? ref.read(directionProvider.notifier).choose(allowedDirs.first) : context.go('/directions');
+      });
     }
     final roles = ((ref.watch(sessionProvider).user?['roles'] as List?) ?? const []).cast<Object?>();
     final isTeacher = roles.contains('teacher') || roles.contains('assistant'); // асистент бачить лише учасників своїх семінарів

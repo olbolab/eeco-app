@@ -21,7 +21,8 @@ void main() {
     final a = FakeAdapter({'GET /me': (200, user), 'GET /notifications/unread-count': (200, {'count': 0})});
     await t.pumpWidget(appWith(a, token: 'tok', initial: '/directions'));
     await t.pumpAndSettle();
-    expect(find.byKey(const Key('direction:osteopathy')), findsOneWidget);
+    // лишився один напрям: екран вибору пропускається, відкривається головна остеопатії
     expect(find.byKey(const Key('direction:acupuncture')), findsNothing);
+    expect(find.byKey(const Key('tile:/seminars')), findsOneWidget);
   });
 }
