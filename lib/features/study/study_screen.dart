@@ -56,15 +56,17 @@ class StudyScreen extends ConsumerWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(
-                              level > 0
-                                  ? l.studyLevel((d['level_display'] as int?) ?? level)
-                                  : l.studyLevelNone,
-                              key: const Key('study-level'),
-                              style: Theme.of(context).textTheme.headlineSmall
-                                  ?.copyWith(color: Theme.of(context).colorScheme.primary),
-                            ),
-                            const SizedBox(height: 8),
+                            // Номер рівня показуємо, лише коли він > 0. Рівень у схованій позиції програми (директор 24.12.2026)
+                            // дає номер 0: тоді рядок не показуємо, назву рівня видно на картці програми нижче.
+                            if (levelTitle(level, d['level_display'] as int?, l) case final title?) ...[
+                              Text(
+                                title,
+                                key: const Key('study-level'),
+                                style: Theme.of(context).textTheme.headlineSmall
+                                    ?.copyWith(color: Theme.of(context).colorScheme.primary),
+                              ),
+                              const SizedBox(height: 8),
+                            ],
                             Text(
                               l.studyHours(fmtHours(d['hours_total'] as num)),
                               key: const Key('study-hours'),
@@ -565,4 +567,11 @@ class _Graduate extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Заголовок рівня: «Рівень N», «Рівня поки немає» або null, коли номер рівня не визначено (схована позиція).
+String? levelTitle(int level, int? display, AppLocalizations l) {
+  if (level <= 0) return l.studyLevelNone;
+  final shown = display ?? level;
+  return shown > 0 ? l.studyLevel(shown) : null;
 }
