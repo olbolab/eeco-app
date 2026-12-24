@@ -39,11 +39,31 @@ class SeminarMonthView extends ConsumerStatefulWidget {
 class _SeminarMonthViewState extends ConsumerState<SeminarMonthView> {
   late DateTime month = DateTime(DateTime.now().year, DateTime.now().month);
   DateTime? selected;
+  // Перше відкриття: якщо цього місяця семінарів немає, переходимо на місяць найближчого семінару (один раз).
+  bool _jumpChecked = false;
 
   void _shift(int by) => setState(() {
+        _jumpChecked = true;
         month = DateTime(month.year, month.month + by);
         selected = null;
       });
+
+  Future<void> _jumpToNearest() async {
+    try {
+      final now = DateTime.now();
+      final upcoming = (await ref.read(seminarsProvider.future))
+          .map((s) => s.startsAt)
+          .whereType<DateTime>()
+          .where((d) => !d.isBefore(DateTime(now.year, now.month, now.day)))
+          .toList()
+        ..sort();
+      if (!mounted || upcoming.isEmpty) return;
+      final target = DateTime(upcoming.first.year, upcoming.first.month);
+      if (target != month) setState(() => month = target);
+    } catch (_) {
+      // Не вдалося завантажити список: лишаємо поточний місяць.
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -55,6 +75,10 @@ class _SeminarMonthViewState extends ConsumerState<SeminarMonthView> {
     final total = DateUtils.getDaysInMonth(month.year, month.month);
     final rows = ((lead + total) / 7).ceil();
     final items = async.asData?.value ?? const <Seminar>[];
+    if (!_jumpChecked && async.hasValue) {
+      _jumpChecked = true;
+      if (items.isEmpty) WidgetsBinding.instance.addPostFrameCallback((_) => _jumpToNearest());
+    }
     final busy = seminarDays(items, month);
     final monday = DateTime(2024, 1, 1);
 

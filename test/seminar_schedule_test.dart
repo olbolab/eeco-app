@@ -103,6 +103,26 @@ void main() {
     expect(a.calls, contains('GET /seminars?from=${d(next)}&to=${d(DateTime(now.year, now.month + 2))}'));
   });
 
+  testWidgets('month view opens on the month of the nearest seminar when this month is empty', (t) async {
+    final now = DateTime.now();
+    final m = DateTime(now.year, now.month);
+    final target = DateTime(now.year, now.month + 3);
+    String d(DateTime x) => DateFormat('yyyy-MM-dd').format(x);
+    final a = FakeAdapter({
+      'GET /me': (200, user),
+      'GET /seminars': (200, {'data': [sem(7, 'Далекий', DateTime(target.year, target.month, 15, 10))]}),
+      'GET /seminars?from=${d(m)}&to=${d(DateTime(m.year, m.month + 1))}': (200, {'data': <Object>[]}),
+      'GET /seminars?from=${d(target)}&to=${d(DateTime(target.year, target.month + 1))}': (200, {'data': [sem(7, 'Далекий', DateTime(target.year, target.month, 15, 10))]}),
+    });
+    await t.pumpWidget(appWith(a, token: 'tok', initial: '/seminars'));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('view:month')));
+    await t.pumpAndSettle();
+
+    expect(find.byKey(const Key('dot:15')), findsOneWidget);
+    expect(a.calls, contains('GET /seminars?from=${d(target)}&to=${d(DateTime(target.year, target.month + 1))}'));
+  });
+
   testWidgets('add to calendar opens the signed link, and tells the user when it fails', (t) async {
     final opened = <Uri>[];
     var allow = true;

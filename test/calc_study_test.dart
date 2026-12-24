@@ -1,4 +1,6 @@
 import 'package:eeco_app/core/calc_engine.dart';
+import 'package:eeco_app/features/study/study_screen.dart';
+import 'package:eeco_app/l10n/app_localizations_uk.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -54,6 +56,14 @@ void phone(WidgetTester t) {
 }
 
 void main() {
+  test('level title: number only when it is above zero; hidden level position gives no title', () {
+    final l = AppLocalizationsUk();
+    expect(levelTitle(2, 2, l), 'Рівень 2');
+    expect(levelTitle(1, 3, l), 'Рівень 3'); // номер для відображення з сервера
+    expect(levelTitle(1, 0, l), isNull); // рівень у схованій позиції: «Рівень 0» не показуємо
+    expect(levelTitle(0, null, l), l.studyLevelNone);
+  });
+
   group('CalcEngine (mirror of the server engine)', () {
     test('runs steps and wraps midnight', () {
       final r = CalcEngine.run(def(), {'time': '00:30'});
