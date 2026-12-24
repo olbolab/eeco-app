@@ -62,7 +62,7 @@ class HomeScreen extends ConsumerWidget {
         Text(ref.tr('appTitle', l.appTitle)),
         Text('College of Osteopathy EECO', key: const Key('college-subtitle'), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w400)),
       ]), actions: [
-        if (dir != null)
+        if (dir != null && kDirections.where((d) => !hiddenDirections.contains(d.code)).length > 1)
           IconButton(
             key: const Key('switch-direction'),
             tooltip: l.switchDirection,

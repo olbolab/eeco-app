@@ -19,6 +19,9 @@ const kDirections = [
   Direction('acupuncture', 'assets/brand/logo_acupuncture.png', {'schedule', 'library', 'study', 'atlas', 'calculators'}),
 ];
 
+/// Напрями, сховані з вибору (директор 24.12.2026: на першому етапі лише остеопатія). Код і дані лишаються; очистити набір, щоб повернути.
+Set<String> hiddenDirections = {'acupuncture'};
+
 Direction? directionByCode(String? code) => kDirections.where((d) => d.code == code).firstOrNull;
 
 /// Обраний напрям (зберігається на пристрої). null — ще не обирали: тоді показуються всі розділи.
@@ -43,7 +46,7 @@ final directionProvider = NotifierProvider<DirectionNotifier, String?>(Direction
 /// Напрями, до яких у користувача є доступ (їх визначає сервер, `GET /me` → `directions`).
 /// Поки розмежування вимкнене або відповідь старого формату — доступні всі напрями.
 final allowedDirectionsProvider = Provider<List<String>>((ref) {
-  final all = [for (final d in kDirections) d.code];
+  final all = [for (final d in kDirections) if (!hiddenDirections.contains(d.code)) d.code];
   if (!(ref.watch(bootstrapProvider).asData?.value.directionsEnabled ?? false)) return all;
   final raw = ref.watch(sessionProvider).user?['directions'];
   return raw is List ? [for (final c in raw) if (all.contains(c)) '$c'] : all;
