@@ -11,6 +11,7 @@ void phone(WidgetTester t) {
 
 Map<String, (int, Object?)> routes() => {
       'GET /me': (200, {'id': 1, 'first_name': 'Т', 'last_name': 'В', 'phone': '+380670000001', 'roles': ['teacher']}),
+      'GET /app/bootstrap': (200, {'modules': {'groups': true}}), // модуль груп типово вимкнений (відповідь директора 24.12.2026)
       'GET /notifications/unread-count': (200, {'count': 0}),
       'GET /teacher/seminars': (200, {'data': []}),
       'GET /teacher/groups': (200, {'data': [{'id': 7, 'code': 'OST-1', 'name': 'Група 1', 'title': 'Група 1', 'region': 'Львів', 'level': 2, 'members': 2}]}),
