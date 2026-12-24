@@ -175,7 +175,7 @@
   "calendarFailed": "Could not open the calendar. Please try again.",
   "typeBasic": "Basic",
   "typePractitioner": "Practitioner",
-  "typeSpecialist": "Specialist",
+  "typeSpecialist": "Master",
   "typeAdditional": "Additional",
   "noSeminarsDay": "No seminars on this day",
   "previousMonth": "Previous month",
