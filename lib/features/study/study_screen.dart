@@ -58,7 +58,7 @@ class StudyScreen extends ConsumerWidget {
                           children: [
                             Text(
                               level > 0
-                                  ? l.studyLevel(level)
+                                  ? l.studyLevel((d['level_display'] as int?) ?? level)
                                   : l.studyLevelNone,
                               key: const Key('study-level'),
                               style: Theme.of(context).textTheme.headlineSmall
@@ -246,7 +246,7 @@ class _Plan extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 8),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Padding(padding: const EdgeInsets.fromLTRB(16, 8, 16, 0), child: Text(l.studyPlanTitle('${plan['level']}'), style: Theme.of(context).textTheme.titleSmall)),
+          Padding(padding: const EdgeInsets.fromLTRB(16, 8, 16, 0), child: Text(l.studyPlanTitle('${plan['level_display'] ?? plan['level']}'), style: Theme.of(context).textTheme.titleSmall)),
           for (final i in (plan['items'] as List).cast<Map>())
             ListTile(
               key: Key('plan:${i['type']}'),
