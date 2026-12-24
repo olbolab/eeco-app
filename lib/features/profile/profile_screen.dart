@@ -6,6 +6,7 @@ import '../../core/api.dart';
 import '../../core/app_lock.dart';
 import '../../core/avatar.dart';
 import '../../core/bootstrap.dart';
+import '../../core/config.dart';
 import '../../core/file_pick.dart';
 import '../../core/photo_crop.dart';
 import '../../core/locale.dart';
@@ -34,7 +35,9 @@ class ProfileScreen extends ConsumerWidget {
     final name = [u?['first_name'], u?['last_name']].whereType<String>().join(' ');
     final locale = ref.watch(localeProvider).languageCode;
     final languages = <String, String>{
-      'uk': 'Українська', 'ru': 'Русский', 'bg': 'Български', 'en': 'English', 'cs': 'Čeština', 'pl': 'Polski',
+      for (final e in const {'uk': 'Українська', 'ru': 'Русский', 'bg': 'Български', 'en': 'English', 'cs': 'Čeština', 'pl': 'Polski'}.entries)
+        // мови без перевіреного перекладу не пропонуємо (лишається вибрана раніше)
+        if (!AppConfig.hiddenLocales.contains(e.key) || e.key == locale) e.key: e.value,
       // додані в адмінці без випуску застосунку
       for (final x in ref.watch(bootstrapProvider).asData?.value.languages ?? const []) x.code: x.name,
     };
@@ -80,7 +83,8 @@ class ProfileScreen extends ConsumerWidget {
               await ref.read(biometricLockSettingProvider.notifier).set(v);
             },
           ),
-        ListTile(key: const Key('my-groups'), leading: const Icon(Icons.groups_outlined), title: Text(l.groupsTitle), onTap: () => context.push('/groups')),
+        if (ref.watch(bootstrapProvider).asData?.value.stateOf('groups') != 'off')
+          ListTile(key: const Key('my-groups'), leading: const Icon(Icons.groups_outlined), title: Text(l.groupsTitle), onTap: () => context.push('/groups')),
         ListTile(key: const Key('about'), leading: const Icon(Icons.info_outline), title: Text(l.aboutTitle), onTap: () => context.push('/about')),
         ListTile(key: const Key('logout'), leading: const Icon(Icons.logout), title: Text(l.logout), onTap: () => ref.read(sessionProvider.notifier).logout()),
       ]),

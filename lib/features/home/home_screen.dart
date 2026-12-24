@@ -33,7 +33,7 @@ class HomeScreen extends ConsumerWidget {
       WidgetsBinding.instance.addPostFrameCallback((_) => context.mounted ? context.go('/directions') : null);
     }
     final roles = ((ref.watch(sessionProvider).user?['roles'] as List?) ?? const []).cast<Object?>();
-    final isTeacher = roles.contains('teacher');
+    final isTeacher = roles.contains('teacher') || roles.contains('assistant'); // асистент бачить лише учасників своїх семінарів
     // Плитки, доступні цьому напряму й ролі; склад, порядок і стан модулів накладає bootstrap (адмінка).
     final all = <String, _Tile>{
       if (has('schedule')) 'schedule': _Tile('schedule', l.tileSchedule, Icons.event, '/seminars'),

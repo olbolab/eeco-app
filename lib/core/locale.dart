@@ -9,7 +9,7 @@ const _key = 'locale';
 
 /// Мова за налаштуваннями телефона: перша з бажаних, яку підтримує застосунок, інакше типова збірки.
 Locale deviceLocale(List<Locale> preferred) {
-  final supported = {for (final l in AppLocalizations.supportedLocales) l.languageCode};
+  final supported = {for (final l in AppLocalizations.supportedLocales) l.languageCode}.difference(AppConfig.hiddenLocales);
   for (final p in preferred) {
     if (supported.contains(p.languageCode)) return Locale(p.languageCode);
   }

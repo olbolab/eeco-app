@@ -86,7 +86,7 @@ void main() {
     }
   });
 
-  testWidgets('switching language in profile to Polish translates the interface', (t) async {
+  testWidgets('switching language in profile to Russian translates the interface (bg, cs, pl are hidden until checked)', (t) async {
     final a = FakeAdapter(routes());
     await t.pumpWidget(appWith(a, token: 'tok'));
     await t.pumpAndSettle();
@@ -94,10 +94,12 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.text('Українська'));
     await t.pumpAndSettle();
-    await t.tap(find.text('Polski').last);
+    expect(find.text('Polski'), findsNothing);
+    expect(find.text('Čeština'), findsNothing);
+    expect(find.text('Български'), findsNothing);
+    await t.tap(find.text('Русский').last);
     await t.pumpAndSettle();
-    await t.scrollUntilVisible(find.text('Wyloguj się'), 100); // список профілю довший за екран тесту
-    expect(find.text('Wyloguj się'), findsOneWidget);
-    expect(find.text('Semi­naria'.replaceAll('­', '')), findsWidgets);
+    await t.scrollUntilVisible(find.text('Выйти'), 100); // список профілю довший за екран тесту
+    expect(find.text('Выйти'), findsOneWidget);
   });
 }

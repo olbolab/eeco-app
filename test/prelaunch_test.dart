@@ -79,7 +79,7 @@ void main() {
   test('unsupported phone language falls back to English; supported one is kept', () {
     expect(deviceLocale(const [ui.Locale('fr'), ui.Locale('de')]), const ui.Locale('en'));
     expect(deviceLocale(const []), const ui.Locale('en'));
-    expect(deviceLocale(const [ui.Locale('de'), ui.Locale('pl')]), const ui.Locale('pl'));
+    expect(deviceLocale(const [ui.Locale('de'), ui.Locale('ru')]), const ui.Locale('ru'));
     expect(deviceLocale(const [ui.Locale('uk', 'UA')]), const ui.Locale('uk'));
   });
 
