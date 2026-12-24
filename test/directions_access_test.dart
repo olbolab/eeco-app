@@ -1,4 +1,5 @@
 import 'package:eeco_app/core/bootstrap.dart';
+import 'package:eeco_app/core/directions.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -30,6 +31,8 @@ Map<String, (int, Object?)> routes({bool enabled = true, List<String>? direction
     };
 
 void main() {
+  setUp(() => hiddenDirections = {}); // тут перевіряється розмежування доступу, а не приховування (див. director_answers_test)
+
   test('bootstrap parses direction flags and sections', () {
     final b = Bootstrap.fromJson({'directions': {'enabled': true, 'sections': {'osteopathy': _sections}}});
     expect(b.directionsEnabled, isTrue);

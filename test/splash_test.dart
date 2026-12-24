@@ -1,3 +1,4 @@
+import 'package:eeco_app/core/directions.dart';
 import 'package:eeco_app/features/splash/splash_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -6,7 +7,10 @@ import 'app_test.dart' show user;
 import 'helpers.dart';
 
 void main() {
-  setUp(() => SharedPreferences.setMockInitialValues({}));
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+    hiddenDirections = {}; // тут перевіряється вибір напряму, а не приховування (див. director_answers_test)
+  });
 
   testWidgets('splash: tap leads to login when signed out and intro already seen', (t) async {
     SharedPreferences.setMockInitialValues({'onboarding_done': true});
