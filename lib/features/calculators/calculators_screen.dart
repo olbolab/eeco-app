@@ -219,6 +219,7 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
           ),
       if (unsupported) Padding(padding: const EdgeInsets.all(12), child: Text(l.calcUpdateApp, key: const Key('calc-update'))),
       if (run != null) ...[
+        for (final o in outputs.where((o) => o['display'] == 'qi_day_card')) QiDayCard(run: run, output: o),
         if (clock != null && slotTable != null)
           Center(
             child: SizedBox(
@@ -251,7 +252,6 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
                 }
               }), icon: const Icon(Icons.my_location, size: 18), label: Text(l.calcNow))),
         const SizedBox(height: 12),
-        for (final o in outputs.where((o) => o['display'] == 'qi_day_card')) QiDayCard(run: run, output: o),
         for (final o in outputs.where((o) => o['display'] == 'qi_map')) QiMapOutput(output: o, run: run, def: def, lang: lang),
         for (final o in outputs.where((o) => o['display'] != 'clock_highlight' && o['display'] != 'qi_map' && o['display'] != 'qi_day_card' && !qiOutputHidden(o, run!) && (o['only_if_empty'] == null || run.at(o['only_if_empty'] as String) == null))) _OutputTile(output: o, run: run, lang: lang, elementLabels: _elementLabels(inputs, lang)),
         if (clock != null)

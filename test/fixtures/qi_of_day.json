@@ -3392,54 +3392,6 @@
    "dial_top": "12:00"
   },
   {
-   "id": "result.pillar",
-   "type": "text",
-   "label": {
-    "uk": "Стовбур / Гілка дня",
-    "ru": "Ствол / Ветвь дня",
-    "en": "Stem / Branch of the day",
-    "bg": "Ствол / Клон на деня",
-    "cs": "Kmen / větev dne",
-    "pl": "Pień / Gałąź dnia"
-   }
-  },
-  {
-   "id": "result.pillar_zh",
-   "type": "text",
-   "label": {
-    "uk": "Ієрогліфи дня",
-    "ru": "Иероглифы дня",
-    "en": "Day characters",
-    "bg": "Йероглифи на деня",
-    "cs": "Znaky dne",
-    "pl": "Znaki dnia"
-   }
-  },
-  {
-   "id": "result.stem_number",
-   "type": "number",
-   "label": {
-    "uk": "Небесний Стовбур дня (№)",
-    "ru": "Небесный Ствол дня (№)",
-    "en": "Heavenly Stem of the day (no.)",
-    "bg": "Небесен Ствол на деня (№)",
-    "cs": "Nebeský kmen dne (č.)",
-    "pl": "Pień Niebiański dnia (nr)"
-   }
-  },
-  {
-   "id": "result.branch_number",
-   "type": "number",
-   "label": {
-    "uk": "Земна Гілка дня (№)",
-    "ru": "Земная Ветвь дня (№)",
-    "en": "Earthly Branch of the day (no.)",
-    "bg": "Земен Клон на деня (№)",
-    "cs": "Pozemská větev dne (č.)",
-    "pl": "Gałąź Ziemska dnia (nr)"
-   }
-  },
-  {
    "id": "result.hours",
    "type": "text",
    "label": {
