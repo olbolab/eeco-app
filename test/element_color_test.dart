@@ -50,9 +50,9 @@ void main() {
   });
 
   test('dial sector uses the poster palette (A3 p. 9); active and inactive sectors share the colour', () {
-    expect(dialSectorColor({'dial_element': 'fire'}, true), const Color(0xFFE8385B));
-    expect(dialSectorColor({'dial_element': 'fire'}, false), const Color(0xFFE8385B));
-    expect(dialSectorColor({'element': 'water'}, false), const Color(0xFF45A9E0));
+    expect(dialSectorColor({'dial_element': 'fire'}, true), const Color(0xFFE84060));
+    expect(dialSectorColor({'dial_element': 'fire'}, false), const Color(0xFFE84060));
+    expect(dialSectorColor({'element': 'water'}, false), const Color(0xFF4CACE4));
     expect(dialSectorColor({'dial_element': 'metal', 'element': 'fire'}, false), const Color(0xFFFFFFFF), reason: 'dial_element важливіший за element');
     expect(dialSectorColor({'element_color': '#123456'}, true), const Color(0xFF123456));
     expect(dialSectorColor({}, true), EecoColors.blue);
