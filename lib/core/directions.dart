@@ -19,8 +19,8 @@ const kDirections = [
   Direction('acupuncture', 'assets/brand/logo_acupuncture.png', {'schedule', 'library', 'study', 'atlas', 'calculators'}),
 ];
 
-/// Напрями, сховані з вибору (директор 24.12.2026: на першому етапі лише остеопатія). Код і дані лишаються; очистити набір, щоб повернути.
-Set<String> hiddenDirections = {'acupuncture'};
+/// Напрями, сховані з вибору. З 25.12.2026 (рішення Олега) показуються обидва; щоб знову сховати акупунктуру, додати 'acupuncture'.
+Set<String> hiddenDirections = {};
 
 Direction? directionByCode(String? code) => kDirections.where((d) => d.code == code).firstOrNull;
 
