@@ -346,13 +346,13 @@ const double _dialSize = 300;
 
 /// Палітра плаката А3 (стор. 9): сектори за первоелементом гілки насичені однаково, активний відрізняється рамкою й жирним підписом.
 const Map<String, Color> _posterColors = {
-  'fire': Color(0xFFE84060),
-  'earth': Color(0xFFF4E040),
-  'metal': Color(0xFFFFFFFF),
-  'wood': Color(0xFF50C068),
-  'water': Color(0xFF4CACE4),
+  'fire': Color(0xFFC96264),
+  'earth': Color(0xFFF4E076),
+  'metal': Color(0xFFFEFEFE),
+  'wood': Color(0xFF67AD75),
+  'water': Color(0xFF549FCA),
 };
-const Color _posterInk = Color(0xFF6B1226); // темно-червоний колір підписів і ліній плаката
+const Color _posterInk = Color(0xFF3F0C18); // темно-червоний колір підписів і ліній плаката
 const Color _posterRing = Color(0xFFF6E7B8); // пергаментне кільце з годинами
 
 /// Колір сектора: якщо рядок таблиці має елемент (dial_element / element) — колір плаката А3;
