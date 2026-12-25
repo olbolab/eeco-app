@@ -15,6 +15,7 @@ import '../../l10n/app_localizations.dart';
 import '../atlas/atlas_screen.dart' show elementName;
 import '../../core/disclaimer.dart';
 import '../../core/skeleton.dart';
+import 'qi_day_card.dart';
 import 'qi_map_view.dart';
 
 final calculatorsProvider = FutureProvider.autoDispose((ref) => ref.watch(apiProvider).getList('/calculators'));
@@ -250,8 +251,9 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
                 }
               }), icon: const Icon(Icons.my_location, size: 18), label: Text(l.calcNow))),
         const SizedBox(height: 12),
+        for (final o in outputs.where((o) => o['display'] == 'qi_day_card')) QiDayCard(run: run, output: o),
         for (final o in outputs.where((o) => o['display'] == 'qi_map')) QiMapOutput(output: o, run: run, def: def, lang: lang),
-        for (final o in outputs.where((o) => o['display'] != 'clock_highlight' && o['display'] != 'qi_map' && !qiOutputHidden(o, run!) && (o['only_if_empty'] == null || run.at(o['only_if_empty'] as String) == null))) _OutputTile(output: o, run: run, lang: lang, elementLabels: _elementLabels(inputs, lang)),
+        for (final o in outputs.where((o) => o['display'] != 'clock_highlight' && o['display'] != 'qi_map' && o['display'] != 'qi_day_card' && !qiOutputHidden(o, run!) && (o['only_if_empty'] == null || run.at(o['only_if_empty'] as String) == null))) _OutputTile(output: o, run: run, lang: lang, elementLabels: _elementLabels(inputs, lang)),
         if (clock != null)
           Builder(builder: (_) {
             final v = run!.at(clock['id'] as String);
