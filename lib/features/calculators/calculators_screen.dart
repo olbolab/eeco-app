@@ -69,6 +69,14 @@ String _nowHm() {
   return '${n.hour.toString().padLeft(2, '0')}:${n.minute.toString().padLeft(2, '0')}';
 }
 
+/// Початок двогодинного проміжку, що містить зараз: серед значень [options] (початки «HH:MM») бере найбільший, що не пізніше за [now].
+String nowSlot(List options, [String? now]) {
+  final starts = [for (final o in options) if (o is Map && o['value'] is String) o['value'] as String]..sort();
+  if (starts.isEmpty) return '';
+  final n = now ?? _nowHm();
+  return starts.lastWhere((v) => v.compareTo(n) <= 0, orElse: () => starts.last);
+}
+
 String _todayIso() {
   final n = DateTime.now();
   return '${n.year.toString().padLeft(4, '0')}-${n.month.toString().padLeft(2, '0')}-${n.day.toString().padLeft(2, '0')}';
@@ -89,6 +97,8 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
   final Set<String> _nowInputs = {};
   /// Дата зі значенням за замовчуванням «сьогодні»: теж переходить опівночі, поки її не вибрано вручну.
   final Set<String> _todayInputs = {};
+  /// Вибір проміжку зі значенням за замовчуванням `now_slot`: id → варіанти; теж іде за часом, поки його не вибрано вручну.
+  final Map<String, List> _slotInputs = {};
   Timer? _tick;
 
   @override
@@ -102,6 +112,13 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
       for (final id in _nowInputs) {
         if (!_manual.contains(id) && _input[id] != now) {
           _input[id] = now;
+          changed = true;
+        }
+      }
+      for (final e in _slotInputs.entries) {
+        final cur = nowSlot(e.value);
+        if (!_manual.contains(e.key) && _input[e.key] != cur) {
+          _input[e.key] = cur;
           changed = true;
         }
       }
@@ -141,9 +158,10 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
     final def = Map<String, dynamic>.from(c['definition'] as Map);
     final inputs = (def['inputs'] as List? ?? []).cast<Map>();
     for (final i in inputs) {
-      _input.putIfAbsent(i['id'] as String, () => i['default'] == 'now' ? _nowHm() : i['default'] == 'today' ? _todayIso() : (i['type'] == 'enum' || (i['type'] == 'date' && RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch('${i['default']}')) ? i['default'] : null));
+      _input.putIfAbsent(i['id'] as String, () => i['default'] == 'now_slot' ? nowSlot(i['options'] as List? ?? const []) : i['default'] == 'now' ? _nowHm() : i['default'] == 'today' ? _todayIso() : (i['type'] == 'enum' || (i['type'] == 'date' && RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch('${i['default']}')) ? i['default'] : null));
       if (i['default'] == 'now') _nowInputs.add(i['id'] as String);
       if (i['default'] == 'today') _todayInputs.add(i['id'] as String);
+      if (i['default'] == 'now_slot') _slotInputs[i['id'] as String] = i['options'] as List? ?? const [];
     }
     CalcRun? run;
     var unsupported = false;
@@ -182,7 +200,10 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
                     key: Key('opt:${i['id']}:${o['value']}'),
                     label: Text(locText(o['label'], lang) ?? '${o['value']}'),
                     selected: _input[i['id']] == o['value'],
-                    onSelected: (_) => setState(() => _input[i['id'] as String] = o['value']),
+                    onSelected: (_) => setState(() {
+                      _manual.add(i['id'] as String);
+                      _input[i['id'] as String] = o['value'];
+                    }),
                   ),
               ]),
             ]),
@@ -241,7 +262,7 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
               ),
             ),
           ),
-        if (_manual.isNotEmpty && _nowInputs.any(_manual.contains))
+        if (_manual.any((id) => _nowInputs.contains(id) || _todayInputs.contains(id) || _slotInputs.containsKey(id)))
           Center(child: TextButton.icon(key: const Key('time-now'), onPressed: () => setState(() {
                 _manual.clear();
                 for (final id in _nowInputs) {
@@ -249,6 +270,9 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
                 }
                 for (final id in _todayInputs) {
                   _input[id] = _todayIso();
+                }
+                for (final e in _slotInputs.entries) {
+                  _input[e.key] = nowSlot(e.value);
                 }
               }), icon: const Icon(Icons.my_location, size: 18), label: Text(l.calcNow))),
         const SizedBox(height: 12),

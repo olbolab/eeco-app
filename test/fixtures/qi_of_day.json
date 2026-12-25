@@ -1,6 +1,6 @@
 {
  "code": "qi_of_day",
- "version": "0.1.0-draft",
+ "version": "0.2.0-draft",
  "status": "draft",
  "title": "Поточна Ці дня",
  "title_i18n": {
@@ -12,14 +12,8 @@
   "pl": "Bieżące Qi dnia"
  },
  "source_reference": "Олена Король (коледж), відповіді 25.12.2026: лише верхня частина екрана (дата, двогодинний проміжок з меридіаном, Стовбур і Гілка дня); Ці дня за таблицею 60-денного циклу (як у «Профілактиці на ДР»); час місцевий",
- "_note": "ЧЕРНЕТКА. Дані: проміжки й меридіани — таблиця meridian_clock (ті самі, що в «Карті Qi»), день — cycle_years/cycle_days/cycle_pillars (60-денний цикл, змінюється опівночі за місцевим часом). Точки не показуються (рішення коледжу). МІСЦЕ ДЛЯ МІСЯЧНОЇ СТОЯНКИ («Лунная Стоянка»): розрахунок дасть Олена окремо; щоб додати, потрібні таблиця lunar_mansions, крок lookup/date_period у steps, поле lunar_mansion у collect і вихід result.lunar_mansion у outputs — вже передбачено порядком кроків, нічого не вигадується. Не публікувати до схвалення коледжу.",
+ "_note": "ЧЕРНЕТКА. Екран за зразком верхньої частини AcuRhythm (відповідь Олени Король 25.12.2026): вибір дати та двогодинного проміжку з меридіаном, картка дня зі Стовбуром і Гілкою; без циферблата, наступного меридіана й пояснення. Проміжок GB розділено опівночі (00:00–01:00 і 23:00–00:00): у них різні дні. Значення проміжку = його початок «HH:MM»; за замовчуванням (now_slot) — проміжок, що містить поточний час. Дані: таблиця meridian_clock, день — cycle_years/cycle_days/cycle_pillars (60-денний цикл, місцевий час, день змінюється опівночі). МІСЦЕ ДЛЯ МІСЯЧНОЇ СТОЯНКИ («Лунная Стоянка»): розрахунок дасть Олена окремо; щоб додати, потрібні таблиця lunar_mansions, крок lookup/date_period у steps, поле lunar_mansion у collect і відповідний вивід у outputs. Не публікувати до схвалення коледжу.",
  "inputs": [
-  {
-   "id": "time",
-   "type": "time",
-   "default": "now",
-   "label_key": "calc_input_time"
-  },
   {
    "id": "date",
    "type": "date",
@@ -32,6 +26,73 @@
     "cs": "Datum",
     "pl": "Data"
    }
+  },
+  {
+   "id": "time",
+   "type": "enum",
+   "default": "now_slot",
+   "label": {
+    "uk": "Двогодинний проміжок",
+    "ru": "Двухчасовой промежуток",
+    "en": "Two-hour period",
+    "bg": "Двучасов интервал",
+    "cs": "Dvouhodinový úsek",
+    "pl": "Dwugodzinny przedział"
+   },
+   "options": [
+    {
+     "value": "00:00",
+     "label": "00:00–01:00 GB"
+    },
+    {
+     "value": "01:00",
+     "label": "01:00–03:00 LIV"
+    },
+    {
+     "value": "03:00",
+     "label": "03:00–05:00 LU"
+    },
+    {
+     "value": "05:00",
+     "label": "05:00–07:00 CO"
+    },
+    {
+     "value": "07:00",
+     "label": "07:00–09:00 ST"
+    },
+    {
+     "value": "09:00",
+     "label": "09:00–11:00 SP"
+    },
+    {
+     "value": "11:00",
+     "label": "11:00–13:00 HT"
+    },
+    {
+     "value": "13:00",
+     "label": "13:00–15:00 SI"
+    },
+    {
+     "value": "15:00",
+     "label": "15:00–17:00 BL"
+    },
+    {
+     "value": "17:00",
+     "label": "17:00–19:00 KID"
+    },
+    {
+     "value": "19:00",
+     "label": "19:00–21:00 HG"
+    },
+    {
+     "value": "21:00",
+     "label": "21:00–23:00 TH"
+    },
+    {
+     "value": "23:00",
+     "label": "23:00–00:00 GB"
+    }
+   ]
   }
  ],
  "tables": {
@@ -3367,16 +3428,6 @@
     "pillar_zh": "$pillar.pair_zh",
     "stem_element": "$pillar.stem_element"
    }
-  },
-  {
-   "op": "explain",
-   "key": "calc_qiofday_explain",
-   "args": {
-    "meridian": "$active.label",
-    "from": "$active.from",
-    "until": "$active.to",
-    "pillar": "$pillar.pair"
-   }
   }
  ],
  "outputs": [
@@ -3384,60 +3435,8 @@
    "id": "result",
    "type": "card",
    "display": "qi_day_card"
-  },
-  {
-   "id": "active",
-   "type": "meridian",
-   "display": "clock_highlight",
-   "dial_top": "12:00"
-  },
-  {
-   "id": "result.hours",
-   "type": "text",
-   "label": {
-    "uk": "Двогодинний проміжок",
-    "ru": "Двухчасовой промежуток",
-    "en": "Two-hour period",
-    "bg": "Двучасов интервал",
-    "cs": "Dvouhodinový úsek",
-    "pl": "Dwugodzinny przedział"
-   }
-  },
-  {
-   "id": "result.meridian",
-   "type": "text",
-   "label": {
-    "uk": "Активний меридіан",
-    "ru": "Активный меридиан",
-    "en": "Active meridian",
-    "bg": "Активен меридиан",
-    "cs": "Aktivní meridián",
-    "pl": "Aktywny meridian"
-   }
-  },
-  {
-   "id": "result.next",
-   "type": "text",
-   "label": {
-    "uk": "Наступний меридіан",
-    "ru": "Следующий меридиан",
-    "en": "Next meridian",
-    "bg": "Следващ меридиан",
-    "cs": "Další meridián",
-    "pl": "Następny meridian"
-   }
   }
  ],
- "texts": {
-  "calc_qiofday_explain": {
-   "uk": "Ці дня: {pillar}. Проміжок {from}–{until}: активний меридіан {meridian}. Час місцевий; день змінюється опівночі.",
-   "ru": "Ци дня: {pillar}. Промежуток {from}–{until}: активен меридиан {meridian}. Время местное; день меняется в полночь.",
-   "en": "Qi of the day: {pillar}. Period {from}–{until}: active meridian {meridian}. Local time; the day changes at midnight.",
-   "bg": "Ци на деня: {pillar}. Интервал {from}–{until}: активен меридиан {meridian}. Местно време; денят се сменя в полунощ.",
-   "cs": "Qi dne: {pillar}. Úsek {from}–{until}: aktivní meridián {meridian}. Místní čas; den se mění o půlnoci.",
-   "pl": "Qi dnia: {pillar}. Przedział {from}–{until}: aktywny meridian {meridian}. Czas lokalny; dzień zmienia się o północy."
-  }
- },
  "test_cases": [
   {
    "input": {

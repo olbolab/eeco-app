@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:eeco_app/core/calc_engine.dart';
+import 'package:eeco_app/features/calculators/calculators_screen.dart' show nowSlot;
 import 'package:eeco_app/features/calculators/qi_day_card.dart';
 import 'package:eeco_app/l10n/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -56,6 +57,24 @@ void main() {
   test('card tint is a light shade of the element colour', () {
     for (final el in qiDayElementColors.keys) {
       expect(qiDayTint(el).computeLuminance(), greaterThan(0.6), reason: el);
+    }
+  });
+
+  test('slot choice: 13 slots, GB split at midnight, "now" picks the slot that contains the time', () {
+    final slot = ((_def()['inputs'] as List).cast<Map>()).firstWhere((i) => i['id'] == 'time');
+    final options = slot['options'] as List;
+    expect(slot['default'], 'now_slot');
+    expect(options.length, 13);
+    expect((options.first as Map)['label'], '00:00–01:00 GB');
+    expect((options.last as Map)['label'], '23:00–00:00 GB');
+    expect(nowSlot(options, '00:30'), '00:00');
+    expect(nowSlot(options, '01:00'), '01:00');
+    expect(nowSlot(options, '02:59'), '01:00');
+    expect(nowSlot(options, '21:30'), '21:00');
+    expect(nowSlot(options, '23:30'), '23:00');
+    for (final o in options.cast<Map>()) {
+      final run = CalcEngine.run(_def(), {'date': '2026-12-25', 'time': o['value']});
+      expect((o['label'] as String).endsWith('${run.at('active.meridian')}'), true, reason: '${o['value']}');
     }
   });
 }
