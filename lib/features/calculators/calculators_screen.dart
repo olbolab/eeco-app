@@ -433,7 +433,11 @@ class DialPainter extends CustomPainter {
     }
     if (time != null && RegExp(r'^\d{1,2}:\d{2}$').hasMatch(time!)) {
       final a = _angle(time!);
-      canvas.drawLine(c, c + Offset(math.cos(a), math.sin(a)) * r, Paint()..color = _posterInk..strokeWidth = 3);
+      final dir = Offset(math.cos(a), math.sin(a));
+      final needle = Paint()..color = _posterInk..strokeWidth = 3..strokeCap = StrokeCap.round;
+      // Стрілка не заходить на підпис меридіана: коротка від центру й мітка біля краю сектора.
+      canvas.drawLine(c, c + dir * r * 0.42, needle);
+      canvas.drawLine(c + dir * r * 0.85, c + dir * r, needle);
     }
     canvas.drawCircle(c, 5, Paint()..color = _posterInk);
   }
