@@ -472,7 +472,7 @@ abstract class AppLocalizations {
   /// No description provided for @tileBioclock.
   ///
   /// In en, this message translates to:
-  /// **'Biological clock'**
+  /// **'Qi Map'**
   String get tileBioclock;
 
   /// No description provided for @soon.

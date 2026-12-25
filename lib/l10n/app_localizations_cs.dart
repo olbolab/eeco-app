@@ -197,7 +197,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get tileCalculators => 'Kalkulačky';
 
   @override
-  String get tileBioclock => 'Biologické hodiny';
+  String get tileBioclock => 'Mapa Qi';
 
   @override
   String get soon => 'Již brzy';

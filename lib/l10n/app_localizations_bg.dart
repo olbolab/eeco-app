@@ -197,7 +197,7 @@ class AppLocalizationsBg extends AppLocalizations {
   String get tileCalculators => 'Калкулатори';
 
   @override
-  String get tileBioclock => 'Биологичен часовник';
+  String get tileBioclock => 'Карта Qi';
 
   @override
   String get soon => 'Скоро';

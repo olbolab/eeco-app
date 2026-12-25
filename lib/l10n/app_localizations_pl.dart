@@ -197,7 +197,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get tileCalculators => 'Kalkulatory';
 
   @override
-  String get tileBioclock => 'Zegar biologiczny';
+  String get tileBioclock => 'Mapa Qi';
 
   @override
   String get soon => 'Wkrótce';

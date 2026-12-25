@@ -197,7 +197,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get tileCalculators => 'Калькуляторы';
 
   @override
-  String get tileBioclock => 'Биочасы';
+  String get tileBioclock => 'Карта Qi';
 
   @override
   String get soon => 'Скоро';
