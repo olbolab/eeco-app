@@ -197,7 +197,7 @@ void main() {
     });
     await t.pumpWidget(appWith(a, token: 'tok', initial: '/calculators/demo'));
     await t.pumpAndSettle();
-    await t.tapAt(t.getTopLeft(find.byKey(const Key('dial-tap'))) + const Offset(258, 130));
+    await t.tapAt(t.getTopLeft(find.byKey(const Key('dial-tap'))) + const Offset(298, 150));
     await t.pumpAndSettle();
     expect(find.text('06:00'), findsOneWidget);
     expect(find.textContaining('CCC'), findsWidgets);
