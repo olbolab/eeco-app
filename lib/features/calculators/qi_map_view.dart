@@ -129,7 +129,7 @@ class QiMapView extends StatelessWidget {
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  ElementDot(color: colors.byCode(e), size: 14),
+                  ElementDot(color: qiElementColor(e), size: 14),
                   const SizedBox(width: 4),
                   Text(
                     '${elementName(l, e)}: ${dots[e] ?? 0}',
@@ -172,6 +172,17 @@ class QiMapView extends StatelessWidget {
 
 /// Малює карту: кружечки за стихіями, точки всередині кружечків, букви органів: Стовбур у кружечку жирно,
 /// Інь-органи між кружечком і центром, Ян-органи зовні, Гілки з подвійною рискою, пунктирний Стовбур у рідній стихії.
+/// Кольори стихій як на плакаті й на колі JetLag (Вода синя).
+const qiPosterColors = <String, Color>{
+  'fire': Color(0xFFE8385B),
+  'earth': Color(0xFFF8E54B),
+  'metal': Color(0xFFFFFFFF),
+  'wood': Color(0xFF3DB54A),
+  'water': Color(0xFF45A9E0),
+};
+
+Color qiElementColor(String e) => qiPosterColors[e] ?? const Color(0xFF9E9E9E);
+
 class QiMapPainter extends CustomPainter {
   QiMapPainter({
     required this.map,
@@ -218,41 +229,42 @@ class QiMapPainter extends CustomPainter {
     final center = size.center(Offset.zero);
     final dots = (map['dots'] as Map).cast<String, dynamic>();
     final items = (map['items'] as List).cast<Map>();
-    final fillAlpha = brightness == Brightness.dark ? 0.35 : 0.22;
+    final circlePath = Path();
+    final textPaths = <Rect>[];
 
     for (final e in qiMapCircleOrder) {
       final c = circleCenter(size, e);
-      final base = colors.byCode(e);
-      canvas.drawCircle(
-        c,
-        circleRadius,
-        Paint()..color = base.withValues(alpha: fillAlpha),
-      );
+      final base = qiElementColor(e);
+      circlePath.addOval(Rect.fromCircle(center: c, radius: circleRadius + 1.5));
+      canvas.drawCircle(c, circleRadius, Paint()..color = base);
       canvas.drawCircle(
         c,
         circleRadius,
         Paint()
           ..style = PaintingStyle.stroke
           ..strokeWidth = 2.5
-          ..color = ElementColors.edgeFor(base, brightness) ?? base,
+          ..color = ElementColors.edgeFor(base, brightness) ?? Color.lerp(base, Colors.black, 0.35)!,
       );
       // Точки: нижня половина кружечка, рядом.
       final n = (dots[e] as num?)?.toInt() ?? 0;
       for (var i = 0; i < n; i++) {
         final x = c.dx + (i - (n - 1) / 2) * 11;
-        canvas.drawCircle(Offset(x, c.dy + 15), 4, Paint()..color = ink);
+        canvas.drawCircle(Offset(x, c.dy + 15), 4, Paint()..color = ElementColors.onColor(base));
       }
     }
 
     // Букви: групуємо за кружечком і місцем (усередині / між кружечком і центром / зовні).
     final slots = <String, List<Map>>{};
     for (final it in items) {
-      slots.putIfAbsent('${it['element']}:${it['side']}', () => []).add(it);
+      // Пунктирний Ствол стоїть усередині кружечка своєї стихії.
+      final side = it['role'] == 'stem_native' ? 'in' : it['side'];
+      slots.putIfAbsent('${it['element']}:$side', () => []).add({...it, 'side': side});
     }
     final labelCenters = <String, Offset>{};
     slots.forEach((key, list) {
       final element = (list.first['element'] as String);
       final side = list.first['side'] as String;
+      final inCircle = side == 'in';
       final c = circleCenter(size, element);
       final u = (c - center) / (c - center).distance;
       final tangent = Offset(-u.dy, u.dx);
@@ -267,6 +279,7 @@ class QiMapPainter extends CustomPainter {
           '${it['organ']}',
           bold: it['bold'] == true,
           size: it['bold'] == true ? 15 : 13,
+          color: inCircle ? ElementColors.onColor(qiElementColor(element)) : null,
         );
         final shift = side == 'in' ? 0.0 : (i - (list.length - 1) / 2) * 34;
         final pos = anchor + tangent * shift;
@@ -276,8 +289,9 @@ class QiMapPainter extends CustomPainter {
           height: tp.height,
         );
         tp.paint(canvas, box.topLeft);
+        textPaths.add(box.inflate(3));
         final line = Paint()
-          ..color = ink
+          ..color = inCircle ? ElementColors.onColor(qiElementColor(element)) : ink
           ..strokeWidth = 1.4;
         if (it['underline'] == 2) {
           canvas.drawLine(
@@ -297,7 +311,7 @@ class QiMapPainter extends CustomPainter {
             canvas,
             r,
             Paint()
-              ..color = ink.withValues(alpha: 0.7)
+              ..color = (inCircle ? ElementColors.onColor(qiElementColor(element)) : ink).withValues(alpha: 0.85)
               ..style = PaintingStyle.stroke
               ..strokeWidth = 1,
           );
@@ -310,6 +324,14 @@ class QiMapPainter extends CustomPainter {
     if (layer.length == 2 &&
         labelCenters.containsKey(layer[0]) &&
         labelCenters.containsKey(layer[1])) {
+      // Лінія йде під кружечками й підписами, не перетинаючи їх.
+      var clip = Path()..addRect(Offset.zero & size);
+      clip = Path.combine(PathOperation.difference, clip, circlePath);
+      for (final r in textPaths) {
+        clip = Path.combine(PathOperation.difference, clip, Path()..addRect(r));
+      }
+      canvas.save();
+      canvas.clipPath(clip);
       canvas.drawLine(
         labelCenters[layer[0]]!,
         labelCenters[layer[1]]!,
@@ -317,6 +339,7 @@ class QiMapPainter extends CustomPainter {
           ..color = ink.withValues(alpha: 0.8)
           ..strokeWidth = 1.4,
       );
+      canvas.restore();
     }
   }
 
