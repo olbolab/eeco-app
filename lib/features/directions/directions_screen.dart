@@ -48,6 +48,12 @@ class DirectionsScreen extends ConsumerWidget {
             Padding(
               padding: const EdgeInsets.only(bottom: 14),
               child: Card(
+                clipBehavior: Clip.antiAlias,
+                // Кольорова смуга факультету: остеопатія синя, акупунктура зелена.
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
+                  side: BorderSide(color: Theme.of(context).colorScheme.outlineVariant),
+                ),
                 child: InkWell(
                   key: Key('direction:${d.code}'),
                   borderRadius: BorderRadius.circular(16),
@@ -56,8 +62,9 @@ class DirectionsScreen extends ConsumerWidget {
                     if (context.mounted) context.go('/home');
                   },
                   child: Padding(
-                    padding: const EdgeInsets.all(16),
+                    padding: const EdgeInsets.fromLTRB(20, 16, 16, 16),
                     child: Row(children: [
+                      Container(width: 6, height: 72, margin: const EdgeInsets.only(right: 12), decoration: BoxDecoration(color: directionBarColor(d.code), borderRadius: BorderRadius.circular(3))),
                       Image.asset(d.logo, width: 72, height: 72, fit: BoxFit.contain),
                       const SizedBox(width: 16),
                       Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

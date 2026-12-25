@@ -149,6 +149,27 @@ class _Palette {
   final Brightness brightness;
   final Color primary, onPrimary, secondary, bg, surface, ink, inkMuted, outline, outlineSoft, sage, sageSoft, error, errorBg, disabledBg, disabledFg, onInverse, inversePrimary;
 
+  _Palette withAccent({required Color primary, required Color onPrimary, required Color secondary}) => _Palette(
+        brightness: brightness,
+        primary: primary,
+        onPrimary: onPrimary,
+        secondary: secondary,
+        bg: bg,
+        surface: surface,
+        ink: ink,
+        inkMuted: inkMuted,
+        outline: outline,
+        outlineSoft: outlineSoft,
+        sage: sage,
+        sageSoft: sageSoft,
+        error: error,
+        errorBg: errorBg,
+        disabledBg: disabledBg,
+        disabledFg: disabledFg,
+        onInverse: onInverse,
+        inversePrimary: inversePrimary,
+      );
+
   static const light = _Palette(
     brightness: Brightness.light,
     primary: EecoColors.blue,
@@ -193,11 +214,34 @@ class _Palette {
   );
 }
 
-ThemeData eecoTheme() => _build(_Palette.light);
+/// Акцент факультету: шапка, активне меню й головні кнопки. Остеопатія — синій, акупунктура — зелений
+/// (для тексту й шапки темніший зелений [EecoColors.greenText], бо білий на #189B6D дає лише 3,5:1).
+/// Розділи, плитки й поверхні однакові для обох факультетів.
+Color directionBarColor(String? direction) => direction == 'acupuncture' ? EecoColors.greenText : EecoColors.blue;
 
-ThemeData eecoDarkTheme() => _build(_Palette.dark);
+Color directionAccent(String? direction) => direction == 'acupuncture' ? EecoColors.greenText : EecoColors.blue;
 
-ThemeData _build(_Palette p) {
+/// Кольори плитки розділу головного екрана за брендбуком: розклад — синій, бібліотека — зелений,
+/// «Моє навчання» — жовтий із темним значком; решта (інструменти) — світло-салатова підкладка.
+(Color bg, Color fg)? sectionTileColors(String id) => switch (id) {
+      'schedule' => (EecoColors.blue, Colors.white),
+      'library' => (EecoColors.greenText, Colors.white),
+      'study' => (EecoColors.yellow, EecoColors.ink),
+      _ => null,
+    };
+
+ThemeData eecoTheme({String? direction}) => _build(_Palette.light, direction);
+
+ThemeData eecoDarkTheme({String? direction}) => _build(_Palette.dark, direction);
+
+ThemeData _build(_Palette p, [String? direction]) {
+  final acu = direction == 'acupuncture';
+  // Акупунктура: зелений акцент замість синього; у темній темі — світлий зелений для тексту, світло-синій стає другим.
+  if (acu) {
+    p = p.brightness == Brightness.dark
+        ? p.withAccent(primary: p.secondary, onPrimary: const Color(0xFF06281A), secondary: p.primary)
+        : p.withAccent(primary: EecoColors.greenText, onPrimary: Colors.white, secondary: EecoColors.blue);
+  }
   final scheme = ColorScheme(
     brightness: p.brightness,
     primary: p.primary,
@@ -240,12 +284,12 @@ ThemeData _build(_Palette p) {
     scaffoldBackgroundColor: p.bg,
     extensions: const [ElementColors.standard],
     textTheme: base.textTheme.apply(bodyColor: p.ink, displayColor: p.ink),
-    appBarTheme: const AppBarTheme(
-      backgroundColor: EecoColors.blue,
+    appBarTheme: AppBarTheme(
+      backgroundColor: directionBarColor(direction),
       foregroundColor: Colors.white,
       elevation: 0,
       scrolledUnderElevation: 0,
-      titleTextStyle: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w700),
+      titleTextStyle: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w700),
     ),
     cardTheme: CardThemeData(
       color: p.surface,

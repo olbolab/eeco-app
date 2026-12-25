@@ -5,6 +5,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'core/api.dart';
 import 'core/app_lock.dart';
 import 'core/bootstrap.dart';
+import 'core/directions.dart';
 import 'core/locale.dart';
 import 'core/push.dart';
 import 'core/reduce_motion.dart';
@@ -31,8 +32,8 @@ class EecoApp extends ConsumerWidget {
     ref.watch(pushControllerProvider);
     return MaterialApp.router(
       title: 'EECO Academy',
-      theme: eecoTheme(),
-      darkTheme: eecoDarkTheme(),
+      theme: eecoTheme(direction: ref.watch(directionProvider)),
+      darkTheme: eecoDarkTheme(direction: ref.watch(directionProvider)),
       themeMode: ref.watch(themeModeProvider),
       locale: ref.watch(localeProvider),
       supportedLocales: [
