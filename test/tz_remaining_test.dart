@@ -57,6 +57,18 @@ Future<void> checkIn(WidgetTester t) async {
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
+  test('shown start follows the venue wall time, not the device clock (Kyiv midnight must stay 25.12)', () {
+    final s = Seminar.fromJson({
+      'id': 1,
+      'title': 'Висцеральна 3 Київ',
+      'starts_at': '2026-12-24T22:00:00+00:00', // північ 25.12 за Києвом
+      'venue_time': {'timezone': 'Europe/Kyiv', 'offset_minutes': 120, 'starts_at_local': '2026-12-25T00:00:00', 'ends_at_local': null},
+    });
+    expect([s.shownStart!.year, s.shownStart!.month, s.shownStart!.day, s.shownStart!.hour], [2026, 12, 25, 0]);
+    final noVenue = Seminar.fromJson({'id': 2, 'title': 'x', 'starts_at': '2026-12-24T22:00:00+00:00'});
+    expect(noVenue.shownStart, noVenue.startsAt);
+  });
+
   test('venue time parses wall time and formats the UTC offset', () {
     final vt = SeminarVenueTime.fromJson({'timezone': 'Europe/Kyiv', 'offset_minutes': 120, 'starts_at_local': '2099-01-20T10:00:00', 'ends_at_local': '2099-01-20T18:00:00'})!;
     expect(vt.start.hour, 10);
@@ -66,7 +78,7 @@ void main() {
     expect(SeminarVenueTime.fromJson(null), isNull);
   });
 
-  testWidgets('seminar page shows venue time with zone, hint when the zones differ, and formatted description', (t) async {
+  testWidgets('seminar page shows venue time with zone (main time is the venue time, no device-zone hint), and formatted description', (t) async {
     phone(t);
     final start = DateTime(2099, 1, 20, 10);
     // Зміщення, якого напевно немає в пристрої тесту: +13 год.
@@ -85,7 +97,8 @@ void main() {
     await t.pumpAndSettle();
 
     expect(find.textContaining('10:00–18:00 (Pacific/Auckland, UTC+13)'), findsOneWidget);
-    expect(find.byKey(const Key('seminar-time-differs')), findsOneWidget);
+    expect(find.byKey(const Key('seminar-time-differs')), findsNothing);
+    expect(find.textContaining('10:00'), findsWidgets); // головний час — місцевий для місця проведення, не годинник пристрою
     expect(find.text('Програма'), findsOneWidget);
     expect(find.text('Перший день'), findsOneWidget);
     expect(find.text('1.  '), findsOneWidget);

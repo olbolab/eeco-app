@@ -10,10 +10,10 @@ import 'seminars.dart';
 Set<DateTime> seminarDays(List<Seminar> items, DateTime month) {
   final days = <DateTime>{};
   for (final s in items) {
-    final start = s.startsAt;
+    final start = s.shownStart;
     if (start == null) continue;
     var d = DateTime(start.year, start.month, start.day);
-    final end = s.endsAt == null ? d : DateTime(s.endsAt!.year, s.endsAt!.month, s.endsAt!.day);
+    final end = s.shownEnd == null ? d : DateTime(s.shownEnd!.year, s.shownEnd!.month, s.shownEnd!.day);
     for (var i = 0; !d.isAfter(end) && i < 62; i++) {
       if (d.year == month.year && d.month == month.month) days.add(d);
       d = DateTime(d.year, d.month, d.day + 1);
@@ -23,10 +23,10 @@ Set<DateTime> seminarDays(List<Seminar> items, DateTime month) {
 }
 
 bool seminarOnDay(Seminar s, DateTime day) {
-  final start = s.startsAt;
+  final start = s.shownStart;
   if (start == null) return false;
   final a = DateTime(start.year, start.month, start.day);
-  final b = s.endsAt == null ? a : DateTime(s.endsAt!.year, s.endsAt!.month, s.endsAt!.day);
+  final b = s.shownEnd == null ? a : DateTime(s.shownEnd!.year, s.shownEnd!.month, s.shownEnd!.day);
   return !day.isBefore(a) && !day.isAfter(b);
 }
 
@@ -52,7 +52,7 @@ class _SeminarMonthViewState extends ConsumerState<SeminarMonthView> {
     try {
       final now = DateTime.now();
       final upcoming = (await ref.read(seminarsProvider.future))
-          .map((s) => s.startsAt)
+          .map((s) => s.shownStart)
           .whereType<DateTime>()
           .where((d) => !d.isBefore(DateTime(now.year, now.month, now.day)))
           .toList()

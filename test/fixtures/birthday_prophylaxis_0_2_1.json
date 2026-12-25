@@ -1,0 +1,3783 @@
+{
+ "code": "birthday_prophylaxis",
+ "version": "0.2.1-draft",
+ "status": "draft",
+ "title": "Профилактика на ДР или дату",
+ "source_reference": "Oleg, 2026-12-15 (текст алгоритма, 6 таблиц, чат ChatGPT); алгоритм для разработчика (документ Елены/Олега, 2026-12-18: шаги 0–5, 11 контрольных примеров); spec: eeco-spec/40-calc-birthday-prophylaxis.md",
+ "_note": "Таблицы сгенерированы eeco-spec/calc-birthday/generate_birthday.py и не менялись с 0.1.0. 0.2.0: цепочка пустой ячейки по документу 2026-12-18 (шаги 4–5 — парные столбец/строка «одного дома» от исходной ячейки), показывается только первая найденная точка. 0.2.1 (ответы колледжа 25.12, решение Олега): ячейки Ji/Yin (SI-8), Geng/Chou (Ht-3), Yi/You (Liv-1), Geng/Mao (HG-5) очищены — этого требуют примеры документа алгоритма (12.10.1985 → TH-2 подтверждён; 12.12.1987 → Lu-5; 12.12.1985 → HG-9). На снимке исходной таблицы они заполнены; временно, до таблицы 4 от Елены. Geng/Mao (HG-5) тоже очищена: без этого 12.12.1985 даёт HG-5 на шаге 3 вместо HG-9 на шаге 4 (проверено тестом). Не править руками.",
+ "inputs": [
+  {
+   "id": "date",
+   "type": "date",
+   "label": {
+    "ru": "Дата рождения или дата",
+    "uk": "Дата народження або дата",
+    "en": "Birth date or date",
+    "bg": "Дата на раждане или дата",
+    "cs": "Datum narození nebo datum",
+    "pl": "Data urodzenia lub inna data"
+   }
+  }
+ ],
+ "tables": {
+  "years": {
+   "rows": [
+    {
+     "year": 1900,
+     "num": 10
+    },
+    {
+     "year": 1901,
+     "num": 15
+    },
+    {
+     "year": 1902,
+     "num": 20
+    },
+    {
+     "year": 1903,
+     "num": 25
+    },
+    {
+     "year": 1904,
+     "num": 30
+    },
+    {
+     "year": 1905,
+     "num": 36
+    },
+    {
+     "year": 1906,
+     "num": 41
+    },
+    {
+     "year": 1907,
+     "num": 46
+    },
+    {
+     "year": 1908,
+     "num": 51
+    },
+    {
+     "year": 1909,
+     "num": 57
+    },
+    {
+     "year": 1910,
+     "num": 2
+    },
+    {
+     "year": 1911,
+     "num": 7
+    },
+    {
+     "year": 1912,
+     "num": 12
+    },
+    {
+     "year": 1913,
+     "num": 18
+    },
+    {
+     "year": 1914,
+     "num": 23
+    },
+    {
+     "year": 1915,
+     "num": 28
+    },
+    {
+     "year": 1916,
+     "num": 33
+    },
+    {
+     "year": 1917,
+     "num": 39
+    },
+    {
+     "year": 1918,
+     "num": 44
+    },
+    {
+     "year": 1919,
+     "num": 49
+    },
+    {
+     "year": 1920,
+     "num": 54
+    },
+    {
+     "year": 1921,
+     "num": 60
+    },
+    {
+     "year": 1922,
+     "num": 5
+    },
+    {
+     "year": 1923,
+     "num": 10
+    },
+    {
+     "year": 1924,
+     "num": 15
+    },
+    {
+     "year": 1925,
+     "num": 21
+    },
+    {
+     "year": 1926,
+     "num": 26
+    },
+    {
+     "year": 1927,
+     "num": 31
+    },
+    {
+     "year": 1928,
+     "num": 36
+    },
+    {
+     "year": 1929,
+     "num": 42
+    },
+    {
+     "year": 1930,
+     "num": 47
+    },
+    {
+     "year": 1931,
+     "num": 52
+    },
+    {
+     "year": 1932,
+     "num": 57
+    },
+    {
+     "year": 1933,
+     "num": 3
+    },
+    {
+     "year": 1934,
+     "num": 8
+    },
+    {
+     "year": 1935,
+     "num": 13
+    },
+    {
+     "year": 1936,
+     "num": 18
+    },
+    {
+     "year": 1937,
+     "num": 24
+    },
+    {
+     "year": 1938,
+     "num": 29
+    },
+    {
+     "year": 1939,
+     "num": 34
+    },
+    {
+     "year": 1940,
+     "num": 39
+    },
+    {
+     "year": 1941,
+     "num": 45
+    },
+    {
+     "year": 1942,
+     "num": 50
+    },
+    {
+     "year": 1943,
+     "num": 55
+    },
+    {
+     "year": 1944,
+     "num": 60
+    },
+    {
+     "year": 1945,
+     "num": 6
+    },
+    {
+     "year": 1946,
+     "num": 11
+    },
+    {
+     "year": 1947,
+     "num": 16
+    },
+    {
+     "year": 1948,
+     "num": 21
+    },
+    {
+     "year": 1949,
+     "num": 27
+    },
+    {
+     "year": 1950,
+     "num": 32
+    },
+    {
+     "year": 1951,
+     "num": 37
+    },
+    {
+     "year": 1952,
+     "num": 42
+    },
+    {
+     "year": 1953,
+     "num": 48
+    },
+    {
+     "year": 1954,
+     "num": 53
+    },
+    {
+     "year": 1955,
+     "num": 58
+    },
+    {
+     "year": 1956,
+     "num": 3
+    },
+    {
+     "year": 1957,
+     "num": 9
+    },
+    {
+     "year": 1958,
+     "num": 14
+    },
+    {
+     "year": 1959,
+     "num": 19
+    },
+    {
+     "year": 1960,
+     "num": 24
+    },
+    {
+     "year": 1961,
+     "num": 30
+    },
+    {
+     "year": 1962,
+     "num": 35
+    },
+    {
+     "year": 1963,
+     "num": 40
+    },
+    {
+     "year": 1964,
+     "num": 45
+    },
+    {
+     "year": 1965,
+     "num": 51
+    },
+    {
+     "year": 1966,
+     "num": 56
+    },
+    {
+     "year": 1967,
+     "num": 1
+    },
+    {
+     "year": 1968,
+     "num": 6
+    },
+    {
+     "year": 1969,
+     "num": 12
+    },
+    {
+     "year": 1970,
+     "num": 17
+    },
+    {
+     "year": 1971,
+     "num": 22
+    },
+    {
+     "year": 1972,
+     "num": 27
+    },
+    {
+     "year": 1973,
+     "num": 33
+    },
+    {
+     "year": 1974,
+     "num": 38
+    },
+    {
+     "year": 1975,
+     "num": 43
+    },
+    {
+     "year": 1976,
+     "num": 48
+    },
+    {
+     "year": 1977,
+     "num": 54
+    },
+    {
+     "year": 1978,
+     "num": 59
+    },
+    {
+     "year": 1979,
+     "num": 4
+    },
+    {
+     "year": 1980,
+     "num": 9
+    },
+    {
+     "year": 1981,
+     "num": 15
+    },
+    {
+     "year": 1982,
+     "num": 20
+    },
+    {
+     "year": 1983,
+     "num": 25
+    },
+    {
+     "year": 1984,
+     "num": 30
+    },
+    {
+     "year": 1985,
+     "num": 36
+    },
+    {
+     "year": 1986,
+     "num": 41
+    },
+    {
+     "year": 1987,
+     "num": 46
+    },
+    {
+     "year": 1988,
+     "num": 51
+    },
+    {
+     "year": 1989,
+     "num": 57
+    },
+    {
+     "year": 1990,
+     "num": 2
+    },
+    {
+     "year": 1991,
+     "num": 7
+    },
+    {
+     "year": 1992,
+     "num": 12
+    },
+    {
+     "year": 1993,
+     "num": 18
+    },
+    {
+     "year": 1994,
+     "num": 23
+    },
+    {
+     "year": 1995,
+     "num": 28
+    },
+    {
+     "year": 1996,
+     "num": 33
+    },
+    {
+     "year": 1997,
+     "num": 39
+    },
+    {
+     "year": 1998,
+     "num": 44
+    },
+    {
+     "year": 1999,
+     "num": 49
+    },
+    {
+     "year": 2000,
+     "num": 54
+    },
+    {
+     "year": 2001,
+     "num": 60
+    },
+    {
+     "year": 2002,
+     "num": 5
+    },
+    {
+     "year": 2003,
+     "num": 10
+    },
+    {
+     "year": 2004,
+     "num": 15
+    },
+    {
+     "year": 2005,
+     "num": 21
+    },
+    {
+     "year": 2006,
+     "num": 26
+    },
+    {
+     "year": 2007,
+     "num": 31
+    },
+    {
+     "year": 2008,
+     "num": 36
+    },
+    {
+     "year": 2009,
+     "num": 42
+    },
+    {
+     "year": 2010,
+     "num": 47
+    },
+    {
+     "year": 2011,
+     "num": 52
+    },
+    {
+     "year": 2012,
+     "num": 57
+    },
+    {
+     "year": 2013,
+     "num": 3
+    },
+    {
+     "year": 2014,
+     "num": 8
+    },
+    {
+     "year": 2015,
+     "num": 13
+    },
+    {
+     "year": 2016,
+     "num": 18
+    },
+    {
+     "year": 2017,
+     "num": 24
+    },
+    {
+     "year": 2018,
+     "num": 29
+    },
+    {
+     "year": 2019,
+     "num": 34
+    },
+    {
+     "year": 2020,
+     "num": 39
+    },
+    {
+     "year": 2021,
+     "num": 45
+    },
+    {
+     "year": 2022,
+     "num": 50
+    },
+    {
+     "year": 2023,
+     "num": 55
+    },
+    {
+     "year": 2024,
+     "num": 60
+    },
+    {
+     "year": 2025,
+     "num": 6
+    },
+    {
+     "year": 2026,
+     "num": 11
+    },
+    {
+     "year": 2027,
+     "num": 16
+    },
+    {
+     "year": 2028,
+     "num": 21
+    },
+    {
+     "year": 2029,
+     "num": 27
+    },
+    {
+     "year": 2030,
+     "num": 32
+    },
+    {
+     "year": 2031,
+     "num": 37
+    },
+    {
+     "year": 2032,
+     "num": 42
+    },
+    {
+     "year": 2033,
+     "num": 48
+    },
+    {
+     "year": 2034,
+     "num": 53
+    },
+    {
+     "year": 2035,
+     "num": 58
+    },
+    {
+     "year": 2036,
+     "num": 3
+    },
+    {
+     "year": 2037,
+     "num": 9
+    },
+    {
+     "year": 2038,
+     "num": 14
+    },
+    {
+     "year": 2039,
+     "num": 19
+    },
+    {
+     "year": 2040,
+     "num": 24
+    },
+    {
+     "year": 2041,
+     "num": 30
+    },
+    {
+     "year": 2042,
+     "num": 35
+    },
+    {
+     "year": 2043,
+     "num": 40
+    },
+    {
+     "year": 2044,
+     "num": 45
+    },
+    {
+     "year": 2045,
+     "num": 51
+    },
+    {
+     "year": 2046,
+     "num": 56
+    },
+    {
+     "year": 2047,
+     "num": 1
+    },
+    {
+     "year": 2048,
+     "num": 6
+    },
+    {
+     "year": 2049,
+     "num": 12
+    },
+    {
+     "year": 2050,
+     "num": 17
+    }
+   ]
+  },
+  "days": {
+   "rows": [
+    {
+     "day": 1,
+     "month": 1,
+     "num": 1
+    },
+    {
+     "day": 2,
+     "month": 1,
+     "num": 2
+    },
+    {
+     "day": 3,
+     "month": 1,
+     "num": 3
+    },
+    {
+     "day": 4,
+     "month": 1,
+     "num": 4
+    },
+    {
+     "day": 5,
+     "month": 1,
+     "num": 5
+    },
+    {
+     "day": 6,
+     "month": 1,
+     "num": 6
+    },
+    {
+     "day": 7,
+     "month": 1,
+     "num": 7
+    },
+    {
+     "day": 8,
+     "month": 1,
+     "num": 8
+    },
+    {
+     "day": 9,
+     "month": 1,
+     "num": 9
+    },
+    {
+     "day": 10,
+     "month": 1,
+     "num": 10
+    },
+    {
+     "day": 11,
+     "month": 1,
+     "num": 11
+    },
+    {
+     "day": 12,
+     "month": 1,
+     "num": 12
+    },
+    {
+     "day": 13,
+     "month": 1,
+     "num": 13
+    },
+    {
+     "day": 14,
+     "month": 1,
+     "num": 14
+    },
+    {
+     "day": 15,
+     "month": 1,
+     "num": 15
+    },
+    {
+     "day": 16,
+     "month": 1,
+     "num": 16
+    },
+    {
+     "day": 17,
+     "month": 1,
+     "num": 17
+    },
+    {
+     "day": 18,
+     "month": 1,
+     "num": 18
+    },
+    {
+     "day": 19,
+     "month": 1,
+     "num": 19
+    },
+    {
+     "day": 20,
+     "month": 1,
+     "num": 20
+    },
+    {
+     "day": 21,
+     "month": 1,
+     "num": 21
+    },
+    {
+     "day": 22,
+     "month": 1,
+     "num": 22
+    },
+    {
+     "day": 23,
+     "month": 1,
+     "num": 23
+    },
+    {
+     "day": 24,
+     "month": 1,
+     "num": 24
+    },
+    {
+     "day": 25,
+     "month": 1,
+     "num": 25
+    },
+    {
+     "day": 26,
+     "month": 1,
+     "num": 26
+    },
+    {
+     "day": 27,
+     "month": 1,
+     "num": 27
+    },
+    {
+     "day": 28,
+     "month": 1,
+     "num": 28
+    },
+    {
+     "day": 29,
+     "month": 1,
+     "num": 29
+    },
+    {
+     "day": 30,
+     "month": 1,
+     "num": 30
+    },
+    {
+     "day": 31,
+     "month": 1,
+     "num": 31
+    },
+    {
+     "day": 1,
+     "month": 2,
+     "num": 32
+    },
+    {
+     "day": 2,
+     "month": 2,
+     "num": 33
+    },
+    {
+     "day": 3,
+     "month": 2,
+     "num": 34
+    },
+    {
+     "day": 4,
+     "month": 2,
+     "num": 35
+    },
+    {
+     "day": 5,
+     "month": 2,
+     "num": 36
+    },
+    {
+     "day": 6,
+     "month": 2,
+     "num": 37
+    },
+    {
+     "day": 7,
+     "month": 2,
+     "num": 38
+    },
+    {
+     "day": 8,
+     "month": 2,
+     "num": 39
+    },
+    {
+     "day": 9,
+     "month": 2,
+     "num": 40
+    },
+    {
+     "day": 10,
+     "month": 2,
+     "num": 41
+    },
+    {
+     "day": 11,
+     "month": 2,
+     "num": 42
+    },
+    {
+     "day": 12,
+     "month": 2,
+     "num": 43
+    },
+    {
+     "day": 13,
+     "month": 2,
+     "num": 44
+    },
+    {
+     "day": 14,
+     "month": 2,
+     "num": 45
+    },
+    {
+     "day": 15,
+     "month": 2,
+     "num": 46
+    },
+    {
+     "day": 16,
+     "month": 2,
+     "num": 47
+    },
+    {
+     "day": 17,
+     "month": 2,
+     "num": 48
+    },
+    {
+     "day": 18,
+     "month": 2,
+     "num": 49
+    },
+    {
+     "day": 19,
+     "month": 2,
+     "num": 50
+    },
+    {
+     "day": 20,
+     "month": 2,
+     "num": 51
+    },
+    {
+     "day": 21,
+     "month": 2,
+     "num": 52
+    },
+    {
+     "day": 22,
+     "month": 2,
+     "num": 53
+    },
+    {
+     "day": 23,
+     "month": 2,
+     "num": 54
+    },
+    {
+     "day": 24,
+     "month": 2,
+     "num": 55
+    },
+    {
+     "day": 25,
+     "month": 2,
+     "num": 56
+    },
+    {
+     "day": 26,
+     "month": 2,
+     "num": 57
+    },
+    {
+     "day": 27,
+     "month": 2,
+     "num": 58
+    },
+    {
+     "day": 28,
+     "month": 2,
+     "num": 59
+    },
+    {
+     "day": 29,
+     "month": 2,
+     "num": 60
+    },
+    {
+     "day": 1,
+     "month": 3,
+     "num": 60
+    },
+    {
+     "day": 2,
+     "month": 3,
+     "num": 1
+    },
+    {
+     "day": 3,
+     "month": 3,
+     "num": 2
+    },
+    {
+     "day": 4,
+     "month": 3,
+     "num": 3
+    },
+    {
+     "day": 5,
+     "month": 3,
+     "num": 4
+    },
+    {
+     "day": 6,
+     "month": 3,
+     "num": 5
+    },
+    {
+     "day": 7,
+     "month": 3,
+     "num": 6
+    },
+    {
+     "day": 8,
+     "month": 3,
+     "num": 7
+    },
+    {
+     "day": 9,
+     "month": 3,
+     "num": 8
+    },
+    {
+     "day": 10,
+     "month": 3,
+     "num": 9
+    },
+    {
+     "day": 11,
+     "month": 3,
+     "num": 10
+    },
+    {
+     "day": 12,
+     "month": 3,
+     "num": 11
+    },
+    {
+     "day": 13,
+     "month": 3,
+     "num": 12
+    },
+    {
+     "day": 14,
+     "month": 3,
+     "num": 13
+    },
+    {
+     "day": 15,
+     "month": 3,
+     "num": 14
+    },
+    {
+     "day": 16,
+     "month": 3,
+     "num": 15
+    },
+    {
+     "day": 17,
+     "month": 3,
+     "num": 16
+    },
+    {
+     "day": 18,
+     "month": 3,
+     "num": 17
+    },
+    {
+     "day": 19,
+     "month": 3,
+     "num": 18
+    },
+    {
+     "day": 20,
+     "month": 3,
+     "num": 19
+    },
+    {
+     "day": 21,
+     "month": 3,
+     "num": 20
+    },
+    {
+     "day": 22,
+     "month": 3,
+     "num": 21
+    },
+    {
+     "day": 23,
+     "month": 3,
+     "num": 22
+    },
+    {
+     "day": 24,
+     "month": 3,
+     "num": 23
+    },
+    {
+     "day": 25,
+     "month": 3,
+     "num": 24
+    },
+    {
+     "day": 26,
+     "month": 3,
+     "num": 25
+    },
+    {
+     "day": 27,
+     "month": 3,
+     "num": 26
+    },
+    {
+     "day": 28,
+     "month": 3,
+     "num": 27
+    },
+    {
+     "day": 29,
+     "month": 3,
+     "num": 28
+    },
+    {
+     "day": 30,
+     "month": 3,
+     "num": 29
+    },
+    {
+     "day": 31,
+     "month": 3,
+     "num": 30
+    },
+    {
+     "day": 1,
+     "month": 4,
+     "num": 31
+    },
+    {
+     "day": 2,
+     "month": 4,
+     "num": 32
+    },
+    {
+     "day": 3,
+     "month": 4,
+     "num": 33
+    },
+    {
+     "day": 4,
+     "month": 4,
+     "num": 34
+    },
+    {
+     "day": 5,
+     "month": 4,
+     "num": 35
+    },
+    {
+     "day": 6,
+     "month": 4,
+     "num": 36
+    },
+    {
+     "day": 7,
+     "month": 4,
+     "num": 37
+    },
+    {
+     "day": 8,
+     "month": 4,
+     "num": 38
+    },
+    {
+     "day": 9,
+     "month": 4,
+     "num": 39
+    },
+    {
+     "day": 10,
+     "month": 4,
+     "num": 40
+    },
+    {
+     "day": 11,
+     "month": 4,
+     "num": 41
+    },
+    {
+     "day": 12,
+     "month": 4,
+     "num": 42
+    },
+    {
+     "day": 13,
+     "month": 4,
+     "num": 43
+    },
+    {
+     "day": 14,
+     "month": 4,
+     "num": 44
+    },
+    {
+     "day": 15,
+     "month": 4,
+     "num": 45
+    },
+    {
+     "day": 16,
+     "month": 4,
+     "num": 46
+    },
+    {
+     "day": 17,
+     "month": 4,
+     "num": 47
+    },
+    {
+     "day": 18,
+     "month": 4,
+     "num": 48
+    },
+    {
+     "day": 19,
+     "month": 4,
+     "num": 49
+    },
+    {
+     "day": 20,
+     "month": 4,
+     "num": 50
+    },
+    {
+     "day": 21,
+     "month": 4,
+     "num": 51
+    },
+    {
+     "day": 22,
+     "month": 4,
+     "num": 52
+    },
+    {
+     "day": 23,
+     "month": 4,
+     "num": 53
+    },
+    {
+     "day": 24,
+     "month": 4,
+     "num": 54
+    },
+    {
+     "day": 25,
+     "month": 4,
+     "num": 55
+    },
+    {
+     "day": 26,
+     "month": 4,
+     "num": 56
+    },
+    {
+     "day": 27,
+     "month": 4,
+     "num": 57
+    },
+    {
+     "day": 28,
+     "month": 4,
+     "num": 58
+    },
+    {
+     "day": 29,
+     "month": 4,
+     "num": 59
+    },
+    {
+     "day": 30,
+     "month": 4,
+     "num": 60
+    },
+    {
+     "day": 1,
+     "month": 5,
+     "num": 1
+    },
+    {
+     "day": 2,
+     "month": 5,
+     "num": 2
+    },
+    {
+     "day": 3,
+     "month": 5,
+     "num": 3
+    },
+    {
+     "day": 4,
+     "month": 5,
+     "num": 4
+    },
+    {
+     "day": 5,
+     "month": 5,
+     "num": 5
+    },
+    {
+     "day": 6,
+     "month": 5,
+     "num": 6
+    },
+    {
+     "day": 7,
+     "month": 5,
+     "num": 7
+    },
+    {
+     "day": 8,
+     "month": 5,
+     "num": 8
+    },
+    {
+     "day": 9,
+     "month": 5,
+     "num": 9
+    },
+    {
+     "day": 10,
+     "month": 5,
+     "num": 10
+    },
+    {
+     "day": 11,
+     "month": 5,
+     "num": 11
+    },
+    {
+     "day": 12,
+     "month": 5,
+     "num": 12
+    },
+    {
+     "day": 13,
+     "month": 5,
+     "num": 13
+    },
+    {
+     "day": 14,
+     "month": 5,
+     "num": 14
+    },
+    {
+     "day": 15,
+     "month": 5,
+     "num": 15
+    },
+    {
+     "day": 16,
+     "month": 5,
+     "num": 16
+    },
+    {
+     "day": 17,
+     "month": 5,
+     "num": 17
+    },
+    {
+     "day": 18,
+     "month": 5,
+     "num": 18
+    },
+    {
+     "day": 19,
+     "month": 5,
+     "num": 19
+    },
+    {
+     "day": 20,
+     "month": 5,
+     "num": 20
+    },
+    {
+     "day": 21,
+     "month": 5,
+     "num": 21
+    },
+    {
+     "day": 22,
+     "month": 5,
+     "num": 22
+    },
+    {
+     "day": 23,
+     "month": 5,
+     "num": 23
+    },
+    {
+     "day": 24,
+     "month": 5,
+     "num": 24
+    },
+    {
+     "day": 25,
+     "month": 5,
+     "num": 25
+    },
+    {
+     "day": 26,
+     "month": 5,
+     "num": 26
+    },
+    {
+     "day": 27,
+     "month": 5,
+     "num": 27
+    },
+    {
+     "day": 28,
+     "month": 5,
+     "num": 28
+    },
+    {
+     "day": 29,
+     "month": 5,
+     "num": 29
+    },
+    {
+     "day": 30,
+     "month": 5,
+     "num": 30
+    },
+    {
+     "day": 31,
+     "month": 5,
+     "num": 31
+    },
+    {
+     "day": 1,
+     "month": 6,
+     "num": 32
+    },
+    {
+     "day": 2,
+     "month": 6,
+     "num": 33
+    },
+    {
+     "day": 3,
+     "month": 6,
+     "num": 34
+    },
+    {
+     "day": 4,
+     "month": 6,
+     "num": 35
+    },
+    {
+     "day": 5,
+     "month": 6,
+     "num": 36
+    },
+    {
+     "day": 6,
+     "month": 6,
+     "num": 37
+    },
+    {
+     "day": 7,
+     "month": 6,
+     "num": 38
+    },
+    {
+     "day": 8,
+     "month": 6,
+     "num": 39
+    },
+    {
+     "day": 9,
+     "month": 6,
+     "num": 40
+    },
+    {
+     "day": 10,
+     "month": 6,
+     "num": 41
+    },
+    {
+     "day": 11,
+     "month": 6,
+     "num": 42
+    },
+    {
+     "day": 12,
+     "month": 6,
+     "num": 43
+    },
+    {
+     "day": 13,
+     "month": 6,
+     "num": 44
+    },
+    {
+     "day": 14,
+     "month": 6,
+     "num": 45
+    },
+    {
+     "day": 15,
+     "month": 6,
+     "num": 46
+    },
+    {
+     "day": 16,
+     "month": 6,
+     "num": 47
+    },
+    {
+     "day": 17,
+     "month": 6,
+     "num": 48
+    },
+    {
+     "day": 18,
+     "month": 6,
+     "num": 49
+    },
+    {
+     "day": 19,
+     "month": 6,
+     "num": 50
+    },
+    {
+     "day": 20,
+     "month": 6,
+     "num": 51
+    },
+    {
+     "day": 21,
+     "month": 6,
+     "num": 52
+    },
+    {
+     "day": 22,
+     "month": 6,
+     "num": 53
+    },
+    {
+     "day": 23,
+     "month": 6,
+     "num": 54
+    },
+    {
+     "day": 24,
+     "month": 6,
+     "num": 55
+    },
+    {
+     "day": 25,
+     "month": 6,
+     "num": 56
+    },
+    {
+     "day": 26,
+     "month": 6,
+     "num": 57
+    },
+    {
+     "day": 27,
+     "month": 6,
+     "num": 58
+    },
+    {
+     "day": 28,
+     "month": 6,
+     "num": 59
+    },
+    {
+     "day": 29,
+     "month": 6,
+     "num": 60
+    },
+    {
+     "day": 30,
+     "month": 6,
+     "num": 1
+    },
+    {
+     "day": 1,
+     "month": 7,
+     "num": 2
+    },
+    {
+     "day": 2,
+     "month": 7,
+     "num": 3
+    },
+    {
+     "day": 3,
+     "month": 7,
+     "num": 4
+    },
+    {
+     "day": 4,
+     "month": 7,
+     "num": 5
+    },
+    {
+     "day": 5,
+     "month": 7,
+     "num": 6
+    },
+    {
+     "day": 6,
+     "month": 7,
+     "num": 7
+    },
+    {
+     "day": 7,
+     "month": 7,
+     "num": 8
+    },
+    {
+     "day": 8,
+     "month": 7,
+     "num": 9
+    },
+    {
+     "day": 9,
+     "month": 7,
+     "num": 10
+    },
+    {
+     "day": 10,
+     "month": 7,
+     "num": 11
+    },
+    {
+     "day": 11,
+     "month": 7,
+     "num": 12
+    },
+    {
+     "day": 12,
+     "month": 7,
+     "num": 13
+    },
+    {
+     "day": 13,
+     "month": 7,
+     "num": 14
+    },
+    {
+     "day": 14,
+     "month": 7,
+     "num": 15
+    },
+    {
+     "day": 15,
+     "month": 7,
+     "num": 16
+    },
+    {
+     "day": 16,
+     "month": 7,
+     "num": 17
+    },
+    {
+     "day": 17,
+     "month": 7,
+     "num": 18
+    },
+    {
+     "day": 18,
+     "month": 7,
+     "num": 19
+    },
+    {
+     "day": 19,
+     "month": 7,
+     "num": 20
+    },
+    {
+     "day": 20,
+     "month": 7,
+     "num": 21
+    },
+    {
+     "day": 21,
+     "month": 7,
+     "num": 22
+    },
+    {
+     "day": 22,
+     "month": 7,
+     "num": 23
+    },
+    {
+     "day": 23,
+     "month": 7,
+     "num": 24
+    },
+    {
+     "day": 24,
+     "month": 7,
+     "num": 25
+    },
+    {
+     "day": 25,
+     "month": 7,
+     "num": 26
+    },
+    {
+     "day": 26,
+     "month": 7,
+     "num": 27
+    },
+    {
+     "day": 27,
+     "month": 7,
+     "num": 28
+    },
+    {
+     "day": 28,
+     "month": 7,
+     "num": 29
+    },
+    {
+     "day": 29,
+     "month": 7,
+     "num": 30
+    },
+    {
+     "day": 30,
+     "month": 7,
+     "num": 31
+    },
+    {
+     "day": 31,
+     "month": 7,
+     "num": 32
+    },
+    {
+     "day": 1,
+     "month": 8,
+     "num": 33
+    },
+    {
+     "day": 2,
+     "month": 8,
+     "num": 34
+    },
+    {
+     "day": 3,
+     "month": 8,
+     "num": 35
+    },
+    {
+     "day": 4,
+     "month": 8,
+     "num": 36
+    },
+    {
+     "day": 5,
+     "month": 8,
+     "num": 37
+    },
+    {
+     "day": 6,
+     "month": 8,
+     "num": 38
+    },
+    {
+     "day": 7,
+     "month": 8,
+     "num": 39
+    },
+    {
+     "day": 8,
+     "month": 8,
+     "num": 40
+    },
+    {
+     "day": 9,
+     "month": 8,
+     "num": 41
+    },
+    {
+     "day": 10,
+     "month": 8,
+     "num": 42
+    },
+    {
+     "day": 11,
+     "month": 8,
+     "num": 43
+    },
+    {
+     "day": 12,
+     "month": 8,
+     "num": 44
+    },
+    {
+     "day": 13,
+     "month": 8,
+     "num": 45
+    },
+    {
+     "day": 14,
+     "month": 8,
+     "num": 46
+    },
+    {
+     "day": 15,
+     "month": 8,
+     "num": 47
+    },
+    {
+     "day": 16,
+     "month": 8,
+     "num": 48
+    },
+    {
+     "day": 17,
+     "month": 8,
+     "num": 49
+    },
+    {
+     "day": 18,
+     "month": 8,
+     "num": 50
+    },
+    {
+     "day": 19,
+     "month": 8,
+     "num": 51
+    },
+    {
+     "day": 20,
+     "month": 8,
+     "num": 52
+    },
+    {
+     "day": 21,
+     "month": 8,
+     "num": 53
+    },
+    {
+     "day": 22,
+     "month": 8,
+     "num": 54
+    },
+    {
+     "day": 23,
+     "month": 8,
+     "num": 55
+    },
+    {
+     "day": 24,
+     "month": 8,
+     "num": 56
+    },
+    {
+     "day": 25,
+     "month": 8,
+     "num": 57
+    },
+    {
+     "day": 26,
+     "month": 8,
+     "num": 58
+    },
+    {
+     "day": 27,
+     "month": 8,
+     "num": 59
+    },
+    {
+     "day": 28,
+     "month": 8,
+     "num": 60
+    },
+    {
+     "day": 29,
+     "month": 8,
+     "num": 1
+    },
+    {
+     "day": 30,
+     "month": 8,
+     "num": 2
+    },
+    {
+     "day": 31,
+     "month": 8,
+     "num": 3
+    },
+    {
+     "day": 1,
+     "month": 9,
+     "num": 4
+    },
+    {
+     "day": 2,
+     "month": 9,
+     "num": 5
+    },
+    {
+     "day": 3,
+     "month": 9,
+     "num": 6
+    },
+    {
+     "day": 4,
+     "month": 9,
+     "num": 7
+    },
+    {
+     "day": 5,
+     "month": 9,
+     "num": 8
+    },
+    {
+     "day": 6,
+     "month": 9,
+     "num": 9
+    },
+    {
+     "day": 7,
+     "month": 9,
+     "num": 10
+    },
+    {
+     "day": 8,
+     "month": 9,
+     "num": 11
+    },
+    {
+     "day": 9,
+     "month": 9,
+     "num": 12
+    },
+    {
+     "day": 10,
+     "month": 9,
+     "num": 13
+    },
+    {
+     "day": 11,
+     "month": 9,
+     "num": 14
+    },
+    {
+     "day": 12,
+     "month": 9,
+     "num": 15
+    },
+    {
+     "day": 13,
+     "month": 9,
+     "num": 16
+    },
+    {
+     "day": 14,
+     "month": 9,
+     "num": 17
+    },
+    {
+     "day": 15,
+     "month": 9,
+     "num": 18
+    },
+    {
+     "day": 16,
+     "month": 9,
+     "num": 19
+    },
+    {
+     "day": 17,
+     "month": 9,
+     "num": 20
+    },
+    {
+     "day": 18,
+     "month": 9,
+     "num": 21
+    },
+    {
+     "day": 19,
+     "month": 9,
+     "num": 22
+    },
+    {
+     "day": 20,
+     "month": 9,
+     "num": 23
+    },
+    {
+     "day": 21,
+     "month": 9,
+     "num": 24
+    },
+    {
+     "day": 22,
+     "month": 9,
+     "num": 25
+    },
+    {
+     "day": 23,
+     "month": 9,
+     "num": 26
+    },
+    {
+     "day": 24,
+     "month": 9,
+     "num": 27
+    },
+    {
+     "day": 25,
+     "month": 9,
+     "num": 28
+    },
+    {
+     "day": 26,
+     "month": 9,
+     "num": 29
+    },
+    {
+     "day": 27,
+     "month": 9,
+     "num": 30
+    },
+    {
+     "day": 28,
+     "month": 9,
+     "num": 31
+    },
+    {
+     "day": 29,
+     "month": 9,
+     "num": 32
+    },
+    {
+     "day": 30,
+     "month": 9,
+     "num": 33
+    },
+    {
+     "day": 1,
+     "month": 10,
+     "num": 34
+    },
+    {
+     "day": 2,
+     "month": 10,
+     "num": 35
+    },
+    {
+     "day": 3,
+     "month": 10,
+     "num": 36
+    },
+    {
+     "day": 4,
+     "month": 10,
+     "num": 37
+    },
+    {
+     "day": 5,
+     "month": 10,
+     "num": 38
+    },
+    {
+     "day": 6,
+     "month": 10,
+     "num": 39
+    },
+    {
+     "day": 7,
+     "month": 10,
+     "num": 40
+    },
+    {
+     "day": 8,
+     "month": 10,
+     "num": 41
+    },
+    {
+     "day": 9,
+     "month": 10,
+     "num": 42
+    },
+    {
+     "day": 10,
+     "month": 10,
+     "num": 43
+    },
+    {
+     "day": 11,
+     "month": 10,
+     "num": 44
+    },
+    {
+     "day": 12,
+     "month": 10,
+     "num": 45
+    },
+    {
+     "day": 13,
+     "month": 10,
+     "num": 46
+    },
+    {
+     "day": 14,
+     "month": 10,
+     "num": 47
+    },
+    {
+     "day": 15,
+     "month": 10,
+     "num": 48
+    },
+    {
+     "day": 16,
+     "month": 10,
+     "num": 49
+    },
+    {
+     "day": 17,
+     "month": 10,
+     "num": 50
+    },
+    {
+     "day": 18,
+     "month": 10,
+     "num": 51
+    },
+    {
+     "day": 19,
+     "month": 10,
+     "num": 52
+    },
+    {
+     "day": 20,
+     "month": 10,
+     "num": 53
+    },
+    {
+     "day": 21,
+     "month": 10,
+     "num": 54
+    },
+    {
+     "day": 22,
+     "month": 10,
+     "num": 55
+    },
+    {
+     "day": 23,
+     "month": 10,
+     "num": 56
+    },
+    {
+     "day": 24,
+     "month": 10,
+     "num": 57
+    },
+    {
+     "day": 25,
+     "month": 10,
+     "num": 58
+    },
+    {
+     "day": 26,
+     "month": 10,
+     "num": 59
+    },
+    {
+     "day": 27,
+     "month": 10,
+     "num": 60
+    },
+    {
+     "day": 28,
+     "month": 10,
+     "num": 1
+    },
+    {
+     "day": 29,
+     "month": 10,
+     "num": 2
+    },
+    {
+     "day": 30,
+     "month": 10,
+     "num": 3
+    },
+    {
+     "day": 31,
+     "month": 10,
+     "num": 4
+    },
+    {
+     "day": 1,
+     "month": 11,
+     "num": 5
+    },
+    {
+     "day": 2,
+     "month": 11,
+     "num": 6
+    },
+    {
+     "day": 3,
+     "month": 11,
+     "num": 7
+    },
+    {
+     "day": 4,
+     "month": 11,
+     "num": 8
+    },
+    {
+     "day": 5,
+     "month": 11,
+     "num": 9
+    },
+    {
+     "day": 6,
+     "month": 11,
+     "num": 10
+    },
+    {
+     "day": 7,
+     "month": 11,
+     "num": 11
+    },
+    {
+     "day": 8,
+     "month": 11,
+     "num": 12
+    },
+    {
+     "day": 9,
+     "month": 11,
+     "num": 13
+    },
+    {
+     "day": 10,
+     "month": 11,
+     "num": 14
+    },
+    {
+     "day": 11,
+     "month": 11,
+     "num": 15
+    },
+    {
+     "day": 12,
+     "month": 11,
+     "num": 16
+    },
+    {
+     "day": 13,
+     "month": 11,
+     "num": 17
+    },
+    {
+     "day": 14,
+     "month": 11,
+     "num": 18
+    },
+    {
+     "day": 15,
+     "month": 11,
+     "num": 19
+    },
+    {
+     "day": 16,
+     "month": 11,
+     "num": 20
+    },
+    {
+     "day": 17,
+     "month": 11,
+     "num": 21
+    },
+    {
+     "day": 18,
+     "month": 11,
+     "num": 22
+    },
+    {
+     "day": 19,
+     "month": 11,
+     "num": 23
+    },
+    {
+     "day": 20,
+     "month": 11,
+     "num": 24
+    },
+    {
+     "day": 21,
+     "month": 11,
+     "num": 25
+    },
+    {
+     "day": 22,
+     "month": 11,
+     "num": 26
+    },
+    {
+     "day": 23,
+     "month": 11,
+     "num": 27
+    },
+    {
+     "day": 24,
+     "month": 11,
+     "num": 28
+    },
+    {
+     "day": 25,
+     "month": 11,
+     "num": 29
+    },
+    {
+     "day": 26,
+     "month": 11,
+     "num": 30
+    },
+    {
+     "day": 27,
+     "month": 11,
+     "num": 31
+    },
+    {
+     "day": 28,
+     "month": 11,
+     "num": 32
+    },
+    {
+     "day": 29,
+     "month": 11,
+     "num": 33
+    },
+    {
+     "day": 30,
+     "month": 11,
+     "num": 34
+    },
+    {
+     "day": 1,
+     "month": 12,
+     "num": 35
+    },
+    {
+     "day": 2,
+     "month": 12,
+     "num": 36
+    },
+    {
+     "day": 3,
+     "month": 12,
+     "num": 37
+    },
+    {
+     "day": 4,
+     "month": 12,
+     "num": 38
+    },
+    {
+     "day": 5,
+     "month": 12,
+     "num": 39
+    },
+    {
+     "day": 6,
+     "month": 12,
+     "num": 40
+    },
+    {
+     "day": 7,
+     "month": 12,
+     "num": 41
+    },
+    {
+     "day": 8,
+     "month": 12,
+     "num": 42
+    },
+    {
+     "day": 9,
+     "month": 12,
+     "num": 43
+    },
+    {
+     "day": 10,
+     "month": 12,
+     "num": 44
+    },
+    {
+     "day": 11,
+     "month": 12,
+     "num": 45
+    },
+    {
+     "day": 12,
+     "month": 12,
+     "num": 46
+    },
+    {
+     "day": 13,
+     "month": 12,
+     "num": 47
+    },
+    {
+     "day": 14,
+     "month": 12,
+     "num": 48
+    },
+    {
+     "day": 15,
+     "month": 12,
+     "num": 49
+    },
+    {
+     "day": 16,
+     "month": 12,
+     "num": 50
+    },
+    {
+     "day": 17,
+     "month": 12,
+     "num": 51
+    },
+    {
+     "day": 18,
+     "month": 12,
+     "num": 52
+    },
+    {
+     "day": 19,
+     "month": 12,
+     "num": 53
+    },
+    {
+     "day": 20,
+     "month": 12,
+     "num": 54
+    },
+    {
+     "day": 21,
+     "month": 12,
+     "num": 55
+    },
+    {
+     "day": 22,
+     "month": 12,
+     "num": 56
+    },
+    {
+     "day": 23,
+     "month": 12,
+     "num": 57
+    },
+    {
+     "day": 24,
+     "month": 12,
+     "num": 58
+    },
+    {
+     "day": 25,
+     "month": 12,
+     "num": 59
+    },
+    {
+     "day": 26,
+     "month": 12,
+     "num": 60
+    },
+    {
+     "day": 27,
+     "month": 12,
+     "num": 1
+    },
+    {
+     "day": 28,
+     "month": 12,
+     "num": 2
+    },
+    {
+     "day": 29,
+     "month": 12,
+     "num": 3
+    },
+    {
+     "day": 30,
+     "month": 12,
+     "num": 4
+    },
+    {
+     "day": 31,
+     "month": 12,
+     "num": 5
+    }
+   ]
+  },
+  "pillars": {
+   "rows": [
+    {
+     "n": 1,
+     "stem": "Jia",
+     "branch": "Zi"
+    },
+    {
+     "n": 2,
+     "stem": "Yi",
+     "branch": "Chou"
+    },
+    {
+     "n": 3,
+     "stem": "Bing",
+     "branch": "Yin"
+    },
+    {
+     "n": 4,
+     "stem": "Ding",
+     "branch": "Mao"
+    },
+    {
+     "n": 5,
+     "stem": "Wu",
+     "branch": "Chen"
+    },
+    {
+     "n": 6,
+     "stem": "Ji",
+     "branch": "Si"
+    },
+    {
+     "n": 7,
+     "stem": "Geng",
+     "branch": "Wu"
+    },
+    {
+     "n": 8,
+     "stem": "Xin",
+     "branch": "Wei"
+    },
+    {
+     "n": 9,
+     "stem": "Ren",
+     "branch": "Shen"
+    },
+    {
+     "n": 10,
+     "stem": "Gui",
+     "branch": "You"
+    },
+    {
+     "n": 11,
+     "stem": "Jia",
+     "branch": "Xu"
+    },
+    {
+     "n": 12,
+     "stem": "Yi",
+     "branch": "Hai"
+    },
+    {
+     "n": 13,
+     "stem": "Bing",
+     "branch": "Zi"
+    },
+    {
+     "n": 14,
+     "stem": "Ding",
+     "branch": "Chou"
+    },
+    {
+     "n": 15,
+     "stem": "Wu",
+     "branch": "Yin"
+    },
+    {
+     "n": 16,
+     "stem": "Ji",
+     "branch": "Mao"
+    },
+    {
+     "n": 17,
+     "stem": "Geng",
+     "branch": "Chen"
+    },
+    {
+     "n": 18,
+     "stem": "Xin",
+     "branch": "Si"
+    },
+    {
+     "n": 19,
+     "stem": "Ren",
+     "branch": "Wu"
+    },
+    {
+     "n": 20,
+     "stem": "Gui",
+     "branch": "Wei"
+    },
+    {
+     "n": 21,
+     "stem": "Jia",
+     "branch": "Shen"
+    },
+    {
+     "n": 22,
+     "stem": "Yi",
+     "branch": "You"
+    },
+    {
+     "n": 23,
+     "stem": "Bing",
+     "branch": "Xu"
+    },
+    {
+     "n": 24,
+     "stem": "Ding",
+     "branch": "Hai"
+    },
+    {
+     "n": 25,
+     "stem": "Wu",
+     "branch": "Zi"
+    },
+    {
+     "n": 26,
+     "stem": "Ji",
+     "branch": "Chou"
+    },
+    {
+     "n": 27,
+     "stem": "Geng",
+     "branch": "Yin"
+    },
+    {
+     "n": 28,
+     "stem": "Xin",
+     "branch": "Mao"
+    },
+    {
+     "n": 29,
+     "stem": "Ren",
+     "branch": "Chen"
+    },
+    {
+     "n": 30,
+     "stem": "Gui",
+     "branch": "Si"
+    },
+    {
+     "n": 31,
+     "stem": "Jia",
+     "branch": "Wu"
+    },
+    {
+     "n": 32,
+     "stem": "Yi",
+     "branch": "Wei"
+    },
+    {
+     "n": 33,
+     "stem": "Bing",
+     "branch": "Shen"
+    },
+    {
+     "n": 34,
+     "stem": "Ding",
+     "branch": "You"
+    },
+    {
+     "n": 35,
+     "stem": "Wu",
+     "branch": "Xu"
+    },
+    {
+     "n": 36,
+     "stem": "Ji",
+     "branch": "Hai"
+    },
+    {
+     "n": 37,
+     "stem": "Geng",
+     "branch": "Zi"
+    },
+    {
+     "n": 38,
+     "stem": "Xin",
+     "branch": "Chou"
+    },
+    {
+     "n": 39,
+     "stem": "Ren",
+     "branch": "Yin"
+    },
+    {
+     "n": 40,
+     "stem": "Gui",
+     "branch": "Mao"
+    },
+    {
+     "n": 41,
+     "stem": "Jia",
+     "branch": "Chen"
+    },
+    {
+     "n": 42,
+     "stem": "Yi",
+     "branch": "Si"
+    },
+    {
+     "n": 43,
+     "stem": "Bing",
+     "branch": "Wu"
+    },
+    {
+     "n": 44,
+     "stem": "Ding",
+     "branch": "Wei"
+    },
+    {
+     "n": 45,
+     "stem": "Wu",
+     "branch": "Shen"
+    },
+    {
+     "n": 46,
+     "stem": "Ji",
+     "branch": "You"
+    },
+    {
+     "n": 47,
+     "stem": "Geng",
+     "branch": "Xu"
+    },
+    {
+     "n": 48,
+     "stem": "Xin",
+     "branch": "Hai"
+    },
+    {
+     "n": 49,
+     "stem": "Ren",
+     "branch": "Zi"
+    },
+    {
+     "n": 50,
+     "stem": "Gui",
+     "branch": "Chou"
+    },
+    {
+     "n": 51,
+     "stem": "Jia",
+     "branch": "Yin"
+    },
+    {
+     "n": 52,
+     "stem": "Yi",
+     "branch": "Mao"
+    },
+    {
+     "n": 53,
+     "stem": "Bing",
+     "branch": "Chen"
+    },
+    {
+     "n": 54,
+     "stem": "Ding",
+     "branch": "Si"
+    },
+    {
+     "n": 55,
+     "stem": "Wu",
+     "branch": "Wu"
+    },
+    {
+     "n": 56,
+     "stem": "Ji",
+     "branch": "Wei"
+    },
+    {
+     "n": 57,
+     "stem": "Geng",
+     "branch": "Shen"
+    },
+    {
+     "n": 58,
+     "stem": "Xin",
+     "branch": "You"
+    },
+    {
+     "n": 59,
+     "stem": "Ren",
+     "branch": "Xu"
+    },
+    {
+     "n": 60,
+     "stem": "Gui",
+     "branch": "Hai"
+    }
+   ]
+  },
+  "points": {
+   "rows": [
+    {
+     "stem": "Yi",
+     "branch": "Zi",
+     "point": "SI-2"
+    },
+    {
+     "stem": "Ding",
+     "branch": "Zi",
+     "point": "Co-3"
+    },
+    {
+     "stem": "Ji",
+     "branch": "Zi",
+     "point": "Gb-38"
+    },
+    {
+     "stem": "Xin",
+     "branch": "Zi",
+     "point": "St-36"
+    },
+    {
+     "stem": "Gui",
+     "branch": "Zi",
+     "point": "TH-1"
+    },
+    {
+     "stem": "Jia",
+     "branch": "Chou",
+     "point": "Liv-2"
+    },
+    {
+     "stem": "Bing",
+     "branch": "Chou",
+     "point": "Sp-3"
+    },
+    {
+     "stem": "Wu",
+     "branch": "Chou",
+     "point": "Kid-7"
+    },
+    {
+     "stem": "Ren",
+     "branch": "Chou",
+     "point": "HG-3"
+    },
+    {
+     "stem": "Gui",
+     "branch": "Chou",
+     "point": "HG-9"
+    },
+    {
+     "stem": "Yi",
+     "branch": "Yin",
+     "point": "St-43"
+    },
+    {
+     "stem": "Ding",
+     "branch": "Yin",
+     "point": "Bl-60"
+    },
+    {
+     "stem": "Xin",
+     "branch": "Yin",
+     "point": "TH-10"
+    },
+    {
+     "stem": "Ren",
+     "branch": "Yin",
+     "point": "Bl-67"
+    },
+    {
+     "stem": "Gui",
+     "branch": "Yin",
+     "point": "TH-2"
+    },
+    {
+     "stem": "Jia",
+     "branch": "Mao",
+     "point": "Ht-7"
+    },
+    {
+     "stem": "Bing",
+     "branch": "Mao",
+     "point": "Lu-8"
+    },
+    {
+     "stem": "Wu",
+     "branch": "Mao",
+     "point": "Liv-8"
+    },
+    {
+     "stem": "Xin",
+     "branch": "Mao",
+     "point": "Lu-11"
+    },
+    {
+     "stem": "Gui",
+     "branch": "Mao",
+     "point": "HG-8"
+    },
+    {
+     "stem": "Yi",
+     "branch": "Chen",
+     "point": "Co-5"
+    },
+    {
+     "stem": "Ding",
+     "branch": "Chen",
+     "point": "Gb-34"
+    },
+    {
+     "stem": "Ji",
+     "branch": "Chen",
+     "point": "TH-6"
+    },
+    {
+     "stem": "Geng",
+     "branch": "Chen",
+     "point": "Co-1"
+    },
+    {
+     "stem": "Ren",
+     "branch": "Chen",
+     "point": "Gb-43"
+    },
+    {
+     "stem": "Gui",
+     "branch": "Chen",
+     "point": "TH-3"
+    },
+    {
+     "stem": "Jia",
+     "branch": "Si",
+     "point": "Sp-5"
+    },
+    {
+     "stem": "Bing",
+     "branch": "Si",
+     "point": "Kid-10"
+    },
+    {
+     "stem": "Wu",
+     "branch": "Si",
+     "point": "HG-7"
+    },
+    {
+     "stem": "Ji",
+     "branch": "Si",
+     "point": "Sp-1"
+    },
+    {
+     "stem": "Xin",
+     "branch": "Si",
+     "point": "Kid-2"
+    },
+    {
+     "stem": "Gui",
+     "branch": "Si",
+     "point": "HG-7"
+    },
+    {
+     "stem": "Yi",
+     "branch": "Wu",
+     "point": "Bl-40"
+    },
+    {
+     "stem": "Ding",
+     "branch": "Wu",
+     "point": "TH-3"
+    },
+    {
+     "stem": "Wu",
+     "branch": "Wu",
+     "point": "St-45"
+    },
+    {
+     "stem": "Geng",
+     "branch": "Wu",
+     "point": "Bl-66"
+    },
+    {
+     "stem": "Ren",
+     "branch": "Wu",
+     "point": "SI-3"
+    },
+    {
+     "stem": "Gui",
+     "branch": "Wu",
+     "point": "TH-6"
+    },
+    {
+     "stem": "Jia",
+     "branch": "Wei",
+     "point": "Lu-5"
+    },
+    {
+     "stem": "Bing",
+     "branch": "Wei",
+     "point": "HG-8"
+    },
+    {
+     "stem": "Ding",
+     "branch": "Wei",
+     "point": "Ht-9"
+    },
+    {
+     "stem": "Ji",
+     "branch": "Wei",
+     "point": "Lu-10"
+    },
+    {
+     "stem": "Xin",
+     "branch": "Wei",
+     "point": "Liv-3"
+    },
+    {
+     "stem": "Gui",
+     "branch": "Wei",
+     "point": "HG-5"
+    },
+    {
+     "stem": "Yi",
+     "branch": "Shen",
+     "point": "TH-2"
+    },
+    {
+     "stem": "Bing",
+     "branch": "Shen",
+     "point": "SI-1"
+    },
+    {
+     "stem": "Wu",
+     "branch": "Shen",
+     "point": "Co-2"
+    },
+    {
+     "stem": "Geng",
+     "branch": "Shen",
+     "point": "Gb-41"
+    },
+    {
+     "stem": "Ren",
+     "branch": "Shen",
+     "point": "St-41"
+    },
+    {
+     "stem": "Gui",
+     "branch": "Shen",
+     "point": "TH-10"
+    },
+    {
+     "stem": "Jia",
+     "branch": "You",
+     "point": "HG-9"
+    },
+    {
+     "stem": "Ding",
+     "branch": "You",
+     "point": "Sp-2"
+    },
+    {
+     "stem": "Ji",
+     "branch": "You",
+     "point": "Kid-3"
+    },
+    {
+     "stem": "Xin",
+     "branch": "You",
+     "point": "Ht-4"
+    },
+    {
+     "stem": "Gui",
+     "branch": "You",
+     "point": "HG-3"
+    },
+    {
+     "stem": "Jia",
+     "branch": "Xu",
+     "point": "Gb-44"
+    },
+    {
+     "stem": "Bing",
+     "branch": "Xu",
+     "point": "St-44"
+    },
+    {
+     "stem": "Wu",
+     "branch": "Xu",
+     "point": "Bl-65"
+    },
+    {
+     "stem": "Geng",
+     "branch": "Xu",
+     "point": "SI-5"
+    },
+    {
+     "stem": "Ren",
+     "branch": "Xu",
+     "point": "Co-11"
+    },
+    {
+     "stem": "Gui",
+     "branch": "Xu",
+     "point": "TH-1"
+    },
+    {
+     "stem": "Yi",
+     "branch": "Hai",
+     "point": "Ht-8"
+    },
+    {
+     "stem": "Ding",
+     "branch": "Hai",
+     "point": "Lu-9"
+    },
+    {
+     "stem": "Ji",
+     "branch": "Hai",
+     "point": "Liv-4"
+    },
+    {
+     "stem": "Xin",
+     "branch": "Hai",
+     "point": "Sp-9"
+    },
+    {
+     "stem": "Gui",
+     "branch": "Hai",
+     "point": "Kid-1"
+    }
+   ]
+  }
+ },
+ "steps": [
+  {
+   "op": "date_parts",
+   "in": "$date",
+   "out": "d"
+  },
+  {
+   "op": "lookup",
+   "table": "years",
+   "key": {
+    "year": "$d.year"
+   },
+   "out": "y"
+  },
+  {
+   "op": "lookup",
+   "table": "days",
+   "key": {
+    "day": "$d.day",
+    "month": "$d.month"
+   },
+   "out": "dd"
+  },
+  {
+   "op": "add_mod",
+   "terms": [
+    "$y.num",
+    "$dd.num",
+    "$d.leap_shift"
+   ],
+   "mod": 60,
+   "out": "n"
+  },
+  {
+   "op": "lookup",
+   "table": "pillars",
+   "key": {
+    "n": "$n"
+   },
+   "out": "p"
+  },
+  {
+   "op": "lookup",
+   "table": "points",
+   "key": {
+    "stem": "$p.stem",
+    "branch": "$p.branch"
+   },
+   "out": "cell"
+  },
+  {
+   "op": "grid_chain",
+   "table": "points",
+   "col_key": "stem",
+   "row_key": "branch",
+   "cols": [
+    "Jia",
+    "Yi",
+    "Bing",
+    "Ding",
+    "Wu",
+    "Ji",
+    "Geng",
+    "Xin",
+    "Ren",
+    "Gui"
+   ],
+   "rows": [
+    "Zi",
+    "Chou",
+    "Yin",
+    "Mao",
+    "Chen",
+    "Si",
+    "Wu",
+    "Wei",
+    "Shen",
+    "You",
+    "Xu",
+    "Hai"
+   ],
+   "start": {
+    "col": "$p.stem",
+    "row": "$p.branch"
+   },
+   "moves": [
+    {
+     "col": 0,
+     "row": 0
+    },
+    {
+     "col": 5,
+     "row": 0
+    },
+    {
+     "col": 5,
+     "row": 6
+    },
+    {
+     "pair": "col"
+    },
+    {
+     "pair": "row"
+    }
+   ],
+   "out": "chain"
+  },
+  {
+   "op": "collect",
+   "out": "result",
+   "fields": {
+    "n": "$n",
+    "stem": "$p.stem",
+    "branch": "$p.branch",
+    "year_num": "$y.num",
+    "day_num": "$dd.num",
+    "leap_shift": "$d.leap_shift",
+    "cell": "$cell.point",
+    "point": "$chain.point",
+    "step": "$chain.step",
+    "found_stem": "$chain.col",
+    "found_branch": "$chain.row"
+   }
+  },
+  {
+   "op": "explain",
+   "key": "calc_bday_explain_sum",
+   "args": {
+    "year_num": "$y.num",
+    "day_num": "$dd.num",
+    "leap": "$d.leap_shift",
+    "n": "$n",
+    "stem": "$p.stem",
+    "branch": "$p.branch"
+   }
+  },
+  {
+   "op": "explain",
+   "key": "calc_bday_explain_step",
+   "args": {
+    "step": "$chain.step",
+    "point": "$chain.point",
+    "found_stem": "$chain.col",
+    "found_branch": "$chain.row"
+   }
+  }
+ ],
+ "outputs": [
+  {
+   "id": "result.point",
+   "type": "point",
+   "link": "atlas",
+   "label": {
+    "ru": "Точка",
+    "uk": "Точка",
+    "en": "Point",
+    "bg": "Точка",
+    "cs": "Bod",
+    "pl": "Punkt"
+   }
+  }
+ ],
+ "texts": {
+  "calc_bday_explain_sum": {
+   "ru": "Число года {year_num} + число дня {day_num} + високосная поправка {leap} → N = {n}. Исходная ячейка: {stem} / {branch}.",
+   "uk": "Число року {year_num} + число дня {day_num} + високосна поправка {leap} → N = {n}. Вихідна клітинка: {stem} / {branch}.",
+   "en": "Year number {year_num} + day number {day_num} + leap correction {leap} → N = {n}. Origin cell: {stem} / {branch}.",
+   "bg": "Число на годината {year_num} + число на деня {day_num} + корекция за високосна година {leap} → N = {n}. Изходна клетка: {stem} / {branch}.",
+   "cs": "Číslo roku {year_num} + číslo dne {day_num} + oprava na přestupný rok {leap} → N = {n}. Výchozí buňka: {stem} / {branch}.",
+   "pl": "Liczba roku {year_num} + liczba dnia {day_num} + poprawka na rok przestępny {leap} → N = {n}. Komórka wyjściowa: {stem} / {branch}."
+  },
+  "calc_bday_explain_step": {
+   "ru": "Точка найдена на шаге {step} в ячейке {found_stem} / {found_branch}: {point}.",
+   "uk": "Точку знайдено на кроці {step} у клітинці {found_stem} / {found_branch}: {point}.",
+   "en": "Point found at step {step} in cell {found_stem} / {found_branch}: {point}.",
+   "bg": "Точката е намерена на стъпка {step} в клетка {found_stem} / {found_branch}: {point}.",
+   "cs": "Bod nalezen v kroku {step} v buňce {found_stem} / {found_branch}: {point}.",
+   "pl": "Punkt znaleziono w kroku {step} w komórce {found_stem} / {found_branch}: {point}."
+  }
+ },
+ "test_cases": [
+  {
+   "input": {
+    "date": "2024-01-01"
+   },
+   "expect": {
+    "result.n": 1,
+    "result.stem": "Jia",
+    "result.branch": "Zi",
+    "result.leap_shift": 0,
+    "result.cell": null,
+    "result.point": "Gb-38",
+    "result.step": 2,
+    "result.found_stem": "Ji",
+    "result.found_branch": "Zi"
+   }
+  },
+  {
+   "input": {
+    "date": "1900-01-01"
+   },
+   "expect": {
+    "result.n": 11,
+    "result.stem": "Jia",
+    "result.branch": "Xu",
+    "result.leap_shift": 0,
+    "result.cell": "Gb-44",
+    "result.point": "Gb-44",
+    "result.step": 1,
+    "result.found_stem": "Jia",
+    "result.found_branch": "Xu"
+   }
+  },
+  {
+   "input": {
+    "date": "2024-02-29"
+   },
+   "expect": {
+    "result.n": 60,
+    "result.stem": "Gui",
+    "result.branch": "Hai",
+    "result.leap_shift": 0,
+    "result.cell": "Kid-1",
+    "result.point": "Kid-1",
+    "result.step": 1,
+    "result.found_stem": "Gui",
+    "result.found_branch": "Hai"
+   }
+  },
+  {
+   "input": {
+    "date": "2024-03-01"
+   },
+   "expect": {
+    "result.n": 1,
+    "result.stem": "Jia",
+    "result.branch": "Zi",
+    "result.leap_shift": 1,
+    "result.cell": null,
+    "result.point": "Gb-38",
+    "result.step": 2,
+    "result.found_stem": "Ji",
+    "result.found_branch": "Zi"
+   }
+  },
+  {
+   "input": {
+    "date": "2023-03-01"
+   },
+   "expect": {
+    "result.n": 55,
+    "result.stem": "Wu",
+    "result.branch": "Wu",
+    "result.leap_shift": 0,
+    "result.cell": "St-45",
+    "result.point": "St-45",
+    "result.step": 1,
+    "result.found_stem": "Wu",
+    "result.found_branch": "Wu"
+   }
+  },
+  {
+   "input": {
+    "date": "2023-02-28"
+   },
+   "expect": {
+    "result.n": 54,
+    "result.stem": "Ding",
+    "result.branch": "Si",
+    "result.leap_shift": 0,
+    "result.cell": null,
+    "result.point": "Kid-10",
+    "result.step": 4,
+    "result.found_stem": "Bing",
+    "result.found_branch": "Si"
+   }
+  },
+  {
+   "input": {
+    "date": "2000-02-29"
+   },
+   "expect": {
+    "result.n": 54,
+    "result.stem": "Ding",
+    "result.branch": "Si",
+    "result.leap_shift": 0,
+    "result.cell": null,
+    "result.point": "Kid-10",
+    "result.step": 4,
+    "result.found_stem": "Bing",
+    "result.found_branch": "Si"
+   }
+  },
+  {
+   "input": {
+    "date": "2000-03-01"
+   },
+   "expect": {
+    "result.n": 55,
+    "result.stem": "Wu",
+    "result.branch": "Wu",
+    "result.leap_shift": 1,
+    "result.cell": "St-45",
+    "result.point": "St-45",
+    "result.step": 1,
+    "result.found_stem": "Wu",
+    "result.found_branch": "Wu"
+   }
+  },
+  {
+   "input": {
+    "date": "1904-02-29"
+   },
+   "expect": {
+    "result.n": 30,
+    "result.stem": "Gui",
+    "result.branch": "Si",
+    "result.leap_shift": 0,
+    "result.cell": "HG-7",
+    "result.point": "HG-7",
+    "result.step": 1,
+    "result.found_stem": "Gui",
+    "result.found_branch": "Si"
+   }
+  },
+  {
+   "input": {
+    "date": "1900-03-01"
+   },
+   "expect": {
+    "result.n": 10,
+    "result.stem": "Gui",
+    "result.branch": "You",
+    "result.leap_shift": 0,
+    "result.cell": "HG-3",
+    "result.point": "HG-3",
+    "result.step": 1,
+    "result.found_stem": "Gui",
+    "result.found_branch": "You"
+   }
+  },
+  {
+   "input": {
+    "date": "2026-06-02"
+   },
+   "expect": {
+    "result.n": 44,
+    "result.stem": "Ding",
+    "result.branch": "Wei",
+    "result.leap_shift": 0,
+    "result.cell": "Ht-9",
+    "result.point": "Ht-9",
+    "result.step": 1,
+    "result.found_stem": "Ding",
+    "result.found_branch": "Wei"
+   }
+  },
+  {
+   "input": {
+    "date": "2017-05-31"
+   },
+   "expect": {
+    "result.n": 55,
+    "result.stem": "Wu",
+    "result.branch": "Wu",
+    "result.leap_shift": 0,
+    "result.cell": "St-45",
+    "result.point": "St-45",
+    "result.step": 1,
+    "result.found_stem": "Wu",
+    "result.found_branch": "Wu"
+   }
+  },
+  {
+   "input": {
+    "date": "1988-09-16"
+   },
+   "expect": {
+    "result.n": 11,
+    "result.stem": "Jia",
+    "result.branch": "Xu",
+    "result.leap_shift": 1,
+    "result.cell": "Gb-44",
+    "result.point": "Gb-44",
+    "result.step": 1,
+    "result.found_stem": "Jia",
+    "result.found_branch": "Xu"
+   }
+  },
+  {
+   "input": {
+    "date": "1989-11-26"
+   },
+   "expect": {
+    "result.n": 27,
+    "result.stem": "Geng",
+    "result.branch": "Yin",
+    "result.leap_shift": 0,
+    "result.cell": null,
+    "result.point": "St-43",
+    "result.step": 2,
+    "result.found_stem": "Yi",
+    "result.found_branch": "Yin"
+   }
+  },
+  {
+   "input": {
+    "date": "1972-06-18"
+   },
+   "expect": {
+    "result.n": 17,
+    "result.stem": "Geng",
+    "result.branch": "Chen",
+    "result.leap_shift": 1,
+    "result.cell": "Co-1",
+    "result.point": "Co-1",
+    "result.step": 1,
+    "result.found_stem": "Geng",
+    "result.found_branch": "Chen"
+   }
+  },
+  {
+   "input": {
+    "date": "1981-07-09"
+   },
+   "expect": {
+    "result.n": 25,
+    "result.stem": "Wu",
+    "result.branch": "Zi",
+    "result.leap_shift": 0,
+    "result.cell": null,
+    "result.point": "TH-1",
+    "result.step": 2,
+    "result.found_stem": "Gui",
+    "result.found_branch": "Zi"
+   }
+  },
+  {
+   "input": {
+    "date": "2026-07-27"
+   },
+   "expect": {
+    "result.n": 39,
+    "result.stem": "Ren",
+    "result.branch": "Yin",
+    "result.leap_shift": 0,
+    "result.cell": "Bl-67",
+    "result.point": "Bl-67",
+    "result.step": 1,
+    "result.found_stem": "Ren",
+    "result.found_branch": "Yin"
+   }
+  },
+  {
+   "input": {
+    "date": "1968-09-10"
+   },
+   "expect": {
+    "result.n": 20,
+    "result.stem": "Gui",
+    "result.branch": "Wei",
+    "result.leap_shift": 1,
+    "result.cell": "HG-5",
+    "result.point": "HG-5",
+    "result.step": 1,
+    "result.found_stem": "Gui",
+    "result.found_branch": "Wei"
+   }
+  },
+  {
+   "input": {
+    "date": "1978-10-27"
+   },
+   "expect": {
+    "result.n": 59,
+    "result.stem": "Ren",
+    "result.branch": "Xu",
+    "result.leap_shift": 0,
+    "result.cell": "Co-11",
+    "result.point": "Co-11",
+    "result.step": 1,
+    "result.found_stem": "Ren",
+    "result.found_branch": "Xu"
+   }
+  },
+  {
+   "input": {
+    "date": "1958-08-30"
+   },
+   "expect": {
+    "result.n": 16,
+    "result.stem": "Ji",
+    "result.branch": "Mao",
+    "result.leap_shift": 0,
+    "result.cell": null,
+    "result.point": "Ht-7",
+    "result.step": 2,
+    "result.found_stem": "Jia",
+    "result.found_branch": "Mao"
+   }
+  },
+  {
+   "input": {
+    "date": "2028-06-02"
+   },
+   "expect": {
+    "result.n": 55,
+    "result.stem": "Wu",
+    "result.branch": "Wu",
+    "result.leap_shift": 1,
+    "result.cell": "St-45",
+    "result.point": "St-45",
+    "result.step": 1,
+    "result.found_stem": "Wu",
+    "result.found_branch": "Wu"
+   }
+  },
+  {
+   "input": {
+    "date": "2009-11-10"
+   },
+   "expect": {
+    "result.n": 56,
+    "result.stem": "Ji",
+    "result.branch": "Wei",
+    "result.leap_shift": 0,
+    "result.cell": "Lu-10",
+    "result.point": "Lu-10",
+    "result.step": 1,
+    "result.found_stem": "Ji",
+    "result.found_branch": "Wei"
+   }
+  },
+  {
+   "input": {
+    "date": "1983-11-27"
+   },
+   "expect": {
+    "result.n": 56,
+    "result.stem": "Ji",
+    "result.branch": "Wei",
+    "result.leap_shift": 0,
+    "result.cell": "Lu-10",
+    "result.point": "Lu-10",
+    "result.step": 1,
+    "result.found_stem": "Ji",
+    "result.found_branch": "Wei"
+   }
+  },
+  {
+   "input": {
+    "date": "2026-09-10"
+   },
+   "expect": {
+    "result.n": 24,
+    "result.stem": "Ding",
+    "result.branch": "Hai",
+    "result.leap_shift": 0,
+    "result.cell": "Lu-9",
+    "result.point": "Lu-9",
+    "result.step": 1,
+    "result.found_stem": "Ding",
+    "result.found_branch": "Hai"
+   }
+  },
+  {
+   "input": {
+    "date": "1963-07-27"
+   },
+   "expect": {
+    "result.n": 8,
+    "result.stem": "Xin",
+    "result.branch": "Wei",
+    "result.leap_shift": 0,
+    "result.cell": "Liv-3",
+    "result.point": "Liv-3",
+    "result.step": 1,
+    "result.found_stem": "Xin",
+    "result.found_branch": "Wei"
+   }
+  },
+  {
+   "input": {
+    "date": "1988-01-16"
+   },
+   "expect": {
+    "result.n": 7,
+    "result.stem": "Geng",
+    "result.branch": "Wu",
+    "result.leap_shift": 0,
+    "result.cell": "Bl-66",
+    "result.point": "Bl-66",
+    "result.step": 1,
+    "result.found_stem": "Geng",
+    "result.found_branch": "Wu"
+   }
+  },
+  {
+   "input": {
+    "date": "1899-12-31"
+   },
+   "expect": {
+    "result.n": null,
+    "result.point": null
+   }
+  },
+  {
+   "input": {
+    "date": "2051-01-01"
+   },
+   "expect": {
+    "result.n": null,
+    "result.point": null
+   }
+  },
+  {
+   "input": {
+    "date": "2023-02-29"
+   },
+   "expect": {
+    "result.n": null,
+    "result.point": null
+   }
+  },
+  {
+   "input": {
+    "date": "abc"
+   },
+   "expect": {
+    "result.n": null,
+    "result.point": null
+   }
+  },
+  {
+   "input": {
+    "date": null
+   },
+   "expect": {
+    "result.n": null,
+    "result.point": null
+   }
+  },
+  {
+   "input": {
+    "date": "1985-10-12"
+   },
+   "expect": {
+    "result.point": "TH-2",
+    "result.step": 4
+   }
+  },
+  {
+   "input": {
+    "date": "2026-07-09"
+   },
+   "expect": {
+    "result.point": "TH-2",
+    "result.step": 4
+   }
+  },
+  {
+   "input": {
+    "date": "1987-12-12"
+   },
+   "expect": {
+    "result.point": "Lu-5",
+    "result.step": 4
+   }
+  },
+  {
+   "input": {
+    "date": "1985-12-12"
+   },
+   "expect": {
+    "result.point": "HG-9",
+    "result.step": 4
+   }
+  }
+ ]
+}

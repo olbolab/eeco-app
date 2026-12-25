@@ -57,7 +57,7 @@ class _Body extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final t = Theme.of(context).textTheme;
-    final when = s.startsAt == null ? null : (s.endsAt == null || s.endsAt == s.startsAt ? _fmt(context, s.startsAt!) : '${_fmt(context, s.startsAt!)} – ${_fmt(context, s.endsAt!)}');
+    final when = s.shownStart == null ? null : (s.shownEnd == null || s.shownEnd == s.shownStart ? _fmt(context, s.shownStart!) : '${_fmt(context, s.shownStart!)} – ${_fmt(context, s.shownEnd!)}');
     final seats = s.seatsLeft == null ? null : (s.seatsLeft == 0 ? l.noSeats : l.seatsLeft(s.seatsLeft!));
     final facts = <String?>[
       if (s.type != null) seminarTypeLabel(l, s.type!),
@@ -73,8 +73,6 @@ class _Body extends ConsumerWidget {
         _Row(icon: Icons.payments_outlined, text: l.seminarPrice(price), k: 'seminar-price'),
       if (s.venueTime case final vt?) ...[
         _Row(icon: Icons.schedule, text: _venueLine(context, vt), k: 'seminar-venue-time'),
-        if (s.startsAt != null && s.startsAt!.timeZoneOffset.inMinutes != vt.offsetMinutes)
-          Padding(padding: const EdgeInsets.only(left: 32, bottom: 4), child: Text(l.seminarTimeDiffers, key: const Key('seminar-time-differs'), style: t.bodySmall)),
       ],
       if (s.city != null || s.venue?.address != null)
         _Row(icon: Icons.place_outlined, text: [s.city, s.venue?.address].whereType<String>().join(', '), k: 'seminar-place'),

@@ -67,6 +67,11 @@ String _nowHm() {
   return '${n.hour.toString().padLeft(2, '0')}:${n.minute.toString().padLeft(2, '0')}';
 }
 
+String _todayIso() {
+  final n = DateTime.now();
+  return '${n.year.toString().padLeft(4, '0')}-${n.month.toString().padLeft(2, '0')}-${n.day.toString().padLeft(2, '0')}';
+}
+
 class CalculatorScreen extends ConsumerStatefulWidget {
   const CalculatorScreen({super.key, required this.code});
   final String code;
@@ -80,6 +85,8 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
   /// Поки час не вибрано вручну, поле «зараз» тікає само (раз на 20 с), і активний меридіан змінюється разом із часом.
   final Set<String> _manual = {};
   final Set<String> _nowInputs = {};
+  /// Дата зі значенням за замовчуванням «сьогодні»: теж переходить опівночі, поки її не вибрано вручну.
+  final Set<String> _todayInputs = {};
   Timer? _tick;
 
   @override
@@ -93,6 +100,13 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
       for (final id in _nowInputs) {
         if (!_manual.contains(id) && _input[id] != now) {
           _input[id] = now;
+          changed = true;
+        }
+      }
+      final today = _todayIso();
+      for (final id in _todayInputs) {
+        if (!_manual.contains(id) && _input[id] != today) {
+          _input[id] = today;
           changed = true;
         }
       }
@@ -125,8 +139,9 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
     final def = Map<String, dynamic>.from(c['definition'] as Map);
     final inputs = (def['inputs'] as List? ?? []).cast<Map>();
     for (final i in inputs) {
-      _input.putIfAbsent(i['id'] as String, () => i['default'] == 'now' ? _nowHm() : (i['type'] == 'enum' ? i['default'] : null));
+      _input.putIfAbsent(i['id'] as String, () => i['default'] == 'now' ? _nowHm() : i['default'] == 'today' ? _todayIso() : (i['type'] == 'enum' ? i['default'] : null));
       if (i['default'] == 'now') _nowInputs.add(i['id'] as String);
+      if (i['default'] == 'today') _todayInputs.add(i['id'] as String);
     }
     CalcRun? run;
     var unsupported = false;
@@ -145,6 +160,8 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
 
     final outputs = (def['outputs'] as List? ?? []).cast<Map>();
     final clock = outputs.where((o) => o['display'] == 'clock_highlight').firstOrNull;
+    // Який час стоїть угорі циферблата: за замовчуванням 00:00; у «Біогодиннику» 12:00, як на плакаті А3.
+    final dialTop = _hmToMinutes(clock?['dial_top'] as String?);
     final slotTable = (def['tables'] as Map?)?.values.cast<dynamic>().where((t) => t is Map && (t['rows'] as List?)?.isNotEmpty == true && (t['rows'] as List).first is Map && ((t['rows'] as List).first as Map).containsKey('from')).firstOrNull;
 
     return ListView(padding: const EdgeInsets.all(16), children: [
@@ -178,6 +195,7 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
             onTap: () async {
               final cur = DateTime.tryParse('${_input[i['id']] ?? ''}') ?? DateTime(1990, 1, 1);
               final d = await showDatePicker(context: context, initialDate: cur, firstDate: DateTime(1900), lastDate: DateTime(2050, 12, 31));
+              if (d != null) _manual.add(i['id'] as String);
               if (d != null) setState(() => _input[i['id'] as String] = '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}');
             },
           )
@@ -211,11 +229,11 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
                   final timeId = inputs.where((i) => i['type'] == 'time').map((i) => i['id'] as String).firstOrNull;
                   if (timeId == null) return;
                   _manual.add(timeId);
-                  setState(() => _input[timeId] = dialTimeAt(d.localPosition, const Size(260, 260)));
+                  setState(() => _input[timeId] = dialTimeAt(d.localPosition, const Size(260, 260), topMinutes: dialTop));
                 },
                 child: CustomPaint(
                 key: const Key('dial'),
-                painter: DialPainter(rows: ((slotTable as Map)['rows'] as List).cast<Map>(), activeFrom: (run.ctx[(clock['id'] as String).split('.').first] as Map?)?['from'] as String?, time: _input.values.whereType<String>().firstOrNull),
+                painter: DialPainter(topMinutes: dialTop, rows: ((slotTable as Map)['rows'] as List).cast<Map>(), activeFrom: (run.ctx[(clock['id'] as String).split('.').first] as Map?)?['from'] as String?, time: _input.values.whereType<String>().firstOrNull),
               ),
               ),
             ),
@@ -226,13 +244,16 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
                 for (final id in _nowInputs) {
                   _input[id] = _nowHm();
                 }
+                for (final id in _todayInputs) {
+                  _input[id] = _todayIso();
+                }
               }), icon: const Icon(Icons.my_location, size: 18), label: Text(l.calcNow))),
         const SizedBox(height: 12),
         for (final o in outputs.where((o) => o['display'] != 'clock_highlight' && (o['only_if_empty'] == null || run!.at(o['only_if_empty'] as String) == null))) _OutputTile(output: o, run: run, lang: lang, elementLabels: _elementLabels(inputs, lang)),
         if (clock != null)
           Builder(builder: (_) {
             final v = run!.at(clock['id'] as String);
-            return Text(v is Map ? '${l.calcActive}: ${v['meridian'] ?? '—'}' : l.calcNoSlot, key: const Key('calc-active'), style: Theme.of(context).textTheme.titleMedium);
+            return Text(v is Map ? '${l.calcActive}: ${v['label'] ?? v['meridian'] ?? '—'}' : l.calcNoSlot, key: const Key('calc-active'), style: Theme.of(context).textTheme.titleMedium);
           }),
         if (clock != null) ..._meridianInfo(context, def, run.at(clock['id'] as String), lang),
         for (final e in run.explain)
@@ -264,11 +285,11 @@ List<Widget> _meridianInfo(BuildContext context, Map<String, dynamic> def, dynam
   ];
 }
 
-/// Час (з кроком 5 хв) за точкою дотику на циферблаті 24 години: 00:00 угорі, за годинниковою стрілкою.
-String dialTimeAt(Offset p, Size size) {
+/// Час (з кроком 5 хв) за точкою дотику на циферблаті 24 години: [topMinutes] (за замовчуванням 00:00) угорі, за годинниковою стрілкою.
+String dialTimeAt(Offset p, Size size, {int topMinutes = 0}) {
   final c = size.center(Offset.zero);
   final a = (math.atan2(p.dy - c.dy, p.dx - c.dx) + math.pi / 2) % (2 * math.pi);
-  var m = (a / (2 * math.pi) * 1440 / 5).round() * 5;
+  var m = (a / (2 * math.pi) * 1440 / 5).round() * 5 + topMinutes;
   m %= 1440;
   return '${(m ~/ 60).toString().padLeft(2, '0')}:${(m % 60).toString().padLeft(2, '0')}';
 }
@@ -315,10 +336,16 @@ class _OutputTile extends StatelessWidget {
   }
 }
 
+int _hmToMinutes(String? hm) {
+  final m = RegExp(r'^(\d{1,2}):(\d{2})$').firstMatch(hm ?? '');
+  return m == null ? 0 : (int.parse(m[1]!) * 60 + int.parse(m[2]!)) % 1440;
+}
+
 /// Колір сектора: якщо рядок таблиці має елемент (element / element_color) — колір первоелемента,
 /// неактивні сектори приглушені; без елемента — нейтральні фірмові поверхні.
 Color dialSectorColor(Map row, bool active) {
-  final e = row['element'];
+  // dial_element — колір сектора на плакаті (за земною гілкою); він окремий від елемента меридіана в результаті.
+  final e = row['dial_element'] ?? row['element'];
   final server = parseHexColor(row['element_color']);
   if (e is String || server != null) {
     final c = server ?? ElementColors.standard.byCode(e as String?);
@@ -329,7 +356,8 @@ Color dialSectorColor(Map row, bool active) {
 
 /// Циферблат 24 часа: сектора из таблицы определения, активный подсвечен, стрелка — выбранное время.
 class DialPainter extends CustomPainter {
-  DialPainter({required this.rows, this.activeFrom, this.time});
+  DialPainter({required this.rows, this.activeFrom, this.time, this.topMinutes = 0});
+  final int topMinutes;
   final List<Map> rows;
   final String? activeFrom;
   final String? time;
@@ -337,7 +365,7 @@ class DialPainter extends CustomPainter {
   double _angle(String hm) {
     final p = hm.split(':');
     final m = int.parse(p[0]) * 60 + int.parse(p[1]);
-    return -math.pi / 2 + m / 1440 * 2 * math.pi; // 00:00 сверху, по часовой
+    return -math.pi / 2 + (m - topMinutes) / 1440 * 2 * math.pi; // [topMinutes] сверху (за замовчуванням 00:00), по часовой
   }
 
   @override
@@ -354,7 +382,7 @@ class DialPainter extends CustomPainter {
       canvas.drawArc(rect, a0, a1 - a0, true, Paint()..color = fill);
       canvas.drawArc(rect, a0, a1 - a0, true, Paint()..style = PaintingStyle.stroke..color = Colors.white..strokeWidth = 2);
       final mid = (a0 + a1) / 2;
-      final tp = TextPainter(text: TextSpan(text: '${row['meridian'] ?? ''}', style: TextStyle(color: active ? ElementColors.onColor(fill) : EecoColors.ink, fontSize: 12, fontWeight: active ? FontWeight.w700 : FontWeight.w500)), textDirection: TextDirection.ltr)..layout();
+      final tp = TextPainter(text: TextSpan(text: '${row['label'] ?? row['meridian'] ?? ''}', style: TextStyle(color: active ? ElementColors.onColor(fill) : EecoColors.ink, fontSize: 12, fontWeight: active ? FontWeight.w700 : FontWeight.w500)), textDirection: TextDirection.ltr)..layout();
       tp.paint(canvas, c + Offset(math.cos(mid), math.sin(mid)) * r * 0.72 - Offset(tp.width / 2, tp.height / 2));
     }
     final act = rows.where((r) => r['from'] == activeFrom).firstOrNull;
@@ -372,5 +400,5 @@ class DialPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant DialPainter old) => old.activeFrom != activeFrom || old.time != time || old.rows != rows;
+  bool shouldRepaint(covariant DialPainter old) => old.activeFrom != activeFrom || old.time != time || old.rows != rows || old.topMinutes != topMinutes;
 }
