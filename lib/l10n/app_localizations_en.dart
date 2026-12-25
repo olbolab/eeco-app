@@ -218,7 +218,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onWaitlist => 'You are on the waiting list';
 
   @override
-  String get cancelClosed => 'Cancellation is closed';
+  String get cancelClosed =>
+      'To cancel your registration or move your participation, please contact your coordinator';
 
   @override
   String get seminarCancelled => 'Seminar cancelled';
@@ -506,7 +507,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get typePractitioner => 'Practitioner';
 
   @override
-  String get typeSpecialist => 'Specialist';
+  String get typeSpecialist => 'Master';
 
   @override
   String get typeAdditional => 'Additional';

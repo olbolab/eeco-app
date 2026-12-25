@@ -9,6 +9,7 @@ import '../../core/push.dart' show pushPromptProvider;
 import '../../core/directions.dart';
 import '../../core/session.dart';
 import '../../core/texts.dart';
+import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../news/news_screen.dart';
 import '../notifications/notifications_screen.dart';
