@@ -279,7 +279,7 @@ class _NextSeminarBlock extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final next = ref.watch(seminarsProvider).asData?.value.where((s) => s.registered && !s.onWaitlist).firstOrNull;
     if (next == null) return const SizedBox.shrink();
-    final date = next.startsAt == null ? '' : DateFormat.yMMMd(Localizations.localeOf(context).toString()).add_Hm().format(next.startsAt!);
+    final date = next.shownStart == null ? '' : DateFormat.yMMMd(Localizations.localeOf(context).toString()).add_Hm().format(next.shownStart!);
     return Card(
       key: const Key('block:next_seminar'),
       margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),

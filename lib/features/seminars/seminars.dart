@@ -75,6 +75,10 @@ class Seminar {
   final SeminarVenueTime? venueTime;
   /// Історія змін (лише в картці семінару), новіші першими.
   final List<SeminarChange> changes;
+  /// Початок і кінець для показу: настінний час місця проведення (за часовим поясом філії), а не годинник пристрою.
+  /// Без `venue_time` від сервера лишається момент у часовому поясі пристрою. Для порівнянь із «зараз» служать [startsAt]/[endsAt].
+  DateTime? get shownStart => venueTime?.start ?? startsAt;
+  DateTime? get shownEnd => venueTime?.end ?? endsAt;
   bool get onWaitlist => registrationStatus == 'waitlist';
   bool get registered => myRegistration != null;
   bool get cancelled => status == 'reject';
@@ -310,11 +314,11 @@ class SeminarCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    final date = s.startsAt == null
+    final date = s.shownStart == null
         ? ''
         : DateFormat.yMMMd(Localizations.localeOf(context).toString())
               .add_Hm()
-              .format(s.startsAt!);
+              .format(s.shownStart!);
     final seats = s.seatsLeft == null
         ? null
         : (s.seatsLeft == 0 ? l.noSeats : l.seatsLeft(s.seatsLeft!));
