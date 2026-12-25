@@ -26,8 +26,11 @@ void main() {
     await t.pumpAndSettle();
 
     expect(a.calls, containsAll(['POST /auth/otp/request', 'POST /auth/otp/verify']));
-    // після входу єдиний доступний напрям обирається сам (вибір пропускається), одразу головна
-    expect(find.byKey(const Key('direction:osteopathy')), findsNothing);
+    // після входу доступні два напрями: показується вибір
+    expect(find.byKey(const Key('direction:osteopathy')), findsOneWidget); // доступні два напрями: показується вибір
+    expect(find.byKey(const Key('direction:acupuncture')), findsOneWidget);
+    await t.tap(find.byKey(const Key('direction:osteopathy')));
+    await t.pumpAndSettle();
     expect(find.byKey(const Key('tile:/seminars')), findsOneWidget);
     expect(find.byKey(const Key('tile:/atlas')), findsOneWidget); // атлас і калькулятори є в обох напрямах
   });
