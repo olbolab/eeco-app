@@ -61,7 +61,7 @@ void main() {
     expect(find.byKey(const Key('out:result.stem_number')), findsOneWidget);
     expect(find.byKey(const Key('out:result.branch_number')), findsOneWidget);
     expect(find.byKey(const Key('out:result.hours')), findsOneWidget);
-    // Мітка активного меридіана — як на плакаті (HG, KID, LV, CO), не внутрішній код.
+    // Мітка активного меридіана — як на плакаті (HG, KID, LIV, CO), не внутрішній код.
     expect(find.textContaining(RegExp(r'Активний меридіан|Active')), findsWidgets);
   });
 }
