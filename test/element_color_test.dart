@@ -49,10 +49,12 @@ void main() {
     expect(_contrast(s.outline, s.surface), greaterThanOrEqualTo(3));
   });
 
-  test('bioclock sector uses the element color when the table row has one', () {
-    expect(dialSectorColor({'element': 'fire'}, true), ElementColors.standard.fire);
+  test('dial sector uses the poster palette (A3 p. 9); active and inactive sectors share the colour', () {
+    expect(dialSectorColor({'dial_element': 'fire'}, true), const Color(0xFFC96264));
+    expect(dialSectorColor({'dial_element': 'fire'}, false), const Color(0xFFC96264));
+    expect(dialSectorColor({'element': 'water'}, false), const Color(0xFF549FCA));
+    expect(dialSectorColor({'dial_element': 'metal', 'element': 'fire'}, false), const Color(0xFFFEFEFE), reason: 'dial_element важливіший за element');
     expect(dialSectorColor({'element_color': '#123456'}, true), const Color(0xFF123456));
-    expect(dialSectorColor({'element': 'fire'}, false), isNot(ElementColors.standard.fire));
     expect(dialSectorColor({}, true), EecoColors.blue);
   });
 }

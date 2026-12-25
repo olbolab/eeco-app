@@ -220,8 +220,8 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
         if (clock != null && slotTable != null)
           Center(
             child: SizedBox(
-              width: 260,
-              height: 260,
+              width: _dialSize,
+              height: _dialSize,
               child: GestureDetector(
                 key: const Key('dial-tap'),
                 // Дотик до циферблата вибирає час (з кроком 5 хв): так само, як вибір годинником.
@@ -229,7 +229,7 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
                   final timeId = inputs.where((i) => i['type'] == 'time').map((i) => i['id'] as String).firstOrNull;
                   if (timeId == null) return;
                   _manual.add(timeId);
-                  setState(() => _input[timeId] = dialTimeAt(d.localPosition, const Size(260, 260), topMinutes: dialTop));
+                  setState(() => _input[timeId] = dialTimeAt(d.localPosition, const Size(_dialSize, _dialSize), topMinutes: dialTop));
                 },
                 child: CustomPaint(
                 key: const Key('dial'),
@@ -313,7 +313,7 @@ class _OutputTile extends StatelessWidget {
     final v = run.at(id);
     final isPoint = output['type'] == 'point' && output['link'] == 'atlas' && v is String && v.isNotEmpty;
     final isElement = output['type'] == 'element' && v is String && v.isNotEmpty;
-    // tone: plus/minus — зелена/червона картка (тонізація/седація); знак ± дублює колір.
+    // tone: plus/minus — зелена/червона картка (Ян-техніка/Інь-техніка); знак ± дублює колір.
     final tone = output['tone'];
     final dark = Theme.of(context).brightness == Brightness.dark; // у темній темі світліші тони для контрасту
     final toneColor = tone == 'plus' ? Color(dark ? 0xFF66BB6A : 0xFF2E7D32) : tone == 'minus' ? Color(dark ? 0xFFEF5350 : 0xFFC62828) : null;
@@ -341,16 +341,28 @@ int _hmToMinutes(String? hm) {
   return m == null ? 0 : (int.parse(m[1]!) * 60 + int.parse(m[2]!)) % 1440;
 }
 
-/// Колір сектора: якщо рядок таблиці має елемент (element / element_color) — колір первоелемента,
-/// неактивні сектори приглушені; без елемента — нейтральні фірмові поверхні.
+/// Розмір циферблата: коло меридіанів із зовнішнім кільцем годин, як на плакаті А3.
+const double _dialSize = 300;
+
+/// Палітра плаката А3 (стор. 9): сектори за первоелементом гілки насичені однаково, активний відрізняється рамкою й жирним підписом.
+const Map<String, Color> _posterColors = {
+  'fire': Color(0xFFC96264),
+  'earth': Color(0xFFF4E076),
+  'metal': Color(0xFFFEFEFE),
+  'wood': Color(0xFF67AD75),
+  'water': Color(0xFF549FCA),
+};
+const Color _posterInk = Color(0xFF3F0C18); // темно-червоний колір підписів і ліній плаката
+const Color _posterRing = Color(0xFFF6E7B8); // пергаментне кільце з годинами
+
+/// Колір сектора: якщо рядок таблиці має елемент (dial_element / element) — колір плаката А3;
+/// без елемента — нейтральні фірмові поверхні.
 Color dialSectorColor(Map row, bool active) {
   // dial_element — колір сектора на плакаті (за земною гілкою); він окремий від елемента меридіана в результаті.
   final e = row['dial_element'] ?? row['element'];
+  if (e is String && _posterColors.containsKey(e)) return _posterColors[e]!;
   final server = parseHexColor(row['element_color']);
-  if (e is String || server != null) {
-    final c = server ?? ElementColors.standard.byCode(e as String?);
-    return active ? c : Color.alphaBlend(c.withValues(alpha: 0.35), Colors.white);
-  }
+  if (e is String || server != null) return server ?? ElementColors.standard.byCode(e as String?);
   return active ? EecoColors.blue : EecoColors.sageSoft;
 }
 
@@ -368,22 +380,49 @@ class DialPainter extends CustomPainter {
     return -math.pi / 2 + (m - topMinutes) / 1440 * 2 * math.pi; // [topMinutes] сверху (за замовчуванням 00:00), по часовой
   }
 
+  static String _hh(String hm) => hm.split(':').first.padLeft(2, '0');
+
+  void _text(Canvas canvas, String t, Offset at, double angle, TextStyle st) {
+    final tp = TextPainter(text: TextSpan(text: t, style: st), textDirection: TextDirection.ltr)..layout();
+    canvas.save();
+    canvas.translate(at.dx, at.dy);
+    canvas.rotate(angle);
+    tp.paint(canvas, Offset(-tp.width / 2, -tp.height / 2));
+    canvas.restore();
+  }
+
+  /// Кут підпису: вздовж радіуса ([tangent] false) або вздовж кільця (true); текст ніколи не стоїть догори дриґом.
+  static double _along(double mid, {bool tangent = false}) {
+    var a = tangent ? mid + math.pi / 2 : mid;
+    final deg = (a * 180 / math.pi) % 360;
+    if (deg > 90 && deg < 270) a += math.pi;
+    return a;
+  }
+
   @override
   void paint(Canvas canvas, Size size) {
     final c = size.center(Offset.zero);
-    final r = size.shortestSide / 2 - 4;
+    final outer = size.shortestSide / 2 - 3;
+    final ringW = 24.0;
+    final r = outer - ringW; // зовнішній радіус кольорових секторів
     final rect = Rect.fromCircle(center: c, radius: r);
+    final line = Paint()..style = PaintingStyle.stroke..color = _posterInk..strokeWidth = 1.4;
+    // Пергаментне кільце з годинами
+    canvas.drawCircle(c, outer, Paint()..color = _posterRing);
+    canvas.drawCircle(c, outer, line);
     for (final row in rows) {
       final a0 = _angle(row['from'] as String);
       var a1 = _angle(row['to'] as String);
       if (a1 <= a0) a1 += 2 * math.pi;
       final active = row['from'] == activeFrom;
-      final fill = dialSectorColor(row, active);
-      canvas.drawArc(rect, a0, a1 - a0, true, Paint()..color = fill);
-      canvas.drawArc(rect, a0, a1 - a0, true, Paint()..style = PaintingStyle.stroke..color = Colors.white..strokeWidth = 2);
+      canvas.drawArc(rect, a0, a1 - a0, true, Paint()..color = dialSectorColor(row, active));
+      canvas.drawArc(rect, a0, a1 - a0, true, line);
+      canvas.drawLine(c + Offset(math.cos(a0), math.sin(a0)) * r, c + Offset(math.cos(a0), math.sin(a0)) * outer, line);
       final mid = (a0 + a1) / 2;
-      final tp = TextPainter(text: TextSpan(text: '${row['label'] ?? row['meridian'] ?? ''}', style: TextStyle(color: active ? ElementColors.onColor(fill) : EecoColors.ink, fontSize: 12, fontWeight: active ? FontWeight.w700 : FontWeight.w500)), textDirection: TextDirection.ltr)..layout();
-      tp.paint(canvas, c + Offset(math.cos(mid), math.sin(mid)) * r * 0.72 - Offset(tp.width / 2, tp.height / 2));
+      _text(canvas, '${_hh(row['from'] as String)}–${_hh(row['to'] as String)}', c + Offset(math.cos(mid), math.sin(mid)) * (r + ringW / 2), _along(mid, tangent: true),
+          TextStyle(color: _posterInk, fontSize: 9.5, fontWeight: FontWeight.w600));
+      _text(canvas, '${row['label'] ?? row['meridian'] ?? ''}', c + Offset(math.cos(mid), math.sin(mid)) * r * 0.66, _along(mid),
+          TextStyle(color: _posterInk, fontSize: active ? 17 : 15, fontWeight: FontWeight.w800, letterSpacing: 0.5));
     }
     final act = rows.where((r) => r['from'] == activeFrom).firstOrNull;
     if (act != null) {
@@ -394,9 +433,13 @@ class DialPainter extends CustomPainter {
     }
     if (time != null && RegExp(r'^\d{1,2}:\d{2}$').hasMatch(time!)) {
       final a = _angle(time!);
-      canvas.drawLine(c, c + Offset(math.cos(a), math.sin(a)) * r, Paint()..color = EecoColors.blueDeep..strokeWidth = 3);
+      final dir = Offset(math.cos(a), math.sin(a));
+      final needle = Paint()..color = _posterInk..strokeWidth = 3..strokeCap = StrokeCap.round;
+      // Стрілка не заходить на підпис меридіана: коротка від центру й мітка біля краю сектора.
+      canvas.drawLine(c, c + dir * r * 0.42, needle);
+      canvas.drawLine(c + dir * r * 0.85, c + dir * r, needle);
     }
-    canvas.drawCircle(c, 5, Paint()..color = EecoColors.blueDeep);
+    canvas.drawCircle(c, 5, Paint()..color = _posterInk);
   }
 
   @override
