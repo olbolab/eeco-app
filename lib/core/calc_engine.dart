@@ -63,12 +63,10 @@ class CalcEngine {
     final z = qiElements.where((e) => dots[e] == 0 && !letters.contains(e)).toList();
     // ZFX (правило Олени): об'єднуємо меридіани домів усіх порожніх стихій і групи Гілок цих стихій (точка тієї ж стихії);
     // ZFX це меридіани, що є і в домі, і в групі Гілок. Підтверджено Оленою для всіх чотирьох пар діапазону.
-    var meridians = [
+    final meridians = [
       for (final entry in organs.entries)
         if (z.contains(entry.value['native']) && z.contains(entry.value['dot'])) entry.key,
     ];
-    // Виняток, названий Оленою прямо (25.12, «только TH»): Вогонь + Вода дають TH без HT
-    if (z.length == 2 && z.contains('fire') && z.contains('water')) meridians = ['TH'];
     return {
       'items': items,
       'dots': dots,

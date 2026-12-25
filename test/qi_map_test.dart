@@ -82,8 +82,8 @@ void main() {
       'ST',
     ]);
     expect(CalcEngine.run(d, {'date': '1979-11-15'}).at('map.zfx.meridians'), isEmpty);
-    // Два порожні доми, усі чотири пари підтверджено Оленою: Вогонь+Вода → TH (виняток «только TH»), Метал+Вода → BL, KID, Дерево+Земля → LIV, ST, Земля+Метал → ST
-    expect(CalcEngine.run(d, {'date': '1975-02-11'}).at('map.zfx.meridians'), ['TH']);
+    // Два порожні доми, усі чотири пари підтверджено Оленою: Вогонь+Вода → HT, TH, Метал+Вода → BL, KID, Дерево+Земля → LIV, ST, Земля+Метал → ST
+    expect(CalcEngine.run(d, {'date': '1975-02-11'}).at('map.zfx.meridians'), ['HT', 'TH']);
     expect(CalcEngine.run(d, {'date': '1993-08-17'}).at('map.zfx.meridians'), ['LIV', 'ST']);
     expect(CalcEngine.run(d, {'date': '1977-02-18'}).at('map.zfx.meridians'), ['BL', 'KID']);
     expect(CalcEngine.run(d, {'date': '2007-08-12'}).at('map.zfx.meridians'), ['ST']);
