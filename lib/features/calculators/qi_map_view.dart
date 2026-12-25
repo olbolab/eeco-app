@@ -15,7 +15,7 @@ const qiMapCircleOrder = ['fire', 'earth', 'metal', 'water', 'wood'];
 double qiCircleAngle(String element) =>
     (-90 + 72 * qiMapCircleOrder.indexOf(element)) * math.pi / 180;
 
-/// Вивід відкрито лише для дат без ZFX (визначення: `hide_if_filled: map.zfx.text`): для дат із ZFX замість карти й проміжних значень
+/// Вивід відкрито, коли порожніх домів не більше одного (визначення: `hide_if_filled: map.zfx.pending`): для дат із ZFX замість карти й проміжних значень
 /// стоїть коротке повідомлення (`qi_zfx_pending`): діагностика з ZFX складніша, її коледж додасть окремим етапом.
 bool qiOutputHidden(Map output, CalcRun run) {
   final path = output['hide_if_filled'];
@@ -159,9 +159,9 @@ class QiMapView extends StatelessWidget {
           key: const Key('qi-zfx'),
           padding: const EdgeInsets.only(top: 6),
           child: Text(
-            zfxElements.isEmpty
+            meridians.isEmpty
                 ? '${say('qi_zfx')}: –'
-                : '${say('qi_zfx')}: ${zfxElements.map((e) => elementName(l, e)).join(', ')} (${meridians.join(', ')})',
+                : '${say('qi_zfx')}: ${meridians.join(', ')} (${zfxElements.map((e) => elementName(l, e)).join(', ')})',
             style: t.titleSmall,
           ),
         ),
@@ -172,13 +172,13 @@ class QiMapView extends StatelessWidget {
 
 /// Малює карту: кружечки за стихіями, точки всередині кружечків, букви органів: Стовбур у кружечку жирно,
 /// Інь-органи між кружечком і центром, Ян-органи зовні, Гілки з подвійною рискою, пунктирний Стовбур у рідній стихії.
-/// Кольори стихій як на плакаті й на колі JetLag (Вода синя).
+/// Кольори стихій взято зі сторінки 9 плаката А3 (п'ятикутник і праве колесо): Вогонь червоний, Земля жовта, Метал білий, Вода синя, Дерево зелене.
 const qiPosterColors = <String, Color>{
-  'fire': Color(0xFFE8385B),
-  'earth': Color(0xFFF8E54B),
+  'fire': Color(0xFFE84060),
+  'earth': Color(0xFFF4E040),
   'metal': Color(0xFFFFFFFF),
-  'wood': Color(0xFF3DB54A),
-  'water': Color(0xFF45A9E0),
+  'wood': Color(0xFF50C068),
+  'water': Color(0xFF4CACE4),
 };
 
 Color qiElementColor(String e) => qiPosterColors[e] ?? const Color(0xFF9E9E9E);

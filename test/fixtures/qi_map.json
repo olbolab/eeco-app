@@ -2299,8 +2299,7 @@
   {
    "id": "map",
    "type": "qi_map",
-   "display": "qi_map",
-   "hide_if_filled": "map.zfx.text"
+   "display": "qi_map"
   },
   {
    "id": "result.year",
@@ -2312,8 +2311,7 @@
     "bg": "Китайска година",
     "cs": "Čínský rok",
     "pl": "Rok chiński"
-   },
-   "hide_if_filled": "map.zfx.text"
+   }
   },
   {
    "id": "result.half",
@@ -2325,8 +2323,7 @@
     "bg": "Полугодие (1 или 2)",
     "cs": "Pololetí (1 nebo 2)",
     "pl": "Półrocze (1 lub 2)"
-   },
-   "hide_if_filled": "map.zfx.text"
+   }
   },
   {
    "id": "result.stem",
@@ -2338,8 +2335,7 @@
     "bg": "Небесен Ствол",
     "cs": "Nebeský kmen",
     "pl": "Pień Niebiański"
-   },
-   "hide_if_filled": "map.zfx.text"
+   }
   },
   {
    "id": "result.branch",
@@ -2351,8 +2347,7 @@
     "bg": "Земен Клон",
     "cs": "Zemská větev",
     "pl": "Gałąź Ziemska"
-   },
-   "hide_if_filled": "map.zfx.text"
+   }
   },
   {
    "id": "result.layer",
@@ -2364,8 +2359,7 @@
     "bg": "Слой",
     "cs": "Vrstva",
     "pl": "Warstwa"
-   },
-   "hide_if_filled": "map.zfx.text"
+   }
   }
  ],
  "texts": {

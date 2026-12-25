@@ -80,8 +80,12 @@ void main() {
     final d = _def();
     expect(CalcEngine.run(d, {'date': '1987-12-12'}).at('map.zfx.meridians'), [
       'ST',
-      'SP',
     ]);
+    expect(CalcEngine.run(d, {'date': '1979-11-15'}).at('map.zfx.meridians'), isEmpty);
+    // Правило Олени для двох порожніх домів: об'єднуємо доми й групи Гілок, ZFX це збіги
+    expect(CalcEngine.run(d, {'date': '1975-02-11'}).at('map.zfx.meridians'), ['HT', 'TH']);
+    expect(CalcEngine.run(d, {'date': '1993-08-17'}).at('map.zfx.meridians'), ['LIV', 'ST']);
+    expect(CalcEngine.run(d, {'date': '1977-02-18'}).at('map.zfx.meridians'), ['BL', 'KID']);
     for (final date in ['1974-06-15', '1975-11-15', '1983-06-15']) {
       expect(
         CalcEngine.run(d, {'date': date}).at('map.zfx.text'),
@@ -155,7 +159,7 @@ void main() {
   );
 
   testWidgets(
-    'QiMapView shows layer, SKQ and ZFX of 12.12.1987 (Earth: ST, SP)',
+    'QiMapView shows layer, SKQ and ZFX of 12.12.1987 (Earth: ST)',
     (tester) async {
       final d = _def();
       final run = CalcEngine.run(d, {'date': '1987-12-12'});
@@ -172,7 +176,7 @@ void main() {
       expect(find.text('Шар: HT – KID'), findsOneWidget);
       expect(find.text('SKQ: BL, KID'), findsOneWidget);
       expect(find.textContaining('ZFX:'), findsOneWidget);
-      expect(find.textContaining('ST, SP'), findsOneWidget);
+      expect(find.textContaining('ZFX: ST'), findsOneWidget);
     },
   );
 
@@ -194,7 +198,7 @@ void main() {
   });
 
   testWidgets(
-    'first stage: the full map only for dates without ZFX; with ZFX a short "still being prepared" message',
+    'the full map is shown for every date, also with one or two empty houses; outside the range a short message',
     (tester) async {
       final d = _def();
       final out = (d['outputs'] as List).cast<Map>().firstWhere(
@@ -205,33 +209,10 @@ void main() {
         '1974-06-15',
         '1975-11-15',
         '1983-06-15',
-      ]) {
-        await tester.pumpWidget(
-          _host(
-            QiMapOutput(
-              output: out,
-              run: CalcEngine.run(d, {'date': date}),
-              def: d,
-              lang: 'uk',
-            ),
-          ),
-        );
-        expect(
-          find.byKey(const Key('qi-map-view')),
-          findsOneWidget,
-          reason: date,
-        );
-        expect(
-          find.byKey(const Key('qi-zfx-pending')),
-          findsNothing,
-          reason: date,
-        );
-      }
-      for (final date in [
         '1972-06-15',
         '1979-11-15',
-        '1980-06-15',
         '1987-12-12',
+        '1975-02-11',
       ]) {
         await tester.pumpWidget(
           _host(
@@ -243,16 +224,8 @@ void main() {
             ),
           ),
         );
-        expect(
-          find.byKey(const Key('qi-map-view')),
-          findsNothing,
-          reason: date,
-        );
-        expect(
-          find.text('Розрахунок для цієї дати ще готується.'),
-          findsOneWidget,
-          reason: date,
-        );
+        expect(find.byKey(const Key('qi-map-view')), findsOneWidget, reason: date);
+        expect(find.byKey(const Key('qi-zfx-pending')), findsNothing, reason: date);
       }
       await tester.pumpWidget(
         _host(
@@ -269,7 +242,7 @@ void main() {
   );
 
   test(
-    'intermediate values are hidden together with the map when ZFX is present',
+    'intermediate values are no longer hidden for dates with ZFX',
     () {
       final d = _def();
       final stem = (d['outputs'] as List).cast<Map>().firstWhere(
@@ -277,7 +250,7 @@ void main() {
       );
       expect(
         qiOutputHidden(stem, CalcEngine.run(d, {'date': '1987-12-12'})),
-        isTrue,
+        isFalse,
       );
       expect(
         qiOutputHidden(stem, CalcEngine.run(d, {'date': '1973-12-12'})),

@@ -61,10 +61,11 @@ class CalcEngine {
     }
     final letters = {for (final it in items) it['element'] as String};
     final z = qiElements.where((e) => dots[e] == 0 && !letters.contains(e)).toList();
+    // ZFX (правило Олени): об'єднуємо меридіани домів усіх порожніх стихій і групи Гілок цих стихій (точка тієї ж стихії),
+    // ZFX це збіги. Для одного порожнього дому це його меридіани, що є й у колі Гілок
     final meridians = [
-      for (final e in z)
-        for (final entry in organs.entries)
-          if (entry.value['native'] == e) entry.key,
+      for (final entry in organs.entries)
+        if (z.contains(entry.value['native']) && z.contains(entry.value['dot'])) entry.key,
     ];
     return {
       'items': items,
