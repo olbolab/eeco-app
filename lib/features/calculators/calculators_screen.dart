@@ -313,7 +313,7 @@ class _OutputTile extends StatelessWidget {
     final v = run.at(id);
     final isPoint = output['type'] == 'point' && output['link'] == 'atlas' && v is String && v.isNotEmpty;
     final isElement = output['type'] == 'element' && v is String && v.isNotEmpty;
-    // tone: plus/minus — зелена/червона картка (тонізація/седація); знак ± дублює колір.
+    // tone: plus/minus — зелена/червона картка (Ян-техніка/Інь-техніка); знак ± дублює колір.
     final tone = output['tone'];
     final dark = Theme.of(context).brightness == Brightness.dark; // у темній темі світліші тони для контрасту
     final toneColor = tone == 'plus' ? Color(dark ? 0xFF66BB6A : 0xFF2E7D32) : tone == 'minus' ? Color(dark ? 0xFFEF5350 : 0xFFC62828) : null;
