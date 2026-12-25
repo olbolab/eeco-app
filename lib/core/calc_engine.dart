@@ -61,15 +61,14 @@ class CalcEngine {
     }
     final letters = {for (final it in items) it['element'] as String};
     final z = qiElements.where((e) => dots[e] == 0 && !letters.contains(e)).toList();
-    // ZFX (правило Олени). Один порожній дім: меридіани дому, що є й у колі Гілок тієї ж стихії.
-    // Два порожні доми (гіпотеза, чекає підтвердження Олени): лише перехресні збіги, дім однієї стихії з Гілками іншої
-    final meridians = [
+    // ZFX (правило Олени): об'єднуємо меридіани домів усіх порожніх стихій і групи Гілок цих стихій (точка тієї ж стихії);
+    // ZFX це меридіани, що є і в домі, і в групі Гілок. Підтверджено Оленою для всіх чотирьох пар діапазону.
+    var meridians = [
       for (final entry in organs.entries)
-        if (z.length == 1
-            ? entry.value['native'] == z.first && entry.value['dot'] == z.first
-            : z.contains(entry.value['native']) && z.contains(entry.value['dot']) && entry.value['native'] != entry.value['dot'])
-          entry.key,
+        if (z.contains(entry.value['native']) && z.contains(entry.value['dot'])) entry.key,
     ];
+    // Виняток, названий Оленою прямо (25.12, «только TH»): Вогонь + Вода дають TH без HT
+    if (z.length == 2 && z.contains('fire') && z.contains('water')) meridians = ['TH'];
     return {
       'items': items,
       'dots': dots,
