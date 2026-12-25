@@ -514,7 +514,7 @@ abstract class AppLocalizations {
   /// No description provided for @cancelClosed.
   ///
   /// In en, this message translates to:
-  /// **'Cancellation is closed'**
+  /// **'To cancel your registration or move your participation, please contact your coordinator'**
   String get cancelClosed;
 
   /// No description provided for @seminarCancelled.
@@ -1036,7 +1036,7 @@ abstract class AppLocalizations {
   /// No description provided for @typeSpecialist.
   ///
   /// In en, this message translates to:
-  /// **'Specialist'**
+  /// **'Master'**
   String get typeSpecialist;
 
   /// No description provided for @typeAdditional.

@@ -11,6 +11,8 @@ import '../../core/file_pick.dart';
 import '../../core/photo_crop.dart';
 import '../../core/locale.dart';
 import '../../core/session.dart';
+import '../../core/theme.dart';
+import '../study/study_screen.dart' show fmtHours, studyProvider;
 import '../../core/theme_mode.dart';
 import '../../l10n/app_localizations.dart';
 
@@ -41,52 +43,118 @@ class ProfileScreen extends ConsumerWidget {
       // додані в адмінці без випуску застосунку
       for (final x in ref.watch(bootstrapProvider).asData?.value.languages ?? const []) x.code: x.name,
     };
+    final study = ref.watch(studyProvider).asData?.value;
+    final rawLevel = (study?['level'] as int?) ?? 0;
+    final level = rawLevel > 0 ? ((study?['level_display'] as int?) ?? rawLevel) : 0; // рівень 0 не показуємо
+    final hours = (study?['card'] as Map?)?['hours'] as Map?;
+    final percent = (hours?['percent'] as num?)?.toDouble();
+    final normTotal = ((study?['program'] as Map?)?['norms'] as Map?)?['total'] as num?;
+    final done = hours?['total_done'] as num?;
+    final scheme = Theme.of(context).colorScheme;
+    // Плашка рівня й картка годин лише за справжніми даними: немає рівня або норми години — не показуємо.
+    final showLevel = level > 0;
+    Widget group(List<Widget> rows) => Card(margin: const EdgeInsets.fromLTRB(16, 0, 16, 12), child: Column(children: rows));
+    Widget item(Key key, IconData icon, String title, VoidCallback onTap) => ListTile(
+          key: key,
+          leading: _IconPlaque(icon),
+          title: Text(title),
+          onTap: onTap,
+        );
     return Scaffold(
-      appBar: AppBar(title: Text(l.tabProfile)),
-      body: ListView(children: [
-        ListTile(
-          key: const Key('profile-photo'),
-          leading: UserAvatar(name: name, url: u?['photo_url'] as String?, radius: 28),
-          title: Text(name.isEmpty ? '—' : name),
-          subtitle: Text((u?['phone'] as String?) ?? ''),
-          trailing: const Icon(Icons.photo_camera_outlined),
-          onTap: () => _photo(context, ref, u?['photo_url'] != null),
-        ),
-        _ChoiceTile<String>(
-          title: l.language,
-          value: languages.containsKey(locale) ? locale : null,
-          options: languages,
-          onChanged: (v) => _setLanguage(ref, v),
-        ),
-        _ChoiceTile<ThemeMode>(
-          key: const Key('theme-mode'),
-          title: l.themeTitle,
-          value: ref.watch(themeModeProvider),
-          options: {ThemeMode.system: l.themeSystem, ThemeMode.light: l.themeLight, ThemeMode.dark: l.themeDark},
-          onChanged: (v) => ref.read(themeModeProvider.notifier).set(v),
-        ),
-        ListTile(key: const Key('name-change'), leading: const Icon(Icons.badge_outlined), title: Text(l.nameChangeTitle), onTap: () => context.push('/name')),
-        ListTile(key: const Key('contact'), leading: const Icon(Icons.alternate_email), title: Text(l.contactTitle), onTap: () => context.push('/contact')),
-        ListTile(key: const Key('notification-settings'), leading: const Icon(Icons.notifications_outlined), title: Text(l.notificationSettings), onTap: () => context.push('/settings/notifications')),
-        ListTile(key: const Key('devices'), leading: const Icon(Icons.devices_outlined), title: Text(l.devicesTitle), onTap: () => context.push('/devices')),
-        ListTile(key: const Key('my-data'), leading: const Icon(Icons.privacy_tip_outlined), title: Text(l.myData), onTap: () => context.push('/my-data')),
-        if (ref.watch(biometricAvailableProvider).asData?.value ?? false)
-          SwitchListTile(
-            key: const Key('biometric-lock'),
-            secondary: const Icon(Icons.fingerprint),
-            title: Text(l.biometricLockTitle),
-            subtitle: Text(l.biometricLockNote),
-            value: ref.watch(biometricLockSettingProvider),
-            onChanged: (v) async {
-              // включение подтверждается биометрией, чтобы не включить блокировку, которую потом нельзя снять
-              if (v && !await ref.read(biometricAuthProvider).authenticate(l.lockReason)) return;
-              await ref.read(biometricLockSettingProvider.notifier).set(v);
-            },
+      appBar: AppBar(title: Text(l.tabProfile), centerTitle: true),
+      body: ListView(padding: const EdgeInsets.only(bottom: 16), children: [
+        // Блок з іменем на світло-зеленому тлі: кільце аватара зелене, рівень у жовтій плашці.
+        Container(
+          color: scheme.secondaryContainer,
+          margin: const EdgeInsets.only(bottom: 16),
+          child: InkWell(
+            key: const Key('profile-photo'),
+            onTap: () => _photo(context, ref, u?['photo_url'] != null),
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: Row(children: [
+                Container(
+                  padding: const EdgeInsets.all(3),
+                  decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: EecoColors.green, width: 3)),
+                  child: UserAvatar(name: name, url: u?['photo_url'] as String?, radius: 30),
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(name.isEmpty ? '—' : name, style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+                    Text((u?['phone'] as String?) ?? '', style: Theme.of(context).textTheme.bodyMedium),
+                    if (showLevel) ...[
+                      const SizedBox(height: 6),
+                      Container(
+                        key: const Key('profile-level'),
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                        decoration: BoxDecoration(color: EecoColors.yellow, borderRadius: BorderRadius.circular(14)),
+                        child: Text(l.studyLevel(level), style: const TextStyle(color: EecoColors.ink, fontWeight: FontWeight.w700)),
+                      ),
+                    ],
+                  ]),
+                ),
+                Icon(Icons.photo_camera_outlined, color: scheme.onSecondaryContainer),
+              ]),
+            ),
           ),
-        if (ref.watch(bootstrapProvider).asData?.value.stateOf('groups') != 'off')
-          ListTile(key: const Key('my-groups'), leading: const Icon(Icons.groups_outlined), title: Text(l.groupsTitle), onTap: () => context.push('/groups')),
-        ListTile(key: const Key('about'), leading: const Icon(Icons.info_outline), title: Text(l.aboutTitle), onTap: () => context.push('/about')),
-        ListTile(key: const Key('logout'), leading: const Icon(Icons.logout), title: Text(l.logout), onTap: () => ref.read(sessionProvider.notifier).logout()),
+        ),
+        if (percent != null && done != null && normTotal != null)
+          Card(
+            key: const Key('profile-hours'),
+            margin: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+            child: Padding(
+              padding: const EdgeInsets.all(14),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                  Flexible(child: Text(l.studyProgress, style: const TextStyle(fontWeight: FontWeight.w700))),
+                  const SizedBox(width: 8),
+                  Text(l.studyHoursOf(fmtHours(done), fmtHours(normTotal))),
+                ]),
+                const SizedBox(height: 8),
+                LinearProgressIndicator(value: (percent / 100).clamp(0.0, 1.0), minHeight: 8, borderRadius: BorderRadius.circular(4)),
+              ]),
+            ),
+          ),
+        group([
+          _ChoiceTile<String>(
+            title: l.language,
+            value: languages.containsKey(locale) ? locale : null,
+            options: languages,
+            onChanged: (v) => _setLanguage(ref, v),
+          ),
+          _ChoiceTile<ThemeMode>(
+            key: const Key('theme-mode'),
+            title: l.themeTitle,
+            value: ref.watch(themeModeProvider),
+            options: {ThemeMode.system: l.themeSystem, ThemeMode.light: l.themeLight, ThemeMode.dark: l.themeDark},
+            onChanged: (v) => ref.read(themeModeProvider.notifier).set(v),
+          ),
+        ]),
+        group([
+          item(const Key('name-change'), Icons.badge_outlined, l.nameChangeTitle, () => context.push('/name')),
+          item(const Key('contact'), Icons.alternate_email, l.contactTitle, () => context.push('/contact')),
+          item(const Key('notification-settings'), Icons.notifications_outlined, l.notificationSettings, () => context.push('/settings/notifications')),
+          item(const Key('devices'), Icons.devices_outlined, l.devicesTitle, () => context.push('/devices')),
+          item(const Key('my-data'), Icons.privacy_tip_outlined, l.myData, () => context.push('/my-data')),
+          if (ref.watch(biometricAvailableProvider).asData?.value ?? false)
+            SwitchListTile(
+              key: const Key('biometric-lock'),
+              secondary: const _IconPlaque(Icons.fingerprint),
+              title: Text(l.biometricLockTitle),
+              subtitle: Text(l.biometricLockNote),
+              value: ref.watch(biometricLockSettingProvider),
+              onChanged: (v) async {
+                // включение подтверждается биометрией, чтобы не включить блокировку, которую потом нельзя снять
+                if (v && !await ref.read(biometricAuthProvider).authenticate(l.lockReason)) return;
+                await ref.read(biometricLockSettingProvider.notifier).set(v);
+              },
+            ),
+          if (ref.watch(bootstrapProvider).asData?.value.stateOf('groups') != 'off')
+            item(const Key('my-groups'), Icons.groups_outlined, l.groupsTitle, () => context.push('/groups')),
+          item(const Key('about'), Icons.info_outline, l.aboutTitle, () => context.push('/about')),
+          item(const Key('logout'), Icons.logout, l.logout, () => ref.read(sessionProvider.notifier).logout()),
+        ]),
       ]),
     );
   }
@@ -122,6 +190,22 @@ class ProfileScreen extends ConsumerWidget {
       msg = l.profilePhotoFailed;
     }
     if (msg != null && context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+  }
+}
+
+/// Значок пункту меню на світло-зеленій підкладці (брендбук: салатовий + основний колір факультету).
+class _IconPlaque extends StatelessWidget {
+  const _IconPlaque(this.icon);
+  final IconData icon;
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Container(
+      width: 40,
+      height: 40,
+      decoration: BoxDecoration(color: scheme.secondaryContainer, borderRadius: BorderRadius.circular(12)),
+      child: Icon(icon, size: 22, color: scheme.primary),
+    );
   }
 }
 

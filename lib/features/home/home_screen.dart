@@ -9,6 +9,7 @@ import '../../core/push.dart' show pushPromptProvider;
 import '../../core/directions.dart';
 import '../../core/session.dart';
 import '../../core/texts.dart';
+import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../news/news_screen.dart';
 import '../notifications/notifications_screen.dart';
@@ -122,11 +123,12 @@ class HomeScreen extends ConsumerWidget {
                   padding: const EdgeInsets.all(14),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                     // Плашка іконки: розбілений салатовий + фірмовий синій (6,1:1).
+                    // Розклад, бібліотека й «Моє навчання» мають кольори брендбуку; інструменти лишаються світлими.
                     Container(
                       width: 48,
                       height: 48,
-                      decoration: BoxDecoration(color: Theme.of(context).colorScheme.primaryContainer, borderRadius: const BorderRadius.all(Radius.circular(14))),
-                      child: Icon(t.icon, size: 26, color: Theme.of(context).colorScheme.primary),
+                      decoration: BoxDecoration(color: sectionTileColors(t.id)?.$1 ?? Theme.of(context).colorScheme.primaryContainer, borderRadius: const BorderRadius.all(Radius.circular(14))),
+                      child: Icon(t.icon, size: 26, color: sectionTileColors(t.id)?.$2 ?? Theme.of(context).colorScheme.primary),
                     ),
                     Text(t.title, style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600)),
                   ]),

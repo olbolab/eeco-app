@@ -218,7 +218,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get onWaitlist => 'Вы в резервном списке';
 
   @override
-  String get cancelClosed => 'Отмена закрыта';
+  String get cancelClosed =>
+      'Чтобы отменить запись или перенести участие, обратитесь к координатору';
 
   @override
   String get seminarCancelled => 'Семинар отменён';
@@ -508,7 +509,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get typePractitioner => 'Практик';
 
   @override
-  String get typeSpecialist => 'Специалист';
+  String get typeSpecialist => 'Мастер';
 
   @override
   String get typeAdditional => 'Дополнительный';
