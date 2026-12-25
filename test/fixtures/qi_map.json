@@ -1,0 +1,2601 @@
+{
+ "code": "qi_map",
+ "version": "0.1.0-draft",
+ "status": "draft",
+ "title": "Карта Qi",
+ "title_i18n": {
+  "uk": "Карта Qi",
+  "ru": "Карта Qi",
+  "en": "Qi Map",
+  "bg": "Карта Qi",
+  "cs": "Mapa Qi",
+  "pl": "Mapa Qi"
+ },
+ "source_reference": "Олена Король (коледж), 8 знімків пояснення + продовження 25.12.2026; таблиці плаката А3 стор. 7 (китайський календар), 8 (півріччя), 9 (кола П'ять трансформацій); приклади карт 1/72, 1/74, 2/75, 2/79, 1/80, 1/83, 2/87 і 12.12.1973",
+ "_note": "Таблиці згенеровані eeco-spec/calc-qi-map/generate_qi_map.py. Дати півріч з друкованої таблиці стор. 8 без виправлень (сумнівні: 1947, 1955, 1958, 1965, 1966, 2023). SKQ підтверджено Оленою (1973: ST, SI; 1987: BL, KID). Дуги біля кружечків не потрібні (Олена, 25.12). Пунктирний Стовбур рахується буквою для ZFX (Олена, 25.12); якщо його стихія збігається з кругом Стовбура (SP, CO), пунктиру немає. Для SI у таблиці Олени пунктир у Землі, в даних Вогонь до уточнення (organs.stem_native). Перший етап: повна карта лише для дат без ZFX (hide_if_filled).",
+ "inputs": [
+  {
+   "id": "date",
+   "type": "date",
+   "default": "today",
+   "label": {
+    "uk": "Дата народження або дата",
+    "ru": "Дата рождения или дата",
+    "en": "Birth date or date",
+    "bg": "Дата на раждане или дата",
+    "cs": "Datum narození nebo datum",
+    "pl": "Data urodzenia lub inna data"
+   }
+  }
+ ],
+ "tables": {
+  "halves": {
+   "rows": [
+    {
+     "from": "1924-02-05",
+     "year": 1924,
+     "half": 1
+    },
+    {
+     "from": "1924-08-01",
+     "year": 1924,
+     "half": 2
+    },
+    {
+     "from": "1925-01-24",
+     "year": 1925,
+     "half": 1
+    },
+    {
+     "from": "1925-08-19",
+     "year": 1925,
+     "half": 2
+    },
+    {
+     "from": "1926-02-13",
+     "year": 1926,
+     "half": 1
+    },
+    {
+     "from": "1926-08-08",
+     "year": 1926,
+     "half": 2
+    },
+    {
+     "from": "1927-02-02",
+     "year": 1927,
+     "half": 1
+    },
+    {
+     "from": "1927-07-29",
+     "year": 1927,
+     "half": 2
+    },
+    {
+     "from": "1928-01-23",
+     "year": 1928,
+     "half": 1
+    },
+    {
+     "from": "1928-08-15",
+     "year": 1928,
+     "half": 2
+    },
+    {
+     "from": "1929-02-10",
+     "year": 1929,
+     "half": 1
+    },
+    {
+     "from": "1929-08-05",
+     "year": 1929,
+     "half": 2
+    },
+    {
+     "from": "1930-01-30",
+     "year": 1930,
+     "half": 1
+    },
+    {
+     "from": "1930-08-24",
+     "year": 1930,
+     "half": 2
+    },
+    {
+     "from": "1931-02-17",
+     "year": 1931,
+     "half": 1
+    },
+    {
+     "from": "1931-08-14",
+     "year": 1931,
+     "half": 2
+    },
+    {
+     "from": "1932-02-06",
+     "year": 1932,
+     "half": 1
+    },
+    {
+     "from": "1932-08-02",
+     "year": 1932,
+     "half": 2
+    },
+    {
+     "from": "1933-01-26",
+     "year": 1933,
+     "half": 1
+    },
+    {
+     "from": "1933-08-21",
+     "year": 1933,
+     "half": 2
+    },
+    {
+     "from": "1934-02-14",
+     "year": 1934,
+     "half": 1
+    },
+    {
+     "from": "1934-08-10",
+     "year": 1934,
+     "half": 2
+    },
+    {
+     "from": "1935-02-04",
+     "year": 1935,
+     "half": 1
+    },
+    {
+     "from": "1935-07-30",
+     "year": 1935,
+     "half": 2
+    },
+    {
+     "from": "1936-01-24",
+     "year": 1936,
+     "half": 1
+    },
+    {
+     "from": "1936-08-17",
+     "year": 1936,
+     "half": 2
+    },
+    {
+     "from": "1937-02-11",
+     "year": 1937,
+     "half": 1
+    },
+    {
+     "from": "1937-08-06",
+     "year": 1937,
+     "half": 2
+    },
+    {
+     "from": "1938-01-31",
+     "year": 1938,
+     "half": 1
+    },
+    {
+     "from": "1938-07-27",
+     "year": 1938,
+     "half": 2
+    },
+    {
+     "from": "1939-02-19",
+     "year": 1939,
+     "half": 1
+    },
+    {
+     "from": "1939-08-15",
+     "year": 1939,
+     "half": 2
+    },
+    {
+     "from": "1940-02-08",
+     "year": 1940,
+     "half": 1
+    },
+    {
+     "from": "1940-08-04",
+     "year": 1940,
+     "half": 2
+    },
+    {
+     "from": "1941-01-27",
+     "year": 1941,
+     "half": 1
+    },
+    {
+     "from": "1941-08-23",
+     "year": 1941,
+     "half": 2
+    },
+    {
+     "from": "1942-02-15",
+     "year": 1942,
+     "half": 1
+    },
+    {
+     "from": "1942-08-12",
+     "year": 1942,
+     "half": 2
+    },
+    {
+     "from": "1943-02-05",
+     "year": 1943,
+     "half": 1
+    },
+    {
+     "from": "1943-08-01",
+     "year": 1943,
+     "half": 2
+    },
+    {
+     "from": "1944-01-25",
+     "year": 1944,
+     "half": 1
+    },
+    {
+     "from": "1944-08-19",
+     "year": 1944,
+     "half": 2
+    },
+    {
+     "from": "1945-02-13",
+     "year": 1945,
+     "half": 1
+    },
+    {
+     "from": "1945-08-08",
+     "year": 1945,
+     "half": 2
+    },
+    {
+     "from": "1946-02-02",
+     "year": 1946,
+     "half": 1
+    },
+    {
+     "from": "1946-07-28",
+     "year": 1946,
+     "half": 2
+    },
+    {
+     "from": "1947-01-21",
+     "year": 1947,
+     "half": 1
+    },
+    {
+     "from": "1947-08-16",
+     "year": 1947,
+     "half": 2
+    },
+    {
+     "from": "1948-02-10",
+     "year": 1948,
+     "half": 1
+    },
+    {
+     "from": "1948-08-05",
+     "year": 1948,
+     "half": 2
+    },
+    {
+     "from": "1949-01-29",
+     "year": 1949,
+     "half": 1
+    },
+    {
+     "from": "1949-07-26",
+     "year": 1949,
+     "half": 2
+    },
+    {
+     "from": "1950-02-17",
+     "year": 1950,
+     "half": 1
+    },
+    {
+     "from": "1950-08-14",
+     "year": 1950,
+     "half": 2
+    },
+    {
+     "from": "1951-02-06",
+     "year": 1951,
+     "half": 1
+    },
+    {
+     "from": "1951-08-03",
+     "year": 1951,
+     "half": 2
+    },
+    {
+     "from": "1952-01-27",
+     "year": 1952,
+     "half": 1
+    },
+    {
+     "from": "1952-08-20",
+     "year": 1952,
+     "half": 2
+    },
+    {
+     "from": "1953-02-14",
+     "year": 1953,
+     "half": 1
+    },
+    {
+     "from": "1953-08-10",
+     "year": 1953,
+     "half": 2
+    },
+    {
+     "from": "1954-02-03",
+     "year": 1954,
+     "half": 1
+    },
+    {
+     "from": "1954-07-30",
+     "year": 1954,
+     "half": 2
+    },
+    {
+     "from": "1955-01-24",
+     "year": 1955,
+     "half": 1
+    },
+    {
+     "from": "1955-08-08",
+     "year": 1955,
+     "half": 2
+    },
+    {
+     "from": "1956-02-12",
+     "year": 1956,
+     "half": 1
+    },
+    {
+     "from": "1956-08-06",
+     "year": 1956,
+     "half": 2
+    },
+    {
+     "from": "1957-01-31",
+     "year": 1957,
+     "half": 1
+    },
+    {
+     "from": "1957-07-27",
+     "year": 1957,
+     "half": 2
+    },
+    {
+     "from": "1958-02-18",
+     "year": 1958,
+     "half": 1
+    },
+    {
+     "from": "1958-07-15",
+     "year": 1958,
+     "half": 2
+    },
+    {
+     "from": "1959-02-08",
+     "year": 1959,
+     "half": 1
+    },
+    {
+     "from": "1959-08-04",
+     "year": 1959,
+     "half": 2
+    },
+    {
+     "from": "1960-01-28",
+     "year": 1960,
+     "half": 1
+    },
+    {
+     "from": "1960-08-22",
+     "year": 1960,
+     "half": 2
+    },
+    {
+     "from": "1961-02-15",
+     "year": 1961,
+     "half": 1
+    },
+    {
+     "from": "1961-08-11",
+     "year": 1961,
+     "half": 2
+    },
+    {
+     "from": "1962-02-05",
+     "year": 1962,
+     "half": 1
+    },
+    {
+     "from": "1962-07-31",
+     "year": 1962,
+     "half": 2
+    },
+    {
+     "from": "1963-01-25",
+     "year": 1963,
+     "half": 1
+    },
+    {
+     "from": "1963-08-19",
+     "year": 1963,
+     "half": 2
+    },
+    {
+     "from": "1964-02-13",
+     "year": 1964,
+     "half": 1
+    },
+    {
+     "from": "1964-08-08",
+     "year": 1964,
+     "half": 2
+    },
+    {
+     "from": "1965-02-02",
+     "year": 1965,
+     "half": 1
+    },
+    {
+     "from": "1965-08-28",
+     "year": 1965,
+     "half": 2
+    },
+    {
+     "from": "1966-02-21",
+     "year": 1966,
+     "half": 1
+    },
+    {
+     "from": "1966-08-16",
+     "year": 1966,
+     "half": 2
+    },
+    {
+     "from": "1967-02-09",
+     "year": 1967,
+     "half": 1
+    },
+    {
+     "from": "1967-08-06",
+     "year": 1967,
+     "half": 2
+    },
+    {
+     "from": "1968-01-30",
+     "year": 1968,
+     "half": 1
+    },
+    {
+     "from": "1968-07-25",
+     "year": 1968,
+     "half": 2
+    },
+    {
+     "from": "1969-02-17",
+     "year": 1969,
+     "half": 1
+    },
+    {
+     "from": "1969-08-13",
+     "year": 1969,
+     "half": 2
+    },
+    {
+     "from": "1970-02-06",
+     "year": 1970,
+     "half": 1
+    },
+    {
+     "from": "1970-08-02",
+     "year": 1970,
+     "half": 2
+    },
+    {
+     "from": "1971-01-27",
+     "year": 1971,
+     "half": 1
+    },
+    {
+     "from": "1971-08-21",
+     "year": 1971,
+     "half": 2
+    },
+    {
+     "from": "1972-02-15",
+     "year": 1972,
+     "half": 1
+    },
+    {
+     "from": "1972-08-09",
+     "year": 1972,
+     "half": 2
+    },
+    {
+     "from": "1973-02-03",
+     "year": 1973,
+     "half": 1
+    },
+    {
+     "from": "1973-07-30",
+     "year": 1973,
+     "half": 2
+    },
+    {
+     "from": "1974-01-23",
+     "year": 1974,
+     "half": 1
+    },
+    {
+     "from": "1974-08-18",
+     "year": 1974,
+     "half": 2
+    },
+    {
+     "from": "1975-02-11",
+     "year": 1975,
+     "half": 1
+    },
+    {
+     "from": "1975-08-07",
+     "year": 1975,
+     "half": 2
+    },
+    {
+     "from": "1976-01-31",
+     "year": 1976,
+     "half": 1
+    },
+    {
+     "from": "1976-07-27",
+     "year": 1976,
+     "half": 2
+    },
+    {
+     "from": "1977-02-18",
+     "year": 1977,
+     "half": 1
+    },
+    {
+     "from": "1977-08-15",
+     "year": 1977,
+     "half": 2
+    },
+    {
+     "from": "1978-02-07",
+     "year": 1978,
+     "half": 1
+    },
+    {
+     "from": "1978-08-04",
+     "year": 1978,
+     "half": 2
+    },
+    {
+     "from": "1979-01-28",
+     "year": 1979,
+     "half": 1
+    },
+    {
+     "from": "1979-08-23",
+     "year": 1979,
+     "half": 2
+    },
+    {
+     "from": "1980-02-16",
+     "year": 1980,
+     "half": 1
+    },
+    {
+     "from": "1980-08-11",
+     "year": 1980,
+     "half": 2
+    },
+    {
+     "from": "1981-02-05",
+     "year": 1981,
+     "half": 1
+    },
+    {
+     "from": "1981-07-31",
+     "year": 1981,
+     "half": 2
+    },
+    {
+     "from": "1982-01-25",
+     "year": 1982,
+     "half": 1
+    },
+    {
+     "from": "1982-08-19",
+     "year": 1982,
+     "half": 2
+    },
+    {
+     "from": "1983-02-13",
+     "year": 1983,
+     "half": 1
+    },
+    {
+     "from": "1983-08-09",
+     "year": 1983,
+     "half": 2
+    },
+    {
+     "from": "1984-02-02",
+     "year": 1984,
+     "half": 1
+    },
+    {
+     "from": "1984-07-28",
+     "year": 1984,
+     "half": 2
+    },
+    {
+     "from": "1985-02-20",
+     "year": 1985,
+     "half": 1
+    },
+    {
+     "from": "1985-08-16",
+     "year": 1985,
+     "half": 2
+    },
+    {
+     "from": "1986-02-09",
+     "year": 1986,
+     "half": 1
+    },
+    {
+     "from": "1986-08-06",
+     "year": 1986,
+     "half": 2
+    },
+    {
+     "from": "1987-01-29",
+     "year": 1987,
+     "half": 1
+    },
+    {
+     "from": "1987-08-24",
+     "year": 1987,
+     "half": 2
+    },
+    {
+     "from": "1988-02-17",
+     "year": 1988,
+     "half": 1
+    },
+    {
+     "from": "1988-08-12",
+     "year": 1988,
+     "half": 2
+    },
+    {
+     "from": "1989-02-06",
+     "year": 1989,
+     "half": 1
+    },
+    {
+     "from": "1989-08-01",
+     "year": 1989,
+     "half": 2
+    },
+    {
+     "from": "1990-01-27",
+     "year": 1990,
+     "half": 1
+    },
+    {
+     "from": "1990-08-20",
+     "year": 1990,
+     "half": 2
+    },
+    {
+     "from": "1991-02-15",
+     "year": 1991,
+     "half": 1
+    },
+    {
+     "from": "1991-08-10",
+     "year": 1991,
+     "half": 2
+    },
+    {
+     "from": "1992-02-04",
+     "year": 1992,
+     "half": 1
+    },
+    {
+     "from": "1992-07-30",
+     "year": 1992,
+     "half": 2
+    },
+    {
+     "from": "1993-01-22",
+     "year": 1993,
+     "half": 1
+    },
+    {
+     "from": "1993-08-17",
+     "year": 1993,
+     "half": 2
+    },
+    {
+     "from": "1994-02-10",
+     "year": 1994,
+     "half": 1
+    },
+    {
+     "from": "1994-08-07",
+     "year": 1994,
+     "half": 2
+    },
+    {
+     "from": "1995-01-30",
+     "year": 1995,
+     "half": 1
+    },
+    {
+     "from": "1995-07-27",
+     "year": 1995,
+     "half": 2
+    },
+    {
+     "from": "1996-02-18",
+     "year": 1996,
+     "half": 1
+    },
+    {
+     "from": "1996-08-14",
+     "year": 1996,
+     "half": 2
+    },
+    {
+     "from": "1997-02-07",
+     "year": 1997,
+     "half": 1
+    },
+    {
+     "from": "1997-08-03",
+     "year": 1997,
+     "half": 2
+    },
+    {
+     "from": "1998-01-28",
+     "year": 1998,
+     "half": 1
+    },
+    {
+     "from": "1998-08-22",
+     "year": 1998,
+     "half": 2
+    },
+    {
+     "from": "1999-02-16",
+     "year": 1999,
+     "half": 1
+    },
+    {
+     "from": "1999-08-11",
+     "year": 1999,
+     "half": 2
+    },
+    {
+     "from": "2000-02-05",
+     "year": 2000,
+     "half": 1
+    },
+    {
+     "from": "2000-07-31",
+     "year": 2000,
+     "half": 2
+    },
+    {
+     "from": "2001-01-24",
+     "year": 2001,
+     "half": 1
+    },
+    {
+     "from": "2001-08-19",
+     "year": 2001,
+     "half": 2
+    },
+    {
+     "from": "2002-02-12",
+     "year": 2002,
+     "half": 1
+    },
+    {
+     "from": "2002-08-08",
+     "year": 2002,
+     "half": 2
+    },
+    {
+     "from": "2003-02-01",
+     "year": 2003,
+     "half": 1
+    },
+    {
+     "from": "2003-07-29",
+     "year": 2003,
+     "half": 2
+    },
+    {
+     "from": "2004-01-22",
+     "year": 2004,
+     "half": 1
+    },
+    {
+     "from": "2004-08-16",
+     "year": 2004,
+     "half": 2
+    },
+    {
+     "from": "2005-02-08",
+     "year": 2005,
+     "half": 1
+    },
+    {
+     "from": "2005-08-05",
+     "year": 2005,
+     "half": 2
+    },
+    {
+     "from": "2006-01-29",
+     "year": 2006,
+     "half": 1
+    },
+    {
+     "from": "2006-07-25",
+     "year": 2006,
+     "half": 2
+    },
+    {
+     "from": "2007-02-17",
+     "year": 2007,
+     "half": 1
+    },
+    {
+     "from": "2007-08-12",
+     "year": 2007,
+     "half": 2
+    },
+    {
+     "from": "2008-02-07",
+     "year": 2008,
+     "half": 1
+    },
+    {
+     "from": "2008-08-01",
+     "year": 2008,
+     "half": 2
+    },
+    {
+     "from": "2009-01-26",
+     "year": 2009,
+     "half": 1
+    },
+    {
+     "from": "2009-08-20",
+     "year": 2009,
+     "half": 2
+    },
+    {
+     "from": "2010-02-14",
+     "year": 2010,
+     "half": 1
+    },
+    {
+     "from": "2010-08-10",
+     "year": 2010,
+     "half": 2
+    },
+    {
+     "from": "2011-02-03",
+     "year": 2011,
+     "half": 1
+    },
+    {
+     "from": "2011-07-30",
+     "year": 2011,
+     "half": 2
+    },
+    {
+     "from": "2012-01-23",
+     "year": 2012,
+     "half": 1
+    },
+    {
+     "from": "2012-08-17",
+     "year": 2012,
+     "half": 2
+    },
+    {
+     "from": "2013-02-10",
+     "year": 2013,
+     "half": 1
+    },
+    {
+     "from": "2013-08-06",
+     "year": 2013,
+     "half": 2
+    },
+    {
+     "from": "2014-01-31",
+     "year": 2014,
+     "half": 1
+    },
+    {
+     "from": "2014-07-26",
+     "year": 2014,
+     "half": 2
+    },
+    {
+     "from": "2015-02-19",
+     "year": 2015,
+     "half": 1
+    },
+    {
+     "from": "2015-08-14",
+     "year": 2015,
+     "half": 2
+    },
+    {
+     "from": "2016-02-09",
+     "year": 2016,
+     "half": 1
+    },
+    {
+     "from": "2016-08-02",
+     "year": 2016,
+     "half": 2
+    },
+    {
+     "from": "2017-01-28",
+     "year": 2017,
+     "half": 1
+    },
+    {
+     "from": "2017-08-21",
+     "year": 2017,
+     "half": 2
+    },
+    {
+     "from": "2018-02-16",
+     "year": 2018,
+     "half": 1
+    },
+    {
+     "from": "2018-08-11",
+     "year": 2018,
+     "half": 2
+    },
+    {
+     "from": "2019-02-05",
+     "year": 2019,
+     "half": 1
+    },
+    {
+     "from": "2019-08-01",
+     "year": 2019,
+     "half": 2
+    },
+    {
+     "from": "2020-01-25",
+     "year": 2020,
+     "half": 1
+    },
+    {
+     "from": "2020-08-19",
+     "year": 2020,
+     "half": 2
+    },
+    {
+     "from": "2021-02-12",
+     "year": 2021,
+     "half": 1
+    },
+    {
+     "from": "2021-08-08",
+     "year": 2021,
+     "half": 2
+    },
+    {
+     "from": "2022-02-01",
+     "year": 2022,
+     "half": 1
+    },
+    {
+     "from": "2022-07-28",
+     "year": 2022,
+     "half": 2
+    },
+    {
+     "from": "2023-02-22",
+     "year": 2023,
+     "half": 1
+    },
+    {
+     "from": "2023-08-16",
+     "year": 2023,
+     "half": 2
+    },
+    {
+     "from": "2024-02-10",
+     "year": 2024,
+     "half": 1
+    },
+    {
+     "from": "2024-08-04",
+     "year": 2024,
+     "half": 2
+    },
+    {
+     "from": "2025-01-29",
+     "year": 2025,
+     "half": 1
+    },
+    {
+     "from": "2025-08-23",
+     "year": 2025,
+     "half": 2
+    },
+    {
+     "from": "2026-02-17",
+     "year": 2026,
+     "half": 1
+    },
+    {
+     "from": "2026-08-12",
+     "year": 2026,
+     "half": 2
+    },
+    {
+     "from": "2027-02-06",
+     "year": 2027,
+     "half": 1
+    },
+    {
+     "from": "2027-08-02",
+     "year": 2027,
+     "half": 2
+    },
+    {
+     "from": "2028-01-26",
+     "year": 2028,
+     "half": 1
+    },
+    {
+     "from": "2028-08-20",
+     "year": 2028,
+     "half": 2
+    },
+    {
+     "from": "2029-02-13",
+     "year": 2029,
+     "half": 1
+    },
+    {
+     "from": "2029-08-10",
+     "year": 2029,
+     "half": 2
+    },
+    {
+     "from": "2030-02-03",
+     "year": 2030,
+     "half": 1
+    },
+    {
+     "from": "2030-07-30",
+     "year": 2030,
+     "half": 2
+    },
+    {
+     "from": "2031-01-23",
+     "year": 2031,
+     "half": 1
+    },
+    {
+     "from": "2031-08-18",
+     "year": 2031,
+     "half": 2
+    },
+    {
+     "from": "2032-02-11",
+     "year": 2032,
+     "half": 1
+    },
+    {
+     "from": "2032-08-06",
+     "year": 2032,
+     "half": 2
+    },
+    {
+     "from": "2033-01-31",
+     "year": 2033,
+     "half": 1
+    },
+    {
+     "from": "2033-07-26",
+     "year": 2033,
+     "half": 2
+    },
+    {
+     "from": "2034-02-19",
+     "year": 2034,
+     "half": 1
+    },
+    {
+     "from": "2034-08-14",
+     "year": 2034,
+     "half": 2
+    },
+    {
+     "from": "2035-02-08",
+     "year": 2035,
+     "half": 1
+    },
+    {
+     "from": "2035-08-03",
+     "year": 2035,
+     "half": 2
+    },
+    {
+     "from": "2036-01-28",
+     "year": 2036,
+     "half": 1
+    },
+    {
+     "from": "2036-08-21",
+     "year": 2036,
+     "half": 2
+    },
+    {
+     "from": "2037-02-15",
+     "year": 2037,
+     "half": 1
+    },
+    {
+     "from": "2037-08-11",
+     "year": 2037,
+     "half": 2
+    },
+    {
+     "from": "2038-02-04",
+     "year": 2038,
+     "half": 1
+    },
+    {
+     "from": "2038-08-01",
+     "year": 2038,
+     "half": 2
+    },
+    {
+     "from": "2039-01-24",
+     "year": 2039,
+     "half": 1
+    },
+    {
+     "from": "2039-08-19",
+     "year": 2039,
+     "half": 2
+    },
+    {
+     "from": "2040-02-12",
+     "year": 2040,
+     "half": 1
+    },
+    {
+     "from": "2040-08-08",
+     "year": 2040,
+     "half": 2
+    },
+    {
+     "from": "2041-02-01",
+     "year": 2041,
+     "half": 1
+    },
+    {
+     "from": "2041-07-28",
+     "year": 2041,
+     "half": 2
+    },
+    {
+     "from": "2042-01-22",
+     "year": 2042,
+     "half": 1
+    },
+    {
+     "from": "2042-08-15",
+     "year": 2042,
+     "half": 2
+    },
+    {
+     "from": "2043-02-10",
+     "year": 2043,
+     "half": 1
+    },
+    {
+     "from": "2043-08-05",
+     "year": 2043,
+     "half": 2
+    },
+    {
+     "from": "2044-01-30",
+     "end": true
+    }
+   ]
+  },
+  "years": {
+   "rows": [
+    {
+     "year": 1924,
+     "stem": "Jia",
+     "branch": "Zi"
+    },
+    {
+     "year": 1925,
+     "stem": "Yi",
+     "branch": "Chou"
+    },
+    {
+     "year": 1926,
+     "stem": "Bing",
+     "branch": "Yin"
+    },
+    {
+     "year": 1927,
+     "stem": "Ding",
+     "branch": "Mao"
+    },
+    {
+     "year": 1928,
+     "stem": "Wu",
+     "branch": "Chen"
+    },
+    {
+     "year": 1929,
+     "stem": "Ji",
+     "branch": "Si"
+    },
+    {
+     "year": 1930,
+     "stem": "Geng",
+     "branch": "Wu"
+    },
+    {
+     "year": 1931,
+     "stem": "Xin",
+     "branch": "Wei"
+    },
+    {
+     "year": 1932,
+     "stem": "Ren",
+     "branch": "Shen"
+    },
+    {
+     "year": 1933,
+     "stem": "Gui",
+     "branch": "You"
+    },
+    {
+     "year": 1934,
+     "stem": "Jia",
+     "branch": "Xu"
+    },
+    {
+     "year": 1935,
+     "stem": "Yi",
+     "branch": "Hai"
+    },
+    {
+     "year": 1936,
+     "stem": "Bing",
+     "branch": "Zi"
+    },
+    {
+     "year": 1937,
+     "stem": "Ding",
+     "branch": "Chou"
+    },
+    {
+     "year": 1938,
+     "stem": "Wu",
+     "branch": "Yin"
+    },
+    {
+     "year": 1939,
+     "stem": "Ji",
+     "branch": "Mao"
+    },
+    {
+     "year": 1940,
+     "stem": "Geng",
+     "branch": "Chen"
+    },
+    {
+     "year": 1941,
+     "stem": "Xin",
+     "branch": "Si"
+    },
+    {
+     "year": 1942,
+     "stem": "Ren",
+     "branch": "Wu"
+    },
+    {
+     "year": 1943,
+     "stem": "Gui",
+     "branch": "Wei"
+    },
+    {
+     "year": 1944,
+     "stem": "Jia",
+     "branch": "Shen"
+    },
+    {
+     "year": 1945,
+     "stem": "Yi",
+     "branch": "You"
+    },
+    {
+     "year": 1946,
+     "stem": "Bing",
+     "branch": "Xu"
+    },
+    {
+     "year": 1947,
+     "stem": "Ding",
+     "branch": "Hai"
+    },
+    {
+     "year": 1948,
+     "stem": "Wu",
+     "branch": "Zi"
+    },
+    {
+     "year": 1949,
+     "stem": "Ji",
+     "branch": "Chou"
+    },
+    {
+     "year": 1950,
+     "stem": "Geng",
+     "branch": "Yin"
+    },
+    {
+     "year": 1951,
+     "stem": "Xin",
+     "branch": "Mao"
+    },
+    {
+     "year": 1952,
+     "stem": "Ren",
+     "branch": "Chen"
+    },
+    {
+     "year": 1953,
+     "stem": "Gui",
+     "branch": "Si"
+    },
+    {
+     "year": 1954,
+     "stem": "Jia",
+     "branch": "Wu"
+    },
+    {
+     "year": 1955,
+     "stem": "Yi",
+     "branch": "Wei"
+    },
+    {
+     "year": 1956,
+     "stem": "Bing",
+     "branch": "Shen"
+    },
+    {
+     "year": 1957,
+     "stem": "Ding",
+     "branch": "You"
+    },
+    {
+     "year": 1958,
+     "stem": "Wu",
+     "branch": "Xu"
+    },
+    {
+     "year": 1959,
+     "stem": "Ji",
+     "branch": "Hai"
+    },
+    {
+     "year": 1960,
+     "stem": "Geng",
+     "branch": "Zi"
+    },
+    {
+     "year": 1961,
+     "stem": "Xin",
+     "branch": "Chou"
+    },
+    {
+     "year": 1962,
+     "stem": "Ren",
+     "branch": "Yin"
+    },
+    {
+     "year": 1963,
+     "stem": "Gui",
+     "branch": "Mao"
+    },
+    {
+     "year": 1964,
+     "stem": "Jia",
+     "branch": "Chen"
+    },
+    {
+     "year": 1965,
+     "stem": "Yi",
+     "branch": "Si"
+    },
+    {
+     "year": 1966,
+     "stem": "Bing",
+     "branch": "Wu"
+    },
+    {
+     "year": 1967,
+     "stem": "Ding",
+     "branch": "Wei"
+    },
+    {
+     "year": 1968,
+     "stem": "Wu",
+     "branch": "Shen"
+    },
+    {
+     "year": 1969,
+     "stem": "Ji",
+     "branch": "You"
+    },
+    {
+     "year": 1970,
+     "stem": "Geng",
+     "branch": "Xu"
+    },
+    {
+     "year": 1971,
+     "stem": "Xin",
+     "branch": "Hai"
+    },
+    {
+     "year": 1972,
+     "stem": "Ren",
+     "branch": "Zi"
+    },
+    {
+     "year": 1973,
+     "stem": "Gui",
+     "branch": "Chou"
+    },
+    {
+     "year": 1974,
+     "stem": "Jia",
+     "branch": "Yin"
+    },
+    {
+     "year": 1975,
+     "stem": "Yi",
+     "branch": "Mao"
+    },
+    {
+     "year": 1976,
+     "stem": "Bing",
+     "branch": "Chen"
+    },
+    {
+     "year": 1977,
+     "stem": "Ding",
+     "branch": "Si"
+    },
+    {
+     "year": 1978,
+     "stem": "Wu",
+     "branch": "Wu"
+    },
+    {
+     "year": 1979,
+     "stem": "Ji",
+     "branch": "Wei"
+    },
+    {
+     "year": 1980,
+     "stem": "Geng",
+     "branch": "Shen"
+    },
+    {
+     "year": 1981,
+     "stem": "Xin",
+     "branch": "You"
+    },
+    {
+     "year": 1982,
+     "stem": "Ren",
+     "branch": "Xu"
+    },
+    {
+     "year": 1983,
+     "stem": "Gui",
+     "branch": "Hai"
+    },
+    {
+     "year": 1984,
+     "stem": "Jia",
+     "branch": "Zi"
+    },
+    {
+     "year": 1985,
+     "stem": "Yi",
+     "branch": "Chou"
+    },
+    {
+     "year": 1986,
+     "stem": "Bing",
+     "branch": "Yin"
+    },
+    {
+     "year": 1987,
+     "stem": "Ding",
+     "branch": "Mao"
+    },
+    {
+     "year": 1988,
+     "stem": "Wu",
+     "branch": "Chen"
+    },
+    {
+     "year": 1989,
+     "stem": "Ji",
+     "branch": "Si"
+    },
+    {
+     "year": 1990,
+     "stem": "Geng",
+     "branch": "Wu"
+    },
+    {
+     "year": 1991,
+     "stem": "Xin",
+     "branch": "Wei"
+    },
+    {
+     "year": 1992,
+     "stem": "Ren",
+     "branch": "Shen"
+    },
+    {
+     "year": 1993,
+     "stem": "Gui",
+     "branch": "You"
+    },
+    {
+     "year": 1994,
+     "stem": "Jia",
+     "branch": "Xu"
+    },
+    {
+     "year": 1995,
+     "stem": "Yi",
+     "branch": "Hai"
+    },
+    {
+     "year": 1996,
+     "stem": "Bing",
+     "branch": "Zi"
+    },
+    {
+     "year": 1997,
+     "stem": "Ding",
+     "branch": "Chou"
+    },
+    {
+     "year": 1998,
+     "stem": "Wu",
+     "branch": "Yin"
+    },
+    {
+     "year": 1999,
+     "stem": "Ji",
+     "branch": "Mao"
+    },
+    {
+     "year": 2000,
+     "stem": "Geng",
+     "branch": "Chen"
+    },
+    {
+     "year": 2001,
+     "stem": "Xin",
+     "branch": "Si"
+    },
+    {
+     "year": 2002,
+     "stem": "Ren",
+     "branch": "Wu"
+    },
+    {
+     "year": 2003,
+     "stem": "Gui",
+     "branch": "Wei"
+    },
+    {
+     "year": 2004,
+     "stem": "Jia",
+     "branch": "Shen"
+    },
+    {
+     "year": 2005,
+     "stem": "Yi",
+     "branch": "You"
+    },
+    {
+     "year": 2006,
+     "stem": "Bing",
+     "branch": "Xu"
+    },
+    {
+     "year": 2007,
+     "stem": "Ding",
+     "branch": "Hai"
+    },
+    {
+     "year": 2008,
+     "stem": "Wu",
+     "branch": "Zi"
+    },
+    {
+     "year": 2009,
+     "stem": "Ji",
+     "branch": "Chou"
+    },
+    {
+     "year": 2010,
+     "stem": "Geng",
+     "branch": "Yin"
+    },
+    {
+     "year": 2011,
+     "stem": "Xin",
+     "branch": "Mao"
+    },
+    {
+     "year": 2012,
+     "stem": "Ren",
+     "branch": "Chen"
+    },
+    {
+     "year": 2013,
+     "stem": "Gui",
+     "branch": "Si"
+    },
+    {
+     "year": 2014,
+     "stem": "Jia",
+     "branch": "Wu"
+    },
+    {
+     "year": 2015,
+     "stem": "Yi",
+     "branch": "Wei"
+    },
+    {
+     "year": 2016,
+     "stem": "Bing",
+     "branch": "Shen"
+    },
+    {
+     "year": 2017,
+     "stem": "Ding",
+     "branch": "You"
+    },
+    {
+     "year": 2018,
+     "stem": "Wu",
+     "branch": "Xu"
+    },
+    {
+     "year": 2019,
+     "stem": "Ji",
+     "branch": "Hai"
+    },
+    {
+     "year": 2020,
+     "stem": "Geng",
+     "branch": "Zi"
+    },
+    {
+     "year": 2021,
+     "stem": "Xin",
+     "branch": "Chou"
+    },
+    {
+     "year": 2022,
+     "stem": "Ren",
+     "branch": "Yin"
+    },
+    {
+     "year": 2023,
+     "stem": "Gui",
+     "branch": "Mao"
+    },
+    {
+     "year": 2024,
+     "stem": "Jia",
+     "branch": "Chen"
+    },
+    {
+     "year": 2025,
+     "stem": "Yi",
+     "branch": "Si"
+    },
+    {
+     "year": 2026,
+     "stem": "Bing",
+     "branch": "Wu"
+    },
+    {
+     "year": 2027,
+     "stem": "Ding",
+     "branch": "Wei"
+    },
+    {
+     "year": 2028,
+     "stem": "Wu",
+     "branch": "Shen"
+    },
+    {
+     "year": 2029,
+     "stem": "Ji",
+     "branch": "You"
+    },
+    {
+     "year": 2030,
+     "stem": "Geng",
+     "branch": "Xu"
+    },
+    {
+     "year": 2031,
+     "stem": "Xin",
+     "branch": "Hai"
+    },
+    {
+     "year": 2032,
+     "stem": "Ren",
+     "branch": "Zi"
+    },
+    {
+     "year": 2033,
+     "stem": "Gui",
+     "branch": "Chou"
+    },
+    {
+     "year": 2034,
+     "stem": "Jia",
+     "branch": "Yin"
+    },
+    {
+     "year": 2035,
+     "stem": "Yi",
+     "branch": "Mao"
+    },
+    {
+     "year": 2036,
+     "stem": "Bing",
+     "branch": "Chen"
+    },
+    {
+     "year": 2037,
+     "stem": "Ding",
+     "branch": "Si"
+    },
+    {
+     "year": 2038,
+     "stem": "Wu",
+     "branch": "Wu"
+    },
+    {
+     "year": 2039,
+     "stem": "Ji",
+     "branch": "Wei"
+    },
+    {
+     "year": 2040,
+     "stem": "Geng",
+     "branch": "Shen"
+    },
+    {
+     "year": 2041,
+     "stem": "Xin",
+     "branch": "You"
+    },
+    {
+     "year": 2042,
+     "stem": "Ren",
+     "branch": "Xu"
+    },
+    {
+     "year": 2043,
+     "stem": "Gui",
+     "branch": "Hai"
+    }
+   ]
+  },
+  "stems": {
+   "rows": [
+    {
+     "id": "Jia",
+     "organ": "GB",
+     "element": "earth",
+     "partner": "SP"
+    },
+    {
+     "id": "Yi",
+     "organ": "LIV",
+     "element": "metal",
+     "partner": "CO"
+    },
+    {
+     "id": "Bing",
+     "organ": "SI",
+     "element": "water",
+     "partner": "LU"
+    },
+    {
+     "id": "Ding",
+     "organ": "HT",
+     "element": "wood",
+     "partner": "BL"
+    },
+    {
+     "id": "Wu",
+     "organ": "ST",
+     "element": "fire",
+     "partner": "KID"
+    },
+    {
+     "id": "Ji",
+     "organ": "SP",
+     "element": "earth",
+     "partner": "GB"
+    },
+    {
+     "id": "Geng",
+     "organ": "CO",
+     "element": "metal",
+     "partner": "LIV"
+    },
+    {
+     "id": "Xin",
+     "organ": "LU",
+     "element": "water",
+     "partner": "SI"
+    },
+    {
+     "id": "Ren",
+     "organ": "BL",
+     "element": "wood",
+     "partner": "HT"
+    },
+    {
+     "id": "Gui",
+     "organ": "KID",
+     "element": "fire",
+     "partner": "ST"
+    }
+   ]
+  },
+  "branches": {
+   "rows": [
+    {
+     "id": "Zi",
+     "organ": "GB",
+     "opposite": "HT"
+    },
+    {
+     "id": "Chou",
+     "organ": "LIV",
+     "opposite": "SI"
+    },
+    {
+     "id": "Yin",
+     "organ": "LU",
+     "opposite": "BL"
+    },
+    {
+     "id": "Mao",
+     "organ": "CO",
+     "opposite": "KID"
+    },
+    {
+     "id": "Chen",
+     "organ": "ST",
+     "opposite": "HG"
+    },
+    {
+     "id": "Si",
+     "organ": "SP",
+     "opposite": "TH"
+    },
+    {
+     "id": "Wu",
+     "organ": "HT",
+     "opposite": "GB"
+    },
+    {
+     "id": "Wei",
+     "organ": "SI",
+     "opposite": "LIV"
+    },
+    {
+     "id": "Shen",
+     "organ": "BL",
+     "opposite": "LU"
+    },
+    {
+     "id": "You",
+     "organ": "KID",
+     "opposite": "CO"
+    },
+    {
+     "id": "Xu",
+     "organ": "HG",
+     "opposite": "ST"
+    },
+    {
+     "id": "Hai",
+     "organ": "TH",
+     "opposite": "SP"
+    }
+   ]
+  },
+  "branch_layers": {
+   "rows": [
+    {
+     "branch": "Zi",
+     "half": 1,
+     "layer": "Shao Yin"
+    },
+    {
+     "branch": "Zi",
+     "half": 2,
+     "layer": "Yang Ming"
+    },
+    {
+     "branch": "Chou",
+     "half": 1,
+     "layer": "Tai Yin"
+    },
+    {
+     "branch": "Chou",
+     "half": 2,
+     "layer": "Tai Yang"
+    },
+    {
+     "branch": "Yin",
+     "half": 1,
+     "layer": "Shao Yang"
+    },
+    {
+     "branch": "Yin",
+     "half": 2,
+     "layer": "Jue Yin"
+    },
+    {
+     "branch": "Mao",
+     "half": 1,
+     "layer": "Yang Ming"
+    },
+    {
+     "branch": "Mao",
+     "half": 2,
+     "layer": "Shao Yin"
+    },
+    {
+     "branch": "Chen",
+     "half": 1,
+     "layer": "Tai Yang"
+    },
+    {
+     "branch": "Chen",
+     "half": 2,
+     "layer": "Tai Yin"
+    },
+    {
+     "branch": "Si",
+     "half": 1,
+     "layer": "Jue Yin"
+    },
+    {
+     "branch": "Si",
+     "half": 2,
+     "layer": "Shao Yang"
+    },
+    {
+     "branch": "Wu",
+     "half": 1,
+     "layer": "Shao Yin"
+    },
+    {
+     "branch": "Wu",
+     "half": 2,
+     "layer": "Yang Ming"
+    },
+    {
+     "branch": "Wei",
+     "half": 1,
+     "layer": "Tai Yin"
+    },
+    {
+     "branch": "Wei",
+     "half": 2,
+     "layer": "Tai Yang"
+    },
+    {
+     "branch": "Shen",
+     "half": 1,
+     "layer": "Shao Yang"
+    },
+    {
+     "branch": "Shen",
+     "half": 2,
+     "layer": "Jue Yin"
+    },
+    {
+     "branch": "You",
+     "half": 1,
+     "layer": "Yang Ming"
+    },
+    {
+     "branch": "You",
+     "half": 2,
+     "layer": "Shao Yin"
+    },
+    {
+     "branch": "Xu",
+     "half": 1,
+     "layer": "Tai Yang"
+    },
+    {
+     "branch": "Xu",
+     "half": 2,
+     "layer": "Tai Yin"
+    },
+    {
+     "branch": "Hai",
+     "half": 1,
+     "layer": "Jue Yin"
+    },
+    {
+     "branch": "Hai",
+     "half": 2,
+     "layer": "Shao Yang"
+    }
+   ]
+  },
+  "layers": {
+   "rows": [
+    {
+     "id": "Tai Yang",
+     "a": "BL",
+     "b": "SI"
+    },
+    {
+     "id": "Yang Ming",
+     "a": "CO",
+     "b": "ST"
+    },
+    {
+     "id": "Shao Yang",
+     "a": "TH",
+     "b": "GB"
+    },
+    {
+     "id": "Tai Yin",
+     "a": "SP",
+     "b": "LU"
+    },
+    {
+     "id": "Shao Yin",
+     "a": "HT",
+     "b": "KID"
+    },
+    {
+     "id": "Jue Yin",
+     "a": "HG",
+     "b": "LIV"
+    }
+   ]
+  },
+  "organs": {
+   "rows": [
+    {
+     "code": "GB",
+     "polarity": "yang",
+     "native": "wood",
+     "dot": "water",
+     "stem_native": "wood"
+    },
+    {
+     "code": "LIV",
+     "polarity": "yin",
+     "native": "wood",
+     "dot": "earth",
+     "stem_native": "wood"
+    },
+    {
+     "code": "LU",
+     "polarity": "yin",
+     "native": "metal",
+     "dot": "wood",
+     "stem_native": "metal"
+    },
+    {
+     "code": "CO",
+     "polarity": "yang",
+     "native": "metal",
+     "dot": "wood",
+     "stem_native": "metal"
+    },
+    {
+     "code": "ST",
+     "polarity": "yang",
+     "native": "earth",
+     "dot": "earth",
+     "stem_native": "earth"
+    },
+    {
+     "code": "SP",
+     "polarity": "yin",
+     "native": "earth",
+     "dot": "fire",
+     "stem_native": "earth"
+    },
+    {
+     "code": "HT",
+     "polarity": "yin",
+     "native": "fire",
+     "dot": "fire",
+     "stem_native": "fire"
+    },
+    {
+     "code": "SI",
+     "polarity": "yang",
+     "native": "fire",
+     "dot": "earth",
+     "stem_native": "fire"
+    },
+    {
+     "code": "BL",
+     "polarity": "yang",
+     "native": "water",
+     "dot": "metal",
+     "stem_native": "water"
+    },
+    {
+     "code": "KID",
+     "polarity": "yin",
+     "native": "water",
+     "dot": "metal",
+     "stem_native": "water"
+    },
+    {
+     "code": "HG",
+     "polarity": "yin",
+     "native": "fire",
+     "dot": "earth",
+     "stem_native": "fire"
+    },
+    {
+     "code": "TH",
+     "polarity": "yang",
+     "native": "fire",
+     "dot": "water",
+     "stem_native": "fire"
+    }
+   ]
+  }
+ },
+ "steps": [
+  {
+   "op": "date_parts",
+   "in": "$date",
+   "out": "d"
+  },
+  {
+   "op": "date_period",
+   "in": "$d",
+   "table": "halves",
+   "out": "h"
+  },
+  {
+   "op": "lookup",
+   "table": "years",
+   "key": {
+    "year": "$h.year"
+   },
+   "out": "y"
+  },
+  {
+   "op": "lookup",
+   "table": "stems",
+   "key": {
+    "id": "$y.stem"
+   },
+   "out": "st"
+  },
+  {
+   "op": "lookup",
+   "table": "branches",
+   "key": {
+    "id": "$y.branch"
+   },
+   "out": "br"
+  },
+  {
+   "op": "lookup",
+   "table": "branch_layers",
+   "key": {
+    "branch": "$y.branch",
+    "half": "$h.half"
+   },
+   "out": "bl"
+  },
+  {
+   "op": "lookup",
+   "table": "layers",
+   "key": {
+    "id": "$bl.layer"
+   },
+   "out": "ly"
+  },
+  {
+   "op": "qi_map",
+   "table": "organs",
+   "stem": "$st.organ",
+   "stem_element": "$st.element",
+   "stem_partner": "$st.partner",
+   "branch": "$br.organ",
+   "branch_opposite": "$br.opposite",
+   "layer": [
+    "$ly.a",
+    "$ly.b"
+   ],
+   "out": "map"
+  },
+  {
+   "op": "collect",
+   "out": "result",
+   "fields": {
+    "year": "$h.year",
+    "half": "$h.half",
+    "stem": "$y.stem",
+    "branch": "$y.branch",
+    "layer": "$bl.layer"
+   }
+  }
+ ],
+ "outputs": [
+  {
+   "id": "map",
+   "type": "qi_map",
+   "display": "qi_map",
+   "hide_if_filled": "map.zfx.text"
+  },
+  {
+   "id": "result.year",
+   "type": "number",
+   "label": {
+    "uk": "Китайський рік",
+    "ru": "Китайский год",
+    "en": "Chinese year",
+    "bg": "Китайска година",
+    "cs": "Čínský rok",
+    "pl": "Rok chiński"
+   },
+   "hide_if_filled": "map.zfx.text"
+  },
+  {
+   "id": "result.half",
+   "type": "number",
+   "label": {
+    "uk": "Півріччя (1 або 2)",
+    "ru": "Полугодие (1 или 2)",
+    "en": "Half-year (1 or 2)",
+    "bg": "Полугодие (1 или 2)",
+    "cs": "Pololetí (1 nebo 2)",
+    "pl": "Półrocze (1 lub 2)"
+   },
+   "hide_if_filled": "map.zfx.text"
+  },
+  {
+   "id": "result.stem",
+   "type": "text",
+   "label": {
+    "uk": "Небесний Стовбур",
+    "ru": "Небесный Ствол",
+    "en": "Heavenly Stem",
+    "bg": "Небесен Ствол",
+    "cs": "Nebeský kmen",
+    "pl": "Pień Niebiański"
+   },
+   "hide_if_filled": "map.zfx.text"
+  },
+  {
+   "id": "result.branch",
+   "type": "text",
+   "label": {
+    "uk": "Земна Гілка",
+    "ru": "Земная Ветвь",
+    "en": "Earthly Branch",
+    "bg": "Земен Клон",
+    "cs": "Zemská větev",
+    "pl": "Gałąź Ziemska"
+   },
+   "hide_if_filled": "map.zfx.text"
+  },
+  {
+   "id": "result.layer",
+   "type": "text",
+   "label": {
+    "uk": "Шар",
+    "ru": "Слой",
+    "en": "Layer",
+    "bg": "Слой",
+    "cs": "Vrstva",
+    "pl": "Warstwa"
+   },
+   "hide_if_filled": "map.zfx.text"
+  }
+ ],
+ "texts": {
+  "qi_out_of_range": {
+   "uk": "Дата поза таблицею плаката: з 05.02.1924 до 29.01.2044.",
+   "ru": "Дата вне таблицы плаката: с 05.02.1924 по 29.01.2044.",
+   "en": "The date is outside the poster table: 05.02.1924 to 29.01.2044.",
+   "bg": "Датата е извън таблицата на плаката: от 05.02.1924 до 29.01.2044.",
+   "cs": "Datum je mimo tabulku plakátu: 05.02.1924 až 29.01.2044.",
+   "pl": "Data poza tabelą plakatu: od 05.02.1924 do 29.01.2044."
+  },
+  "qi_zfx_pending": {
+   "uk": "Розрахунок для цієї дати ще готується.",
+   "ru": "Расчёт для этой даты ещё готовится.",
+   "en": "The calculation for this date is still being prepared.",
+   "bg": "Изчислението за тази дата все още се подготвя.",
+   "cs": "Výpočet pro toto datum se ještě připravuje.",
+   "pl": "Obliczenie dla tej daty jest jeszcze w przygotowaniu."
+  },
+  "qi_zfx": {
+   "uk": "ZFX",
+   "ru": "ZFX",
+   "en": "ZFX",
+   "bg": "ZFX",
+   "cs": "ZFX",
+   "pl": "ZFX"
+  },
+  "qi_skq": {
+   "uk": "SKQ",
+   "ru": "SKQ",
+   "en": "SKQ",
+   "bg": "SKQ",
+   "cs": "SKQ",
+   "pl": "SKQ"
+  },
+  "qi_stem": {
+   "uk": "Стовбур",
+   "ru": "Ствол",
+   "en": "Stem",
+   "bg": "Ствол",
+   "cs": "Kmen",
+   "pl": "Pień"
+  },
+  "qi_branch": {
+   "uk": "Гілка",
+   "ru": "Ветвь",
+   "en": "Branch",
+   "bg": "Клон",
+   "cs": "Větev",
+   "pl": "Gałąź"
+  },
+  "qi_layer": {
+   "uk": "Шар",
+   "ru": "Слой",
+   "en": "Layer",
+   "bg": "Слой",
+   "cs": "Vrstva",
+   "pl": "Warstwa"
+  },
+  "qi_dots": {
+   "uk": "Точки",
+   "ru": "Точки",
+   "en": "Points",
+   "bg": "Точки",
+   "cs": "Body",
+   "pl": "Punkty"
+  }
+ },
+ "test_cases": [
+  {
+   "input": {
+    "date": "1973-12-12"
+   },
+   "expect": {
+    "result.stem": "Gui",
+    "result.branch": "Chou",
+    "result.layer": "Tai Yang",
+    "map.zfx.text": "",
+    "map.skq_text": "ST,SI",
+    "map.dots.wood": 0,
+    "map.dots.fire": 0,
+    "map.dots.earth": 2,
+    "map.dots.metal": 2,
+    "map.dots.water": 0
+   }
+  },
+  {
+   "input": {
+    "date": "1972-06-15"
+   },
+   "expect": {
+    "result.stem": "Ren",
+    "result.branch": "Zi",
+    "result.layer": "Shao Yin",
+    "map.zfx.text": "earth",
+    "map.skq_text": "HT,HT",
+    "map.dots.wood": 0,
+    "map.dots.fire": 1,
+    "map.dots.earth": 0,
+    "map.dots.metal": 2,
+    "map.dots.water": 1
+   }
+  },
+  {
+   "input": {
+    "date": "1974-06-15"
+   },
+   "expect": {
+    "result.stem": "Jia",
+    "result.branch": "Yin",
+    "result.layer": "Shao Yang",
+    "map.zfx.text": "",
+    "map.skq_text": "SP,BL",
+    "map.dots.wood": 1,
+    "map.dots.fire": 0,
+    "map.dots.earth": 0,
+    "map.dots.metal": 0,
+    "map.dots.water": 3
+   }
+  },
+  {
+   "input": {
+    "date": "1975-11-15"
+   },
+   "expect": {
+    "result.stem": "Yi",
+    "result.branch": "Mao",
+    "result.layer": "Shao Yin",
+    "map.zfx.text": "",
+    "map.skq_text": "CO,KID",
+    "map.dots.wood": 1,
+    "map.dots.fire": 1,
+    "map.dots.earth": 1,
+    "map.dots.metal": 1,
+    "map.dots.water": 0
+   }
+  },
+  {
+   "input": {
+    "date": "1979-11-15"
+   },
+   "expect": {
+    "result.stem": "Ji",
+    "result.branch": "Wei",
+    "result.layer": "Tai Yang",
+    "map.zfx.text": "wood",
+    "map.skq_text": "GB,LIV",
+    "map.dots.wood": 0,
+    "map.dots.fire": 1,
+    "map.dots.earth": 2,
+    "map.dots.metal": 1,
+    "map.dots.water": 0
+   }
+  },
+  {
+   "input": {
+    "date": "1980-06-15"
+   },
+   "expect": {
+    "result.stem": "Geng",
+    "result.branch": "Shen",
+    "result.layer": "Shao Yang",
+    "map.zfx.text": "earth",
+    "map.skq_text": "LIV,LU",
+    "map.dots.wood": 1,
+    "map.dots.fire": 0,
+    "map.dots.earth": 0,
+    "map.dots.metal": 1,
+    "map.dots.water": 2
+   }
+  },
+  {
+   "input": {
+    "date": "1983-06-15"
+   },
+   "expect": {
+    "result.stem": "Gui",
+    "result.branch": "Hai",
+    "result.layer": "Jue Yin",
+    "map.zfx.text": "",
+    "map.skq_text": "ST,SP",
+    "map.dots.wood": 0,
+    "map.dots.fire": 0,
+    "map.dots.earth": 2,
+    "map.dots.metal": 1,
+    "map.dots.water": 1
+   }
+  },
+  {
+   "input": {
+    "date": "1987-12-12"
+   },
+   "expect": {
+    "result.stem": "Ding",
+    "result.branch": "Mao",
+    "result.layer": "Shao Yin",
+    "map.zfx.text": "earth",
+    "map.skq_text": "BL,KID",
+    "map.dots.wood": 1,
+    "map.dots.fire": 2,
+    "map.dots.earth": 0,
+    "map.dots.metal": 1,
+    "map.dots.water": 0
+   }
+  },
+  {
+   "input": {
+    "date": "1973-02-03"
+   },
+   "expect": {
+    "result.year": 1973,
+    "result.half": 1
+   }
+  },
+  {
+   "input": {
+    "date": "1973-02-02"
+   },
+   "expect": {
+    "result.year": 1972,
+    "result.half": 2
+   }
+  },
+  {
+   "input": {
+    "date": "1924-02-04"
+   },
+   "expect": {
+    "map": null
+   }
+  }
+ ]
+}

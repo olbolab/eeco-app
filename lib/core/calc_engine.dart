@@ -34,6 +34,48 @@ class CalcEngine {
     return int.parse(p[0]) * 60 + int.parse(p[1]);
   }
 
+  static const qiElements = ['wood', 'fire', 'earth', 'metal', 'water'];
+
+  /// «Карта Qi»: дзеркало серверного CalcEngine::qiMap (чотири органи по колу У-Сін, точки, ZFX, SKQ).
+  static Map<String, dynamic>? _qiMap(Map<String, dynamic> s, Map<String, dynamic> tables, Map<String, dynamic> ctx) {
+    final stem = resolve(s['stem'], ctx), stemEl = resolve(s['stem_element'], ctx), stemPartner = resolve(s['stem_partner'], ctx);
+    final branch = resolve(s['branch'], ctx), opposite = resolve(s['branch_opposite'], ctx);
+    final layer = (s['layer'] as List? ?? []).map((v) => resolve(v, ctx)).toList();
+    final organs = <String, Map>{
+      for (final r in ((tables[s['table']] as Map?)?['rows'] as List? ?? [])) (r as Map)['code'] as String: r,
+    };
+    final four = [stem, branch, ...layer];
+    if (layer.length != 2 || four.any((o) => o is! String || !organs.containsKey(o)) || stemEl is! String || stemPartner is! String || opposite is! String) return null;
+    String side(String o) => organs[o]!['polarity'] == 'yin' ? 'inner' : 'outer';
+    final items = <Map<String, dynamic>>[
+      {'organ': stem, 'role': 'stem', 'element': stemEl, 'side': 'in', 'bold': true},
+      // Пунктирний Стовбур у рідній стихії (organs.stem_native); якщо стихія збіглася з кругом (SP, CO), пунктиру немає
+      if ((organs[stem]!['stem_native'] ?? organs[stem]!['native']) != stemEl) {'organ': stem, 'role': 'stem_native', 'element': organs[stem]!['stem_native'] ?? organs[stem]!['native'], 'side': side(stem as String), 'dashed': true},
+      {'organ': branch, 'role': 'branch', 'element': organs[branch]!['native'], 'side': side(branch as String), 'underline': 2},
+      for (final o in layer) {'organ': o, 'role': 'layer', 'element': organs[o]!['native'], 'side': side(o as String)},
+    ];
+    final dots = {for (final e in qiElements) e: 0};
+    for (final o in four) {
+      final e = organs[o]!['dot'] as String;
+      dots[e] = dots[e]! + 1;
+    }
+    final letters = {for (final it in items) it['element'] as String};
+    final z = qiElements.where((e) => dots[e] == 0 && !letters.contains(e)).toList();
+    final meridians = [
+      for (final e in z)
+        for (final entry in organs.entries)
+          if (entry.value['native'] == e) entry.key,
+    ];
+    return {
+      'items': items,
+      'dots': dots,
+      'zfx': {'elements': z, 'meridians': meridians, 'text': z.join(',')},
+      'skq': [stemPartner, opposite],
+      'skq_text': '$stemPartner,$opposite',
+      'layer': layer,
+    };
+  }
+
   static CalcRun run(Map<String, dynamic> def, Map<String, dynamic> input) {
     final ctx = <String, dynamic>{};
     for (final i in (def['inputs'] as List? ?? [])) {
@@ -144,6 +186,21 @@ class CalcEngine {
               }
             }
           }
+        case 'date_period':
+          // Період за датою: рядок таблиці з найбільшим `from` (ISO) не пізніше дати. Вхід: результат date_parts. Рядок `end: true` закриває таблицю.
+          final d = resolve(s['in'], ctx);
+          ctx[s['out'] as String] = null;
+          if (d is Map) {
+            final iso = '${(d['year'] as int).toString().padLeft(4, '0')}-${(d['month'] as int).toString().padLeft(2, '0')}-${(d['day'] as int).toString().padLeft(2, '0')}';
+            Map? hit;
+            for (final r in ((tables[s['table']] as Map?)?['rows'] as List? ?? [])) {
+              if (((r as Map)['from'] as String? ?? '9999').compareTo(iso) > 0) break;
+              hit = r;
+            }
+            if (hit != null && hit['end'] != true) ctx[s['out'] as String] = Map<String, dynamic>.from(hit);
+          }
+        case 'qi_map':
+          ctx[s['out'] as String] = _qiMap(s, tables, ctx);
         default:
           throw UnsupportedCalcOp('${s['op']}');
       }
