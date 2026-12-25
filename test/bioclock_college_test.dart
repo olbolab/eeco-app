@@ -52,7 +52,7 @@ void main() {
     final a = FakeAdapter({
       'GET /me': (200, {'id': 1, 'first_name': 'Олена', 'last_name': 'П', 'phone': '+380671112233', 'roles': ['student']}),
       'GET /notifications/unread-count': (200, {'count': 0}),
-      'GET /calculators/bioclock': (200, {'code': 'bioclock', 'version': '0.3.0-draft', 'status': 'published', 'title': 'Біогодинник', 'definition': def}),
+      'GET /calculators/bioclock': (200, {'code': 'bioclock', 'version': '0.3.1-draft', 'status': 'published', 'title': 'Біогодинник', 'definition': def}),
     });
     await t.pumpWidget(appWith(a, token: 'tok', initial: '/calculators/bioclock'));
     await t.pumpAndSettle();
