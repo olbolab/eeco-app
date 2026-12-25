@@ -82,10 +82,12 @@ void main() {
       'ST',
     ]);
     expect(CalcEngine.run(d, {'date': '1979-11-15'}).at('map.zfx.meridians'), isEmpty);
-    // Правило Олени для двох порожніх домів: об'єднуємо доми й групи Гілок, ZFX це збіги
-    expect(CalcEngine.run(d, {'date': '1975-02-11'}).at('map.zfx.meridians'), ['HT', 'TH']);
-    expect(CalcEngine.run(d, {'date': '1993-08-17'}).at('map.zfx.meridians'), ['LIV', 'ST']);
+    // Два порожні доми: Вогонь+Вода → TH, Метал+Вода → BL, KID (підтверджено Оленою); Дерево+Земля → LIV, Земля+Метал → порожньо (гіпотеза)
+    expect(CalcEngine.run(d, {'date': '1975-02-11'}).at('map.zfx.meridians'), ['TH']);
+    expect(CalcEngine.run(d, {'date': '1993-08-17'}).at('map.zfx.meridians'), ['LIV']);
     expect(CalcEngine.run(d, {'date': '1977-02-18'}).at('map.zfx.meridians'), ['BL', 'KID']);
+    expect(CalcEngine.run(d, {'date': '2007-08-12'}).at('map.zfx.meridians'), isEmpty);
+    expect(CalcEngine.run(d, {'date': '1972-06-15'}).at('map.skq'), ['HT']);
     for (final date in ['1974-06-15', '1975-11-15', '1983-06-15']) {
       expect(
         CalcEngine.run(d, {'date': date}).at('map.zfx.text'),

@@ -61,18 +61,21 @@ class CalcEngine {
     }
     final letters = {for (final it in items) it['element'] as String};
     final z = qiElements.where((e) => dots[e] == 0 && !letters.contains(e)).toList();
-    // ZFX (правило Олени): об'єднуємо меридіани домів усіх порожніх стихій і групи Гілок цих стихій (точка тієї ж стихії),
-    // ZFX це збіги. Для одного порожнього дому це його меридіани, що є й у колі Гілок
+    // ZFX (правило Олени). Один порожній дім: меридіани дому, що є й у колі Гілок тієї ж стихії.
+    // Два порожні доми (гіпотеза, чекає підтвердження Олени): лише перехресні збіги, дім однієї стихії з Гілками іншої
     final meridians = [
       for (final entry in organs.entries)
-        if (z.contains(entry.value['native']) && z.contains(entry.value['dot'])) entry.key,
+        if (z.length == 1
+            ? entry.value['native'] == z.first && entry.value['dot'] == z.first
+            : z.contains(entry.value['native']) && z.contains(entry.value['dot']) && entry.value['native'] != entry.value['dot'])
+          entry.key,
     ];
     return {
       'items': items,
       'dots': dots,
       'zfx': {'elements': z, 'meridians': meridians, 'text': z.join(',')},
-      'skq': [stemPartner, opposite],
-      'skq_text': '$stemPartner,$opposite',
+      'skq': {stemPartner, opposite}.toList(),
+      'skq_text': {stemPartner, opposite}.join(','),
       'layer': layer,
     };
   }
