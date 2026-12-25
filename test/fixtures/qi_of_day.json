@@ -1,0 +1,3537 @@
+{
+ "code": "qi_of_day",
+ "version": "0.2.0-draft",
+ "status": "draft",
+ "title": "Поточна Ці дня",
+ "title_i18n": {
+  "uk": "Поточна Ці дня",
+  "ru": "Текущая Ци дня",
+  "en": "Current Qi of the Day",
+  "bg": "Текуща Ци на деня",
+  "cs": "Aktuální Qi dne",
+  "pl": "Bieżące Qi dnia"
+ },
+ "source_reference": "Олена Король (коледж), відповіді 25.12.2026: лише верхня частина екрана (дата, двогодинний проміжок з меридіаном, Стовбур і Гілка дня); Ці дня за таблицею 60-денного циклу (як у «Профілактиці на ДР»); час місцевий",
+ "_note": "ЧЕРНЕТКА. Екран за зразком верхньої частини AcuRhythm (відповідь Олени Король 25.12.2026): вибір дати та двогодинного проміжку з меридіаном, картка дня зі Стовбуром і Гілкою; без циферблата, наступного меридіана й пояснення. Проміжок GB розділено опівночі (00:00–01:00 і 23:00–00:00): у них різні дні. Значення проміжку = його початок «HH:MM»; за замовчуванням (now_slot) — проміжок, що містить поточний час. Дані: таблиця meridian_clock, день — cycle_years/cycle_days/cycle_pillars (60-денний цикл, місцевий час, день змінюється опівночі). МІСЦЕ ДЛЯ МІСЯЧНОЇ СТОЯНКИ («Лунная Стоянка»): розрахунок дасть Олена окремо; щоб додати, потрібні таблиця lunar_mansions, крок lookup/date_period у steps, поле lunar_mansion у collect і відповідний вивід у outputs. Не публікувати до схвалення коледжу.",
+ "inputs": [
+  {
+   "id": "date",
+   "type": "date",
+   "default": "today",
+   "label": {
+    "uk": "Дата",
+    "ru": "Дата",
+    "en": "Date",
+    "bg": "Дата",
+    "cs": "Datum",
+    "pl": "Data"
+   }
+  },
+  {
+   "id": "time",
+   "type": "enum",
+   "default": "now_slot",
+   "label": {
+    "uk": "Двогодинний проміжок",
+    "ru": "Двухчасовой промежуток",
+    "en": "Two-hour period",
+    "bg": "Двучасов интервал",
+    "cs": "Dvouhodinový úsek",
+    "pl": "Dwugodzinny przedział"
+   },
+   "options": [
+    {
+     "value": "00:00",
+     "label": "00:00–01:00 GB"
+    },
+    {
+     "value": "01:00",
+     "label": "01:00–03:00 LIV"
+    },
+    {
+     "value": "03:00",
+     "label": "03:00–05:00 LU"
+    },
+    {
+     "value": "05:00",
+     "label": "05:00–07:00 CO"
+    },
+    {
+     "value": "07:00",
+     "label": "07:00–09:00 ST"
+    },
+    {
+     "value": "09:00",
+     "label": "09:00–11:00 SP"
+    },
+    {
+     "value": "11:00",
+     "label": "11:00–13:00 HT"
+    },
+    {
+     "value": "13:00",
+     "label": "13:00–15:00 SI"
+    },
+    {
+     "value": "15:00",
+     "label": "15:00–17:00 BL"
+    },
+    {
+     "value": "17:00",
+     "label": "17:00–19:00 KID"
+    },
+    {
+     "value": "19:00",
+     "label": "19:00–21:00 HG"
+    },
+    {
+     "value": "21:00",
+     "label": "21:00–23:00 TH"
+    },
+    {
+     "value": "23:00",
+     "label": "23:00–00:00 GB"
+    }
+   ]
+  }
+ ],
+ "tables": {
+  "meridian_clock": {
+   "_status": "DRAFT — години/меридіани/елементи: постер А3 стор. 3–4; точки +/−: таблиця «Біочасы» від Олега (2026-12-18, схоже від коледжу), значення не змінювати. mark_plus/mark_minus = позначки ✓ / ✓* з тієї таблиці (зміст не підтверджено; ймовірно «перевірено коледжем»).",
+   "_source": "А3.pdf стор. 3–4 (фактичні дані: година→меридіан→елемент). Постери © Peter van Kervel / Lán Dì Press; зображення не копіюються.",
+   "_assumption": "Межі: початок включно, кінець виключно (23:00 уже GB; 00:59 ще GB; 01:00 уже LIV). Час місцевий (рішення Олега). PC і TH — елемент fire (на колі червоні; у таблиці гілок оранжеві = «міністерський» вогонь).",
+   "slot_minutes": 120,
+   "rows": [
+    {
+     "from": "23:00",
+     "to": "01:00",
+     "meridian": "GB",
+     "element": "wood",
+     "branch": "Zǐ",
+     "next_meridian": "LIV",
+     "prev_meridian": "TH",
+     "tonify_point": "TH3",
+     "sedate_point": "LIV2",
+     "mark_plus": "✓",
+     "mark_minus": "✓",
+     "label": "GB",
+     "next_label": "LIV",
+     "dial_element": "water",
+     "hours": "23:00–01:00",
+     "element_color": "#549FCA"
+    },
+    {
+     "from": "01:00",
+     "to": "03:00",
+     "meridian": "LIV",
+     "element": "wood",
+     "branch": "Chǒu",
+     "next_meridian": "LU",
+     "prev_meridian": "GB",
+     "tonify_point": "GB43",
+     "sedate_point": "LU5",
+     "mark_plus": "",
+     "mark_minus": "",
+     "label": "LIV",
+     "next_label": "LU",
+     "dial_element": "earth",
+     "hours": "01:00–03:00"
+    },
+    {
+     "from": "03:00",
+     "to": "05:00",
+     "meridian": "LU",
+     "element": "metal",
+     "branch": "Yín",
+     "next_meridian": "CO",
+     "prev_meridian": "LIV",
+     "tonify_point": "LIV8",
+     "sedate_point": "CO2",
+     "mark_plus": "✓",
+     "mark_minus": "✓",
+     "label": "LU",
+     "next_label": "CO",
+     "dial_element": "wood",
+     "hours": "03:00–05:00"
+    },
+    {
+     "from": "05:00",
+     "to": "07:00",
+     "meridian": "CO",
+     "element": "metal",
+     "branch": "Mǎo",
+     "next_meridian": "ST",
+     "prev_meridian": "LU",
+     "tonify_point": "LU9",
+     "sedate_point": "ST45",
+     "mark_plus": "",
+     "mark_minus": "",
+     "label": "CO",
+     "next_label": "ST",
+     "dial_element": "wood",
+     "hours": "05:00–07:00"
+    },
+    {
+     "from": "07:00",
+     "to": "09:00",
+     "meridian": "ST",
+     "element": "earth",
+     "branch": "Chén",
+     "next_meridian": "SP",
+     "prev_meridian": "CO",
+     "tonify_point": "CO11",
+     "sedate_point": "SP5",
+     "mark_plus": "",
+     "mark_minus": "",
+     "label": "ST",
+     "next_label": "SP",
+     "dial_element": "earth",
+     "hours": "07:00–09:00"
+    },
+    {
+     "from": "09:00",
+     "to": "11:00",
+     "meridian": "SP",
+     "element": "earth",
+     "branch": "Sì",
+     "next_meridian": "HT",
+     "prev_meridian": "ST",
+     "tonify_point": "ST41",
+     "sedate_point": "HT7",
+     "mark_plus": "",
+     "mark_minus": "",
+     "label": "SP",
+     "next_label": "HT",
+     "dial_element": "fire",
+     "hours": "09:00–11:00"
+    },
+    {
+     "from": "11:00",
+     "to": "13:00",
+     "meridian": "HT",
+     "element": "fire",
+     "branch": "Wǔ",
+     "next_meridian": "SI",
+     "prev_meridian": "SP",
+     "tonify_point": "SP2",
+     "sedate_point": "SI8",
+     "mark_plus": "",
+     "mark_minus": "",
+     "label": "HT",
+     "next_label": "SI",
+     "dial_element": "fire",
+     "hours": "11:00–13:00"
+    },
+    {
+     "from": "13:00",
+     "to": "15:00",
+     "meridian": "SI",
+     "element": "fire",
+     "branch": "Wèi",
+     "next_meridian": "BL",
+     "prev_meridian": "HT",
+     "tonify_point": "HT9",
+     "sedate_point": "BL65",
+     "mark_plus": "",
+     "mark_minus": "",
+     "label": "SI",
+     "next_label": "BL",
+     "dial_element": "earth",
+     "hours": "13:00–15:00"
+    },
+    {
+     "from": "15:00",
+     "to": "17:00",
+     "meridian": "BL",
+     "element": "water",
+     "branch": "Shēn",
+     "next_meridian": "KID",
+     "prev_meridian": "SI",
+     "tonify_point": "SI3",
+     "sedate_point": "KID1",
+     "mark_plus": "",
+     "mark_minus": "",
+     "label": "BL",
+     "next_label": "KID",
+     "dial_element": "metal",
+     "hours": "15:00–17:00"
+    },
+    {
+     "from": "17:00",
+     "to": "19:00",
+     "meridian": "KID",
+     "element": "water",
+     "branch": "Yǒu",
+     "next_meridian": "HG",
+     "prev_meridian": "BL",
+     "tonify_point": "BL40",
+     "sedate_point": "HG7",
+     "mark_plus": "✓*",
+     "mark_minus": "✓",
+     "label": "KID",
+     "next_label": "HG",
+     "dial_element": "metal",
+     "hours": "17:00–19:00"
+    },
+    {
+     "from": "19:00",
+     "to": "21:00",
+     "meridian": "HG",
+     "element": "fire",
+     "branch": "Xū",
+     "next_meridian": "TH",
+     "prev_meridian": "KID",
+     "tonify_point": "KID7",
+     "sedate_point": "TH10",
+     "mark_plus": "",
+     "mark_minus": "",
+     "label": "HG",
+     "next_label": "TH",
+     "dial_element": "earth",
+     "hours": "19:00–21:00"
+    },
+    {
+     "from": "21:00",
+     "to": "23:00",
+     "meridian": "TH",
+     "element": "fire",
+     "branch": "Hài",
+     "next_meridian": "GB",
+     "prev_meridian": "HG",
+     "tonify_point": "HG9",
+     "sedate_point": "GB38",
+     "mark_plus": "",
+     "mark_minus": "",
+     "label": "TH",
+     "next_label": "GB",
+     "dial_element": "water",
+     "hours": "21:00–23:00",
+     "element_color": "#549FCA"
+    }
+   ],
+   "_dial": "label — скорочення меридіана на колі як на плакаті А3 стор. 9 (HG, KID, LIV, CO…); dial_element — колір сектора на плакаті за елементом земної гілки (не елемент меридіана `element`). Коло: угорі 12:00, за годинниковою стрілкою (HT 11–13 угорі, GB 23–01 унизу). element_color — колір сектора води на плакаті (синій); решта кольорів беруться з п'яти елементів застосунку."
+  },
+  "cycle_years": {
+   "_note": "Таблиця числа року (1900–2050) з документа Олени, спільна з «Профілактикою на ДР».",
+   "rows": [
+    {
+     "year": 1900,
+     "num": 10
+    },
+    {
+     "year": 1901,
+     "num": 15
+    },
+    {
+     "year": 1902,
+     "num": 20
+    },
+    {
+     "year": 1903,
+     "num": 25
+    },
+    {
+     "year": 1904,
+     "num": 30
+    },
+    {
+     "year": 1905,
+     "num": 36
+    },
+    {
+     "year": 1906,
+     "num": 41
+    },
+    {
+     "year": 1907,
+     "num": 46
+    },
+    {
+     "year": 1908,
+     "num": 51
+    },
+    {
+     "year": 1909,
+     "num": 57
+    },
+    {
+     "year": 1910,
+     "num": 2
+    },
+    {
+     "year": 1911,
+     "num": 7
+    },
+    {
+     "year": 1912,
+     "num": 12
+    },
+    {
+     "year": 1913,
+     "num": 18
+    },
+    {
+     "year": 1914,
+     "num": 23
+    },
+    {
+     "year": 1915,
+     "num": 28
+    },
+    {
+     "year": 1916,
+     "num": 33
+    },
+    {
+     "year": 1917,
+     "num": 39
+    },
+    {
+     "year": 1918,
+     "num": 44
+    },
+    {
+     "year": 1919,
+     "num": 49
+    },
+    {
+     "year": 1920,
+     "num": 54
+    },
+    {
+     "year": 1921,
+     "num": 60
+    },
+    {
+     "year": 1922,
+     "num": 5
+    },
+    {
+     "year": 1923,
+     "num": 10
+    },
+    {
+     "year": 1924,
+     "num": 15
+    },
+    {
+     "year": 1925,
+     "num": 21
+    },
+    {
+     "year": 1926,
+     "num": 26
+    },
+    {
+     "year": 1927,
+     "num": 31
+    },
+    {
+     "year": 1928,
+     "num": 36
+    },
+    {
+     "year": 1929,
+     "num": 42
+    },
+    {
+     "year": 1930,
+     "num": 47
+    },
+    {
+     "year": 1931,
+     "num": 52
+    },
+    {
+     "year": 1932,
+     "num": 57
+    },
+    {
+     "year": 1933,
+     "num": 3
+    },
+    {
+     "year": 1934,
+     "num": 8
+    },
+    {
+     "year": 1935,
+     "num": 13
+    },
+    {
+     "year": 1936,
+     "num": 18
+    },
+    {
+     "year": 1937,
+     "num": 24
+    },
+    {
+     "year": 1938,
+     "num": 29
+    },
+    {
+     "year": 1939,
+     "num": 34
+    },
+    {
+     "year": 1940,
+     "num": 39
+    },
+    {
+     "year": 1941,
+     "num": 45
+    },
+    {
+     "year": 1942,
+     "num": 50
+    },
+    {
+     "year": 1943,
+     "num": 55
+    },
+    {
+     "year": 1944,
+     "num": 60
+    },
+    {
+     "year": 1945,
+     "num": 6
+    },
+    {
+     "year": 1946,
+     "num": 11
+    },
+    {
+     "year": 1947,
+     "num": 16
+    },
+    {
+     "year": 1948,
+     "num": 21
+    },
+    {
+     "year": 1949,
+     "num": 27
+    },
+    {
+     "year": 1950,
+     "num": 32
+    },
+    {
+     "year": 1951,
+     "num": 37
+    },
+    {
+     "year": 1952,
+     "num": 42
+    },
+    {
+     "year": 1953,
+     "num": 48
+    },
+    {
+     "year": 1954,
+     "num": 53
+    },
+    {
+     "year": 1955,
+     "num": 58
+    },
+    {
+     "year": 1956,
+     "num": 3
+    },
+    {
+     "year": 1957,
+     "num": 9
+    },
+    {
+     "year": 1958,
+     "num": 14
+    },
+    {
+     "year": 1959,
+     "num": 19
+    },
+    {
+     "year": 1960,
+     "num": 24
+    },
+    {
+     "year": 1961,
+     "num": 30
+    },
+    {
+     "year": 1962,
+     "num": 35
+    },
+    {
+     "year": 1963,
+     "num": 40
+    },
+    {
+     "year": 1964,
+     "num": 45
+    },
+    {
+     "year": 1965,
+     "num": 51
+    },
+    {
+     "year": 1966,
+     "num": 56
+    },
+    {
+     "year": 1967,
+     "num": 1
+    },
+    {
+     "year": 1968,
+     "num": 6
+    },
+    {
+     "year": 1969,
+     "num": 12
+    },
+    {
+     "year": 1970,
+     "num": 17
+    },
+    {
+     "year": 1971,
+     "num": 22
+    },
+    {
+     "year": 1972,
+     "num": 27
+    },
+    {
+     "year": 1973,
+     "num": 33
+    },
+    {
+     "year": 1974,
+     "num": 38
+    },
+    {
+     "year": 1975,
+     "num": 43
+    },
+    {
+     "year": 1976,
+     "num": 48
+    },
+    {
+     "year": 1977,
+     "num": 54
+    },
+    {
+     "year": 1978,
+     "num": 59
+    },
+    {
+     "year": 1979,
+     "num": 4
+    },
+    {
+     "year": 1980,
+     "num": 9
+    },
+    {
+     "year": 1981,
+     "num": 15
+    },
+    {
+     "year": 1982,
+     "num": 20
+    },
+    {
+     "year": 1983,
+     "num": 25
+    },
+    {
+     "year": 1984,
+     "num": 30
+    },
+    {
+     "year": 1985,
+     "num": 36
+    },
+    {
+     "year": 1986,
+     "num": 41
+    },
+    {
+     "year": 1987,
+     "num": 46
+    },
+    {
+     "year": 1988,
+     "num": 51
+    },
+    {
+     "year": 1989,
+     "num": 57
+    },
+    {
+     "year": 1990,
+     "num": 2
+    },
+    {
+     "year": 1991,
+     "num": 7
+    },
+    {
+     "year": 1992,
+     "num": 12
+    },
+    {
+     "year": 1993,
+     "num": 18
+    },
+    {
+     "year": 1994,
+     "num": 23
+    },
+    {
+     "year": 1995,
+     "num": 28
+    },
+    {
+     "year": 1996,
+     "num": 33
+    },
+    {
+     "year": 1997,
+     "num": 39
+    },
+    {
+     "year": 1998,
+     "num": 44
+    },
+    {
+     "year": 1999,
+     "num": 49
+    },
+    {
+     "year": 2000,
+     "num": 54
+    },
+    {
+     "year": 2001,
+     "num": 60
+    },
+    {
+     "year": 2002,
+     "num": 5
+    },
+    {
+     "year": 2003,
+     "num": 10
+    },
+    {
+     "year": 2004,
+     "num": 15
+    },
+    {
+     "year": 2005,
+     "num": 21
+    },
+    {
+     "year": 2006,
+     "num": 26
+    },
+    {
+     "year": 2007,
+     "num": 31
+    },
+    {
+     "year": 2008,
+     "num": 36
+    },
+    {
+     "year": 2009,
+     "num": 42
+    },
+    {
+     "year": 2010,
+     "num": 47
+    },
+    {
+     "year": 2011,
+     "num": 52
+    },
+    {
+     "year": 2012,
+     "num": 57
+    },
+    {
+     "year": 2013,
+     "num": 3
+    },
+    {
+     "year": 2014,
+     "num": 8
+    },
+    {
+     "year": 2015,
+     "num": 13
+    },
+    {
+     "year": 2016,
+     "num": 18
+    },
+    {
+     "year": 2017,
+     "num": 24
+    },
+    {
+     "year": 2018,
+     "num": 29
+    },
+    {
+     "year": 2019,
+     "num": 34
+    },
+    {
+     "year": 2020,
+     "num": 39
+    },
+    {
+     "year": 2021,
+     "num": 45
+    },
+    {
+     "year": 2022,
+     "num": 50
+    },
+    {
+     "year": 2023,
+     "num": 55
+    },
+    {
+     "year": 2024,
+     "num": 60
+    },
+    {
+     "year": 2025,
+     "num": 6
+    },
+    {
+     "year": 2026,
+     "num": 11
+    },
+    {
+     "year": 2027,
+     "num": 16
+    },
+    {
+     "year": 2028,
+     "num": 21
+    },
+    {
+     "year": 2029,
+     "num": 27
+    },
+    {
+     "year": 2030,
+     "num": 32
+    },
+    {
+     "year": 2031,
+     "num": 37
+    },
+    {
+     "year": 2032,
+     "num": 42
+    },
+    {
+     "year": 2033,
+     "num": 48
+    },
+    {
+     "year": 2034,
+     "num": 53
+    },
+    {
+     "year": 2035,
+     "num": 58
+    },
+    {
+     "year": 2036,
+     "num": 3
+    },
+    {
+     "year": 2037,
+     "num": 9
+    },
+    {
+     "year": 2038,
+     "num": 14
+    },
+    {
+     "year": 2039,
+     "num": 19
+    },
+    {
+     "year": 2040,
+     "num": 24
+    },
+    {
+     "year": 2041,
+     "num": 30
+    },
+    {
+     "year": 2042,
+     "num": 35
+    },
+    {
+     "year": 2043,
+     "num": 40
+    },
+    {
+     "year": 2044,
+     "num": 45
+    },
+    {
+     "year": 2045,
+     "num": 51
+    },
+    {
+     "year": 2046,
+     "num": 56
+    },
+    {
+     "year": 2047,
+     "num": 1
+    },
+    {
+     "year": 2048,
+     "num": 6
+    },
+    {
+     "year": 2049,
+     "num": 12
+    },
+    {
+     "year": 2050,
+     "num": 17
+    }
+   ]
+  },
+  "cycle_days": {
+   "_note": "Таблиця числа дня (день+місяць) з документа Олени.",
+   "rows": [
+    {
+     "day": 1,
+     "month": 1,
+     "num": 1
+    },
+    {
+     "day": 2,
+     "month": 1,
+     "num": 2
+    },
+    {
+     "day": 3,
+     "month": 1,
+     "num": 3
+    },
+    {
+     "day": 4,
+     "month": 1,
+     "num": 4
+    },
+    {
+     "day": 5,
+     "month": 1,
+     "num": 5
+    },
+    {
+     "day": 6,
+     "month": 1,
+     "num": 6
+    },
+    {
+     "day": 7,
+     "month": 1,
+     "num": 7
+    },
+    {
+     "day": 8,
+     "month": 1,
+     "num": 8
+    },
+    {
+     "day": 9,
+     "month": 1,
+     "num": 9
+    },
+    {
+     "day": 10,
+     "month": 1,
+     "num": 10
+    },
+    {
+     "day": 11,
+     "month": 1,
+     "num": 11
+    },
+    {
+     "day": 12,
+     "month": 1,
+     "num": 12
+    },
+    {
+     "day": 13,
+     "month": 1,
+     "num": 13
+    },
+    {
+     "day": 14,
+     "month": 1,
+     "num": 14
+    },
+    {
+     "day": 15,
+     "month": 1,
+     "num": 15
+    },
+    {
+     "day": 16,
+     "month": 1,
+     "num": 16
+    },
+    {
+     "day": 17,
+     "month": 1,
+     "num": 17
+    },
+    {
+     "day": 18,
+     "month": 1,
+     "num": 18
+    },
+    {
+     "day": 19,
+     "month": 1,
+     "num": 19
+    },
+    {
+     "day": 20,
+     "month": 1,
+     "num": 20
+    },
+    {
+     "day": 21,
+     "month": 1,
+     "num": 21
+    },
+    {
+     "day": 22,
+     "month": 1,
+     "num": 22
+    },
+    {
+     "day": 23,
+     "month": 1,
+     "num": 23
+    },
+    {
+     "day": 24,
+     "month": 1,
+     "num": 24
+    },
+    {
+     "day": 25,
+     "month": 1,
+     "num": 25
+    },
+    {
+     "day": 26,
+     "month": 1,
+     "num": 26
+    },
+    {
+     "day": 27,
+     "month": 1,
+     "num": 27
+    },
+    {
+     "day": 28,
+     "month": 1,
+     "num": 28
+    },
+    {
+     "day": 29,
+     "month": 1,
+     "num": 29
+    },
+    {
+     "day": 30,
+     "month": 1,
+     "num": 30
+    },
+    {
+     "day": 31,
+     "month": 1,
+     "num": 31
+    },
+    {
+     "day": 1,
+     "month": 2,
+     "num": 32
+    },
+    {
+     "day": 2,
+     "month": 2,
+     "num": 33
+    },
+    {
+     "day": 3,
+     "month": 2,
+     "num": 34
+    },
+    {
+     "day": 4,
+     "month": 2,
+     "num": 35
+    },
+    {
+     "day": 5,
+     "month": 2,
+     "num": 36
+    },
+    {
+     "day": 6,
+     "month": 2,
+     "num": 37
+    },
+    {
+     "day": 7,
+     "month": 2,
+     "num": 38
+    },
+    {
+     "day": 8,
+     "month": 2,
+     "num": 39
+    },
+    {
+     "day": 9,
+     "month": 2,
+     "num": 40
+    },
+    {
+     "day": 10,
+     "month": 2,
+     "num": 41
+    },
+    {
+     "day": 11,
+     "month": 2,
+     "num": 42
+    },
+    {
+     "day": 12,
+     "month": 2,
+     "num": 43
+    },
+    {
+     "day": 13,
+     "month": 2,
+     "num": 44
+    },
+    {
+     "day": 14,
+     "month": 2,
+     "num": 45
+    },
+    {
+     "day": 15,
+     "month": 2,
+     "num": 46
+    },
+    {
+     "day": 16,
+     "month": 2,
+     "num": 47
+    },
+    {
+     "day": 17,
+     "month": 2,
+     "num": 48
+    },
+    {
+     "day": 18,
+     "month": 2,
+     "num": 49
+    },
+    {
+     "day": 19,
+     "month": 2,
+     "num": 50
+    },
+    {
+     "day": 20,
+     "month": 2,
+     "num": 51
+    },
+    {
+     "day": 21,
+     "month": 2,
+     "num": 52
+    },
+    {
+     "day": 22,
+     "month": 2,
+     "num": 53
+    },
+    {
+     "day": 23,
+     "month": 2,
+     "num": 54
+    },
+    {
+     "day": 24,
+     "month": 2,
+     "num": 55
+    },
+    {
+     "day": 25,
+     "month": 2,
+     "num": 56
+    },
+    {
+     "day": 26,
+     "month": 2,
+     "num": 57
+    },
+    {
+     "day": 27,
+     "month": 2,
+     "num": 58
+    },
+    {
+     "day": 28,
+     "month": 2,
+     "num": 59
+    },
+    {
+     "day": 29,
+     "month": 2,
+     "num": 60
+    },
+    {
+     "day": 1,
+     "month": 3,
+     "num": 60
+    },
+    {
+     "day": 2,
+     "month": 3,
+     "num": 1
+    },
+    {
+     "day": 3,
+     "month": 3,
+     "num": 2
+    },
+    {
+     "day": 4,
+     "month": 3,
+     "num": 3
+    },
+    {
+     "day": 5,
+     "month": 3,
+     "num": 4
+    },
+    {
+     "day": 6,
+     "month": 3,
+     "num": 5
+    },
+    {
+     "day": 7,
+     "month": 3,
+     "num": 6
+    },
+    {
+     "day": 8,
+     "month": 3,
+     "num": 7
+    },
+    {
+     "day": 9,
+     "month": 3,
+     "num": 8
+    },
+    {
+     "day": 10,
+     "month": 3,
+     "num": 9
+    },
+    {
+     "day": 11,
+     "month": 3,
+     "num": 10
+    },
+    {
+     "day": 12,
+     "month": 3,
+     "num": 11
+    },
+    {
+     "day": 13,
+     "month": 3,
+     "num": 12
+    },
+    {
+     "day": 14,
+     "month": 3,
+     "num": 13
+    },
+    {
+     "day": 15,
+     "month": 3,
+     "num": 14
+    },
+    {
+     "day": 16,
+     "month": 3,
+     "num": 15
+    },
+    {
+     "day": 17,
+     "month": 3,
+     "num": 16
+    },
+    {
+     "day": 18,
+     "month": 3,
+     "num": 17
+    },
+    {
+     "day": 19,
+     "month": 3,
+     "num": 18
+    },
+    {
+     "day": 20,
+     "month": 3,
+     "num": 19
+    },
+    {
+     "day": 21,
+     "month": 3,
+     "num": 20
+    },
+    {
+     "day": 22,
+     "month": 3,
+     "num": 21
+    },
+    {
+     "day": 23,
+     "month": 3,
+     "num": 22
+    },
+    {
+     "day": 24,
+     "month": 3,
+     "num": 23
+    },
+    {
+     "day": 25,
+     "month": 3,
+     "num": 24
+    },
+    {
+     "day": 26,
+     "month": 3,
+     "num": 25
+    },
+    {
+     "day": 27,
+     "month": 3,
+     "num": 26
+    },
+    {
+     "day": 28,
+     "month": 3,
+     "num": 27
+    },
+    {
+     "day": 29,
+     "month": 3,
+     "num": 28
+    },
+    {
+     "day": 30,
+     "month": 3,
+     "num": 29
+    },
+    {
+     "day": 31,
+     "month": 3,
+     "num": 30
+    },
+    {
+     "day": 1,
+     "month": 4,
+     "num": 31
+    },
+    {
+     "day": 2,
+     "month": 4,
+     "num": 32
+    },
+    {
+     "day": 3,
+     "month": 4,
+     "num": 33
+    },
+    {
+     "day": 4,
+     "month": 4,
+     "num": 34
+    },
+    {
+     "day": 5,
+     "month": 4,
+     "num": 35
+    },
+    {
+     "day": 6,
+     "month": 4,
+     "num": 36
+    },
+    {
+     "day": 7,
+     "month": 4,
+     "num": 37
+    },
+    {
+     "day": 8,
+     "month": 4,
+     "num": 38
+    },
+    {
+     "day": 9,
+     "month": 4,
+     "num": 39
+    },
+    {
+     "day": 10,
+     "month": 4,
+     "num": 40
+    },
+    {
+     "day": 11,
+     "month": 4,
+     "num": 41
+    },
+    {
+     "day": 12,
+     "month": 4,
+     "num": 42
+    },
+    {
+     "day": 13,
+     "month": 4,
+     "num": 43
+    },
+    {
+     "day": 14,
+     "month": 4,
+     "num": 44
+    },
+    {
+     "day": 15,
+     "month": 4,
+     "num": 45
+    },
+    {
+     "day": 16,
+     "month": 4,
+     "num": 46
+    },
+    {
+     "day": 17,
+     "month": 4,
+     "num": 47
+    },
+    {
+     "day": 18,
+     "month": 4,
+     "num": 48
+    },
+    {
+     "day": 19,
+     "month": 4,
+     "num": 49
+    },
+    {
+     "day": 20,
+     "month": 4,
+     "num": 50
+    },
+    {
+     "day": 21,
+     "month": 4,
+     "num": 51
+    },
+    {
+     "day": 22,
+     "month": 4,
+     "num": 52
+    },
+    {
+     "day": 23,
+     "month": 4,
+     "num": 53
+    },
+    {
+     "day": 24,
+     "month": 4,
+     "num": 54
+    },
+    {
+     "day": 25,
+     "month": 4,
+     "num": 55
+    },
+    {
+     "day": 26,
+     "month": 4,
+     "num": 56
+    },
+    {
+     "day": 27,
+     "month": 4,
+     "num": 57
+    },
+    {
+     "day": 28,
+     "month": 4,
+     "num": 58
+    },
+    {
+     "day": 29,
+     "month": 4,
+     "num": 59
+    },
+    {
+     "day": 30,
+     "month": 4,
+     "num": 60
+    },
+    {
+     "day": 1,
+     "month": 5,
+     "num": 1
+    },
+    {
+     "day": 2,
+     "month": 5,
+     "num": 2
+    },
+    {
+     "day": 3,
+     "month": 5,
+     "num": 3
+    },
+    {
+     "day": 4,
+     "month": 5,
+     "num": 4
+    },
+    {
+     "day": 5,
+     "month": 5,
+     "num": 5
+    },
+    {
+     "day": 6,
+     "month": 5,
+     "num": 6
+    },
+    {
+     "day": 7,
+     "month": 5,
+     "num": 7
+    },
+    {
+     "day": 8,
+     "month": 5,
+     "num": 8
+    },
+    {
+     "day": 9,
+     "month": 5,
+     "num": 9
+    },
+    {
+     "day": 10,
+     "month": 5,
+     "num": 10
+    },
+    {
+     "day": 11,
+     "month": 5,
+     "num": 11
+    },
+    {
+     "day": 12,
+     "month": 5,
+     "num": 12
+    },
+    {
+     "day": 13,
+     "month": 5,
+     "num": 13
+    },
+    {
+     "day": 14,
+     "month": 5,
+     "num": 14
+    },
+    {
+     "day": 15,
+     "month": 5,
+     "num": 15
+    },
+    {
+     "day": 16,
+     "month": 5,
+     "num": 16
+    },
+    {
+     "day": 17,
+     "month": 5,
+     "num": 17
+    },
+    {
+     "day": 18,
+     "month": 5,
+     "num": 18
+    },
+    {
+     "day": 19,
+     "month": 5,
+     "num": 19
+    },
+    {
+     "day": 20,
+     "month": 5,
+     "num": 20
+    },
+    {
+     "day": 21,
+     "month": 5,
+     "num": 21
+    },
+    {
+     "day": 22,
+     "month": 5,
+     "num": 22
+    },
+    {
+     "day": 23,
+     "month": 5,
+     "num": 23
+    },
+    {
+     "day": 24,
+     "month": 5,
+     "num": 24
+    },
+    {
+     "day": 25,
+     "month": 5,
+     "num": 25
+    },
+    {
+     "day": 26,
+     "month": 5,
+     "num": 26
+    },
+    {
+     "day": 27,
+     "month": 5,
+     "num": 27
+    },
+    {
+     "day": 28,
+     "month": 5,
+     "num": 28
+    },
+    {
+     "day": 29,
+     "month": 5,
+     "num": 29
+    },
+    {
+     "day": 30,
+     "month": 5,
+     "num": 30
+    },
+    {
+     "day": 31,
+     "month": 5,
+     "num": 31
+    },
+    {
+     "day": 1,
+     "month": 6,
+     "num": 32
+    },
+    {
+     "day": 2,
+     "month": 6,
+     "num": 33
+    },
+    {
+     "day": 3,
+     "month": 6,
+     "num": 34
+    },
+    {
+     "day": 4,
+     "month": 6,
+     "num": 35
+    },
+    {
+     "day": 5,
+     "month": 6,
+     "num": 36
+    },
+    {
+     "day": 6,
+     "month": 6,
+     "num": 37
+    },
+    {
+     "day": 7,
+     "month": 6,
+     "num": 38
+    },
+    {
+     "day": 8,
+     "month": 6,
+     "num": 39
+    },
+    {
+     "day": 9,
+     "month": 6,
+     "num": 40
+    },
+    {
+     "day": 10,
+     "month": 6,
+     "num": 41
+    },
+    {
+     "day": 11,
+     "month": 6,
+     "num": 42
+    },
+    {
+     "day": 12,
+     "month": 6,
+     "num": 43
+    },
+    {
+     "day": 13,
+     "month": 6,
+     "num": 44
+    },
+    {
+     "day": 14,
+     "month": 6,
+     "num": 45
+    },
+    {
+     "day": 15,
+     "month": 6,
+     "num": 46
+    },
+    {
+     "day": 16,
+     "month": 6,
+     "num": 47
+    },
+    {
+     "day": 17,
+     "month": 6,
+     "num": 48
+    },
+    {
+     "day": 18,
+     "month": 6,
+     "num": 49
+    },
+    {
+     "day": 19,
+     "month": 6,
+     "num": 50
+    },
+    {
+     "day": 20,
+     "month": 6,
+     "num": 51
+    },
+    {
+     "day": 21,
+     "month": 6,
+     "num": 52
+    },
+    {
+     "day": 22,
+     "month": 6,
+     "num": 53
+    },
+    {
+     "day": 23,
+     "month": 6,
+     "num": 54
+    },
+    {
+     "day": 24,
+     "month": 6,
+     "num": 55
+    },
+    {
+     "day": 25,
+     "month": 6,
+     "num": 56
+    },
+    {
+     "day": 26,
+     "month": 6,
+     "num": 57
+    },
+    {
+     "day": 27,
+     "month": 6,
+     "num": 58
+    },
+    {
+     "day": 28,
+     "month": 6,
+     "num": 59
+    },
+    {
+     "day": 29,
+     "month": 6,
+     "num": 60
+    },
+    {
+     "day": 30,
+     "month": 6,
+     "num": 1
+    },
+    {
+     "day": 1,
+     "month": 7,
+     "num": 2
+    },
+    {
+     "day": 2,
+     "month": 7,
+     "num": 3
+    },
+    {
+     "day": 3,
+     "month": 7,
+     "num": 4
+    },
+    {
+     "day": 4,
+     "month": 7,
+     "num": 5
+    },
+    {
+     "day": 5,
+     "month": 7,
+     "num": 6
+    },
+    {
+     "day": 6,
+     "month": 7,
+     "num": 7
+    },
+    {
+     "day": 7,
+     "month": 7,
+     "num": 8
+    },
+    {
+     "day": 8,
+     "month": 7,
+     "num": 9
+    },
+    {
+     "day": 9,
+     "month": 7,
+     "num": 10
+    },
+    {
+     "day": 10,
+     "month": 7,
+     "num": 11
+    },
+    {
+     "day": 11,
+     "month": 7,
+     "num": 12
+    },
+    {
+     "day": 12,
+     "month": 7,
+     "num": 13
+    },
+    {
+     "day": 13,
+     "month": 7,
+     "num": 14
+    },
+    {
+     "day": 14,
+     "month": 7,
+     "num": 15
+    },
+    {
+     "day": 15,
+     "month": 7,
+     "num": 16
+    },
+    {
+     "day": 16,
+     "month": 7,
+     "num": 17
+    },
+    {
+     "day": 17,
+     "month": 7,
+     "num": 18
+    },
+    {
+     "day": 18,
+     "month": 7,
+     "num": 19
+    },
+    {
+     "day": 19,
+     "month": 7,
+     "num": 20
+    },
+    {
+     "day": 20,
+     "month": 7,
+     "num": 21
+    },
+    {
+     "day": 21,
+     "month": 7,
+     "num": 22
+    },
+    {
+     "day": 22,
+     "month": 7,
+     "num": 23
+    },
+    {
+     "day": 23,
+     "month": 7,
+     "num": 24
+    },
+    {
+     "day": 24,
+     "month": 7,
+     "num": 25
+    },
+    {
+     "day": 25,
+     "month": 7,
+     "num": 26
+    },
+    {
+     "day": 26,
+     "month": 7,
+     "num": 27
+    },
+    {
+     "day": 27,
+     "month": 7,
+     "num": 28
+    },
+    {
+     "day": 28,
+     "month": 7,
+     "num": 29
+    },
+    {
+     "day": 29,
+     "month": 7,
+     "num": 30
+    },
+    {
+     "day": 30,
+     "month": 7,
+     "num": 31
+    },
+    {
+     "day": 31,
+     "month": 7,
+     "num": 32
+    },
+    {
+     "day": 1,
+     "month": 8,
+     "num": 33
+    },
+    {
+     "day": 2,
+     "month": 8,
+     "num": 34
+    },
+    {
+     "day": 3,
+     "month": 8,
+     "num": 35
+    },
+    {
+     "day": 4,
+     "month": 8,
+     "num": 36
+    },
+    {
+     "day": 5,
+     "month": 8,
+     "num": 37
+    },
+    {
+     "day": 6,
+     "month": 8,
+     "num": 38
+    },
+    {
+     "day": 7,
+     "month": 8,
+     "num": 39
+    },
+    {
+     "day": 8,
+     "month": 8,
+     "num": 40
+    },
+    {
+     "day": 9,
+     "month": 8,
+     "num": 41
+    },
+    {
+     "day": 10,
+     "month": 8,
+     "num": 42
+    },
+    {
+     "day": 11,
+     "month": 8,
+     "num": 43
+    },
+    {
+     "day": 12,
+     "month": 8,
+     "num": 44
+    },
+    {
+     "day": 13,
+     "month": 8,
+     "num": 45
+    },
+    {
+     "day": 14,
+     "month": 8,
+     "num": 46
+    },
+    {
+     "day": 15,
+     "month": 8,
+     "num": 47
+    },
+    {
+     "day": 16,
+     "month": 8,
+     "num": 48
+    },
+    {
+     "day": 17,
+     "month": 8,
+     "num": 49
+    },
+    {
+     "day": 18,
+     "month": 8,
+     "num": 50
+    },
+    {
+     "day": 19,
+     "month": 8,
+     "num": 51
+    },
+    {
+     "day": 20,
+     "month": 8,
+     "num": 52
+    },
+    {
+     "day": 21,
+     "month": 8,
+     "num": 53
+    },
+    {
+     "day": 22,
+     "month": 8,
+     "num": 54
+    },
+    {
+     "day": 23,
+     "month": 8,
+     "num": 55
+    },
+    {
+     "day": 24,
+     "month": 8,
+     "num": 56
+    },
+    {
+     "day": 25,
+     "month": 8,
+     "num": 57
+    },
+    {
+     "day": 26,
+     "month": 8,
+     "num": 58
+    },
+    {
+     "day": 27,
+     "month": 8,
+     "num": 59
+    },
+    {
+     "day": 28,
+     "month": 8,
+     "num": 60
+    },
+    {
+     "day": 29,
+     "month": 8,
+     "num": 1
+    },
+    {
+     "day": 30,
+     "month": 8,
+     "num": 2
+    },
+    {
+     "day": 31,
+     "month": 8,
+     "num": 3
+    },
+    {
+     "day": 1,
+     "month": 9,
+     "num": 4
+    },
+    {
+     "day": 2,
+     "month": 9,
+     "num": 5
+    },
+    {
+     "day": 3,
+     "month": 9,
+     "num": 6
+    },
+    {
+     "day": 4,
+     "month": 9,
+     "num": 7
+    },
+    {
+     "day": 5,
+     "month": 9,
+     "num": 8
+    },
+    {
+     "day": 6,
+     "month": 9,
+     "num": 9
+    },
+    {
+     "day": 7,
+     "month": 9,
+     "num": 10
+    },
+    {
+     "day": 8,
+     "month": 9,
+     "num": 11
+    },
+    {
+     "day": 9,
+     "month": 9,
+     "num": 12
+    },
+    {
+     "day": 10,
+     "month": 9,
+     "num": 13
+    },
+    {
+     "day": 11,
+     "month": 9,
+     "num": 14
+    },
+    {
+     "day": 12,
+     "month": 9,
+     "num": 15
+    },
+    {
+     "day": 13,
+     "month": 9,
+     "num": 16
+    },
+    {
+     "day": 14,
+     "month": 9,
+     "num": 17
+    },
+    {
+     "day": 15,
+     "month": 9,
+     "num": 18
+    },
+    {
+     "day": 16,
+     "month": 9,
+     "num": 19
+    },
+    {
+     "day": 17,
+     "month": 9,
+     "num": 20
+    },
+    {
+     "day": 18,
+     "month": 9,
+     "num": 21
+    },
+    {
+     "day": 19,
+     "month": 9,
+     "num": 22
+    },
+    {
+     "day": 20,
+     "month": 9,
+     "num": 23
+    },
+    {
+     "day": 21,
+     "month": 9,
+     "num": 24
+    },
+    {
+     "day": 22,
+     "month": 9,
+     "num": 25
+    },
+    {
+     "day": 23,
+     "month": 9,
+     "num": 26
+    },
+    {
+     "day": 24,
+     "month": 9,
+     "num": 27
+    },
+    {
+     "day": 25,
+     "month": 9,
+     "num": 28
+    },
+    {
+     "day": 26,
+     "month": 9,
+     "num": 29
+    },
+    {
+     "day": 27,
+     "month": 9,
+     "num": 30
+    },
+    {
+     "day": 28,
+     "month": 9,
+     "num": 31
+    },
+    {
+     "day": 29,
+     "month": 9,
+     "num": 32
+    },
+    {
+     "day": 30,
+     "month": 9,
+     "num": 33
+    },
+    {
+     "day": 1,
+     "month": 10,
+     "num": 34
+    },
+    {
+     "day": 2,
+     "month": 10,
+     "num": 35
+    },
+    {
+     "day": 3,
+     "month": 10,
+     "num": 36
+    },
+    {
+     "day": 4,
+     "month": 10,
+     "num": 37
+    },
+    {
+     "day": 5,
+     "month": 10,
+     "num": 38
+    },
+    {
+     "day": 6,
+     "month": 10,
+     "num": 39
+    },
+    {
+     "day": 7,
+     "month": 10,
+     "num": 40
+    },
+    {
+     "day": 8,
+     "month": 10,
+     "num": 41
+    },
+    {
+     "day": 9,
+     "month": 10,
+     "num": 42
+    },
+    {
+     "day": 10,
+     "month": 10,
+     "num": 43
+    },
+    {
+     "day": 11,
+     "month": 10,
+     "num": 44
+    },
+    {
+     "day": 12,
+     "month": 10,
+     "num": 45
+    },
+    {
+     "day": 13,
+     "month": 10,
+     "num": 46
+    },
+    {
+     "day": 14,
+     "month": 10,
+     "num": 47
+    },
+    {
+     "day": 15,
+     "month": 10,
+     "num": 48
+    },
+    {
+     "day": 16,
+     "month": 10,
+     "num": 49
+    },
+    {
+     "day": 17,
+     "month": 10,
+     "num": 50
+    },
+    {
+     "day": 18,
+     "month": 10,
+     "num": 51
+    },
+    {
+     "day": 19,
+     "month": 10,
+     "num": 52
+    },
+    {
+     "day": 20,
+     "month": 10,
+     "num": 53
+    },
+    {
+     "day": 21,
+     "month": 10,
+     "num": 54
+    },
+    {
+     "day": 22,
+     "month": 10,
+     "num": 55
+    },
+    {
+     "day": 23,
+     "month": 10,
+     "num": 56
+    },
+    {
+     "day": 24,
+     "month": 10,
+     "num": 57
+    },
+    {
+     "day": 25,
+     "month": 10,
+     "num": 58
+    },
+    {
+     "day": 26,
+     "month": 10,
+     "num": 59
+    },
+    {
+     "day": 27,
+     "month": 10,
+     "num": 60
+    },
+    {
+     "day": 28,
+     "month": 10,
+     "num": 1
+    },
+    {
+     "day": 29,
+     "month": 10,
+     "num": 2
+    },
+    {
+     "day": 30,
+     "month": 10,
+     "num": 3
+    },
+    {
+     "day": 31,
+     "month": 10,
+     "num": 4
+    },
+    {
+     "day": 1,
+     "month": 11,
+     "num": 5
+    },
+    {
+     "day": 2,
+     "month": 11,
+     "num": 6
+    },
+    {
+     "day": 3,
+     "month": 11,
+     "num": 7
+    },
+    {
+     "day": 4,
+     "month": 11,
+     "num": 8
+    },
+    {
+     "day": 5,
+     "month": 11,
+     "num": 9
+    },
+    {
+     "day": 6,
+     "month": 11,
+     "num": 10
+    },
+    {
+     "day": 7,
+     "month": 11,
+     "num": 11
+    },
+    {
+     "day": 8,
+     "month": 11,
+     "num": 12
+    },
+    {
+     "day": 9,
+     "month": 11,
+     "num": 13
+    },
+    {
+     "day": 10,
+     "month": 11,
+     "num": 14
+    },
+    {
+     "day": 11,
+     "month": 11,
+     "num": 15
+    },
+    {
+     "day": 12,
+     "month": 11,
+     "num": 16
+    },
+    {
+     "day": 13,
+     "month": 11,
+     "num": 17
+    },
+    {
+     "day": 14,
+     "month": 11,
+     "num": 18
+    },
+    {
+     "day": 15,
+     "month": 11,
+     "num": 19
+    },
+    {
+     "day": 16,
+     "month": 11,
+     "num": 20
+    },
+    {
+     "day": 17,
+     "month": 11,
+     "num": 21
+    },
+    {
+     "day": 18,
+     "month": 11,
+     "num": 22
+    },
+    {
+     "day": 19,
+     "month": 11,
+     "num": 23
+    },
+    {
+     "day": 20,
+     "month": 11,
+     "num": 24
+    },
+    {
+     "day": 21,
+     "month": 11,
+     "num": 25
+    },
+    {
+     "day": 22,
+     "month": 11,
+     "num": 26
+    },
+    {
+     "day": 23,
+     "month": 11,
+     "num": 27
+    },
+    {
+     "day": 24,
+     "month": 11,
+     "num": 28
+    },
+    {
+     "day": 25,
+     "month": 11,
+     "num": 29
+    },
+    {
+     "day": 26,
+     "month": 11,
+     "num": 30
+    },
+    {
+     "day": 27,
+     "month": 11,
+     "num": 31
+    },
+    {
+     "day": 28,
+     "month": 11,
+     "num": 32
+    },
+    {
+     "day": 29,
+     "month": 11,
+     "num": 33
+    },
+    {
+     "day": 30,
+     "month": 11,
+     "num": 34
+    },
+    {
+     "day": 1,
+     "month": 12,
+     "num": 35
+    },
+    {
+     "day": 2,
+     "month": 12,
+     "num": 36
+    },
+    {
+     "day": 3,
+     "month": 12,
+     "num": 37
+    },
+    {
+     "day": 4,
+     "month": 12,
+     "num": 38
+    },
+    {
+     "day": 5,
+     "month": 12,
+     "num": 39
+    },
+    {
+     "day": 6,
+     "month": 12,
+     "num": 40
+    },
+    {
+     "day": 7,
+     "month": 12,
+     "num": 41
+    },
+    {
+     "day": 8,
+     "month": 12,
+     "num": 42
+    },
+    {
+     "day": 9,
+     "month": 12,
+     "num": 43
+    },
+    {
+     "day": 10,
+     "month": 12,
+     "num": 44
+    },
+    {
+     "day": 11,
+     "month": 12,
+     "num": 45
+    },
+    {
+     "day": 12,
+     "month": 12,
+     "num": 46
+    },
+    {
+     "day": 13,
+     "month": 12,
+     "num": 47
+    },
+    {
+     "day": 14,
+     "month": 12,
+     "num": 48
+    },
+    {
+     "day": 15,
+     "month": 12,
+     "num": 49
+    },
+    {
+     "day": 16,
+     "month": 12,
+     "num": 50
+    },
+    {
+     "day": 17,
+     "month": 12,
+     "num": 51
+    },
+    {
+     "day": 18,
+     "month": 12,
+     "num": 52
+    },
+    {
+     "day": 19,
+     "month": 12,
+     "num": 53
+    },
+    {
+     "day": 20,
+     "month": 12,
+     "num": 54
+    },
+    {
+     "day": 21,
+     "month": 12,
+     "num": 55
+    },
+    {
+     "day": 22,
+     "month": 12,
+     "num": 56
+    },
+    {
+     "day": 23,
+     "month": 12,
+     "num": 57
+    },
+    {
+     "day": 24,
+     "month": 12,
+     "num": 58
+    },
+    {
+     "day": 25,
+     "month": 12,
+     "num": 59
+    },
+    {
+     "day": 26,
+     "month": 12,
+     "num": 60
+    },
+    {
+     "day": 27,
+     "month": 12,
+     "num": 1
+    },
+    {
+     "day": 28,
+     "month": 12,
+     "num": 2
+    },
+    {
+     "day": 29,
+     "month": 12,
+     "num": 3
+    },
+    {
+     "day": 30,
+     "month": 12,
+     "num": 4
+    },
+    {
+     "day": 31,
+     "month": 12,
+     "num": 5
+    }
+   ]
+  },
+  "cycle_pillars": {
+   "_note": "60 пар «Небесний Стовбур / Земна Гілка»; stem_num 1–10, branch_num 1–12 (номери, як у документі алгоритму).",
+   "rows": [
+    {
+     "n": 1,
+     "stem": "Jia",
+     "branch": "Zi",
+     "stem_num": 1,
+     "branch_num": 1,
+     "pair": "Jiǎ / Zǐ",
+     "pair_zh": "甲子",
+     "stem_element": "wood"
+    },
+    {
+     "n": 2,
+     "stem": "Yi",
+     "branch": "Chou",
+     "stem_num": 2,
+     "branch_num": 2,
+     "pair": "Yǐ / Chǒu",
+     "pair_zh": "乙丑",
+     "stem_element": "wood"
+    },
+    {
+     "n": 3,
+     "stem": "Bing",
+     "branch": "Yin",
+     "stem_num": 3,
+     "branch_num": 3,
+     "pair": "Bǐng / Yín",
+     "pair_zh": "丙寅",
+     "stem_element": "fire"
+    },
+    {
+     "n": 4,
+     "stem": "Ding",
+     "branch": "Mao",
+     "stem_num": 4,
+     "branch_num": 4,
+     "pair": "Dīng / Mǎo",
+     "pair_zh": "丁卯",
+     "stem_element": "fire"
+    },
+    {
+     "n": 5,
+     "stem": "Wu",
+     "branch": "Chen",
+     "stem_num": 5,
+     "branch_num": 5,
+     "pair": "Wù / Chén",
+     "pair_zh": "戊辰",
+     "stem_element": "earth"
+    },
+    {
+     "n": 6,
+     "stem": "Ji",
+     "branch": "Si",
+     "stem_num": 6,
+     "branch_num": 6,
+     "pair": "Jǐ / Sì",
+     "pair_zh": "己巳",
+     "stem_element": "earth"
+    },
+    {
+     "n": 7,
+     "stem": "Geng",
+     "branch": "Wu",
+     "stem_num": 7,
+     "branch_num": 7,
+     "pair": "Gēng / Wǔ",
+     "pair_zh": "庚午",
+     "stem_element": "metal"
+    },
+    {
+     "n": 8,
+     "stem": "Xin",
+     "branch": "Wei",
+     "stem_num": 8,
+     "branch_num": 8,
+     "pair": "Xīn / Wèi",
+     "pair_zh": "辛未",
+     "stem_element": "metal"
+    },
+    {
+     "n": 9,
+     "stem": "Ren",
+     "branch": "Shen",
+     "stem_num": 9,
+     "branch_num": 9,
+     "pair": "Rén / Shēn",
+     "pair_zh": "壬申",
+     "stem_element": "water"
+    },
+    {
+     "n": 10,
+     "stem": "Gui",
+     "branch": "You",
+     "stem_num": 10,
+     "branch_num": 10,
+     "pair": "Guǐ / Yǒu",
+     "pair_zh": "癸酉",
+     "stem_element": "water"
+    },
+    {
+     "n": 11,
+     "stem": "Jia",
+     "branch": "Xu",
+     "stem_num": 1,
+     "branch_num": 11,
+     "pair": "Jiǎ / Xū",
+     "pair_zh": "甲戌",
+     "stem_element": "wood"
+    },
+    {
+     "n": 12,
+     "stem": "Yi",
+     "branch": "Hai",
+     "stem_num": 2,
+     "branch_num": 12,
+     "pair": "Yǐ / Hài",
+     "pair_zh": "乙亥",
+     "stem_element": "wood"
+    },
+    {
+     "n": 13,
+     "stem": "Bing",
+     "branch": "Zi",
+     "stem_num": 3,
+     "branch_num": 1,
+     "pair": "Bǐng / Zǐ",
+     "pair_zh": "丙子",
+     "stem_element": "fire"
+    },
+    {
+     "n": 14,
+     "stem": "Ding",
+     "branch": "Chou",
+     "stem_num": 4,
+     "branch_num": 2,
+     "pair": "Dīng / Chǒu",
+     "pair_zh": "丁丑",
+     "stem_element": "fire"
+    },
+    {
+     "n": 15,
+     "stem": "Wu",
+     "branch": "Yin",
+     "stem_num": 5,
+     "branch_num": 3,
+     "pair": "Wù / Yín",
+     "pair_zh": "戊寅",
+     "stem_element": "earth"
+    },
+    {
+     "n": 16,
+     "stem": "Ji",
+     "branch": "Mao",
+     "stem_num": 6,
+     "branch_num": 4,
+     "pair": "Jǐ / Mǎo",
+     "pair_zh": "己卯",
+     "stem_element": "earth"
+    },
+    {
+     "n": 17,
+     "stem": "Geng",
+     "branch": "Chen",
+     "stem_num": 7,
+     "branch_num": 5,
+     "pair": "Gēng / Chén",
+     "pair_zh": "庚辰",
+     "stem_element": "metal"
+    },
+    {
+     "n": 18,
+     "stem": "Xin",
+     "branch": "Si",
+     "stem_num": 8,
+     "branch_num": 6,
+     "pair": "Xīn / Sì",
+     "pair_zh": "辛巳",
+     "stem_element": "metal"
+    },
+    {
+     "n": 19,
+     "stem": "Ren",
+     "branch": "Wu",
+     "stem_num": 9,
+     "branch_num": 7,
+     "pair": "Rén / Wǔ",
+     "pair_zh": "壬午",
+     "stem_element": "water"
+    },
+    {
+     "n": 20,
+     "stem": "Gui",
+     "branch": "Wei",
+     "stem_num": 10,
+     "branch_num": 8,
+     "pair": "Guǐ / Wèi",
+     "pair_zh": "癸未",
+     "stem_element": "water"
+    },
+    {
+     "n": 21,
+     "stem": "Jia",
+     "branch": "Shen",
+     "stem_num": 1,
+     "branch_num": 9,
+     "pair": "Jiǎ / Shēn",
+     "pair_zh": "甲申",
+     "stem_element": "wood"
+    },
+    {
+     "n": 22,
+     "stem": "Yi",
+     "branch": "You",
+     "stem_num": 2,
+     "branch_num": 10,
+     "pair": "Yǐ / Yǒu",
+     "pair_zh": "乙酉",
+     "stem_element": "wood"
+    },
+    {
+     "n": 23,
+     "stem": "Bing",
+     "branch": "Xu",
+     "stem_num": 3,
+     "branch_num": 11,
+     "pair": "Bǐng / Xū",
+     "pair_zh": "丙戌",
+     "stem_element": "fire"
+    },
+    {
+     "n": 24,
+     "stem": "Ding",
+     "branch": "Hai",
+     "stem_num": 4,
+     "branch_num": 12,
+     "pair": "Dīng / Hài",
+     "pair_zh": "丁亥",
+     "stem_element": "fire"
+    },
+    {
+     "n": 25,
+     "stem": "Wu",
+     "branch": "Zi",
+     "stem_num": 5,
+     "branch_num": 1,
+     "pair": "Wù / Zǐ",
+     "pair_zh": "戊子",
+     "stem_element": "earth"
+    },
+    {
+     "n": 26,
+     "stem": "Ji",
+     "branch": "Chou",
+     "stem_num": 6,
+     "branch_num": 2,
+     "pair": "Jǐ / Chǒu",
+     "pair_zh": "己丑",
+     "stem_element": "earth"
+    },
+    {
+     "n": 27,
+     "stem": "Geng",
+     "branch": "Yin",
+     "stem_num": 7,
+     "branch_num": 3,
+     "pair": "Gēng / Yín",
+     "pair_zh": "庚寅",
+     "stem_element": "metal"
+    },
+    {
+     "n": 28,
+     "stem": "Xin",
+     "branch": "Mao",
+     "stem_num": 8,
+     "branch_num": 4,
+     "pair": "Xīn / Mǎo",
+     "pair_zh": "辛卯",
+     "stem_element": "metal"
+    },
+    {
+     "n": 29,
+     "stem": "Ren",
+     "branch": "Chen",
+     "stem_num": 9,
+     "branch_num": 5,
+     "pair": "Rén / Chén",
+     "pair_zh": "壬辰",
+     "stem_element": "water"
+    },
+    {
+     "n": 30,
+     "stem": "Gui",
+     "branch": "Si",
+     "stem_num": 10,
+     "branch_num": 6,
+     "pair": "Guǐ / Sì",
+     "pair_zh": "癸巳",
+     "stem_element": "water"
+    },
+    {
+     "n": 31,
+     "stem": "Jia",
+     "branch": "Wu",
+     "stem_num": 1,
+     "branch_num": 7,
+     "pair": "Jiǎ / Wǔ",
+     "pair_zh": "甲午",
+     "stem_element": "wood"
+    },
+    {
+     "n": 32,
+     "stem": "Yi",
+     "branch": "Wei",
+     "stem_num": 2,
+     "branch_num": 8,
+     "pair": "Yǐ / Wèi",
+     "pair_zh": "乙未",
+     "stem_element": "wood"
+    },
+    {
+     "n": 33,
+     "stem": "Bing",
+     "branch": "Shen",
+     "stem_num": 3,
+     "branch_num": 9,
+     "pair": "Bǐng / Shēn",
+     "pair_zh": "丙申",
+     "stem_element": "fire"
+    },
+    {
+     "n": 34,
+     "stem": "Ding",
+     "branch": "You",
+     "stem_num": 4,
+     "branch_num": 10,
+     "pair": "Dīng / Yǒu",
+     "pair_zh": "丁酉",
+     "stem_element": "fire"
+    },
+    {
+     "n": 35,
+     "stem": "Wu",
+     "branch": "Xu",
+     "stem_num": 5,
+     "branch_num": 11,
+     "pair": "Wù / Xū",
+     "pair_zh": "戊戌",
+     "stem_element": "earth"
+    },
+    {
+     "n": 36,
+     "stem": "Ji",
+     "branch": "Hai",
+     "stem_num": 6,
+     "branch_num": 12,
+     "pair": "Jǐ / Hài",
+     "pair_zh": "己亥",
+     "stem_element": "earth"
+    },
+    {
+     "n": 37,
+     "stem": "Geng",
+     "branch": "Zi",
+     "stem_num": 7,
+     "branch_num": 1,
+     "pair": "Gēng / Zǐ",
+     "pair_zh": "庚子",
+     "stem_element": "metal"
+    },
+    {
+     "n": 38,
+     "stem": "Xin",
+     "branch": "Chou",
+     "stem_num": 8,
+     "branch_num": 2,
+     "pair": "Xīn / Chǒu",
+     "pair_zh": "辛丑",
+     "stem_element": "metal"
+    },
+    {
+     "n": 39,
+     "stem": "Ren",
+     "branch": "Yin",
+     "stem_num": 9,
+     "branch_num": 3,
+     "pair": "Rén / Yín",
+     "pair_zh": "壬寅",
+     "stem_element": "water"
+    },
+    {
+     "n": 40,
+     "stem": "Gui",
+     "branch": "Mao",
+     "stem_num": 10,
+     "branch_num": 4,
+     "pair": "Guǐ / Mǎo",
+     "pair_zh": "癸卯",
+     "stem_element": "water"
+    },
+    {
+     "n": 41,
+     "stem": "Jia",
+     "branch": "Chen",
+     "stem_num": 1,
+     "branch_num": 5,
+     "pair": "Jiǎ / Chén",
+     "pair_zh": "甲辰",
+     "stem_element": "wood"
+    },
+    {
+     "n": 42,
+     "stem": "Yi",
+     "branch": "Si",
+     "stem_num": 2,
+     "branch_num": 6,
+     "pair": "Yǐ / Sì",
+     "pair_zh": "乙巳",
+     "stem_element": "wood"
+    },
+    {
+     "n": 43,
+     "stem": "Bing",
+     "branch": "Wu",
+     "stem_num": 3,
+     "branch_num": 7,
+     "pair": "Bǐng / Wǔ",
+     "pair_zh": "丙午",
+     "stem_element": "fire"
+    },
+    {
+     "n": 44,
+     "stem": "Ding",
+     "branch": "Wei",
+     "stem_num": 4,
+     "branch_num": 8,
+     "pair": "Dīng / Wèi",
+     "pair_zh": "丁未",
+     "stem_element": "fire"
+    },
+    {
+     "n": 45,
+     "stem": "Wu",
+     "branch": "Shen",
+     "stem_num": 5,
+     "branch_num": 9,
+     "pair": "Wù / Shēn",
+     "pair_zh": "戊申",
+     "stem_element": "earth"
+    },
+    {
+     "n": 46,
+     "stem": "Ji",
+     "branch": "You",
+     "stem_num": 6,
+     "branch_num": 10,
+     "pair": "Jǐ / Yǒu",
+     "pair_zh": "己酉",
+     "stem_element": "earth"
+    },
+    {
+     "n": 47,
+     "stem": "Geng",
+     "branch": "Xu",
+     "stem_num": 7,
+     "branch_num": 11,
+     "pair": "Gēng / Xū",
+     "pair_zh": "庚戌",
+     "stem_element": "metal"
+    },
+    {
+     "n": 48,
+     "stem": "Xin",
+     "branch": "Hai",
+     "stem_num": 8,
+     "branch_num": 12,
+     "pair": "Xīn / Hài",
+     "pair_zh": "辛亥",
+     "stem_element": "metal"
+    },
+    {
+     "n": 49,
+     "stem": "Ren",
+     "branch": "Zi",
+     "stem_num": 9,
+     "branch_num": 1,
+     "pair": "Rén / Zǐ",
+     "pair_zh": "壬子",
+     "stem_element": "water"
+    },
+    {
+     "n": 50,
+     "stem": "Gui",
+     "branch": "Chou",
+     "stem_num": 10,
+     "branch_num": 2,
+     "pair": "Guǐ / Chǒu",
+     "pair_zh": "癸丑",
+     "stem_element": "water"
+    },
+    {
+     "n": 51,
+     "stem": "Jia",
+     "branch": "Yin",
+     "stem_num": 1,
+     "branch_num": 3,
+     "pair": "Jiǎ / Yín",
+     "pair_zh": "甲寅",
+     "stem_element": "wood"
+    },
+    {
+     "n": 52,
+     "stem": "Yi",
+     "branch": "Mao",
+     "stem_num": 2,
+     "branch_num": 4,
+     "pair": "Yǐ / Mǎo",
+     "pair_zh": "乙卯",
+     "stem_element": "wood"
+    },
+    {
+     "n": 53,
+     "stem": "Bing",
+     "branch": "Chen",
+     "stem_num": 3,
+     "branch_num": 5,
+     "pair": "Bǐng / Chén",
+     "pair_zh": "丙辰",
+     "stem_element": "fire"
+    },
+    {
+     "n": 54,
+     "stem": "Ding",
+     "branch": "Si",
+     "stem_num": 4,
+     "branch_num": 6,
+     "pair": "Dīng / Sì",
+     "pair_zh": "丁巳",
+     "stem_element": "fire"
+    },
+    {
+     "n": 55,
+     "stem": "Wu",
+     "branch": "Wu",
+     "stem_num": 5,
+     "branch_num": 7,
+     "pair": "Wù / Wǔ",
+     "pair_zh": "戊午",
+     "stem_element": "earth"
+    },
+    {
+     "n": 56,
+     "stem": "Ji",
+     "branch": "Wei",
+     "stem_num": 6,
+     "branch_num": 8,
+     "pair": "Jǐ / Wèi",
+     "pair_zh": "己未",
+     "stem_element": "earth"
+    },
+    {
+     "n": 57,
+     "stem": "Geng",
+     "branch": "Shen",
+     "stem_num": 7,
+     "branch_num": 9,
+     "pair": "Gēng / Shēn",
+     "pair_zh": "庚申",
+     "stem_element": "metal"
+    },
+    {
+     "n": 58,
+     "stem": "Xin",
+     "branch": "You",
+     "stem_num": 8,
+     "branch_num": 10,
+     "pair": "Xīn / Yǒu",
+     "pair_zh": "辛酉",
+     "stem_element": "metal"
+    },
+    {
+     "n": 59,
+     "stem": "Ren",
+     "branch": "Xu",
+     "stem_num": 9,
+     "branch_num": 11,
+     "pair": "Rén / Xū",
+     "pair_zh": "壬戌",
+     "stem_element": "water"
+    },
+    {
+     "n": 60,
+     "stem": "Gui",
+     "branch": "Hai",
+     "stem_num": 10,
+     "branch_num": 12,
+     "pair": "Guǐ / Hài",
+     "pair_zh": "癸亥",
+     "stem_element": "water"
+    }
+   ]
+  }
+ },
+ "steps": [
+  {
+   "op": "time_to_slot",
+   "in": "$time",
+   "table": "meridian_clock",
+   "out": "active"
+  },
+  {
+   "op": "date_parts",
+   "in": "$date",
+   "out": "dp"
+  },
+  {
+   "op": "lookup",
+   "table": "cycle_years",
+   "key": {
+    "year": "$dp.year"
+   },
+   "out": "cy"
+  },
+  {
+   "op": "lookup",
+   "table": "cycle_days",
+   "key": {
+    "day": "$dp.day",
+    "month": "$dp.month"
+   },
+   "out": "cd"
+  },
+  {
+   "op": "add_mod",
+   "terms": [
+    "$cy.num",
+    "$cd.num",
+    "$dp.leap_shift"
+   ],
+   "mod": 60,
+   "out": "cn"
+  },
+  {
+   "op": "lookup",
+   "table": "cycle_pillars",
+   "key": {
+    "n": "$cn"
+   },
+   "out": "pillar"
+  },
+  {
+   "op": "collect",
+   "out": "result",
+   "fields": {
+    "meridian": "$active.meridian",
+    "element": "$active.element",
+    "branch": "$active.branch",
+    "from": "$active.from",
+    "until": "$active.to",
+    "hours": "$active.hours",
+    "next": "$active.next_meridian",
+    "next_label": "$active.next_label",
+    "label": "$active.label",
+    "day_number": "$cn",
+    "stem_number": "$pillar.stem_num",
+    "branch_number": "$pillar.branch_num",
+    "pillar": "$pillar.pair",
+    "pillar_zh": "$pillar.pair_zh",
+    "stem_element": "$pillar.stem_element"
+   }
+  }
+ ],
+ "outputs": [
+  {
+   "id": "result",
+   "type": "card",
+   "display": "qi_day_card"
+  }
+ ],
+ "test_cases": [
+  {
+   "input": {
+    "time": "23:00",
+    "date": "2026-12-25"
+   },
+   "expect": {
+    "active.meridian": "GB",
+    "result.pillar": "Guǐ / Yǒu",
+    "result.pillar_zh": "癸酉",
+    "result.stem_number": 10,
+    "result.branch_number": 10,
+    "result.hours": "23:00–01:00",
+    "result.stem_element": "water"
+   }
+  },
+  {
+   "input": {
+    "time": "12:30",
+    "date": "2026-12-25"
+   },
+   "expect": {
+    "active.meridian": "HT",
+    "result.pillar_zh": "癸酉",
+    "result.next": "SI"
+   }
+  },
+  {
+   "input": {
+    "time": "21:00",
+    "date": "2026-12-25"
+   },
+   "expect": {
+    "active.meridian": "TH",
+    "result.until": "23:00"
+   }
+  },
+  {
+   "input": {
+    "time": "01:00",
+    "date": "2026-12-26"
+   },
+   "expect": {
+    "active.meridian": "LIV",
+    "result.pillar": "Jiǎ / Xū",
+    "result.pillar_zh": "甲戌"
+   }
+  },
+  {
+   "input": {
+    "time": "12:00",
+    "date": "2026-12-26"
+   },
+   "expect": {
+    "result.stem_number": 1,
+    "result.branch_number": 11,
+    "result.pillar_zh": "甲戌",
+    "result.stem_element": "wood"
+   }
+  },
+  {
+   "input": {
+    "time": "12:00",
+    "date": "2026-12-27"
+   },
+   "expect": {
+    "result.stem_number": 2,
+    "result.branch_number": 12,
+    "result.pillar_zh": "乙亥",
+    "result.stem_element": "wood"
+   }
+  },
+  {
+   "input": {
+    "time": "12:00",
+    "date": "2026-12-28"
+   },
+   "expect": {
+    "result.stem_number": 3,
+    "result.branch_number": 1,
+    "result.pillar_zh": "丙子",
+    "result.stem_element": "fire"
+   }
+  },
+  {
+   "input": {
+    "time": "12:00",
+    "date": "2026-12-29"
+   },
+   "expect": {
+    "result.stem_number": 4,
+    "result.branch_number": 2,
+    "result.pillar_zh": "丁丑",
+    "result.stem_element": "fire"
+   }
+  }
+ ]
+}
