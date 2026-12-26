@@ -111,6 +111,20 @@ void main() {
     expect(find.byKey(const Key('input:time')), findsOneWidget);
   });
 
+  testWidgets('students never see the technical version of a calculator', (t) async {
+    phone(t);
+    final a = FakeAdapter(routes(def(), status: 'published'));
+    await t.pumpWidget(appWith(a, token: 'tok'));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('tile:/calculators')));
+    await t.pumpAndSettle();
+    expect(find.textContaining('1.0.0'), findsNothing);
+    await t.tap(find.byKey(const Key('calc:demo')));
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('calc-version')), findsNothing);
+    expect(find.textContaining('1.0.0'), findsNothing);
+  });
+
   testWidgets('enum input renders as chips; element outputs show localized names', (t) async {
     phone(t);
     final d = {

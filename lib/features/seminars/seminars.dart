@@ -340,10 +340,10 @@ class SeminarCard extends ConsumerWidget {
         ),
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-          // Дії картки: в один рядок, якщо вміщаються; інакше стовпчиком, обидві праворуч (Wrap центрував їх по-різному).
+          // Дії картки: в один рядок, якщо вміщаються (календар зліва, головна дія справа); інакше стовпчиком, обидві з лівого краю.
           child: OverflowBar(
             alignment: MainAxisAlignment.spaceBetween,
-            overflowAlignment: OverflowBarAlignment.end,
+            overflowAlignment: OverflowBarAlignment.start,
             spacing: 8,
             overflowSpacing: 4,
             children: [

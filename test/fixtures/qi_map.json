@@ -1,6 +1,6 @@
 {
  "code": "qi_map",
- "version": "0.1.0-draft",
+ "version": "0.1.1-draft",
  "status": "draft",
  "title": "Карта Qi",
  "title_i18n": {
@@ -1847,61 +1847,71 @@
      "id": "Jia",
      "organ": "GB",
      "element": "earth",
-     "partner": "SP"
+     "partner": "SP",
+     "label": "Jiǎ"
     },
     {
      "id": "Yi",
      "organ": "LIV",
      "element": "metal",
-     "partner": "CO"
+     "partner": "CO",
+     "label": "Yǐ"
     },
     {
      "id": "Bing",
      "organ": "SI",
      "element": "water",
-     "partner": "LU"
+     "partner": "LU",
+     "label": "Bǐng"
     },
     {
      "id": "Ding",
      "organ": "HT",
      "element": "wood",
-     "partner": "BL"
+     "partner": "BL",
+     "label": "Dīng"
     },
     {
      "id": "Wu",
      "organ": "ST",
      "element": "fire",
-     "partner": "KID"
+     "partner": "KID",
+     "label": "Wù"
     },
     {
      "id": "Ji",
      "organ": "SP",
      "element": "earth",
-     "partner": "GB"
+     "partner": "GB",
+     "label": "Jǐ"
     },
     {
      "id": "Geng",
      "organ": "CO",
      "element": "metal",
-     "partner": "LIV"
+     "partner": "LIV",
+     "label": "Gēng"
     },
     {
      "id": "Xin",
      "organ": "LU",
      "element": "water",
-     "partner": "SI"
+     "partner": "SI",
+     "label": "Xīn"
     },
     {
      "id": "Ren",
      "organ": "BL",
      "element": "wood",
-     "partner": "HT"
+     "partner": "HT",
+     "label": "Rén"
     },
     {
      "id": "Gui",
      "organ": "KID",
      "element": "fire",
-     "partner": "ST"
+     "partner": "ST",
+     "label": "Guǐ"
     }
    ]
   },
@@ -1910,62 +1920,74 @@
     {
      "id": "Zi",
      "organ": "GB",
-     "opposite": "HT"
+     "opposite": "HT",
+     "label": "Zǐ"
     },
     {
      "id": "Chou",
      "organ": "LIV",
-     "opposite": "SI"
+     "opposite": "SI",
+     "label": "Chǒu"
     },
     {
      "id": "Yin",
      "organ": "LU",
-     "opposite": "BL"
+     "opposite": "BL",
+     "label": "Yín"
     },
     {
      "id": "Mao",
      "organ": "CO",
-     "opposite": "KID"
+     "opposite": "KID",
+     "label": "Mǎo"
     },
     {
      "id": "Chen",
      "organ": "ST",
-     "opposite": "HG"
+     "opposite": "HG",
+     "label": "Chén"
     },
     {
      "id": "Si",
      "organ": "SP",
-     "opposite": "TH"
+     "opposite": "TH",
+     "label": "Sì"
     },
     {
      "id": "Wu",
      "organ": "HT",
-     "opposite": "GB"
+     "opposite": "GB",
+     "label": "Wǔ"
     },
     {
      "id": "Wei",
      "organ": "SI",
-     "opposite": "LIV"
+     "opposite": "LIV",
+     "label": "Wèi"
     },
     {
      "id": "Shen",
      "organ": "BL",
-     "opposite": "LU"
+     "opposite": "LU",
+     "label": "Shēn"
     },
     {
      "id": "You",
      "organ": "KID",
-     "opposite": "CO"
+     "opposite": "CO",
+     "label": "Yǒu"
     },
     {
      "id": "Xu",
      "organ": "HG",
-     "opposite": "ST"
+     "opposite": "ST",
+     "label": "Xū"
     },
     {
      "id": "Hai",
      "organ": "TH",
-     "opposite": "SP"
+     "opposite": "SP",
+     "label": "Hài"
     }
    ]
   },
@@ -2098,32 +2120,38 @@
     {
      "id": "Tai Yang",
      "a": "BL",
-     "b": "SI"
+     "b": "SI",
+     "label": "Tài Yáng"
     },
     {
      "id": "Yang Ming",
      "a": "CO",
-     "b": "ST"
+     "b": "ST",
+     "label": "Yáng Míng"
     },
     {
      "id": "Shao Yang",
      "a": "TH",
-     "b": "GB"
+     "b": "GB",
+     "label": "Shào Yáng"
     },
     {
      "id": "Tai Yin",
      "a": "SP",
-     "b": "LU"
+     "b": "LU",
+     "label": "Tài Yīn"
     },
     {
      "id": "Shao Yin",
      "a": "HT",
-     "b": "KID"
+     "b": "KID",
+     "label": "Shào Yīn"
     },
     {
      "id": "Jue Yin",
      "a": "HG",
-     "b": "LIV"
+     "b": "LIV",
+     "label": "Jué Yīn"
     }
    ]
   },
@@ -2289,9 +2317,9 @@
    "fields": {
     "year": "$h.year",
     "half": "$h.half",
-    "stem": "$y.stem",
-    "branch": "$y.branch",
-    "layer": "$bl.layer"
+    "stem": "$st.label",
+    "branch": "$br.label",
+    "layer": "$ly.label"
    }
   }
  ],
@@ -2364,12 +2392,12 @@
  ],
  "texts": {
   "qi_out_of_range": {
-   "uk": "Дата поза таблицею плаката: з 05.02.1924 до 29.01.2044.",
-   "ru": "Дата вне таблицы плаката: с 05.02.1924 по 29.01.2044.",
-   "en": "The date is outside the poster table: 05.02.1924 to 29.01.2044.",
-   "bg": "Датата е извън таблицата на плаката: от 05.02.1924 до 29.01.2044.",
-   "cs": "Datum je mimo tabulku plakátu: 05.02.1924 až 29.01.2044.",
-   "pl": "Data poza tabelą plakatu: od 05.02.1924 do 29.01.2044."
+   "uk": "Дата поза допустимим діапазоном: з 05.02.1924 до 29.01.2044.",
+   "ru": "Дата вне допустимого диапазона: с 05.02.1924 по 29.01.2044.",
+   "en": "The date is outside the allowed range: 05.02.1924 to 29.01.2044.",
+   "bg": "Датата е извън допустимия диапазон: от 05.02.1924 до 29.01.2044.",
+   "cs": "Datum je mimo povolený rozsah: 05.02.1924 až 29.01.2044.",
+   "pl": "Data poza dozwolonym zakresem: od 05.02.1924 do 29.01.2044."
   },
   "qi_zfx_pending": {
    "uk": "Розрахунок для цієї дати ще готується.",
@@ -2434,9 +2462,9 @@
     "date": "1973-12-12"
    },
    "expect": {
-    "result.stem": "Gui",
-    "result.branch": "Chou",
-    "result.layer": "Tai Yang",
+    "result.stem": "Guǐ",
+    "result.branch": "Chǒu",
+    "result.layer": "Tài Yáng",
     "map.zfx.text": "",
     "map.skq_text": "ST,SI",
     "map.dots.wood": 0,
@@ -2451,9 +2479,9 @@
     "date": "1972-06-15"
    },
    "expect": {
-    "result.stem": "Ren",
-    "result.branch": "Zi",
-    "result.layer": "Shao Yin",
+    "result.stem": "Rén",
+    "result.branch": "Zǐ",
+    "result.layer": "Shào Yīn",
     "map.zfx.text": "earth",
     "map.skq_text": "HT",
     "map.dots.wood": 0,
@@ -2468,9 +2496,9 @@
     "date": "1974-06-15"
    },
    "expect": {
-    "result.stem": "Jia",
-    "result.branch": "Yin",
-    "result.layer": "Shao Yang",
+    "result.stem": "Jiǎ",
+    "result.branch": "Yín",
+    "result.layer": "Shào Yáng",
     "map.zfx.text": "",
     "map.skq_text": "SP,BL",
     "map.dots.wood": 1,
@@ -2485,9 +2513,9 @@
     "date": "1975-11-15"
    },
    "expect": {
-    "result.stem": "Yi",
-    "result.branch": "Mao",
-    "result.layer": "Shao Yin",
+    "result.stem": "Yǐ",
+    "result.branch": "Mǎo",
+    "result.layer": "Shào Yīn",
     "map.zfx.text": "",
     "map.skq_text": "CO,KID",
     "map.dots.wood": 1,
@@ -2502,9 +2530,9 @@
     "date": "1979-11-15"
    },
    "expect": {
-    "result.stem": "Ji",
-    "result.branch": "Wei",
-    "result.layer": "Tai Yang",
+    "result.stem": "Jǐ",
+    "result.branch": "Wèi",
+    "result.layer": "Tài Yáng",
     "map.zfx.text": "wood",
     "map.skq_text": "GB,LIV",
     "map.dots.wood": 0,
@@ -2519,9 +2547,9 @@
     "date": "1980-06-15"
    },
    "expect": {
-    "result.stem": "Geng",
-    "result.branch": "Shen",
-    "result.layer": "Shao Yang",
+    "result.stem": "Gēng",
+    "result.branch": "Shēn",
+    "result.layer": "Shào Yáng",
     "map.zfx.text": "earth",
     "map.skq_text": "LIV,LU",
     "map.dots.wood": 1,
@@ -2536,9 +2564,9 @@
     "date": "1983-06-15"
    },
    "expect": {
-    "result.stem": "Gui",
-    "result.branch": "Hai",
-    "result.layer": "Jue Yin",
+    "result.stem": "Guǐ",
+    "result.branch": "Hài",
+    "result.layer": "Jué Yīn",
     "map.zfx.text": "",
     "map.skq_text": "ST,SP",
     "map.dots.wood": 0,
@@ -2553,9 +2581,9 @@
     "date": "1987-12-12"
    },
    "expect": {
-    "result.stem": "Ding",
-    "result.branch": "Mao",
-    "result.layer": "Shao Yin",
+    "result.stem": "Dīng",
+    "result.branch": "Mǎo",
+    "result.layer": "Shào Yīn",
     "map.zfx.text": "earth",
     "map.skq_text": "BL,KID",
     "map.dots.wood": 1,
