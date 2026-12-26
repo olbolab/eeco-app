@@ -49,7 +49,7 @@ class HomeScreen extends ConsumerWidget {
       if (has('atlas')) 'atlas': _Tile('atlas', l.tileAtlas, Icons.hub, '/atlas', push: true),
       if (has('calculators')) 'calculators': _Tile('calculators', l.tileCalculators, Icons.calculate, '/calculators', push: true),
       if (has('calculators')) 'bioclock': _Tile('bioclock', l.tileBioclock, Icons.schedule, '/calculators/bioclock', push: true),
-      if (has('atlas')) 'five_elements': _Tile('five_elements', l.tileFiveElements, Icons.pentagon_outlined, '/five-elements', push: true),
+      if (has('five_elements')) 'five_elements': _Tile('five_elements', l.tileFiveElements, Icons.pentagon_outlined, '/five-elements', push: true),
       'courses': _Tile('courses', l.tileCourses, Icons.play_lesson_outlined, '/courses', push: true),
       'news': _Tile('news', l.tileNews, Icons.newspaper, '/news', push: true),
       'alumni': _Tile('alumni', l.tileAlumni, Icons.groups, '/alumni', push: true),

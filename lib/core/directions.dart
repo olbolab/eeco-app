@@ -10,13 +10,13 @@ class Direction {
   final String code;
   final String logo;
 
-  /// Розділи головної: schedule, library, study, atlas, calculators.
+  /// Розділи головної: schedule, library, study, atlas, calculators, five_elements (лише акупунктура; власний прапорець модуля в адмінці).
   final Set<String> features;
 }
 
 const kDirections = [
   Direction('osteopathy', 'assets/brand/logo_osteopathy.png', {'schedule', 'library', 'study', 'atlas', 'calculators'}),
-  Direction('acupuncture', 'assets/brand/logo_acupuncture.png', {'schedule', 'library', 'study', 'atlas', 'calculators'}),
+  Direction('acupuncture', 'assets/brand/logo_acupuncture.png', {'schedule', 'library', 'study', 'atlas', 'calculators', 'five_elements'}),
 ];
 
 /// Напрями, сховані з вибору. З 25.12.2026 (рішення Олега) показуються обидва; щоб знову сховати акупунктуру, додати 'acupuncture'.
