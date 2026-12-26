@@ -22,10 +22,10 @@ Map<String, (int, Object?)> base(String role, {Map<String, (int, Object?)> extra
     };
 
 void main() {
-  testWidgets('teacher sees the rotating attendance code', (t) async {
+  testWidgets('assistant sees the rotating attendance code (teacher no longer marks attendance)', (t) async {
     phone(t);
     final soon = DateTime.now().add(const Duration(seconds: 40)).toUtc().toIso8601String();
-    final a = FakeAdapter(base('teacher', extra: {'POST /teacher/seminars/5/attendance-code': (200, {'code': '123456', 'day': '2026-12-18', 'expires_at': soon, 'valid_seconds': 60})}));
+    final a = FakeAdapter(base('assistant', extra: {'POST /teacher/seminars/5/attendance-code': (200, {'code': '123456', 'day': '2026-12-18', 'expires_at': soon, 'valid_seconds': 60})}));
     await t.pumpWidget(appWith(a, token: 'tok'));
     await t.pumpAndSettle();
     await t.tap(find.byKey(const Key('tile:/teacher')));
@@ -41,7 +41,7 @@ void main() {
 
   testWidgets('teacher sees a hint when the seminar is not today', (t) async {
     phone(t);
-    final a = FakeAdapter(base('teacher', extra: {'POST /teacher/seminars/5/attendance-code': (422, {'code': 'attendance.code_not_today'})}));
+    final a = FakeAdapter(base('assistant', extra: {'POST /teacher/seminars/5/attendance-code': (422, {'code': 'attendance.code_not_today'})}));
     await t.pumpWidget(appWith(a, token: 'tok'));
     await t.pumpAndSettle();
     await t.tap(find.byKey(const Key('tile:/teacher')));
