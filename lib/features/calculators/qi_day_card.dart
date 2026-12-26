@@ -25,8 +25,16 @@ Color qiDayTint(String? element, [Brightness brightness = Brightness.light, Colo
 /// «S10B10»: номер Стовбура й Гілки дня.
 String qiDayCode(Object? stem, Object? branch) => 'S${stem ?? '?'}B${branch ?? '?'}';
 
+/// Текст клітинки таблиці палаців: «LUO YIN: LIV5, GB40 · YUAN»; підписи й точки як на постері.
+String lunarCellText(Object? cell) {
+  if (cell is! Map) return '—';
+  final points = (cell['points'] as List? ?? const []).join(', ');
+  final label = cell['label'];
+  return '${label is String && label.isNotEmpty ? '$label: ' : ''}$points${cell['yuan'] == true ? ' · YUAN' : ''}';
+}
+
 /// Картка «Ці дня»: код дня, Стовбур/Гілка латиницею й ієрогліфи; колір картки — стихія Стовбура дня.
-/// Місце для місячної стоянки лишено порожнім: її додасть окремий рядок, коли коледж надасть розрахунок.
+/// Нижче день доповнюють «Місячні палаці» (правила Олени, 26.12.2026): палац обраної дати, його SKQ і точки окремо для чоловіків і жінок.
 class QiDayCard extends StatelessWidget {
   const QiDayCard({super.key, required this.run, required this.output});
   final CalcRun run;
@@ -59,6 +67,44 @@ class QiDayCard extends StatelessWidget {
             Text('${r['pillar_zh'] ?? ''}', key: const Key('qi-day-zh'), style: theme.textTheme.headlineSmall?.copyWith(color: ink)),
           ]),
           if (element != null) Padding(padding: const EdgeInsets.only(top: 6), child: Text(elementName(l, element), key: const Key('qi-day-element'))),
+          if (r['lunar_palace'] is int) _LunarPalaces(r: r, ink: ink, edge: edge),
+        ]),
+      ),
+    );
+  }
+}
+
+/// «Місячні палаці» всередині картки дня: палац і його SKQ, під кожним точки для чоловіків і жінок.
+class _LunarPalaces extends StatelessWidget {
+  const _LunarPalaces({required this.r, required this.ink, required this.edge});
+  final Map r;
+  final Color ink;
+  final Color edge;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final l = AppLocalizations.of(context);
+    Widget block(String title, Object? number, Object? men, Object? women, String key) => Padding(
+          padding: const EdgeInsets.only(top: 10),
+          child: Column(key: Key(key), crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('$title $number', style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700, color: ink)),
+            const SizedBox(height: 2),
+            Text('${l.lunarMen}: ${lunarCellText(men)}', key: Key('$key-men')),
+            Text('${l.lunarWomen}: ${lunarCellText(women)}', key: Key('$key-women')),
+          ]),
+        );
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: Container(
+        key: const Key('lunar-palaces'),
+        width: double.infinity,
+        padding: const EdgeInsets.only(top: 10),
+        decoration: BoxDecoration(border: Border(top: BorderSide(color: edge.withValues(alpha: 0.5)))),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(l.lunarPalaces, style: theme.textTheme.titleMedium?.copyWith(color: ink)),
+          block(l.lunarPalace, r['lunar_palace'], r['lunar_men'], r['lunar_women'], 'lunar-palace'),
+          block('SKQ', r['lunar_skq'], r['lunar_skq_men'], r['lunar_skq_women'], 'lunar-skq'),
         ]),
       ),
     );
