@@ -110,7 +110,8 @@ class TeacherSeminarsScreen extends ConsumerWidget {
                                       .toLocal(),
                                 ),
                               if (s['city'] != null) s['city'] as String,
-                              '${l.teacherRegistered}: ${s['registered']}, ${l.teacherVisited}: ${s['visited']}',
+                              // Викладач учасників не бачить (директор, 26.12.2026): лічильників для нього сервер не віддає.
+                              if (s['registered'] != null) '${l.teacherRegistered}: ${s['registered']}, ${l.teacherVisited}: ${s['visited']}',
                             ].join(' · '),
                           ),
                           trailing: const Icon(Icons.chevron_right),
@@ -196,7 +197,7 @@ class _TeacherRosterState extends ConsumerState<TeacherRosterScreen> {
     final assistant = isAssistantOnly(ref);
     return Scaffold(
       appBar: AppBar(title: Text(l.teacherTitle), actions: [
-        IconButton(key: const Key('t-code'), tooltip: l.attendanceCodeTitle, icon: const Icon(Icons.pin_outlined), onPressed: () => context.push('/teacher/seminar/${widget.id}/code')),
+        if (ref.watch(sessionProvider).user?['roles'] case final List r when r.contains('assistant')) IconButton(key: const Key('t-code'), tooltip: l.attendanceCodeTitle, icon: const Icon(Icons.pin_outlined), onPressed: () => context.push('/teacher/seminar/${widget.id}/code')),
         if (!assistant) IconButton(key: const Key('t-assignments'), tooltip: l.assignmentsTitle, icon: const Icon(Icons.assignment_outlined), onPressed: () => context.push('/teacher/seminar/${widget.id}/assignments')),
         if (!assistant) IconButton(key: const Key('t-announce'), tooltip: l.teacherAnnounce, icon: const Icon(Icons.campaign_outlined), onPressed: _announce),
       ]),
@@ -260,7 +261,7 @@ class _TeacherRosterState extends ConsumerState<TeacherRosterScreen> {
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
                   ),
-                  if (!canMark)
+                  if (!canMark && (d['seminar'] as Map)['roster_hidden'] != true)
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 16),
                       child: Text(
