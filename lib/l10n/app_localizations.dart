@@ -1393,6 +1393,30 @@ abstract class AppLocalizations {
   /// **'Active meridian'**
   String get calcActive;
 
+  /// No description provided for @lunarPalaces.
+  ///
+  /// In en, this message translates to:
+  /// **'Lunar Palaces'**
+  String get lunarPalaces;
+
+  /// No description provided for @lunarPalace.
+  ///
+  /// In en, this message translates to:
+  /// **'Palace'**
+  String get lunarPalace;
+
+  /// No description provided for @lunarMen.
+  ///
+  /// In en, this message translates to:
+  /// **'Men'**
+  String get lunarMen;
+
+  /// No description provided for @lunarWomen.
+  ///
+  /// In en, this message translates to:
+  /// **'Women'**
+  String get lunarWomen;
+
   /// No description provided for @calcNoSlot.
   ///
   /// In en, this message translates to:

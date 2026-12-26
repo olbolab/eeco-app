@@ -1,6 +1,6 @@
 {
  "code": "qi_of_day",
- "version": "0.2.0-draft",
+ "version": "0.3.0-draft",
  "status": "draft",
  "title": "Поточна Ці дня",
  "title_i18n": {
@@ -11,8 +11,8 @@
   "cs": "Aktuální Qi dne",
   "pl": "Bieżące Qi dnia"
  },
- "source_reference": "Олена Король (коледж), відповіді 25.12.2026: лише верхня частина екрана (дата, двогодинний проміжок з меридіаном, Стовбур і Гілка дня); Ці дня за таблицею 60-денного циклу (як у «Профілактиці на ДР»); час місцевий",
- "_note": "ЧЕРНЕТКА. Екран за зразком верхньої частини AcuRhythm (відповідь Олени Король 25.12.2026): вибір дати та двогодинного проміжку з меридіаном, картка дня зі Стовбуром і Гілкою; без циферблата, наступного меридіана й пояснення. Проміжок GB розділено опівночі (00:00–01:00 і 23:00–00:00): у них різні дні. Значення проміжку = його початок «HH:MM»; за замовчуванням (now_slot) — проміжок, що містить поточний час. Дані: таблиця meridian_clock, день — cycle_years/cycle_days/cycle_pillars (60-денний цикл, місцевий час, день змінюється опівночі). МІСЦЕ ДЛЯ МІСЯЧНОЇ СТОЯНКИ («Лунная Стоянка»): розрахунок дасть Олена окремо; щоб додати, потрібні таблиця lunar_mansions, крок lookup/date_period у steps, поле lunar_mansion у collect і відповідний вивід у outputs. Не публікувати до схвалення коледжу.",
+ "source_reference": "Олена Король (коледж), відповіді 25.12.2026: лише верхня частина екрана (дата, двогодинний проміжок з меридіаном, Стовбур і Гілка дня); Ці дня за таблицею 60-денного циклу (як у «Профілактиці на ДР»); час місцевий; «Місячні палаци»: Олена Король (коледж), правила 26.12.2026 і таблиця А3.pdf стор. 12 («П'ять трансформацій шість Ці IV»)",
+ "_note": "ЧЕРНЕТКА. Екран за зразком верхньої частини AcuRhythm (відповідь Олени Король 25.12.2026): вибір дати та двогодинного проміжку з меридіаном, картка дня зі Стовбуром і Гілкою; без циферблата, наступного меридіана й пояснення. Проміжок GB розділено опівночі (00:00–01:00 і 23:00–00:00): у них різні дні. Значення проміжку = його початок «HH:MM»; за замовчуванням (now_slot) — проміжок, що містить поточний час. Дані: таблиця meridian_clock, день — cycle_years/cycle_days/cycle_pillars (60-денний цикл, місцевий час, день змінюється опівночі). «Місячні палаци» (Олена, 26.12.2026): палац = номер року (таблиця lunar_years, 1920–2053) + число місяця (lunar_months: 27,2,2,5,7,10,12,15,18,20,23,25) + день місяця, мінус 28 скільки потрібно (1–28); у високосному році +1 до номера року лише з 1 березня (leap_shift із date_parts, підтверджено Оленою). SKQ палацу = палац із різницею 14. Точки окремо для чоловіків і жінок (lunar_palaces), зміст клітинок як у таблиці. Користувачам показувати лише назву «Місячні палаци» (прохання Олени). Для дат до 1920 палац не показується. Не публікувати до схвалення коледжу.",
  "inputs": [
   {
    "id": "date",
@@ -3359,6 +3359,1133 @@
      "stem_element": "water"
     }
    ]
+  },
+  "lunar_years": {
+   "_note": "Номер року (1–28) для «Місячних палаців»: таблиця на А3.pdf стор. 12 (Peter van Kervel), роки 1920–2053. Сталі значення рахуються як: 1920 = 1, далі +1 за рік і ще +1 після високосного року; збігається з таблицею на постері для всіх звірених клітинок. Додаток +1 у високосному році з 1 березня робить крок date_parts (leap_shift).",
+   "rows": [
+    {
+     "year": 1920,
+     "num": 1
+    },
+    {
+     "year": 1921,
+     "num": 3
+    },
+    {
+     "year": 1922,
+     "num": 4
+    },
+    {
+     "year": 1923,
+     "num": 5
+    },
+    {
+     "year": 1924,
+     "num": 6
+    },
+    {
+     "year": 1925,
+     "num": 8
+    },
+    {
+     "year": 1926,
+     "num": 9
+    },
+    {
+     "year": 1927,
+     "num": 10
+    },
+    {
+     "year": 1928,
+     "num": 11
+    },
+    {
+     "year": 1929,
+     "num": 13
+    },
+    {
+     "year": 1930,
+     "num": 14
+    },
+    {
+     "year": 1931,
+     "num": 15
+    },
+    {
+     "year": 1932,
+     "num": 16
+    },
+    {
+     "year": 1933,
+     "num": 18
+    },
+    {
+     "year": 1934,
+     "num": 19
+    },
+    {
+     "year": 1935,
+     "num": 20
+    },
+    {
+     "year": 1936,
+     "num": 21
+    },
+    {
+     "year": 1937,
+     "num": 23
+    },
+    {
+     "year": 1938,
+     "num": 24
+    },
+    {
+     "year": 1939,
+     "num": 25
+    },
+    {
+     "year": 1940,
+     "num": 26
+    },
+    {
+     "year": 1941,
+     "num": 28
+    },
+    {
+     "year": 1942,
+     "num": 1
+    },
+    {
+     "year": 1943,
+     "num": 2
+    },
+    {
+     "year": 1944,
+     "num": 3
+    },
+    {
+     "year": 1945,
+     "num": 5
+    },
+    {
+     "year": 1946,
+     "num": 6
+    },
+    {
+     "year": 1947,
+     "num": 7
+    },
+    {
+     "year": 1948,
+     "num": 8
+    },
+    {
+     "year": 1949,
+     "num": 10
+    },
+    {
+     "year": 1950,
+     "num": 11
+    },
+    {
+     "year": 1951,
+     "num": 12
+    },
+    {
+     "year": 1952,
+     "num": 13
+    },
+    {
+     "year": 1953,
+     "num": 15
+    },
+    {
+     "year": 1954,
+     "num": 16
+    },
+    {
+     "year": 1955,
+     "num": 17
+    },
+    {
+     "year": 1956,
+     "num": 18
+    },
+    {
+     "year": 1957,
+     "num": 20
+    },
+    {
+     "year": 1958,
+     "num": 21
+    },
+    {
+     "year": 1959,
+     "num": 22
+    },
+    {
+     "year": 1960,
+     "num": 23
+    },
+    {
+     "year": 1961,
+     "num": 25
+    },
+    {
+     "year": 1962,
+     "num": 26
+    },
+    {
+     "year": 1963,
+     "num": 27
+    },
+    {
+     "year": 1964,
+     "num": 28
+    },
+    {
+     "year": 1965,
+     "num": 2
+    },
+    {
+     "year": 1966,
+     "num": 3
+    },
+    {
+     "year": 1967,
+     "num": 4
+    },
+    {
+     "year": 1968,
+     "num": 5
+    },
+    {
+     "year": 1969,
+     "num": 7
+    },
+    {
+     "year": 1970,
+     "num": 8
+    },
+    {
+     "year": 1971,
+     "num": 9
+    },
+    {
+     "year": 1972,
+     "num": 10
+    },
+    {
+     "year": 1973,
+     "num": 12
+    },
+    {
+     "year": 1974,
+     "num": 13
+    },
+    {
+     "year": 1975,
+     "num": 14
+    },
+    {
+     "year": 1976,
+     "num": 15
+    },
+    {
+     "year": 1977,
+     "num": 17
+    },
+    {
+     "year": 1978,
+     "num": 18
+    },
+    {
+     "year": 1979,
+     "num": 19
+    },
+    {
+     "year": 1980,
+     "num": 20
+    },
+    {
+     "year": 1981,
+     "num": 22
+    },
+    {
+     "year": 1982,
+     "num": 23
+    },
+    {
+     "year": 1983,
+     "num": 24
+    },
+    {
+     "year": 1984,
+     "num": 25
+    },
+    {
+     "year": 1985,
+     "num": 27
+    },
+    {
+     "year": 1986,
+     "num": 28
+    },
+    {
+     "year": 1987,
+     "num": 1
+    },
+    {
+     "year": 1988,
+     "num": 2
+    },
+    {
+     "year": 1989,
+     "num": 4
+    },
+    {
+     "year": 1990,
+     "num": 5
+    },
+    {
+     "year": 1991,
+     "num": 6
+    },
+    {
+     "year": 1992,
+     "num": 7
+    },
+    {
+     "year": 1993,
+     "num": 9
+    },
+    {
+     "year": 1994,
+     "num": 10
+    },
+    {
+     "year": 1995,
+     "num": 11
+    },
+    {
+     "year": 1996,
+     "num": 12
+    },
+    {
+     "year": 1997,
+     "num": 14
+    },
+    {
+     "year": 1998,
+     "num": 15
+    },
+    {
+     "year": 1999,
+     "num": 16
+    },
+    {
+     "year": 2000,
+     "num": 17
+    },
+    {
+     "year": 2001,
+     "num": 19
+    },
+    {
+     "year": 2002,
+     "num": 20
+    },
+    {
+     "year": 2003,
+     "num": 21
+    },
+    {
+     "year": 2004,
+     "num": 22
+    },
+    {
+     "year": 2005,
+     "num": 24
+    },
+    {
+     "year": 2006,
+     "num": 25
+    },
+    {
+     "year": 2007,
+     "num": 26
+    },
+    {
+     "year": 2008,
+     "num": 27
+    },
+    {
+     "year": 2009,
+     "num": 1
+    },
+    {
+     "year": 2010,
+     "num": 2
+    },
+    {
+     "year": 2011,
+     "num": 3
+    },
+    {
+     "year": 2012,
+     "num": 4
+    },
+    {
+     "year": 2013,
+     "num": 6
+    },
+    {
+     "year": 2014,
+     "num": 7
+    },
+    {
+     "year": 2015,
+     "num": 8
+    },
+    {
+     "year": 2016,
+     "num": 9
+    },
+    {
+     "year": 2017,
+     "num": 11
+    },
+    {
+     "year": 2018,
+     "num": 12
+    },
+    {
+     "year": 2019,
+     "num": 13
+    },
+    {
+     "year": 2020,
+     "num": 14
+    },
+    {
+     "year": 2021,
+     "num": 16
+    },
+    {
+     "year": 2022,
+     "num": 17
+    },
+    {
+     "year": 2023,
+     "num": 18
+    },
+    {
+     "year": 2024,
+     "num": 19
+    },
+    {
+     "year": 2025,
+     "num": 21
+    },
+    {
+     "year": 2026,
+     "num": 22
+    },
+    {
+     "year": 2027,
+     "num": 23
+    },
+    {
+     "year": 2028,
+     "num": 24
+    },
+    {
+     "year": 2029,
+     "num": 26
+    },
+    {
+     "year": 2030,
+     "num": 27
+    },
+    {
+     "year": 2031,
+     "num": 28
+    },
+    {
+     "year": 2032,
+     "num": 1
+    },
+    {
+     "year": 2033,
+     "num": 3
+    },
+    {
+     "year": 2034,
+     "num": 4
+    },
+    {
+     "year": 2035,
+     "num": 5
+    },
+    {
+     "year": 2036,
+     "num": 6
+    },
+    {
+     "year": 2037,
+     "num": 8
+    },
+    {
+     "year": 2038,
+     "num": 9
+    },
+    {
+     "year": 2039,
+     "num": 10
+    },
+    {
+     "year": 2040,
+     "num": 11
+    },
+    {
+     "year": 2041,
+     "num": 13
+    },
+    {
+     "year": 2042,
+     "num": 14
+    },
+    {
+     "year": 2043,
+     "num": 15
+    },
+    {
+     "year": 2044,
+     "num": 16
+    },
+    {
+     "year": 2045,
+     "num": 18
+    },
+    {
+     "year": 2046,
+     "num": 19
+    },
+    {
+     "year": 2047,
+     "num": 20
+    },
+    {
+     "year": 2048,
+     "num": 21
+    },
+    {
+     "year": 2049,
+     "num": 23
+    },
+    {
+     "year": 2050,
+     "num": 24
+    },
+    {
+     "year": 2051,
+     "num": 25
+    },
+    {
+     "year": 2052,
+     "num": 26
+    },
+    {
+     "year": 2053,
+     "num": 28
+    }
+   ]
+  },
+  "lunar_months": {
+   "_note": "Число місяця для «Місячних палаців» (А3.pdf стор. 12).",
+   "rows": [
+    {
+     "month": 1,
+     "num": 27
+    },
+    {
+     "month": 2,
+     "num": 2
+    },
+    {
+     "month": 3,
+     "num": 2
+    },
+    {
+     "month": 4,
+     "num": 5
+    },
+    {
+     "month": 5,
+     "num": 7
+    },
+    {
+     "month": 6,
+     "num": 10
+    },
+    {
+     "month": 7,
+     "num": 12
+    },
+    {
+     "month": 8,
+     "num": 15
+    },
+    {
+     "month": 9,
+     "num": 18
+    },
+    {
+     "month": 10,
+     "num": 20
+    },
+    {
+     "month": 11,
+     "num": 23
+    },
+    {
+     "month": 12,
+     "num": 25
+    }
+   ]
+  },
+  "lunar_palaces": {
+   "_note": "28 місячних палаців: точки для жінок (Ж) і чоловіків (Ч) з А3.pdf стор. 12 (© Peter van Kervel / Lán Dì Press), зміст відтворено як у таблиці. label/yuan — підписи клітинки (LUO YIN, LUO YANG, YUAN). weekday: 0 = неділя … 6 = субота; палац завжди припадає на один і той самий день тижня. SKQ палацу = палац із різницею 14.",
+   "rows": [
+    {
+     "n": 1,
+     "weekday": 4,
+     "women": {
+      "label": null,
+      "points": [
+       "GB41"
+      ],
+      "yuan": false
+     },
+     "men": {
+      "label": null,
+      "points": [
+       "LIV1"
+      ],
+      "yuan": false
+     }
+    },
+    {
+     "n": 2,
+     "weekday": 5,
+     "women": {
+      "label": null,
+      "points": [
+       "GB44"
+      ],
+      "yuan": false
+     },
+     "men": {
+      "label": null,
+      "points": [
+       "LIV4"
+      ],
+      "yuan": false
+     }
+    },
+    {
+     "n": 3,
+     "weekday": 6,
+     "women": {
+      "label": null,
+      "points": [
+       "GB34"
+      ],
+      "yuan": false
+     },
+     "men": {
+      "label": null,
+      "points": [
+       "LIV3"
+      ],
+      "yuan": false
+     }
+    },
+    {
+     "n": 4,
+     "weekday": 0,
+     "women": {
+      "label": "LUO YANG",
+      "points": [
+       "GB37",
+       "LIV3"
+      ],
+      "yuan": true
+     },
+     "men": {
+      "label": null,
+      "points": [
+       "GB37",
+       "LIV3"
+      ],
+      "yuan": false
+     }
+    },
+    {
+     "n": 5,
+     "weekday": 1,
+     "women": {
+      "label": "LUO YIN",
+      "points": [
+       "LIV5",
+       "GB40"
+      ],
+      "yuan": true
+     },
+     "men": {
+      "label": null,
+      "points": [
+       "LIV5",
+       "GB40"
+      ],
+      "yuan": false
+     }
+    },
+    {
+     "n": 6,
+     "weekday": 2,
+     "women": {
+      "label": null,
+      "points": [
+       "GB38"
+      ],
+      "yuan": false
+     },
+     "men": {
+      "label": null,
+      "points": [
+       "LIV2"
+      ],
+      "yuan": false
+     }
+    },
+    {
+     "n": 7,
+     "weekday": 3,
+     "women": {
+      "label": null,
+      "points": [
+       "GB43"
+      ],
+      "yuan": false
+     },
+     "men": {
+      "label": null,
+      "points": [
+       "LIV8"
+      ],
+      "yuan": false
+     }
+    },
+    {
+     "n": 8,
+     "weekday": 4,
+     "women": {
+      "label": null,
+      "points": [
+       "BL65"
+      ],
+      "yuan": false
+     },
+     "men": {
+      "label": null,
+      "points": [
+       "KID1"
+      ],
+      "yuan": false
+     }
+    },
+    {
+     "n": 9,
+     "weekday": 5,
+     "women": {
+      "label": null,
+      "points": [
+       "BL67"
+      ],
+      "yuan": false
+     },
+     "men": {
+      "label": null,
+      "points": [
+       "KID7"
+      ],
+      "yuan": false
+     }
+    },
+    {
+     "n": 10,
+     "weekday": 6,
+     "women": {
+      "label": null,
+      "points": [
+       "BL40"
+      ],
+      "yuan": false
+     },
+     "men": {
+      "label": null,
+      "points": [
+       "KID3"
+      ],
+      "yuan": false
+     }
+    },
+    {
+     "n": 11,
+     "weekday": 0,
+     "women": {
+      "label": "LUO YANG",
+      "points": [
+       "BL58",
+       "KID3"
+      ],
+      "yuan": true
+     },
+     "men": {
+      "label": null,
+      "points": [
+       "BL58",
+       "KID3"
+      ],
+      "yuan": false
+     }
+    },
+    {
+     "n": 12,
+     "weekday": 1,
+     "women": {
+      "label": "LUO YIN",
+      "points": [
+       "KID4",
+       "BL64"
+      ],
+      "yuan": true
+     },
+     "men": {
+      "label": null,
+      "points": [
+       "KID4",
+       "BL64"
+      ],
+      "yuan": false
+     }
+    },
+    {
+     "n": 13,
+     "weekday": 2,
+     "women": {
+      "label": null,
+      "points": [
+       "BL60"
+      ],
+      "yuan": false
+     },
+     "men": {
+      "label": null,
+      "points": [
+       "KID2"
+      ],
+      "yuan": false
+     }
+    },
+    {
+     "n": 14,
+     "weekday": 3,
+     "women": {
+      "label": null,
+      "points": [
+       "BL66"
+      ],
+      "yuan": false
+     },
+     "men": {
+      "label": null,
+      "points": [
+       "KID10"
+      ],
+      "yuan": false
+     }
+    },
+    {
+     "n": 15,
+     "weekday": 4,
+     "women": {
+      "label": null,
+      "points": [
+       "CO3"
+      ],
+      "yuan": false
+     },
+     "men": {
+      "label": null,
+      "points": [
+       "LU11"
+      ],
+      "yuan": false
+     }
+    },
+    {
+     "n": 16,
+     "weekday": 5,
+     "women": {
+      "label": null,
+      "points": [
+       "CO1"
+      ],
+      "yuan": false
+     },
+     "men": {
+      "label": null,
+      "points": [
+       "LU8"
+      ],
+      "yuan": false
+     }
+    },
+    {
+     "n": 17,
+     "weekday": 6,
+     "women": {
+      "label": null,
+      "points": [
+       "CO11"
+      ],
+      "yuan": false
+     },
+     "men": {
+      "label": null,
+      "points": [
+       "LU9"
+      ],
+      "yuan": false
+     }
+    },
+    {
+     "n": 18,
+     "weekday": 0,
+     "women": {
+      "label": null,
+      "points": [
+       "CO6",
+       "LU9"
+      ],
+      "yuan": false
+     },
+     "men": {
+      "label": null,
+      "points": [
+       "CO6",
+       "LU9"
+      ],
+      "yuan": false
+     }
+    },
+    {
+     "n": 19,
+     "weekday": 1,
+     "women": {
+      "label": "LUO YIN",
+      "points": [
+       "LU7",
+       "CO4"
+      ],
+      "yuan": true
+     },
+     "men": {
+      "label": "LUO YANG",
+      "points": [
+       "CO4",
+       "LU7"
+      ],
+      "yuan": true
+     }
+    },
+    {
+     "n": 20,
+     "weekday": 2,
+     "women": {
+      "label": null,
+      "points": [
+       "CO5"
+      ],
+      "yuan": false
+     },
+     "men": {
+      "label": null,
+      "points": [
+       "LU10"
+      ],
+      "yuan": false
+     }
+    },
+    {
+     "n": 21,
+     "weekday": 3,
+     "women": {
+      "label": null,
+      "points": [
+       "CO2"
+      ],
+      "yuan": false
+     },
+     "men": {
+      "label": null,
+      "points": [
+       "LU5"
+      ],
+      "yuan": false
+     }
+    },
+    {
+     "n": 22,
+     "weekday": 4,
+     "women": {
+      "label": null,
+      "points": [
+       "SI3"
+      ],
+      "yuan": false
+     },
+     "men": {
+      "label": null,
+      "points": [
+       "HT9",
+       "HG9"
+      ],
+      "yuan": false
+     }
+    },
+    {
+     "n": 23,
+     "weekday": 5,
+     "women": {
+      "label": null,
+      "points": [
+       "SI1"
+      ],
+      "yuan": false
+     },
+     "men": {
+      "label": null,
+      "points": [
+       "HT4",
+       "HG5"
+      ],
+      "yuan": false
+     }
+    },
+    {
+     "n": 24,
+     "weekday": 6,
+     "women": {
+      "label": null,
+      "points": [
+       "SI8"
+      ],
+      "yuan": false
+     },
+     "men": {
+      "label": null,
+      "points": [
+       "HT7",
+       "HG8"
+      ],
+      "yuan": false
+     }
+    },
+    {
+     "n": 25,
+     "weekday": 0,
+     "women": {
+      "label": null,
+      "points": [
+       "SI7",
+       "HT7",
+       "HG7"
+      ],
+      "yuan": false
+     },
+     "men": {
+      "label": null,
+      "points": [
+       "SI7",
+       "HT7",
+       "HG7"
+      ],
+      "yuan": false
+     }
+    },
+    {
+     "n": 26,
+     "weekday": 1,
+     "women": {
+      "label": null,
+      "points": [
+       "HT5",
+       "SI4"
+      ],
+      "yuan": false
+     },
+     "men": {
+      "label": null,
+      "points": [
+       "SI4",
+       "HT5",
+       "HG6"
+      ],
+      "yuan": false
+     }
+    },
+    {
+     "n": 27,
+     "weekday": 2,
+     "women": {
+      "label": null,
+      "points": [
+       "SI5"
+      ],
+      "yuan": false
+     },
+     "men": {
+      "label": null,
+      "points": [
+       "HT8",
+       "HG8"
+      ],
+      "yuan": false
+     }
+    },
+    {
+     "n": 28,
+     "weekday": 3,
+     "women": {
+      "label": null,
+      "points": [
+       "SI2"
+      ],
+      "yuan": false
+     },
+     "men": {
+      "label": null,
+      "points": [
+       "HT3",
+       "HG3"
+      ],
+      "yuan": false
+     }
+    }
+   ]
   }
  },
  "steps": [
@@ -3409,6 +4536,58 @@
    "out": "pillar"
   },
   {
+   "op": "lookup",
+   "table": "lunar_years",
+   "key": {
+    "year": "$dp.year"
+   },
+   "out": "ly"
+  },
+  {
+   "op": "lookup",
+   "table": "lunar_months",
+   "key": {
+    "month": "$dp.month"
+   },
+   "out": "lm"
+  },
+  {
+   "op": "add_mod",
+   "terms": [
+    "$ly.num",
+    "$lm.num",
+    "$dp.day",
+    "$dp.leap_shift"
+   ],
+   "mod": 28,
+   "out": "palace_n"
+  },
+  {
+   "op": "add_mod",
+   "terms": [
+    "$palace_n",
+    14
+   ],
+   "mod": 28,
+   "out": "skq_n"
+  },
+  {
+   "op": "lookup",
+   "table": "lunar_palaces",
+   "key": {
+    "n": "$palace_n"
+   },
+   "out": "palace"
+  },
+  {
+   "op": "lookup",
+   "table": "lunar_palaces",
+   "key": {
+    "n": "$skq_n"
+   },
+   "out": "skq"
+  },
+  {
    "op": "collect",
    "out": "result",
    "fields": {
@@ -3426,7 +4605,14 @@
     "branch_number": "$pillar.branch_num",
     "pillar": "$pillar.pair",
     "pillar_zh": "$pillar.pair_zh",
-    "stem_element": "$pillar.stem_element"
+    "stem_element": "$pillar.stem_element",
+    "lunar_palace": "$palace_n",
+    "lunar_weekday": "$palace.weekday",
+    "lunar_women": "$palace.women",
+    "lunar_men": "$palace.men",
+    "lunar_skq": "$skq_n",
+    "lunar_skq_women": "$skq.women",
+    "lunar_skq_men": "$skq.men"
    }
   }
  ],
@@ -3531,6 +4717,87 @@
     "result.branch_number": 2,
     "result.pillar_zh": "丁丑",
     "result.stem_element": "fire"
+   }
+  },
+  {
+   "input": {
+    "date": "2026-12-26",
+    "time": "12:00"
+   },
+   "expect": {
+    "result.lunar_palace": 17,
+    "result.lunar_skq": 3,
+    "result.lunar_women.points": [
+     "CO11"
+    ],
+    "result.lunar_men.points": [
+     "LU9"
+    ],
+    "result.lunar_skq_women.points": [
+     "GB34"
+    ],
+    "result.lunar_skq_men.points": [
+     "LIV3"
+    ]
+   }
+  },
+  {
+   "input": {
+    "date": "2000-08-17",
+    "time": "12:00"
+   },
+   "expect": {
+    "result.lunar_palace": 22,
+    "result.lunar_skq": 8,
+    "result.lunar_women.points": [
+     "SI3"
+    ],
+    "result.lunar_men.points": [
+     "HT9",
+     "HG9"
+    ],
+    "result.lunar_skq_women.points": [
+     "BL65"
+    ],
+    "result.lunar_skq_men.points": [
+     "KID1"
+    ]
+   }
+  },
+  {
+   "input": {
+    "date": "2000-01-01",
+    "time": "12:00"
+   },
+   "expect": {
+    "result.lunar_palace": 17
+   }
+  },
+  {
+   "input": {
+    "date": "2000-03-01",
+    "time": "12:00"
+   },
+   "expect": {
+    "result.lunar_palace": 21
+   }
+  },
+  {
+   "input": {
+    "date": "2000-02-29",
+    "time": "12:00"
+   },
+   "expect": {
+    "result.lunar_palace": 20
+   }
+  },
+  {
+   "input": {
+    "date": "1919-12-31",
+    "time": "12:00"
+   },
+   "expect": {
+    "result.lunar_palace": null
    }
   }
  ]

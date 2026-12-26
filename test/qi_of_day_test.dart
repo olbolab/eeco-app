@@ -22,7 +22,7 @@ void main() {
   test('Dart engine passes every embedded test case (parity with PHP)', () {
     final d = _def();
     final cases = (d['test_cases'] as List).cast<Map>();
-    expect(cases.length, greaterThanOrEqualTo(8));
+    expect(cases.length, greaterThanOrEqualTo(14));
     for (final c in cases) {
       final run = CalcEngine.run(d, Map<String, dynamic>.from(c['input'] as Map));
       for (final e in (c['expect'] as Map).entries) {
@@ -52,6 +52,45 @@ void main() {
     expect(find.text('S10B10'), findsOneWidget);
     expect(find.text('Guǐ Yǒu'), findsOneWidget);
     expect(find.text('癸酉'), findsOneWidget);
+  });
+
+  test('lunar palaces: Elena examples, leap year from 1 March, palace weekday on every date', () {
+    final d = _def();
+    var run = CalcEngine.run(d, {'date': '2026-12-26', 'time': '12:00'});
+    expect(run.at('result.lunar_palace'), 17);
+    expect(lunarCellText(run.at('result.lunar_men')), 'LU9');
+    expect(lunarCellText(run.at('result.lunar_women')), 'CO11');
+    expect(run.at('result.lunar_skq'), 3);
+    expect(lunarCellText(run.at('result.lunar_skq_men')), 'LIV3');
+    expect(lunarCellText(run.at('result.lunar_skq_women')), 'GB34');
+    run = CalcEngine.run(d, {'date': '2000-08-17', 'time': '12:00'});
+    expect(run.at('result.lunar_palace'), 22);
+    expect(lunarCellText(run.at('result.lunar_men')), 'HT9, HG9');
+    expect(CalcEngine.run(d, {'date': '2000-01-01', 'time': '12:00'}).at('result.lunar_palace'), 17);
+    expect(CalcEngine.run(d, {'date': '2000-03-01', 'time': '12:00'}).at('result.lunar_palace'), 21);
+    expect(CalcEngine.run(d, {'date': '1919-12-31', 'time': '12:00'}).at('result.lunar_palace'), isNull);
+    for (var t = DateTime.utc(1920, 1, 1); !t.isAfter(DateTime.utc(2050, 12, 31)); t = t.add(const Duration(days: 1))) {
+      final iso = '${t.year.toString().padLeft(4, '0')}-${t.month.toString().padLeft(2, '0')}-${t.day.toString().padLeft(2, '0')}';
+      // DateTime.weekday: 1 = Monday … 7 = Sunday; у таблиці 0 = неділя … 6 = субота.
+      expect(CalcEngine.run(d, {'date': iso, 'time': '12:00'}).at('result.lunar_weekday'), t.weekday % 7, reason: iso);
+    }
+  });
+
+  test('lunar cell text keeps the labels of the poster', () {
+    expect(lunarCellText({'label': 'LUO YIN', 'points': ['LIV5', 'GB40'], 'yuan': true}), 'LUO YIN: LIV5, GB40 · YUAN');
+    expect(lunarCellText(null), '—');
+  });
+
+  testWidgets('card shows palace, SKQ and points for men and women', (tester) async {
+    final run = CalcEngine.run(_def(), {'date': '2026-12-26', 'time': '12:00'});
+    await tester.pumpWidget(_host(QiDayCard(run: run, output: const {'id': 'result', 'display': 'qi_day_card'})));
+    expect(find.text('Місячні палаці'), findsOneWidget);
+    expect(find.text('Палац 17'), findsOneWidget);
+    expect(find.text('SKQ 3'), findsOneWidget);
+    expect(find.text('Чоловіки: LU9'), findsOneWidget);
+    expect(find.text('Жінки: CO11'), findsOneWidget);
+    expect(find.text('Чоловіки: LIV3'), findsOneWidget);
+    expect(find.text('Жінки: GB34'), findsOneWidget);
   });
 
   test('card tint is a light shade of the element colour', () {

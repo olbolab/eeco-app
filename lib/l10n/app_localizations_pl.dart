@@ -712,6 +712,18 @@ class AppLocalizationsPl extends AppLocalizations {
   String get calcActive => 'Aktywny meridian';
 
   @override
+  String get lunarPalaces => 'Pałace księżycowe';
+
+  @override
+  String get lunarPalace => 'Pałac';
+
+  @override
+  String get lunarMen => 'Mężczyźni';
+
+  @override
+  String get lunarWomen => 'Kobiety';
+
+  @override
   String get calcNoSlot => 'Nie znaleziono pasującego przedziału';
 
   @override

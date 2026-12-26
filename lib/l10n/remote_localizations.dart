@@ -605,6 +605,18 @@ class RemoteLocalizations extends AppLocalizations {
   String get calcActive => strings['calcActive'] ?? base.calcActive;
 
   @override
+  String get lunarPalaces => strings['lunarPalaces'] ?? base.lunarPalaces;
+
+  @override
+  String get lunarPalace => strings['lunarPalace'] ?? base.lunarPalace;
+
+  @override
+  String get lunarMen => strings['lunarMen'] ?? base.lunarMen;
+
+  @override
+  String get lunarWomen => strings['lunarWomen'] ?? base.lunarWomen;
+
+  @override
   String get calcNoSlot => strings['calcNoSlot'] ?? base.calcNoSlot;
 
   @override

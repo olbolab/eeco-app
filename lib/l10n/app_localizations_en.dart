@@ -711,6 +711,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get calcActive => 'Active meridian';
 
   @override
+  String get lunarPalaces => 'Lunar Palaces';
+
+  @override
+  String get lunarPalace => 'Palace';
+
+  @override
+  String get lunarMen => 'Men';
+
+  @override
+  String get lunarWomen => 'Women';
+
+  @override
   String get calcNoSlot => 'No matching interval';
 
   @override

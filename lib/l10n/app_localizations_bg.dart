@@ -711,6 +711,18 @@ class AppLocalizationsBg extends AppLocalizations {
   String get calcActive => 'Активен меридиан';
 
   @override
+  String get lunarPalaces => 'Лунни дворци';
+
+  @override
+  String get lunarPalace => 'Дворец';
+
+  @override
+  String get lunarMen => 'Мъже';
+
+  @override
+  String get lunarWomen => 'Жени';
+
+  @override
   String get calcNoSlot => 'Не е намерен подходящ интервал';
 
   @override
