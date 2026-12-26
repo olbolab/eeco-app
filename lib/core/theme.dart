@@ -71,7 +71,7 @@ class ElementColors extends ThemeExtension<ElementColors> {
   static Color? edgeFor(Color c, [Brightness brightness = Brightness.light]) {
     final lum = c.computeLuminance();
     if (lum > 0.35) return Color.lerp(c, Colors.black, 0.4);
-    if (brightness == Brightness.dark && lum < 0.08) return const Color(0xFF8497A8);
+    if (brightness == Brightness.dark && lum < 0.08) return const Color(0xFFB4C2CF);
     return null;
   }
 

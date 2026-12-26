@@ -110,7 +110,7 @@ class QiMapView extends StatelessWidget {
                 painter: QiMapPainter(
                   map: map,
                   colors: colors,
-                  ink: EecoColors.ink,
+                  ink: Theme.of(context).colorScheme.onSurface,
                   brightness: Theme.of(context).brightness,
                   base:
                       Theme.of(context).textTheme.bodyMedium ??
@@ -357,12 +357,13 @@ class QiMapPainter extends CustomPainter {
       }
       canvas.save();
       canvas.clipPath(clip);
+      // Пряма лінія (дуги Олена не просила); тонша й світліша, щоб не читалась як частина кружечків.
       canvas.drawLine(
         labelCenters[layer[0]]!,
         labelCenters[layer[1]]!,
         Paint()
-          ..color = ink.withValues(alpha: 0.8)
-          ..strokeWidth = 1.4,
+          ..color = ink.withValues(alpha: 0.55)
+          ..strokeWidth = 1.1,
       );
       canvas.restore();
     }

@@ -47,9 +47,25 @@ class EecoApp extends ConsumerWidget {
       routerConfig: ref.watch(routerProvider),
       builder: (context, child) => ReduceMotion(
         child: WebTestBanner(
-          child: UpdateGate(child: AppLockGate(lockScreen: (_) => const LockScreen(), child: child ?? const SizedBox.shrink())),
+          child: UpdateGate(child: AppLockGate(lockScreen: (_) => const LockScreen(), child: NarrowColumn(child: child ?? const SizedBox.shrink()))),
         ),
       ),
+    );
+  }
+}
+
+/// На широкому екрані (браузер, планшет) вміст стоїть по центру колонкою до [maxWidth], як на телефоні; на вузькому нічого не змінюється.
+class NarrowColumn extends StatelessWidget {
+  const NarrowColumn({super.key, required this.child, this.maxWidth = 720});
+  final Widget child;
+  final double maxWidth;
+
+  @override
+  Widget build(BuildContext context) {
+    if (MediaQuery.sizeOf(context).width <= maxWidth) return child;
+    return ColoredBox(
+      color: Theme.of(context).scaffoldBackgroundColor,
+      child: Center(child: ConstrainedBox(constraints: BoxConstraints(maxWidth: maxWidth), child: child)),
     );
   }
 }

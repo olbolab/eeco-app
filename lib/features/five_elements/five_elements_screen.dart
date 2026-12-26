@@ -277,7 +277,7 @@ class MeridianShu extends StatelessWidget {
       margin: const EdgeInsets.only(top: 8),
       child: Padding(
         padding: const EdgeInsets.all(12),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        child: SizedBox(width: double.infinity, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text('${meridian['code']} · ${meridian['name']}', style: Theme.of(context).textTheme.titleSmall),
           Text('${meridian['channel']}', style: Theme.of(context).textTheme.bodySmall),
           const SizedBox(height: 4),
@@ -305,7 +305,7 @@ class MeridianShu extends StatelessWidget {
                 );
               }),
           ]),
-        ]),
+        ])),
       ),
     );
   }

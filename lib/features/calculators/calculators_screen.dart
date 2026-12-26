@@ -39,7 +39,6 @@ class CalculatorsScreen extends ConsumerWidget {
                         key: Key('calc:${c['code']}'),
                         leading: const Icon(Icons.calculate),
                         title: Text((c['title'] as String?) ?? c['code'] as String),
-                        subtitle: Text('v${c['version']}'),
                         onTap: () => context.push('/calculators/${c['code']}'),
                       ),
                   ]),
@@ -286,8 +285,6 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
         if (clock != null) ..._meridianInfo(context, def, run.at(clock['id'] as String), lang),
         for (final e in run.explain)
           if (say(e.key, e.args) != null) Padding(padding: const EdgeInsets.only(top: 8), child: Text(say(e.key, e.args)!)),
-        if (c['version'] != null)
-          Padding(padding: const EdgeInsets.only(top: 12), child: Text(l.calcVersionNote(c['version'] as Object), key: const Key('calc-version'), style: Theme.of(context).textTheme.bodySmall)),
       ],
     ]);
   }
