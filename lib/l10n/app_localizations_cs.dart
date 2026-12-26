@@ -711,6 +711,18 @@ class AppLocalizationsCs extends AppLocalizations {
   String get calcActive => 'Aktivní meridián';
 
   @override
+  String get lunarPalaces => 'Lunární paláce';
+
+  @override
+  String get lunarPalace => 'Palác';
+
+  @override
+  String get lunarMen => 'Muži';
+
+  @override
+  String get lunarWomen => 'Ženy';
+
+  @override
   String get calcNoSlot => 'Nenalezen odpovídající interval';
 
   @override

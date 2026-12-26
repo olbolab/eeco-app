@@ -710,6 +710,18 @@ class AppLocalizationsUk extends AppLocalizations {
   String get calcActive => 'Активний меридіан';
 
   @override
+  String get lunarPalaces => 'Місячні палаці';
+
+  @override
+  String get lunarPalace => 'Палац';
+
+  @override
+  String get lunarMen => 'Чоловіки';
+
+  @override
+  String get lunarWomen => 'Жінки';
+
+  @override
   String get calcNoSlot => 'Відповідного інтервалу не знайдено';
 
   @override
