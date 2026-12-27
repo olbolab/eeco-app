@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:eeco_app/core/calc_engine.dart';
 import 'package:eeco_app/features/calculators/qi_four_pillars_card.dart';
+import 'package:eeco_app/features/calculators/qi_star_diagram.dart';
 import 'package:eeco_app/l10n/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -60,6 +61,16 @@ void main() {
     expect((tester.widget(find.byKey(const Key('pillar:hour:stem'))) as Text).data, 'Bǐng');
     expect((tester.widget(find.byKey(const Key('pillar:hour:branch'))) as Text).data, 'Zǐ');
     expect(find.textContaining('00:45'), findsOneWidget);
+    expect(find.byKey(const Key('qi-star')), findsOneWidget);
+  });
+
+  test('star diagram marks for the book example 14.10.1938 (diagram 232): stems by top element, branches by organ element', () {
+    final r = CalcEngine.run(_def(), {'date': '1938-10-14', 'time': '16:00'}).at('result') as Map;
+    final got = {for (final m in qiStarMarks(r)) '${m.ring}:${m.element}:${qiOrganLabel(m.organ)}${m.branch ? '_' : ''}'};
+    expect(got, {'0:fire:St', '0:metal:Lu_', '1:water:Lu', '1:water:Kid_', '2:earth:Sp', '2:metal:Co_', '3:wood:Bl', '3:water:Bl_'});
+    // без часу три кола
+    final r3 = CalcEngine.run(_def(), {'date': '1938-10-14'}).at('result') as Map;
+    expect(qiStarMarks(r3).map((m) => m.ring).toSet(), {0, 1, 2});
   });
 
   testWidgets('without time the hour pillar is empty and a note says so', (tester) async {

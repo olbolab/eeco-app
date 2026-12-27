@@ -6,6 +6,7 @@ import '../../l10n/app_localizations.dart';
 import '../atlas/atlas_screen.dart' show elementName;
 import 'calculators_screen.dart' show locText;
 import 'qi_day_card.dart' show qiDayElementColors, qiDayTint;
+import 'qi_star_diagram.dart';
 
 /// Рядки таблиці місць за пошуковим запитом: збіг у назві будь-якою мовою, без урахування регістру.
 List<Map> filterPlaces(List<Map> rows, String query) {
@@ -128,6 +129,7 @@ class FourPillarsCard extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 12),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [for (final p in const ['year', 'month', 'day', 'hour']) pillar(p)]),
+        if (inRange) Padding(padding: const EdgeInsets.only(top: 12), child: QiStarDiagram(marks: qiStarMarks(r))),
         for (final n in notes) Padding(padding: const EdgeInsets.only(top: 8), child: Text(n, key: const Key('four-pillars-note'), style: theme.textTheme.bodySmall)),
       ]),
     );
