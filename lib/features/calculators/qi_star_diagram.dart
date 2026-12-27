@@ -67,6 +67,7 @@ class QiStarDiagram extends StatelessWidget {
         child: CustomPaint(
           key: const Key('qi-star'),
           painter: QiStarPainter(
+            base: theme.textTheme.bodyMedium ?? const TextStyle(),
             marks: marks,
             ink: theme.brightness == Brightness.dark
                 ? theme.colorScheme.onSurface
@@ -86,11 +87,13 @@ class QiStarDiagram extends StatelessWidget {
 
 class QiStarPainter extends CustomPainter {
   QiStarPainter({
+    required this.base,
     required this.marks,
     required this.ink,
     required this.disc,
     required this.ring,
   });
+  final TextStyle base;
   final List<QiStarMark> marks;
   final Color ink;
   final Color disc;
@@ -128,7 +131,7 @@ class QiStarPainter extends CustomPainter {
             TextPainter(
               text: TextSpan(
                 text: qiOrganLabel(m.organ),
-                style: TextStyle(
+                style: base.copyWith(
                   color: ink,
                   fontSize: here.length > 1 ? 8.5 : 10.5,
                   fontWeight: FontWeight.w700,
@@ -153,6 +156,7 @@ class QiStarPainter extends CustomPainter {
   @override
   bool shouldRepaint(QiStarPainter old) =>
       old.marks != marks ||
+      old.base != base ||
       old.ink != ink ||
       old.disc != disc ||
       old.ring != ring;
