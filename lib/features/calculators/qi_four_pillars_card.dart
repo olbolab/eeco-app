@@ -1,0 +1,135 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/calc_engine.dart';
+import '../../core/theme.dart';
+import '../../l10n/app_localizations.dart';
+import '../atlas/atlas_screen.dart' show elementName;
+import 'calculators_screen.dart' show locText;
+import 'qi_day_card.dart' show qiDayElementColors, qiDayTint;
+
+/// Рядки таблиці місць за пошуковим запитом: збіг у назві будь-якою мовою, без урахування регістру.
+List<Map> filterPlaces(List<Map> rows, String query) {
+  final q = query.trim().toLowerCase();
+  if (q.isEmpty) return rows;
+  return [
+    for (final r in rows)
+      if (((r['label'] as Map?) ?? const {}).values.whereType<String>().any((t) => t.toLowerCase().contains(q))) r,
+  ];
+}
+
+/// Вибір місця народження: список із пошуком (довгота й часова зона беруться з таблиці `qi_places` визначення).
+Future<String?> pickPlace(BuildContext context, List<Map> rows, String lang, {String? current}) {
+  final l = AppLocalizations.of(context);
+  return showModalBottomSheet<String>(
+    context: context,
+    isScrollControlled: true,
+    builder: (ctx) {
+      var query = '';
+      return StatefulBuilder(builder: (ctx, setState) {
+        final shown = filterPlaces(rows, query);
+        return SafeArea(
+          child: SizedBox(
+            height: MediaQuery.of(ctx).size.height * 0.75,
+            child: Column(children: [
+              Padding(
+                padding: const EdgeInsets.all(12),
+                child: TextField(
+                  key: const Key('place-search'),
+                  autofocus: false,
+                  decoration: InputDecoration(prefixIcon: const Icon(Icons.search), hintText: l.calcPlaceSearch),
+                  onChanged: (v) => setState(() => query = v),
+                ),
+              ),
+              Expanded(
+                child: ListView.builder(
+                  itemCount: shown.length,
+                  itemBuilder: (_, i) {
+                    final r = shown[i];
+                    return ListTile(
+                      key: Key('place:${r['id']}'),
+                      title: Text(locText(r['label'], lang) ?? '${r['id']}'),
+                      selected: r['id'] == current,
+                      onTap: () => Navigator.of(ctx).pop('${r['id']}'),
+                    );
+                  },
+                ),
+              ),
+            ]),
+          ),
+        );
+      });
+    },
+  );
+}
+
+/// «Повна карта Qi»: чотири стовпи (рік, місяць, день, година). Стовбур у кольорі стихії верхнього рядка таблиці стор. 7, під ним Гілка; органи в дужках.
+/// Нижче пояснення: виправлений час і зсув, перехід доби з 23:00, відсутність часу чи місця.
+class FourPillarsCard extends StatelessWidget {
+  const FourPillarsCard({super.key, required this.run, required this.output, required this.def, required this.lang});
+  final CalcRun run;
+  final Map output;
+  final Map def;
+  final String lang;
+
+  String? _say(String key, [Map<String, Object?> args = const {}]) {
+    final t = locText((def['texts'] as Map?)?[key], lang);
+    return t == null ? null : args.entries.fold<String>(t, (s, e) => s.replaceAll('{${e.key}}', '${e.value ?? '—'}'));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final r = run.at(output['id'] as String);
+    final lt = run.at('lt');
+    if (r is! Map || lt is! Map) return const SizedBox.shrink();
+    final theme = Theme.of(context);
+    final l = AppLocalizations.of(context);
+    final ink = theme.brightness == Brightness.dark ? theme.colorScheme.onSurface : EecoColors.ink;
+    final inRange = r['year_stem'] != null;
+    final notes = <String>[
+      if (!inRange) _say('qi4_out_of_range') ?? '',
+      if (inRange && lt['time'] == null) _say('qi4_hour_unknown') ?? '',
+      if (inRange && lt['time'] != null && lt['place_found'] != true) _say('qi4_place_none') ?? '',
+      if (inRange && lt['place_found'] == true) _say('qi4_corrected', {'time': lt['time'], 'clock': lt['clock_time'], 'offset': lt['offset'], 'dst': lt['dst'], 'correction': lt['correction']}) ?? '',
+      if (inRange && lt['day_date'] != lt['date']) _say('qi4_next_day', {'date': lt['day_date']}) ?? '',
+    ].where((t) => t.isNotEmpty).toList();
+
+    Widget pillar(String p) {
+      final element = r['${p}_stem_element'] as String?;
+      final hasData = r['${p}_stem'] != null;
+      final edge = ElementColors.edgeFor(qiDayElementColors[element] ?? EecoColors.blue, theme.brightness) ?? EecoColors.blue;
+      return Expanded(
+        child: Container(
+          key: Key('pillar:$p'),
+          margin: const EdgeInsets.symmetric(horizontal: 3),
+          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
+          decoration: BoxDecoration(color: hasData ? qiDayTint(element, theme.brightness, theme.colorScheme.surface) : null, border: Border.all(color: hasData ? edge : theme.dividerColor), borderRadius: BorderRadius.circular(10)),
+          child: DefaultTextStyle.merge(
+            style: TextStyle(color: ink),
+            textAlign: TextAlign.center,
+            child: Column(children: [
+              Text(_say('qi4_$p') ?? p, style: theme.textTheme.labelMedium),
+              const SizedBox(height: 6),
+              if (hasData) ...[
+                Text('${r['${p}_stem_label']}', key: Key('pillar:$p:stem'), style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800, color: ink)),
+                Text('${r['${p}_stem_organ']}${element == null ? '' : ' · ${elementName(l, element)}'}', style: theme.textTheme.bodySmall),
+                const Divider(height: 14),
+                Text('${r['${p}_branch_label']}', key: Key('pillar:$p:branch'), style: theme.textTheme.titleMedium?.copyWith(color: ink)),
+                Text('${r['${p}_branch_organ']}', style: theme.textTheme.bodySmall),
+              ] else
+                Text('—', key: Key('pillar:$p:empty'), style: theme.textTheme.titleLarge),
+            ]),
+          ),
+        ),
+      );
+    }
+
+    return Padding(
+      key: const Key('four-pillars'),
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [for (final p in const ['year', 'month', 'day', 'hour']) pillar(p)]),
+        for (final n in notes) Padding(padding: const EdgeInsets.only(top: 8), child: Text(n, key: const Key('four-pillars-note'), style: theme.textTheme.bodySmall)),
+      ]),
+    );
+  }
+}
