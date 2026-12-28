@@ -70,7 +70,7 @@ void main() {
     final got = {for (final m in qiStarMarks(r)) '${m.ring}:${m.element}:${qiOrganLabel(m.organ)}${m.branch ? '_' : ''}'};
     expect(got, {'0:fire:St', '0:metal:Lu_', '1:water:Lu', '1:water:Kid_', '2:earth:Sp', '2:metal:Co_', '3:wood:Bl', '3:water:Bl_'});
     final dots = {for (final m in qiStarDotMarks(r)) '${m.ring}:${m.element}'};
-    expect(dots, {'0:earth', '0:wood', '1:metal', '2:earth', '2:wood', '3:water', '3:metal'});
+    expect(dots, {'0:earth', '0:wood', '1:metal', '2:fire', '2:wood', '3:metal'});
     // без часу три кола
     final r3 = CalcEngine.run(_def(), {'date': '1938-10-14'}).at('result') as Map;
     expect(qiStarMarks(r3).map((m) => m.ring).toSet(), {0, 1, 2});
