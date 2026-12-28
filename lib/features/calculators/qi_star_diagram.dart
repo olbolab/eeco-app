@@ -47,6 +47,33 @@ List<QiStarMark> qiStarMarks(Map r) {
   return marks;
 }
 
+/// Мітки-крапки (діаграма 233): Стовбур за стихією після стрілки на аркуші Олени, Гілка за таблицею сезонних стихій (28.12.2026).
+List<QiStarMark> qiStarDotMarks(Map r) {
+  const pillars = ['year', 'month', 'day', 'hour'];
+  final marks = <QiStarMark>[];
+  for (var i = 0; i < pillars.length; i++) {
+    final p = pillars[i];
+    if (r['${p}_stem'] == null) continue;
+    marks.add(
+      QiStarMark(
+        ring: i,
+        element: r['${p}_stem_dot'] as String,
+        organ: '',
+        branch: false,
+      ),
+    );
+    marks.add(
+      QiStarMark(
+        ring: i,
+        element: r['${p}_branch_dot'] as String,
+        organ: '',
+        branch: true,
+      ),
+    );
+  }
+  return marks;
+}
+
 /// «Kid» замість «KID»: підписи органів на схемі, як на малюнку Олени.
 String qiOrganLabel(String code) =>
     code.isEmpty ? code : code[0] + code.substring(1).toLowerCase();
@@ -54,31 +81,31 @@ String qiOrganLabel(String code) =>
 /// Схема-зірка: п'ять променів стихій (Вогонь угорі, далі за годинниковою стрілкою Земля, Метал, Вода, Дерево), на кожному
 /// чотири кружечки від центра: рік, місяць, день, година.
 class QiStarDiagram extends StatelessWidget {
-  const QiStarDiagram({super.key, required this.marks});
+  const QiStarDiagram({super.key, required this.marks, this.dots = false});
+  final bool dots;
   final List<QiStarMark> marks;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Center(
-      child: SizedBox(
-        width: 320,
-        height: 320,
-        child: CustomPaint(
-          key: const Key('qi-star'),
-          painter: QiStarPainter(
-            base: theme.textTheme.bodyMedium ?? const TextStyle(),
-            marks: marks,
-            ink: theme.brightness == Brightness.dark
-                ? theme.colorScheme.onSurface
-                : Colors.black87,
-            disc: theme.brightness == Brightness.dark
-                ? const Color(0xFF3A4652)
-                : const Color(0xFFD9D9D9),
-            ring: theme.brightness == Brightness.dark
-                ? const Color(0xFFE8EDF2)
-                : Colors.white,
-          ),
+    return SizedBox(
+      width: 320,
+      height: 320,
+      child: CustomPaint(
+        key: Key(dots ? 'qi-star-dots' : 'qi-star'),
+        painter: QiStarPainter(
+          dots: dots,
+          base: theme.textTheme.bodyMedium ?? const TextStyle(),
+          marks: marks,
+          ink: theme.brightness == Brightness.dark
+              ? theme.colorScheme.onSurface
+              : Colors.black87,
+          disc: theme.brightness == Brightness.dark
+              ? const Color(0xFF3A4652)
+              : const Color(0xFFD9D9D9),
+          ring: theme.brightness == Brightness.dark
+              ? const Color(0xFFE8EDF2)
+              : Colors.white,
         ),
       ),
     );
@@ -89,10 +116,12 @@ class QiStarPainter extends CustomPainter {
   QiStarPainter({
     required this.base,
     required this.marks,
+    this.dots = false,
     required this.ink,
     required this.disc,
     required this.ring,
   });
+  final bool dots;
   final TextStyle base;
   final List<QiStarMark> marks;
   final Color ink;
@@ -126,6 +155,17 @@ class QiStarPainter extends CustomPainter {
         if (here.isEmpty) continue;
         final a = qiCircleAngle(e);
         final p = c + Offset(math.cos(a), math.sin(a)) * ringDistance(i);
+        if (dots) {
+          final n = here.length;
+          for (var k = 0; k < n; k++) {
+            canvas.drawCircle(
+              p + Offset(0, n == 1 ? 0 : (k - (n - 1) / 2) * 8),
+              3.2,
+              Paint()..color = Colors.black,
+            );
+          }
+          continue;
+        }
         final lines = [
           for (final m in here)
             TextPainter(
@@ -157,6 +197,7 @@ class QiStarPainter extends CustomPainter {
   bool shouldRepaint(QiStarPainter old) =>
       old.marks != marks ||
       old.base != base ||
+      old.dots != dots ||
       old.ink != ink ||
       old.disc != disc ||
       old.ring != ring;
