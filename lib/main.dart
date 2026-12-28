@@ -5,6 +5,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'core/api.dart';
 import 'core/app_lock.dart';
 import 'core/bootstrap.dart';
+import 'core/crash_report.dart';
 import 'core/directions.dart';
 import 'core/locale.dart';
 import 'core/push.dart';
@@ -19,6 +20,7 @@ import 'features/auth/lock_screen.dart';
 import 'l10n/app_localizations.dart';
 
 void main() {
+  installCrashReporting(CrashReporter(enabled: crashReportingEnabled));
   runApp(const ProviderScope(retry: apiRetry, child: EecoApp()));
   // Версія йде на сервер заголовком X-App-Version (статистика за версіями); недоступна — просто не передається.
   PackageInfo.fromPlatform().then((p) => apiAppVersion = p.version, onError: (_) {});
