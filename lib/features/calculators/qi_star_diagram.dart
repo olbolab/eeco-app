@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import 'qi_day_card.dart' show qiDayElementColors;
 import 'qi_map_view.dart' show qiCircleAngle;
 
 /// Мітка на схемі-зірці: орган [organ] стоїть на промені стихії [element], у кружечку номер [ring] від центра
@@ -74,6 +75,17 @@ List<QiStarMark> qiStarDotMarks(Map r) {
   return marks;
 }
 
+/// Колір тексту (чорний або білий) з більшим контрастом на заливці [fill].
+Color qiInkOn(Color fill) {
+  double ratio(Color a, Color b) {
+    final la = a.computeLuminance() + 0.05, lb = b.computeLuminance() + 0.05;
+    return la > lb ? la / lb : lb / la;
+  }
+
+  const dark = Color(0xFF111111);
+  return ratio(fill, dark) >= ratio(fill, Colors.white) ? dark : Colors.white;
+}
+
 /// «Kid» замість «KID»: підписи органів на схемі, як на малюнку Олени.
 String qiOrganLabel(String code) =>
     code.isEmpty ? code : code[0] + code.substring(1).toLowerCase();
@@ -137,12 +149,14 @@ class QiStarPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final c = size.center(Offset.zero);
     canvas.drawCircle(c, size.width / 2, Paint()..color = disc);
-    final fill = Paint()..color = ring;
+    // Кружечки кожного променя мають колір його стихії (палітра ван Кервеля, Олена 28.12.2026); видима обвідка потрібна для Металу й Землі.
     final edge = Paint()
-      ..color = ink.withValues(alpha: 0.35)
+      ..color = const Color(0xFF333333)
+      ..strokeWidth = 1.1
       ..style = PaintingStyle.stroke;
     for (final e in elements) {
       final a = qiCircleAngle(e);
+      final fill = Paint()..color = qiDayElementColors[e] ?? ring;
       for (var i = 0; i < 4; i++) {
         final p = c + Offset(math.cos(a), math.sin(a)) * ringDistance(i);
         canvas.drawCircle(p, 14, fill);
@@ -161,7 +175,7 @@ class QiStarPainter extends CustomPainter {
             canvas.drawCircle(
               p + Offset(0, n == 1 ? 0 : (k - (n - 1) / 2) * 8),
               3.2,
-              Paint()..color = Colors.black,
+              Paint()..color = qiInkOn(qiDayElementColors[e] ?? ring),
             );
           }
           continue;
@@ -172,7 +186,7 @@ class QiStarPainter extends CustomPainter {
               text: TextSpan(
                 text: qiOrganLabel(m.organ),
                 style: base.copyWith(
-                  color: ink,
+                  color: qiInkOn(qiDayElementColors[e] ?? ring),
                   fontSize: here.length > 1 ? 8.5 : 10.5,
                   fontWeight: FontWeight.w700,
                   decoration: m.branch
