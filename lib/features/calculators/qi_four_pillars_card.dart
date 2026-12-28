@@ -128,8 +128,8 @@ class FourPillarsCard extends StatelessWidget {
       key: const Key('four-pillars'),
       padding: const EdgeInsets.only(bottom: 12),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [for (final p in const ['year', 'month', 'day', 'hour']) pillar(p)]),
-        if (inRange) Padding(padding: const EdgeInsets.only(top: 12), child: QiStarDiagram(marks: qiStarMarks(r))),
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [for (final p in const ['hour', 'day', 'month', 'year']) pillar(p)]),
+        if (inRange) Padding(padding: const EdgeInsets.only(top: 12), child: Wrap(alignment: WrapAlignment.center, spacing: 16, runSpacing: 16, children: [QiStarDiagram(marks: qiStarMarks(r)), QiStarDiagram(marks: qiStarDotMarks(r), dots: true)])),
         for (final n in notes) Padding(padding: const EdgeInsets.only(top: 8), child: Text(n, key: const Key('four-pillars-note'), style: theme.textTheme.bodySmall)),
       ]),
     );

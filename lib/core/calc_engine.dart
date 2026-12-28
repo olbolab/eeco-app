@@ -81,7 +81,7 @@ class CalcEngine {
 
   /// «Повна карта Qi»: місцевий сонячний час народження (дзеркало серверного CalcEngine::solarTime).
   /// Виправлений час = час за годинником мінус діючий зсув від UTC (з літнім часом, таблиця зон) плюс 4 хв на градус довготи.
-  /// Неоднозначний час (осінній перехід) береться як літній, неіснуючий (весняний) як після переходу. `day_date` = `date` +1 доба з 23:00.
+  /// Неоднозначний час (осінній перехід) береться як літній, неіснуючий (весняний) як після переходу. `day_date` = `date` +1 доба з 23:00, крім випадку, коли дату назад зсунула лише година літнього часу (Олена 28.12.2026).
   static Map<String, dynamic>? _solarTime(Map<String, dynamic> s, Map<String, dynamic> tables, Map<String, dynamic> ctx) {
     final date = resolve(s['date'], ctx), time = resolve(s['time'], ctx), placeId = resolve(s['place'], ctx);
     final dm = date is String ? RegExp(r'^(\d{4})-(\d{2})-(\d{2})$').firstMatch(date) : null;
@@ -142,7 +142,9 @@ class CalcEngine {
     final cd = DateTime.fromMillisecondsSinceEpoch(corrected * 60000, isUtc: true);
     out['date'] = _iso(cd);
     out['time'] = '${cd.hour.toString().padLeft(2, '0')}:${cd.minute.toString().padLeft(2, '0')}';
-    out['day_date'] = cd.hour >= 23 ? _iso(cd.add(const Duration(days: 1))) : out['date'];
+    final dst = out['dst'] as int;
+    final movedBackByDst = dst > 0 && _iso(DateTime.fromMillisecondsSinceEpoch((local - dst) * 60000, isUtc: true)) != date;
+    out['day_date'] = !movedBackByDst && cd.hour >= 23 ? _iso(cd.add(const Duration(days: 1))) : out['date'];
     return out;
   }
 
