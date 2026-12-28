@@ -40,6 +40,9 @@ jobs:
           ALIAS=$(keytool -J-Duser.language=en -list -v -storetype pkcs12 -keystore android/app/test.p12 -storepass:env PASS | sed -n 's/^Alias name: //p' | head -n 1)
           [ -n "$ALIAS" ] || { echo "::error::У тестовому ключі не знайдено запису"; exit 1; }
           printf 'storeFile=app/test.p12\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' "$PASS" "$ALIAS" "$PASS" > android/key.properties
+      - name: Firebase (якщо задано)
+        env: { GS: '${{ secrets.GOOGLE_SERVICES_JSON }}' }
+        run: '[ -z "$GS" ] || echo "$GS" > android/app/google-services.json'
       - name: Збірка APK
         run: |
           EXTRA=""
