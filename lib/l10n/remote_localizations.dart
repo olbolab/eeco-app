@@ -602,6 +602,15 @@ class RemoteLocalizations extends AppLocalizations {
   String get calcNow => strings['calcNow'] ?? base.calcNow;
 
   @override
+  String get calcPlaceSearch => strings['calcPlaceSearch'] ?? base.calcPlaceSearch;
+
+  @override
+  String get calcNotChosen => strings['calcNotChosen'] ?? base.calcNotChosen;
+
+  @override
+  String get calcClear => strings['calcClear'] ?? base.calcClear;
+
+  @override
   String get calcActive => strings['calcActive'] ?? base.calcActive;
 
   @override

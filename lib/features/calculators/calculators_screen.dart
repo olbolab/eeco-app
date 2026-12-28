@@ -16,6 +16,7 @@ import '../atlas/atlas_screen.dart' show elementName;
 import '../../core/disclaimer.dart';
 import '../../core/skeleton.dart';
 import 'qi_day_card.dart';
+import 'qi_four_pillars_card.dart';
 import 'qi_map_view.dart';
 
 final calculatorsProvider = FutureProvider.autoDispose((ref) => ref.watch(apiProvider).getList('/calculators'));
@@ -53,6 +54,15 @@ String? locText(dynamic v, String lang) {
   if (v is Map) {
     final t = v[lang] ?? v['en'] ?? v.values.whereType<String>().firstOrNull;
     return t is String ? t : null;
+  }
+  return null;
+}
+
+/// Назва вибраного місця за id із таблиці входу `place`.
+String? _placeLabel(Map def, Map input, String? id, String lang) {
+  if (id == null) return null;
+  for (final r in (((def['tables'] as Map?)?[input['table']] as Map?)?['rows'] as List? ?? [])) {
+    if ((r as Map)['id'] == id) return locText(r['label'], lang);
   }
   return null;
 }
@@ -221,13 +231,32 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
               if (d != null) setState(() => _input[i['id'] as String] = '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}');
             },
           )
+        else if (i['type'] == 'place')
+          ListTile(
+            key: Key('input:${i['id']}'),
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.place),
+            title: Text(locText(i['label'], lang) ?? ''),
+            trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+              Text(_placeLabel(def, i, _input[i['id']] as String?, lang) ?? l.calcNotChosen, style: Theme.of(context).textTheme.titleMedium),
+              if (_input[i['id']] != null) IconButton(key: Key('clear:${i['id']}'), tooltip: l.calcClear, icon: const Icon(Icons.clear), onPressed: () => setState(() => _input[i['id'] as String] = null)),
+            ]),
+            onTap: () async {
+              final rows = (((def['tables'] as Map?)?[i['table']] as Map?)?['rows'] as List? ?? []).cast<Map>();
+              final id = await pickPlace(context, rows, lang, current: _input[i['id']] as String?);
+              if (id != null) setState(() => _input[i['id'] as String] = id);
+            },
+          )
         else if (i['type'] == 'time')
           ListTile(
             key: Key('input:${i['id']}'),
             contentPadding: EdgeInsets.zero,
             leading: const Icon(Icons.schedule),
-            title: Text(l.calcTime),
-            trailing: Text(_input[i['id']] as String? ?? '--:--', style: Theme.of(context).textTheme.titleLarge),
+            title: Text(locText(i['label'], lang) ?? l.calcTime),
+            trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+              Text(_input[i['id']] as String? ?? '--:--', style: Theme.of(context).textTheme.titleLarge),
+              if (i['optional'] == true && _input[i['id']] != null) IconButton(key: Key('clear:${i['id']}'), tooltip: l.calcClear, icon: const Icon(Icons.clear), onPressed: () => setState(() => _input[i['id'] as String] = null)),
+            ]),
             onTap: () async {
               final cur = (_input[i['id']] as String? ?? _nowHm()).split(':');
               final t = await showTimePicker(context: context, initialTime: TimeOfDay(hour: int.parse(cur[0]), minute: int.parse(cur[1])));
@@ -275,8 +304,9 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
                 }
               }), icon: const Icon(Icons.my_location, size: 18), label: Text(l.calcNow))),
         const SizedBox(height: 12),
+        for (final o in outputs.where((o) => o['display'] == 'four_pillars')) FourPillarsCard(run: run, output: o, def: def, lang: lang),
         for (final o in outputs.where((o) => o['display'] == 'qi_map')) QiMapOutput(output: o, run: run, def: def, lang: lang),
-        for (final o in outputs.where((o) => o['display'] != 'clock_highlight' && o['display'] != 'qi_map' && o['display'] != 'qi_day_card' && !qiOutputHidden(o, run!) && (o['only_if_empty'] == null || run.at(o['only_if_empty'] as String) == null))) _OutputTile(output: o, run: run, lang: lang, elementLabels: _elementLabels(inputs, lang)),
+        for (final o in outputs.where((o) => o['display'] != 'clock_highlight' && o['display'] != 'qi_map' && o['display'] != 'qi_day_card' && o['display'] != 'four_pillars' && !qiOutputHidden(o, run!) && (o['only_if_empty'] == null || run.at(o['only_if_empty'] as String) == null))) _OutputTile(output: o, run: run, lang: lang, elementLabels: _elementLabels(inputs, lang)),
         if (clock != null)
           Builder(builder: (_) {
             final v = run!.at(clock['id'] as String);

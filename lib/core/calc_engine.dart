@@ -77,6 +77,75 @@ class CalcEngine {
     };
   }
 
+  static String _iso(DateTime d) => '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+
+  /// «Повна карта Qi»: місцевий сонячний час народження (дзеркало серверного CalcEngine::solarTime).
+  /// Виправлений час = час за годинником мінус діючий зсув від UTC (з літнім часом, таблиця зон) плюс 4 хв на градус довготи.
+  /// Неоднозначний час (осінній перехід) береться як літній, неіснуючий (весняний) як після переходу. `day_date` = `date` +1 доба з 23:00.
+  static Map<String, dynamic>? _solarTime(Map<String, dynamic> s, Map<String, dynamic> tables, Map<String, dynamic> ctx) {
+    final date = resolve(s['date'], ctx), time = resolve(s['time'], ctx), placeId = resolve(s['place'], ctx);
+    final dm = date is String ? RegExp(r'^(\d{4})-(\d{2})-(\d{2})$').firstMatch(date) : null;
+    if (dm == null) return null;
+    final y = int.parse(dm[1]!), mo = int.parse(dm[2]!), d = int.parse(dm[3]!);
+    final check = DateTime.utc(y, mo, d);
+    if (y < 1900 || y > 2050 || check.year != y || check.month != mo || check.day != d) return null;
+    final out = <String, dynamic>{'date': date, 'day_date': date, 'time': null, 'clock_time': null, 'offset': null, 'dst': 0, 'correction': 0, 'place_found': false};
+    final tm = time is String ? RegExp(r'^(\d{1,2}):(\d{2})$').firstMatch(time) : null;
+    if (tm == null || int.parse(tm[1]!) > 23 || int.parse(tm[2]!) > 59) return out;
+    final hh = int.parse(tm[1]!), mm = int.parse(tm[2]!);
+    final local = DateTime.utc(y, mo, d, hh, mm).millisecondsSinceEpoch ~/ 60000;
+    var corrected = local;
+    out['clock_time'] = '${hh.toString().padLeft(2, '0')}:${mm.toString().padLeft(2, '0')}';
+    Map? place;
+    for (final r in ((tables[s['places']] as Map?)?['rows'] as List? ?? [])) {
+      if ((r as Map)['id'] == placeId) {
+        place = r;
+        break;
+      }
+    }
+    List? seg;
+    if (place != null) {
+      for (final r in ((tables[s['zones']] as Map?)?['rows'] as List? ?? [])) {
+        if ((r as Map)['id'] == place['zone']) {
+          seg = r['t'] as List;
+          break;
+        }
+      }
+    }
+    if (place != null && seg != null) {
+      final n = seg.length;
+      int start(int i) => (seg![i] as List)[0] as int;
+      int off(int i) => (seg![i] as List)[1] as int;
+      int? pick;
+      for (var i = 0; i < n; i++) {
+        final utc = local - off(i);
+        if (utc >= start(i) && (i + 1 >= n || utc < start(i + 1))) {
+          pick = i;
+          break;
+        }
+      }
+      if (pick == null) {
+        for (var i = 1; i < n; i++) {
+          if (local - off(i - 1) >= start(i) && local - off(i) < start(i)) {
+            pick = i;
+            break;
+          }
+        }
+      }
+      pick ??= n - 1;
+      corrected = local - off(pick) + ((place['lon'] as num) * 4).round();
+      out['offset'] = off(pick);
+      out['dst'] = (seg[pick] as List)[2];
+      out['place_found'] = true;
+    }
+    out['correction'] = corrected - local;
+    final cd = DateTime.fromMillisecondsSinceEpoch(corrected * 60000, isUtc: true);
+    out['date'] = _iso(cd);
+    out['time'] = '${cd.hour.toString().padLeft(2, '0')}:${cd.minute.toString().padLeft(2, '0')}';
+    out['day_date'] = cd.hour >= 23 ? _iso(cd.add(const Duration(days: 1))) : out['date'];
+    return out;
+  }
+
   static CalcRun run(Map<String, dynamic> def, Map<String, dynamic> input) {
     final ctx = <String, dynamic>{};
     for (final i in (def['inputs'] as List? ?? [])) {
@@ -202,6 +271,8 @@ class CalcEngine {
           }
         case 'qi_map':
           ctx[s['out'] as String] = _qiMap(s, tables, ctx);
+        case 'solar_time':
+          ctx[s['out'] as String] = _solarTime(s, tables, ctx);
         default:
           throw UnsupportedCalcOp('${s['op']}');
       }
