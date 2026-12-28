@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:eeco_app/core/calc_engine.dart';
 import 'package:eeco_app/features/calculators/qi_four_pillars_card.dart';
+import 'package:eeco_app/features/calculators/qi_day_card.dart' show qiDayElementColors;
 import 'package:eeco_app/features/calculators/qi_star_diagram.dart';
 import 'package:eeco_app/l10n/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -77,6 +78,14 @@ void main() {
     // без часу три кола
     final r3 = CalcEngine.run(_def(), {'date': '1938-10-14'}).at('result') as Map;
     expect(qiStarMarks(r3).map((m) => m.ring).toSet(), {0, 1, 2});
+  });
+
+  test('text and dots stay readable on every element colour (contrast at least 4.5:1)', () {
+    for (final fill in qiDayElementColors.values) {
+      final ink = qiInkOn(fill);
+      final a = fill.computeLuminance() + 0.05, b = ink.computeLuminance() + 0.05;
+      expect((a > b ? a / b : b / a), greaterThanOrEqualTo(4.5), reason: '$fill');
+    }
   });
 
   testWidgets('without time the hour pillar is empty and a note says so', (tester) async {

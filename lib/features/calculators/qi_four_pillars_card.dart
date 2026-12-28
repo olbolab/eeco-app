@@ -5,7 +5,7 @@ import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../atlas/atlas_screen.dart' show elementName;
 import 'calculators_screen.dart' show locText;
-import 'qi_day_card.dart' show qiDayElementColors, qiDayTint;
+import 'qi_day_card.dart' show qiDayElementColors;
 import 'qi_star_diagram.dart';
 
 /// Рядки таблиці місць за пошуковим запитом: збіг у назві будь-якою мовою, без урахування регістру.
@@ -94,32 +94,44 @@ class FourPillarsCard extends StatelessWidget {
       if (inRange && lt['day_date'] != lt['date']) _say('qi4_next_day', {'date': lt['day_date']}) ?? '',
     ].where((t) => t.isNotEmpty).toList();
 
+    Widget half(Color fill, List<Widget> Function(Color) children, {required BorderRadius radius}) {
+      final text = qiInkOn(fill);
+      return Container(
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
+        decoration: BoxDecoration(color: fill, borderRadius: radius),
+        child: DefaultTextStyle.merge(style: TextStyle(color: text), textAlign: TextAlign.center, child: Column(children: children(text))),
+      );
+    }
+
     Widget pillar(String p) {
-      final element = r['${p}_stem_element'] as String?;
+      final stemElement = r['${p}_stem_element'] as String?;
+      final branchElement = r['${p}_branch_element'] as String?;
       final hasData = r['${p}_stem'] != null;
-      final edge = ElementColors.edgeFor(qiDayElementColors[element] ?? EecoColors.blue, theme.brightness) ?? EecoColors.blue;
+      final edge = hasData ? (ElementColors.edgeFor(qiDayElementColors[stemElement] ?? EecoColors.blue, theme.brightness) ?? EecoColors.blue) : theme.dividerColor;
+      const bottom = BorderRadius.vertical(bottom: Radius.circular(9));
       return Expanded(
         child: Container(
           key: Key('pillar:$p'),
           margin: const EdgeInsets.symmetric(horizontal: 3),
-          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
-          decoration: BoxDecoration(color: hasData ? qiDayTint(element, theme.brightness, theme.colorScheme.surface) : null, border: Border.all(color: hasData ? edge : theme.dividerColor), borderRadius: BorderRadius.circular(10)),
-          child: DefaultTextStyle.merge(
-            style: TextStyle(color: ink),
-            textAlign: TextAlign.center,
-            child: Column(children: [
-              Text(_say('qi4_$p') ?? p, style: theme.textTheme.labelMedium),
-              const SizedBox(height: 6),
-              if (hasData) ...[
-                Text('${r['${p}_stem_label']}', key: Key('pillar:$p:stem'), style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800, color: ink)),
-                Text('${r['${p}_stem_organ']}${element == null ? '' : ' · ${elementName(l, element)}'}', style: theme.textTheme.bodySmall),
-                const Divider(height: 14),
-                Text('${r['${p}_branch_label']}', key: Key('pillar:$p:branch'), style: theme.textTheme.titleMedium?.copyWith(color: ink)),
-                Text('${r['${p}_branch_organ']}', style: theme.textTheme.bodySmall),
-              ] else
-                Text('—', key: Key('pillar:$p:empty'), style: theme.textTheme.titleLarge),
-            ]),
-          ),
+          decoration: BoxDecoration(border: Border.all(color: edge), borderRadius: BorderRadius.circular(10)),
+          child: Column(children: [
+            Padding(
+              padding: const EdgeInsets.only(top: 8, bottom: 6),
+              child: Text(_say('qi4_$p') ?? p, style: theme.textTheme.labelMedium?.copyWith(color: ink), textAlign: TextAlign.center),
+            ),
+            if (hasData) ...[
+              half(qiDayElementColors[stemElement] ?? theme.colorScheme.surface, (c) => [
+                Text('${r['${p}_stem_label']}', key: Key('pillar:$p:stem'), style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800, color: c)),
+                Text('${r['${p}_stem_organ']}${stemElement == null ? '' : ' · ${elementName(l, stemElement)}'}', style: theme.textTheme.bodySmall?.copyWith(color: c)),
+              ], radius: BorderRadius.zero),
+              half(qiDayElementColors[branchElement] ?? theme.colorScheme.surface, (c) => [
+                Text('${r['${p}_branch_label']}', key: Key('pillar:$p:branch'), style: theme.textTheme.titleMedium?.copyWith(color: c)),
+                Text('${r['${p}_branch_organ']}${branchElement == null ? '' : ' · ${elementName(l, branchElement)}'}', style: theme.textTheme.bodySmall?.copyWith(color: c)),
+              ], radius: bottom),
+            ] else
+              Padding(padding: const EdgeInsets.only(bottom: 12), child: Text('—', key: Key('pillar:$p:empty'), style: theme.textTheme.titleLarge?.copyWith(color: ink))),
+          ]),
         ),
       );
     }
