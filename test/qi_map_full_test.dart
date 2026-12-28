@@ -68,9 +68,12 @@ void main() {
   test('star diagram marks for the book example 14.10.1938 (diagram 232): stems by top element, branches by organ element', () {
     final r = CalcEngine.run(_def(), {'date': '1938-10-14', 'time': '16:00'}).at('result') as Map;
     final got = {for (final m in qiStarMarks(r)) '${m.ring}:${m.element}:${qiOrganLabel(m.organ)}${m.branch ? '_' : ''}'};
-    expect(got, {'0:fire:St', '0:metal:Lu_', '1:water:Lu', '1:water:Kid_', '2:earth:Sp', '2:metal:Co_', '3:wood:Bl', '3:water:Bl_'});
+    expect(got, {'0:fire:St', '0:metal:Lu_', '1:wood:Bl', '1:fire:Hg_', '2:earth:Sp', '2:metal:Co_', '3:wood:Bl', '3:water:Bl_'});
     final dots = {for (final m in qiStarDotMarks(r)) '${m.ring}:${m.element}'};
-    expect(dots, {'0:earth', '0:wood', '1:metal', '2:fire', '2:wood', '3:metal'});
+    expect(dots, {'0:earth', '0:wood', '1:metal', '1:earth', '2:fire', '2:wood', '3:metal'});
+    // Стовбур Xin (LU): крапка дерево (Олена, 28.12.2026)
+    final xin = CalcEngine.run(_def(), {'date': '1941-06-01', 'time': '12:00'}).at('result') as Map;
+    expect(xin['year_stem_dot'], 'wood');
     // без часу три кола
     final r3 = CalcEngine.run(_def(), {'date': '1938-10-14'}).at('result') as Map;
     expect(qiStarMarks(r3).map((m) => m.ring).toSet(), {0, 1, 2});

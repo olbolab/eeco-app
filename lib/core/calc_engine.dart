@@ -77,6 +77,12 @@ class CalcEngine {
     };
   }
 
+  static String _isoMinutes(int minutes) {
+    final t = DateTime.fromMillisecondsSinceEpoch(minutes * 60000, isUtc: true);
+    String p(int n) => n.toString().padLeft(2, '0');
+    return '${t.year.toString().padLeft(4, '0')}-${p(t.month)}-${p(t.day)}T${p(t.hour)}:${p(t.minute)}';
+  }
+
   static String _iso(DateTime d) => '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 
   /// «Повна карта Qi»: місцевий сонячний час народження (дзеркало серверного CalcEngine::solarTime).
@@ -89,7 +95,7 @@ class CalcEngine {
     final y = int.parse(dm[1]!), mo = int.parse(dm[2]!), d = int.parse(dm[3]!);
     final check = DateTime.utc(y, mo, d);
     if (y < 1900 || y > 2050 || check.year != y || check.month != mo || check.day != d) return null;
-    final out = <String, dynamic>{'date': date, 'day_date': date, 'time': null, 'clock_time': null, 'offset': null, 'dst': 0, 'correction': 0, 'place_found': false};
+    final out = <String, dynamic>{'date': date, 'day_date': date, 'time': null, 'clock_time': null, 'offset': null, 'dst': 0, 'correction': 0, 'place_found': false, 'instant': '${date}T12:00'};
     final tm = time is String ? RegExp(r'^(\d{1,2}):(\d{2})$').firstMatch(time) : null;
     if (tm == null || int.parse(tm[1]!) > 23 || int.parse(tm[2]!) > 59) return out;
     final hh = int.parse(tm[1]!), mm = int.parse(tm[2]!);
@@ -138,6 +144,7 @@ class CalcEngine {
       out['dst'] = (seg[pick] as List)[2];
       out['place_found'] = true;
     }
+    out['instant'] = _isoMinutes((place != null && seg != null ? local - (out['offset'] as int) : local));
     out['correction'] = corrected - local;
     final cd = DateTime.fromMillisecondsSinceEpoch(corrected * 60000, isUtc: true);
     out['date'] = _iso(cd);
@@ -259,11 +266,11 @@ class CalcEngine {
             }
           }
         case 'date_period':
-          // Період за датою: рядок таблиці з найбільшим `from` (ISO) не пізніше дати. Вхід: результат date_parts. Рядок `end: true` закриває таблицю.
+          // Період за датою (або моментом: рядок 'YYYY-MM-DDTHH:MM' UTC, сонячний варіант): рядок таблиці з найбільшим `from` (ISO) не пізніше дати. Вхід: результат date_parts. Рядок `end: true` закриває таблицю.
           final d = resolve(s['in'], ctx);
           ctx[s['out'] as String] = null;
-          if (d is Map) {
-            final iso = '${(d['year'] as int).toString().padLeft(4, '0')}-${(d['month'] as int).toString().padLeft(2, '0')}-${(d['day'] as int).toString().padLeft(2, '0')}';
+          if (d is Map || d is String) {
+            final iso = d is String ? d : '${((d as Map)['year'] as int).toString().padLeft(4, '0')}-${(d['month'] as int).toString().padLeft(2, '0')}-${(d['day'] as int).toString().padLeft(2, '0')}';
             Map? hit;
             for (final r in ((tables[s['table']] as Map?)?['rows'] as List? ?? [])) {
               if (((r as Map)['from'] as String? ?? '9999').compareTo(iso) > 0) break;
