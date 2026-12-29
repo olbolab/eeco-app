@@ -32,6 +32,7 @@
 - Зміни накопичувати й випускати **одним оновленням**, не по кілька на день.
 - Збирати артефакти тільки workflow з `main`.
 - APK: workflow `android-test-apk.yml`. Значення за замовчуванням дають емулятор і демо, тому inputs `api_base_url` і `demo` обов'язкові (тест: `https://eeco-test.osteoukr.com/api/v1`, `demo=false`).
+- Google Play: workflow `android-play-aab.yml` (лише з `main`, підпис ключем завантаження із секретів `ANDROID_UPLOAD_KEYSTORE_BASE64`/`_PASSWORD`, target API 36+). Ідентифікатор `eu.eeco.eeco_app` після першого завантаження змінити не можна. `api_base_url`: `https://app.osteoeast.eu/api/v1`, `demo=false`.
 - Веб: `web.yml`. Для перевірки в Playwright збирати з `--dart-define=WEB_TEST=true`, елементи Flutter видно через `flt-semantics`.
 
 ## Документи проєкту: вести постійно

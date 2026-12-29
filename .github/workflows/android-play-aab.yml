@@ -1,0 +1,67 @@
+name: Android Play bundle
+# Збірка .aab для Google Play (внутрішнє тестування). Лише з main.
+# Підпис: ключ завантаження (upload key), PKCS12, у секретах ANDROID_UPLOAD_KEYSTORE_BASE64 та ANDROID_UPLOAD_KEYSTORE_PASSWORD.
+# Ключ постійний: без нього випуск у Play не оновити. Копія ключа лежить у менеджері паролів власника, не в репозиторії.
+# У Play Console має бути ввімкнено Play App Signing (за замовчуванням для нових застосунків).
+on:
+  workflow_dispatch:
+    inputs:
+      api_base_url:
+        description: 'Адреса API (https://.../api/v1)'
+        required: true
+        default: 'https://app.osteoeast.eu/api/v1'
+      demo:
+        description: 'Демо-режим без сервера (вигадані дані); для магазину має бути вимкнено'
+        type: boolean
+        default: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Лише з main
+        run: |
+          if [ "${{ github.ref }}" != "refs/heads/main" ]; then
+            echo "::error::Збірку для магазину запускають тільки з main"; exit 1
+          fi
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, cache: true }
+      - run: flutter pub get
+      - run: flutter test
+      - name: Ключ завантаження
+        env:
+          B64: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_BASE64 }}
+          PASS: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$B64" ] || [ -z "$PASS" ]; then
+            echo "::error::Ключ завантаження не задано (секрети ANDROID_UPLOAD_KEYSTORE_*). Збірка для магазину без нього не підписується."; exit 1
+          fi
+          echo "$B64" | base64 -d > android/app/upload.p12
+          ALIAS=$(keytool -J-Duser.language=en -list -v -storetype pkcs12 -keystore android/app/upload.p12 -storepass:env PASS | sed -n 's/^Alias name: //p' | head -n 1)
+          [ -n "$ALIAS" ] || { echo "::error::У ключі завантаження не знайдено запису"; exit 1; }
+          printf 'storeFile=app/upload.p12\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' "$PASS" "$ALIAS" "$PASS" > android/key.properties
+      - name: Firebase
+        env: { GS: '${{ secrets.GOOGLE_SERVICES_JSON }}' }
+        run: |
+          [ -n "$GS" ] || { echo "::error::Немає секрету GOOGLE_SERVICES_JSON: без нього не працюватиме push"; exit 1; }
+          echo "$GS" > android/app/google-services.json
+          grep -q '"package_name": *"eu.eeco.eeco_app"' android/app/google-services.json || { echo "::error::google-services.json не для eu.eeco.eeco_app"; exit 1; }
+      - name: Збірка .aab
+        run: |
+          flutter build appbundle --release --obfuscate --split-debug-info=build/symbols \
+            --build-number=${{ github.run_number }} \
+            --dart-define=API_BASE_URL=${{ inputs.api_base_url }} --dart-define=DEMO=${{ inputs.demo }}
+      - name: Відбиток ключа завантаження (для Play Console)
+        run: |
+          keytool -J-Duser.language=en -list -v -storetype pkcs12 -keystore android/app/upload.p12 -storepass "$(sed -n 's/^storePassword=//p' android/key.properties)" | grep -E "SHA1|SHA-256"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eeco-play-aab
+          path: build/app/outputs/bundle/release/app-release.aab
+      # Символи потрібні, щоб розшифрувати помилки з обфускованої збірки; їх теж завантажують у Play Console як «Файл деобфускації».
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eeco-play-symbols
+          path: build/symbols
