@@ -66,7 +66,7 @@ class _Body extends ConsumerWidget {
     ].whereType<String>().toList();
     return ListView(padding: const EdgeInsets.all(16), children: [
       Text(s.title, key: const Key('seminar-title'), style: t.headlineSmall),
-      if (facts.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 4), child: Text(facts.join(' · '), key: const Key('seminar-facts'), style: t.bodyMedium)),
+      if (facts.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 4), child: Text(facts.join('\u00A0· '), key: const Key('seminar-facts'), style: t.bodyMedium)),
       const SizedBox(height: 12),
       if (when != null) _Row(icon: Icons.event, text: when, k: 'seminar-when'),
       if (s.priceText(Localizations.localeOf(context).toString()) case final price?)
