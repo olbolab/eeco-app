@@ -237,6 +237,10 @@ bool externalUrlAllowed(Uri u) => const {'https', 'http', 'mailto', 'tel'}.conta
 /// Відкриває посилання назовні (календар телефона); у тестах підміняється.
 final urlOpenerProvider = Provider<Future<bool> Function(Uri)>((ref) => (u) async => externalUrlAllowed(u) && await launchUrl(u, mode: LaunchMode.externalApplication));
 
+/// Складає рядок деталей через « · ». Крапка прилипає до попереднього слова нерозривним пробілом,
+/// тож при перенесенні новий рядок ніколи не починається з «·».
+String joinDetails(Iterable<String?> parts) => parts.whereType<String>().where((e) => e.isNotEmpty).join('\u00A0· ');
+
 enum SeminarsView { list, month }
 
 class SeminarsScreen extends ConsumerStatefulWidget {
@@ -330,69 +334,59 @@ class SeminarCard extends ConsumerWidget {
         onTap: () => context.push('/seminars/${s.id}'),
         title: Text(s.title),
         subtitle: Text(
-          [
+          joinDetails([
             date,
             s.city,
             s.priceText(Localizations.localeOf(context).toString()),
             s.cancelled ? l.seminarCancelled : (s.closed ? l.seminarClosed : (s.onWaitlist ? l.onWaitlist : (s.pending ? l.registrationPending : (s.confirmed ? l.registrationConfirmed : seats)))),
-          ].whereType<String>().where((e) => e.isNotEmpty).join(' · '),
+          ]),
         ),
         ),
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-          // Дії картки: в один рядок, якщо вміщаються (календар зліва, головна дія справа); інакше стовпчиком, обидві з лівого краю.
-          child: OverflowBar(
-            alignment: MainAxisAlignment.spaceBetween,
-            overflowAlignment: OverflowBarAlignment.start,
-            spacing: 8,
-            overflowSpacing: 4,
-            children: [
-              if (s.startsAt != null && s.active)
-                TextButton.icon(
+          // Дії картки завжди в одному порядку: головна дія (кнопка на всю ширину) зверху, «Додати в календар» під нею зліва.
+          // Розташування не залежить від довжини напису й розміру шрифта.
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            ?_mainAction(context, ref, l),
+            if (s.startsAt != null && s.active)
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TextButton.icon(
                   key: Key('calendar:${s.id}'),
+                  style: TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 0)),
                   onPressed: () => _addToCalendar(context, ref),
                   icon: const Icon(Icons.event, size: 18),
                   label: Text(l.addToCalendar),
                 ),
-              !s.active
-            ? const SizedBox.shrink() // скасований чи закритий семінар: дій немає, стан видно в підписі
-            : s.registered
-            ? (!s.canCancel
-                  ? Text(
-                      l.cancelClosed,
-                      key: Key('cancel-closed:${s.id}'),
-                      style: Theme.of(context).textTheme.bodySmall,
-                    )
-                  : TextButton(
-                      key: Key('cancel:${s.id}'),
-                      onPressed: () => _act(
-                        ref,
-                        () => ref
-                            .read(apiProvider)
-                            .delete('/seminars/${s.id}/registration'),
-                      ),
-                      child: Text(l.cancelRegistration),
-                    ))
-            : (!s.eligible
-                ? Text(
-                    l.levelRequired(s.minLevel ?? 0),
-                    key: Key('level-required:${s.id}'),
-                    style: Theme.of(context).textTheme.bodySmall,
-                  )
-                : FilledButton(
-                key: Key('register:${s.id}'),
-                onPressed: () => _act(
-                  ref,
-                  () => ref
-                      .read(apiProvider)
-                      .post('/seminars/${s.id}/registration'),
-                ),
-                child: Text(s.joinsWaitlist ? l.joinWaitlist : (s.registrationMode == 'approval' ? l.requestRegistration : l.register)),
-              )),
-            ],
-          ),
+              ),
+          ]),
         ),
       ]),
+    );
+  }
+
+  /// Головна дія картки; null, якщо дій немає (скасований чи закритий семінар: стан видно в підписі).
+  Widget? _mainAction(BuildContext context, WidgetRef ref, AppLocalizations l) {
+    if (!s.active) return null;
+    final small = Theme.of(context).textTheme.bodySmall;
+    Widget plain(Widget w) => Align(alignment: AlignmentDirectional.centerStart, child: w);
+    if (s.registered) {
+      return !s.canCancel
+          ? plain(Padding(padding: const EdgeInsets.symmetric(vertical: 8), child: Text(l.cancelClosed, key: Key('cancel-closed:${s.id}'), style: small)))
+          : plain(TextButton(
+              key: Key('cancel:${s.id}'),
+              style: TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 0)),
+              onPressed: () => _act(ref, () => ref.read(apiProvider).delete('/seminars/${s.id}/registration')),
+              child: Text(l.cancelRegistration),
+            ));
+    }
+    if (!s.eligible) {
+      return plain(Padding(padding: const EdgeInsets.symmetric(vertical: 8), child: Text(l.levelRequired(s.minLevel ?? 0), key: Key('level-required:${s.id}'), style: small)));
+    }
+    return FilledButton(
+      key: Key('register:${s.id}'),
+      onPressed: () => _act(ref, () => ref.read(apiProvider).post('/seminars/${s.id}/registration')),
+      child: Text(s.joinsWaitlist ? l.joinWaitlist : (s.registrationMode == 'approval' ? l.requestRegistration : l.register), textAlign: TextAlign.center),
     );
   }
 

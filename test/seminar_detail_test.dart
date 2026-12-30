@@ -68,7 +68,7 @@ void main() {
     expect(a.calls, contains('GET /seminars/7'));
     expect(find.byKey(const Key('seminar-title')), findsOneWidget);
     expect(find.textContaining('Практик'), findsWidgets);
-    expect(find.text('Практик · Годин: 24 · Залишилось місць: 3'), findsOneWidget);
+    expect(find.text('Практик\u00A0· Годин: 24\u00A0· Залишилось місць: 3'), findsOneWidget);
     expect(find.text('Київ, вул. Руська 5'), findsOneWidget);
     expect(find.text('Викладач: Олена Коваль'), findsOneWidget);
     expect(find.text('Базовий курс на три дні.'), findsOneWidget);
