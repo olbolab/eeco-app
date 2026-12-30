@@ -95,6 +95,17 @@ void main() {
     expect(find.byKey(const Key('tile:/osteopathy')), findsNothing);
   });
 
+  testWidgets('calculators are hidden in osteopathy and kept in acupuncture', (t) async {
+    phone(t);
+    SharedPreferences.setMockInitialValues({'direction': 'osteopathy'});
+    await t.pumpWidget(appWith(FakeAdapter(routes()), token: 'tok'));
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('tile:/osteopathy')), findsOneWidget);
+    expect(find.byKey(const Key('tile:/calculators')), findsNothing);
+    expect(find.byKey(const Key('tile:/calculators/bioclock')), findsNothing);
+    expect(directionByCode('acupuncture')!.features, contains('calculators'));
+  });
+
   testWidgets('chosen direction that is no longer allowed sends the user back to the choice', (t) async {
     phone(t);
     SharedPreferences.setMockInitialValues({'direction': 'osteopathy'});

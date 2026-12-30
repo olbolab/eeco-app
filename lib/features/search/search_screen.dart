@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/directions.dart';
 import '../../core/locale.dart';
 import '../../core/session.dart';
 import '../../l10n/app_localizations.dart';
@@ -26,9 +27,11 @@ class SearchGroup {
 final searchProvider = FutureProvider.autoDispose.family<List<SearchGroup>, String>((ref, q) async {
   final lang = ref.watch(localeProvider).languageCode;
   final res = await ref.watch(apiProvider).getMapFresh(Uri(path: '/search', queryParameters: {'q': q.trim(), 'lang': lang}).toString());
+  final dir = directionByCode(ref.watch(directionProvider));
   return [
     for (final g in (res['groups'] as List? ?? const []))
-      SearchGroup((g as Map)['type'] as String, [for (final i in (g['items'] as List)) Map<String, dynamic>.from(i as Map)]),
+      if (dir == null || dir.features.contains('calculators') || (g as Map)['type'] != 'calculators')
+        SearchGroup((g as Map)['type'] as String, [for (final i in (g['items'] as List)) Map<String, dynamic>.from(i as Map)]),
   ];
 });
 
