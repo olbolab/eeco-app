@@ -92,7 +92,8 @@ class HomeScreen extends ConsumerWidget {
       // у горизонтальній орієнтації плитки не розтягуються на пів екрана.
       body: CustomScrollView(slivers: [
         SliverToBoxAdapter(
-          child: Column(children: [
+          // stretch: картки на всю ширину, їхні краї збігаються з сіткою плиток (без нього Column центрує вузькі картки).
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             if (ref.watch(pushPromptProvider)) const _PushPromptCard(),
             for (final b in boot.banners)
               if (b.roles.isEmpty || b.roles.any(roles.contains))
@@ -127,7 +128,7 @@ class HomeScreen extends ConsumerWidget {
                     Container(
                       width: 48,
                       height: 48,
-                      decoration: BoxDecoration(color: sectionTileColors(t.id)?.$1 ?? Theme.of(context).colorScheme.primaryContainer, borderRadius: const BorderRadius.all(Radius.circular(14))),
+                      decoration: BoxDecoration(color: sectionTileColors(t.id)?.$1 ?? _toolTileColor(Theme.of(context)), borderRadius: const BorderRadius.all(Radius.circular(14))),
                       child: Icon(t.icon, size: 26, color: sectionTileColors(t.id)?.$2 ?? Theme.of(context).colorScheme.primary),
                     ),
                     Text(t.title, style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600)),
@@ -141,6 +142,12 @@ class HomeScreen extends ConsumerWidget {
       ]),
     );
   }
+}
+
+/// Підкладка іконки плиток-інструментів: світло-салатова на світлій темі; на темній — помітний тон акценту, а не майже чорний зелений.
+Color _toolTileColor(ThemeData theme) {
+  final scheme = theme.colorScheme;
+  return theme.brightness == Brightness.dark ? Color.alphaBlend(scheme.primary.withValues(alpha: 0.28), scheme.surface) : scheme.primaryContainer;
 }
 
 class _Tile {
@@ -288,7 +295,7 @@ class _NextSeminarBlock extends ConsumerWidget {
       child: ListTile(
         leading: Icon(Icons.event_available, color: Theme.of(context).colorScheme.primary),
         title: Text(l.nextSeminar),
-        subtitle: Text([next.title, date, next.city].whereType<String>().where((e) => e.isNotEmpty).join(' · ')),
+        subtitle: Text(joinDetails([next.title, date, next.city])),
         onTap: () => context.go('/seminars'),
       ),
     );
