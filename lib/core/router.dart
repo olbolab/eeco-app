@@ -41,7 +41,7 @@ import '../features/teacher/teacher_screens.dart';
 import '../l10n/app_localizations.dart';
 import 'consent.dart';
 import 'directions.dart';
-import 'push.dart' show locationForDeeplink;
+import 'push.dart' show locationForAppLinkPath, locationForDeeplink;
 import 'session.dart';
 import 'theme.dart';
 
@@ -58,6 +58,9 @@ final routerProvider = Provider<GoRouter>((ref) {
     redirect: (context, state) {
       // Внешняя ссылка eeco://… (из браузера, письма, другого приложения) → экран приложения.
       if (state.uri.scheme == 'eeco') return locationForDeeplink(state.uri.toString());
+      // Android App Link https://<хост>/open/seminar/7 приходить у застосунок як шлях /open/seminar/7.
+      final fromAppLink = locationForAppLinkPath(state.uri.path);
+      if (fromAppLink != null) return fromAppLink;
       final s = ref.read(sessionProvider);
       if (s.loading) return null;
       final at = state.matchedLocation;

@@ -35,6 +35,13 @@
                 <category android:name="android.intent.category.BROWSABLE"/>
                 <data android:scheme="eeco"/>
             </intent-filter>
+            <!-- Android App Links: https://app.osteoeast.eu/open/seminar/7. Перевірка: https://app.osteoeast.eu/.well-known/assetlinks.json (бекенд). -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="https" android:host="app.osteoeast.eu" android:pathPrefix="/open/"/>
+            </intent-filter>
         </activity>
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
