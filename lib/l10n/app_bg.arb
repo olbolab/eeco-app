@@ -262,6 +262,7 @@
   "studyProgress": "Общ напредък",
   "studyHoursOf": "{done} от {norm} ч",
   "studyHoursDone": "{done} ч",
+  "studyAdditionalHours": "Допълнителни семинари (отделно от програмата): {hours} ч",
   "examPassed": "Издържан",
   "examFailed": "Неиздържан",
   "examPending": "Очаква се",
@@ -314,6 +315,13 @@
   "@studyHoursDone": {
     "placeholders": {
       "done": {
+        "type": "String"
+      }
+    }
+  },
+  "@studyAdditionalHours": {
+    "placeholders": {
+      "hours": {
         "type": "String"
       }
     }

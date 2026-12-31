@@ -262,6 +262,7 @@
   "studyProgress": "Celkový pokrok",
   "studyHoursOf": "{done} z {norm} h",
   "studyHoursDone": "{done} h",
+  "studyAdditionalHours": "Doplňkové semináře (mimo program): {hours} h",
   "examPassed": "Splněno",
   "examFailed": "Nesplněno",
   "examPending": "Čeká se",
@@ -314,6 +315,13 @@
   "@studyHoursDone": {
     "placeholders": {
       "done": {
+        "type": "String"
+      }
+    }
+  },
+  "@studyAdditionalHours": {
+    "placeholders": {
+      "hours": {
         "type": "String"
       }
     }

@@ -442,6 +442,17 @@ class _Card extends StatelessWidget {
                 style: Theme.of(context).textTheme.bodySmall,
               ),
             ],
+            // Додаткові семінари стоять окремо від програми; старий сервер поля не віддає.
+            if (((hours['additional_hours'] as num?) ?? 0) > 0) ...[
+              const SizedBox(height: 8),
+              Text(
+                l.studyAdditionalHours(
+                  fmtHours(hours['additional_hours'] as num),
+                ),
+                key: const Key('edu-additional-hours'),
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ],
             if ((card['exams'] as List? ?? const []).isNotEmpty) ...[
               const SizedBox(height: 12),
               Text(l.studyExams, style: Theme.of(context).textTheme.titleSmall),

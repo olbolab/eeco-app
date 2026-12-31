@@ -169,6 +169,33 @@ void main() {
     expect(find.byKey(const Key('hours-dir:osteopathy')), findsOneWidget);
   });
 
+  for (final withField in [true, false]) {
+    testWidgets('additional seminar hours: ${withField ? 'shown' : 'absent on an old server'}', (t) async {
+      final a = FakeAdapter({
+        'GET /me': (200, user),
+        'GET /me/study': (200, {
+          'level': 1,
+          'hours_total': 14,
+          'hours_counting_from': null,
+          'items': <Object>[],
+          'program': null,
+          'card': {
+            'hours': {
+              'total_done': 14.0,
+              'percent': null,
+              'categories': {'theory': {'done': 14.0, 'norm': null, 'percent': null}},
+              'additional_hours': ?(withField ? 10.0 : null),
+            },
+            'exams': <Object>[],
+          },
+        }),
+      });
+      await t.pumpWidget(appWith(a, token: 'tok', initial: '/study'));
+      await t.pumpAndSettle();
+      expect(find.byKey(const Key('edu-additional-hours')), withField ? findsOneWidget : findsNothing);
+    });
+  }
+
   test('Б7: a tap on the dial maps to a time in 5-minute steps, 00:00 on top, clockwise', () {
     const size = Size(260, 260);
     expect(dialTimeAt(const Offset(130, 0), size), '00:00');
