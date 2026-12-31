@@ -41,7 +41,7 @@ import '../features/teacher/teacher_screens.dart';
 import '../l10n/app_localizations.dart';
 import 'consent.dart';
 import 'directions.dart';
-import 'push.dart' show locationForDeeplink;
+import 'push.dart' show locationForAppLinkPath, locationForDeeplink;
 import 'session.dart';
 import 'theme.dart';
 
