@@ -1850,6 +1850,12 @@ class RemoteLocalizations extends AppLocalizations {
   }
 
   @override
+  String studyAdditionalHours(String hours) {
+    final fromServer = strings['studyAdditionalHours'];
+    return fromServer == null ? base.studyAdditionalHours(hours) : _fill(fromServer, {'hours': hours});
+  }
+
+  @override
   String contactPending(String phone) {
     final fromServer = strings['contactPending'];
     return fromServer == null ? base.contactPending(phone) : _fill(fromServer, {'phone': phone});
