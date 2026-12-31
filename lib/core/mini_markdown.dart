@@ -1,13 +1,37 @@
+import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 /// Мінімальний показ Markdown для юридичних текстів: заголовки `#`/`##`, абзаци, списки `-`, таблиці `| a | b |`, **жирний**.
-/// Усе інше показується як звичайний текст. Посилання й HTML не виконуються.
-class MiniMarkdown extends StatelessWidget {
+/// Посилання `[текст](https://…)` відкриваються у браузері; лише http/https. HTML не виконується, усе інше показується як звичайний текст.
+class MiniMarkdown extends StatefulWidget {
   const MiniMarkdown(this.text, {super.key});
   final String text;
 
   @override
+  State<MiniMarkdown> createState() => _MiniMarkdownState();
+}
+
+final _linkPattern = RegExp(r'\[([^\]]+)\]\((https?://[^)\s]+)\)');
+
+class _MiniMarkdownState extends State<MiniMarkdown> {
+  final _taps = <TapGestureRecognizer>[];
+
+  @override
+  void dispose() {
+    for (final r in _taps) {
+      r.dispose();
+    }
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    for (final r in _taps) {
+      r.dispose();
+    }
+    _taps.clear();
+    final text = widget.text;
     final t = Theme.of(context).textTheme;
     final out = <Widget>[];
     final lines = text.replaceAll('\r', '').split('\n');
@@ -99,7 +123,17 @@ class MiniMarkdown extends StatelessWidget {
     final parts = s.split('**');
     for (var i = 0; i < parts.length; i++) {
       if (parts[i].isEmpty) continue;
-      spans.add(TextSpan(text: parts[i], style: i.isOdd ? base.copyWith(fontWeight: FontWeight.w700) : base));
+      final style = i.isOdd ? base.copyWith(fontWeight: FontWeight.w700) : base;
+      var from = 0;
+      for (final m in _linkPattern.allMatches(parts[i])) {
+        if (m.start > from) spans.add(TextSpan(text: parts[i].substring(from, m.start), style: style));
+        final uri = Uri.tryParse(m.group(2)!);
+        final tap = TapGestureRecognizer()..onTap = () => uri == null ? null : launchUrl(uri, mode: LaunchMode.externalApplication);
+        _taps.add(tap);
+        spans.add(TextSpan(text: m.group(1), recognizer: tap, style: style.copyWith(color: Theme.of(context).colorScheme.primary, decoration: TextDecoration.underline)));
+        from = m.end;
+      }
+      if (from < parts[i].length) spans.add(TextSpan(text: parts[i].substring(from), style: style));
     }
     return Text.rich(TextSpan(children: spans, style: base));
   }
