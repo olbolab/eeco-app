@@ -8,6 +8,7 @@ import '../../core/location.dart';
 import '../../core/session.dart';
 import '../../core/api.dart';
 import '../assignments/assignments_screen.dart' show assignmentsProvider;
+import '../pages/pages_screen.dart' show menuPagesProvider;
 import '../quizzes/quizzes_screen.dart' show quizzesProvider;
 import '../certificates/certificate_screen.dart';
 
@@ -108,6 +109,7 @@ class StudyScreen extends ConsumerWidget {
                     ..._groupMaterials(context, ref, l),
                     ..._assignments(context, ref, l),
                     ..._quizzes(context, ref, l),
+                    ..._educationProgram(context, ref),
                     ..._certs(context, ref, l),
                     if (items.isEmpty)
                       Padding(
@@ -277,6 +279,25 @@ List<Widget> _assignments(BuildContext context, WidgetRef ref, AppLocalizations 
         subtitle: Text('${l.assignmentsDoneLabel}: ${items.length - open}/${items.length}'),
         trailing: const Icon(Icons.chevron_right),
         onTap: () => context.push('/assignments').then((_) => ref.invalidate(assignmentsProvider)),
+      ),
+    )),
+  ];
+}
+
+/// Вхід у сторінку «Освітня програма» (вільна сторінка з адмінки): картка видна, лише коли сторінка опублікована й є в списку сторінок.
+List<Widget> _educationProgram(BuildContext context, WidgetRef ref) {
+  const slug = 'education-program';
+  final pages = ref.watch(menuPagesProvider).asData?.value ?? const [];
+  final page = pages.where((p) => p.slug == slug).firstOrNull;
+  if (page == null) return const [];
+  return [
+    _Spaced(Card(
+      child: ListTile(
+        key: const Key('study-education-program'),
+        leading: Icon(Icons.school_outlined, color: Theme.of(context).colorScheme.primary),
+        title: Text(page.title),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => context.push('/pages/$slug'),
       ),
     )),
   ];
