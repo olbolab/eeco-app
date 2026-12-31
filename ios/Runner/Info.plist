@@ -70,6 +70,7 @@
 	</dict>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<!-- Геолокація вимкнена (kLocationEnabled=false у lib/core/location.dart): запит місця не виконується. Рядок лишається, бо плагін geolocator підключає CoreLocation, і App Store Connect відхиляє збірку без цього рядка (ITMS-90683). -->
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Місце потрібне лише для відмітки присутності на семінарі, якщо її вимагає коледж.</string>
 	<key>NSCameraUsageDescription</key>
