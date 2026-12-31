@@ -455,6 +455,33 @@ class RemoteLocalizations extends AppLocalizations {
   String get typeAdditional => strings['typeAdditional'] ?? base.typeAdditional;
 
   @override
+  String get diplomaStageStudent => strings['diplomaStageStudent'] ?? base.diplomaStageStudent;
+
+  @override
+  String get diplomaStageSeminarsDone => strings['diplomaStageSeminarsDone'] ?? base.diplomaStageSeminarsDone;
+
+  @override
+  String get diplomaStageAdmitted => strings['diplomaStageAdmitted'] ?? base.diplomaStageAdmitted;
+
+  @override
+  String get diplomaStageGraduate => strings['diplomaStageGraduate'] ?? base.diplomaStageGraduate;
+
+  @override
+  String get diplomaTitle => strings['diplomaTitle'] ?? base.diplomaTitle;
+
+  @override
+  String get diplomaSeminars => strings['diplomaSeminars'] ?? base.diplomaSeminars;
+
+  @override
+  String get diplomaHoursTotal => strings['diplomaHoursTotal'] ?? base.diplomaHoursTotal;
+
+  @override
+  String get diplomaExams => strings['diplomaExams'] ?? base.diplomaExams;
+
+  @override
+  String get diplomaDefense => strings['diplomaDefense'] ?? base.diplomaDefense;
+
+  @override
   String get noSeminarsDay => strings['noSeminarsDay'] ?? base.noSeminarsDay;
 
   @override
