@@ -18,3 +18,12 @@ final filePickProvider = Provider<FilePick>((_) => (extensions) async {
       if (f == null) return null;
       return PickedFile(f.name, await f.readAsBytes());
     });
+
+/// Збереження файлу на пристрій: діалог «Зберегти як» (Android, iPhone) або завантаження через браузер (веб).
+/// У тестах підміняється. false — користувач відмовився.
+typedef FileSave = Future<bool> Function(String name, Uint8List bytes, String mimeType);
+
+final fileSaveProvider = Provider<FileSave>((_) => (name, bytes, mimeType) async {
+      final saved = await FilePicker.saveFile(fileName: name, bytes: bytes, mimeType: mimeType);
+      return saved != null;
+    });
