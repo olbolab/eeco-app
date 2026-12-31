@@ -464,6 +464,9 @@
   "myCertificates": "Мои сертификаты",
   "openCertificate": "Открыть сертификат",
   "certificateTitle": "Сертификат",
+  "certificateSave": "Сохранить PDF",
+  "certificateSaved": "Сертификат сохранён",
+  "certificateSaveFailed": "Не удалось сохранить сертификат",
   "attendanceFailed": "Не удалось сохранить отметку",
   "atlasAllCategories": "Все",
   "atlasFavorites": "Избранное",
@@ -769,5 +772,8 @@
   "diplomaSeminars": "Обязательные семинары",
   "diplomaHoursTotal": "Всего часов",
   "diplomaExams": "Экзамены",
-  "diplomaDefense": "Защита дипломной работы"
+  "diplomaDefense": "Защита дипломной работы",
+  "branchContact": "Контакт на месте",
+  "branchContactsTitle": "Контакты филиалов",
+  "branchContactsEmpty": "Контакты филиалов ещё не добавлены"
 }

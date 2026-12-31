@@ -476,6 +476,9 @@
   "myCertificates": "My certificates",
   "openCertificate": "Open certificate",
   "certificateTitle": "Certificate",
+  "certificateSave": "Save PDF",
+  "certificateSaved": "Certificate saved",
+  "certificateSaveFailed": "Could not save the certificate",
   "attendanceFailed": "Could not save the attendance mark",
   "atlasAllCategories": "All",
   "atlasFavorites": "Favorites",
@@ -781,5 +784,8 @@
   "diplomaSeminars": "Required seminars",
   "diplomaHoursTotal": "Total hours",
   "diplomaExams": "Exams",
-  "diplomaDefense": "Diploma defence"
+  "diplomaDefense": "Diploma defence",
+  "branchContact": "Local contact",
+  "branchContactsTitle": "Branch contacts",
+  "branchContactsEmpty": "No branch contacts yet"
 }

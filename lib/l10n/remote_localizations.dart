@@ -410,6 +410,15 @@ class RemoteLocalizations extends AppLocalizations {
   String get openMap => strings['openMap'] ?? base.openMap;
 
   @override
+  String get branchContact => strings['branchContact'] ?? base.branchContact;
+
+  @override
+  String get branchContactsTitle => strings['branchContactsTitle'] ?? base.branchContactsTitle;
+
+  @override
+  String get branchContactsEmpty => strings['branchContactsEmpty'] ?? base.branchContactsEmpty;
+
+  @override
   String get mapFailed => strings['mapFailed'] ?? base.mapFailed;
 
   @override
@@ -1023,6 +1032,15 @@ class RemoteLocalizations extends AppLocalizations {
 
   @override
   String get certificateTitle => strings['certificateTitle'] ?? base.certificateTitle;
+
+  @override
+  String get certificateSave => strings['certificateSave'] ?? base.certificateSave;
+
+  @override
+  String get certificateSaved => strings['certificateSaved'] ?? base.certificateSaved;
+
+  @override
+  String get certificateSaveFailed => strings['certificateSaveFailed'] ?? base.certificateSaveFailed;
 
   @override
   String get attendanceFailed => strings['attendanceFailed'] ?? base.attendanceFailed;

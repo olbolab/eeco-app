@@ -43,6 +43,7 @@ class AboutScreen extends ConsumerWidget {
           ]),
         ),
         const Divider(),
+        ListTile(key: const Key('about-branch-contacts'), leading: const Icon(Icons.call_outlined), title: Text(l.branchContactsTitle), trailing: const Icon(Icons.chevron_right), onTap: () => context.push('/about/branch-contacts')),
         ListTile(key: const Key('about-privacy'), leading: const Icon(Icons.privacy_tip_outlined), title: Text(l.aboutPrivacy), trailing: const Icon(Icons.chevron_right), onTap: () => context.push('/about/privacy')),
         ListTile(key: const Key('about-terms'), leading: const Icon(Icons.gavel_outlined), title: Text(l.aboutTerms), trailing: const Icon(Icons.chevron_right), onTap: () => context.push('/about/terms')),
         ListTile(key: const Key('about-disclaimer'), leading: const Icon(Icons.info_outline), title: Text(l.disclaimerTitle), onTap: () => showDisclaimer(context)),

@@ -455,6 +455,9 @@
   "myCertificates": "Moje certifikáty",
   "openCertificate": "Otevřít certifikát",
   "certificateTitle": "Certifikát",
+  "certificateSave": "Uložit PDF",
+  "certificateSaved": "Certifikát byl uložen",
+  "certificateSaveFailed": "Certifikát se nepodařilo uložit",
   "attendanceFailed": "Docházku se nepodařilo uložit",
   "atlasAllCategories": "Vše",
   "atlasFavorites": "Oblíbené",
@@ -769,5 +772,8 @@
   "diplomaSeminars": "Povinné semináře",
   "diplomaHoursTotal": "Celkem hodin",
   "diplomaExams": "Zkoušky",
-  "diplomaDefense": "Obhajoba diplomové práce"
+  "diplomaDefense": "Obhajoba diplomové práce",
+  "branchContact": "Kontakt na místě",
+  "branchContactsTitle": "Kontakty poboček",
+  "branchContactsEmpty": "Kontakty poboček zatím nejsou přidány"
 }

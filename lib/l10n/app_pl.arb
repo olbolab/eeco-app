@@ -455,6 +455,9 @@
   "myCertificates": "Moje certyfikaty",
   "openCertificate": "Otwórz certyfikat",
   "certificateTitle": "Certyfikat",
+  "certificateSave": "Zapisz PDF",
+  "certificateSaved": "Certyfikat zapisany",
+  "certificateSaveFailed": "Nie udało się zapisać certyfikatu",
   "attendanceFailed": "Nie udało się zapisać obecności",
   "atlasAllCategories": "Wszystkie",
   "atlasFavorites": "Ulubione",
@@ -769,5 +772,8 @@
   "diplomaSeminars": "Obowiązkowe seminaria",
   "diplomaHoursTotal": "Łączna liczba godzin",
   "diplomaExams": "Egzaminy",
-  "diplomaDefense": "Obrona pracy dyplomowej"
+  "diplomaDefense": "Obrona pracy dyplomowej",
+  "branchContact": "Kontakt na miejscu",
+  "branchContactsTitle": "Kontakty oddziałów",
+  "branchContactsEmpty": "Kontakty oddziałów nie zostały jeszcze dodane"
 }
