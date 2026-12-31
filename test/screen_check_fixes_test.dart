@@ -1,6 +1,9 @@
+import 'dart:typed_data';
 import 'helpers.dart';
 import 'package:eeco_app/core/api.dart';
+import 'package:eeco_app/core/file_pick.dart';
 import 'package:eeco_app/core/retry_view.dart';
+import 'package:eeco_app/features/library/library_screen.dart' show pdfViewBuilderProvider;
 import 'package:eeco_app/features/seminars/seminars.dart';
 import 'package:eeco_app/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
@@ -59,5 +62,32 @@ void main() {
     await t.pumpAndSettle();
     expect(find.text('Цей запис недоступний або видалений'), findsOneWidget);
     expect(find.text('Повторити'), findsNothing);
+  });
+
+  testWidgets('a student can save their own certificate PDF to the device', (t) async {
+    final a = FakeAdapter({})..raw['GET /me/certificates/5/pdf'] = [37, 80, 68, 70];
+    final saved = <(String, Uint8List, String)>[];
+    await t.pumpWidget(appWith(a, token: 'tok', initial: '/certificate/5', extra: [
+      pdfViewBuilderProvider.overrideWithValue((bytes, name) => const SizedBox()),
+      fileSaveProvider.overrideWithValue((name, bytes, mime) async {
+        saved.add((name, bytes, mime));
+        return true;
+      }),
+    ]));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('certificate:save')));
+    await t.pumpAndSettle();
+    expect(saved, hasLength(1));
+    expect(saved.single.$1, 'certificate-5.pdf');
+    expect(saved.single.$2, [37, 80, 68, 70]);
+    expect(saved.single.$3, 'application/pdf');
+    expect(find.text('Сертифікат збережено'), findsOneWidget);
+  });
+
+  testWidgets('no save button while the certificate is missing', (t) async {
+    final a = FakeAdapter({'GET /me/certificates/999/pdf': (404, {'code': 'not_found'})});
+    await t.pumpWidget(appWith(a, token: 'tok', initial: '/certificate/999'));
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('certificate:save')), findsNothing);
   });
 }

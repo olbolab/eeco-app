@@ -410,6 +410,15 @@ class RemoteLocalizations extends AppLocalizations {
   String get openMap => strings['openMap'] ?? base.openMap;
 
   @override
+  String get branchContact => strings['branchContact'] ?? base.branchContact;
+
+  @override
+  String get branchContactsTitle => strings['branchContactsTitle'] ?? base.branchContactsTitle;
+
+  @override
+  String get branchContactsEmpty => strings['branchContactsEmpty'] ?? base.branchContactsEmpty;
+
+  @override
   String get mapFailed => strings['mapFailed'] ?? base.mapFailed;
 
   @override
@@ -453,6 +462,33 @@ class RemoteLocalizations extends AppLocalizations {
 
   @override
   String get typeAdditional => strings['typeAdditional'] ?? base.typeAdditional;
+
+  @override
+  String get diplomaStageStudent => strings['diplomaStageStudent'] ?? base.diplomaStageStudent;
+
+  @override
+  String get diplomaStageSeminarsDone => strings['diplomaStageSeminarsDone'] ?? base.diplomaStageSeminarsDone;
+
+  @override
+  String get diplomaStageAdmitted => strings['diplomaStageAdmitted'] ?? base.diplomaStageAdmitted;
+
+  @override
+  String get diplomaStageGraduate => strings['diplomaStageGraduate'] ?? base.diplomaStageGraduate;
+
+  @override
+  String get diplomaTitle => strings['diplomaTitle'] ?? base.diplomaTitle;
+
+  @override
+  String get diplomaSeminars => strings['diplomaSeminars'] ?? base.diplomaSeminars;
+
+  @override
+  String get diplomaHoursTotal => strings['diplomaHoursTotal'] ?? base.diplomaHoursTotal;
+
+  @override
+  String get diplomaExams => strings['diplomaExams'] ?? base.diplomaExams;
+
+  @override
+  String get diplomaDefense => strings['diplomaDefense'] ?? base.diplomaDefense;
 
   @override
   String get noSeminarsDay => strings['noSeminarsDay'] ?? base.noSeminarsDay;
@@ -996,6 +1032,15 @@ class RemoteLocalizations extends AppLocalizations {
 
   @override
   String get certificateTitle => strings['certificateTitle'] ?? base.certificateTitle;
+
+  @override
+  String get certificateSave => strings['certificateSave'] ?? base.certificateSave;
+
+  @override
+  String get certificateSaved => strings['certificateSaved'] ?? base.certificateSaved;
+
+  @override
+  String get certificateSaveFailed => strings['certificateSaveFailed'] ?? base.certificateSaveFailed;
 
   @override
   String get attendanceFailed => strings['attendanceFailed'] ?? base.attendanceFailed;
