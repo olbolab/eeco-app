@@ -410,6 +410,15 @@ class RemoteLocalizations extends AppLocalizations {
   String get openMap => strings['openMap'] ?? base.openMap;
 
   @override
+  String get branchContact => strings['branchContact'] ?? base.branchContact;
+
+  @override
+  String get branchContactsTitle => strings['branchContactsTitle'] ?? base.branchContactsTitle;
+
+  @override
+  String get branchContactsEmpty => strings['branchContactsEmpty'] ?? base.branchContactsEmpty;
+
+  @override
   String get mapFailed => strings['mapFailed'] ?? base.mapFailed;
 
   @override
