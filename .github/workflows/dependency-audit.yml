@@ -1,0 +1,29 @@
+name: dependency-audit
+# Перевірка залежностей Dart на відомі вразливості (база OSV). Лише читає pubspec.lock; на коді застосунку нічого не змінює.
+on:
+  pull_request:
+    paths: ['pubspec.lock', '.github/workflows/dependency-audit.yml']
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+jobs:
+  osv:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Запит до OSV
+        run: |
+          python3 - <<'PY'
+          import re, json, sys, urllib.request
+          txt = open('pubspec.lock').read()
+          pk = re.findall(r'\n  (\S+):\n    dependency: [^\n]+\n    description:\n(?:      .*\n)+    source: (\w+)\n    version: "([^"]+)"', txt)
+          q = [{"package": {"name": n, "ecosystem": "Pub"}, "version": v} for n, s, v in pk if s == "hosted"]
+          print(f"Пакетів для перевірки: {len(q)}")
+          req = urllib.request.Request("https://api.osv.dev/v1/querybatch", json.dumps({"queries": q}).encode(), {"Content-Type": "application/json"})
+          res = json.load(urllib.request.urlopen(req, timeout=60))["results"]
+          bad = [(q[i]["package"]["name"], q[i]["version"], [v["id"] for v in r.get("vulns", [])]) for i, r in enumerate(res) if r.get("vulns")]
+          for b in bad:
+              print("ВРАЗЛИВІСТЬ:", *b)
+          print("Знахідок немає" if not bad else f"Знайдено пакетів із вразливостями: {len(bad)}")
+          sys.exit(1 if bad else 0)
+          PY
