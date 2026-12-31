@@ -251,10 +251,10 @@ class _Plan extends StatelessWidget {
           Padding(padding: const EdgeInsets.fromLTRB(16, 8, 16, 0), child: Text(l.studyPlanTitle('${plan['level_display'] ?? plan['level']}'), style: Theme.of(context).textTheme.titleSmall)),
           for (final i in (plan['items'] as List).cast<Map>())
             ListTile(
-              key: Key('plan:${i['type']}'),
+              key: Key('plan:${i['title'] ?? i['type']}'),
               dense: true,
               leading: Icon(switch (i['state']) { 'done' => Icons.check_circle, 'planned' => Icons.event, _ => Icons.radio_button_unchecked }),
-              title: Text(seminarTypeLabel(l, '${i['type']}')),
+              title: Text(i['title'] != null ? '${i['title']}' : seminarTypeLabel(l, '${i['type']}')),
               subtitle: Text(switch (i['state']) { 'done' => l.planDone, 'planned' => l.planPlanned, _ => l.planNotStarted }),
             ),
         ]),
