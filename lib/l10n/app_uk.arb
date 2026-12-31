@@ -771,5 +771,8 @@
   "remindWeek": "За тиждень до семінару",
   "remindDay": "За добу до семінару",
   "videoPlay": "Відтворити",
-  "videoPause": "Пауза"
+  "videoPause": "Пауза",
+  "branchContact": "Контакт на місці",
+  "branchContactsTitle": "Контакти філій",
+  "branchContactsEmpty": "Контакти філій ще не додано"
 }

@@ -39,6 +39,7 @@ class Seminar {
     this.description,
     this.prerequisites,
     this.venueTime,
+    this.contact,
     this.changes = const [],
   });
   final int id;
@@ -73,6 +74,7 @@ class Seminar {
   final String? prerequisites;
   /// Час у місці проведення (за часовим поясом філії); null — сервер його не передав.
   final SeminarVenueTime? venueTime;
+  final BranchContact? contact;
   /// Історія змін (лише в картці семінару), новіші першими.
   final List<SeminarChange> changes;
   /// Початок і кінець для показу: настінний час місця проведення (за часовим поясом філії), а не годинник пристрою.
@@ -134,6 +136,7 @@ class Seminar {
     description: (j['description'] as String?)?.trim().isEmpty ?? true ? null : (j['description'] as String).trim(),
     prerequisites: j['prerequisites'] as String?,
     venueTime: SeminarVenueTime.fromJson(j['venue_time']),
+    contact: BranchContact.fromJson(j['contact']),
     changes: ((j['changes'] as List?) ?? const []).map((e) => SeminarChange.fromJson(Map<String, dynamic>.from(e as Map))).toList(),
   );
 }
@@ -162,6 +165,24 @@ class SeminarVenueTime {
     final h = a ~/ 60, m = a % 60;
     return 'UTC${offsetMinutes < 0 ? '−' : '+'}$h${m == 0 ? '' : ':${m.toString().padLeft(2, '0')}'}';
   }
+}
+
+/// Контакт на місці (філії): ім'я або організація й телефон. Старий сервер поля не віддає, тоді null.
+class BranchContact {
+  const BranchContact({this.name, required this.phone});
+  final String? name;
+  final String phone;
+
+  static BranchContact? fromJson(Object? j) {
+    if (j is! Map) return null;
+    final phone = _clean(j['phone']);
+    return phone == null ? null : BranchContact(name: _clean(j['name']), phone: phone);
+  }
+
+  static String? _clean(Object? v) => v is String && v.trim().isNotEmpty ? v.trim() : null;
+
+  /// Посилання для виклику: лише цифри й плюс, щоб пробіли чи дужки не ламали набір.
+  Uri get callUri => Uri(scheme: 'tel', path: phone.replaceAll(RegExp(r'[^0-9+]'), ''));
 }
 
 /// Місце проведення: адреса й/або координати. Карта відкривається назовні, без ключів і SDK карт.

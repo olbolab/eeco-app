@@ -763,5 +763,8 @@
   "remindWeek": "Tydzień przed seminarium",
   "remindDay": "Dzień przed seminarium",
   "videoPlay": "Odtwórz",
-  "videoPause": "Pauza"
+  "videoPause": "Pauza",
+  "branchContact": "Kontakt na miejscu",
+  "branchContactsTitle": "Kontakty oddziałów",
+  "branchContactsEmpty": "Kontakty oddziałów nie zostały jeszcze dodane"
 }

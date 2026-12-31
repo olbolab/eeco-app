@@ -775,5 +775,8 @@
   "remindWeek": "A week before the seminar",
   "remindDay": "A day before the seminar",
   "videoPlay": "Play",
-  "videoPause": "Pause"
+  "videoPause": "Pause",
+  "branchContact": "Local contact",
+  "branchContactsTitle": "Branch contacts",
+  "branchContactsEmpty": "No branch contacts yet"
 }
