@@ -772,5 +772,14 @@
   "remindWeek": "A week before the seminar",
   "remindDay": "A day before the seminar",
   "videoPlay": "Play",
-  "videoPause": "Pause"
+  "videoPause": "Pause",
+  "diplomaStageStudent": "Student",
+  "diplomaStageSeminarsDone": "Seminar programme completed",
+  "diplomaStageAdmitted": "Admitted to the diploma defence",
+  "diplomaStageGraduate": "College graduate",
+  "diplomaTitle": "What is needed for the diploma",
+  "diplomaSeminars": "Required seminars",
+  "diplomaHoursTotal": "Total hours",
+  "diplomaExams": "Exams",
+  "diplomaDefense": "Diploma defence"
 }

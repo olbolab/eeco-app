@@ -760,5 +760,14 @@
   "remindWeek": "Týden před seminářem",
   "remindDay": "Den před seminářem",
   "videoPlay": "Přehrát",
-  "videoPause": "Pozastavit"
+  "videoPause": "Pozastavit",
+  "diplomaStageStudent": "Student",
+  "diplomaStageSeminarsDone": "Seminární program dokončen",
+  "diplomaStageAdmitted": "Připuštěn k obhajobě diplomové práce",
+  "diplomaStageGraduate": "Absolvent kolegia",
+  "diplomaTitle": "Co je potřeba k diplomu",
+  "diplomaSeminars": "Povinné semináře",
+  "diplomaHoursTotal": "Celkem hodin",
+  "diplomaExams": "Zkoušky",
+  "diplomaDefense": "Obhajoba diplomové práce"
 }

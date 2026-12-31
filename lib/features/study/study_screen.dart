@@ -86,6 +86,10 @@ class StudyScreen extends ConsumerWidget {
                     if (d['card'] case final Map card) ...[
                       const SizedBox(height: _gap),
                       _Card(card: card, program: d['program'] as Map?),
+                      if (d['program'] case final Map pr when (pr['diploma'] as List?)?.isNotEmpty == true) ...[
+                        const SizedBox(height: _gap),
+                        _Diploma(pr),
+                      ],
                       if (card['graduate'] case final Map g when g['is_graduate'] == true) ...[
                         const SizedBox(height: _gap),
                         _Graduate(g),
@@ -233,6 +237,63 @@ List<Widget> _groupMaterials(BuildContext context, WidgetRef ref, AppLocalizatio
       ),
     )),
   ];
+}
+
+/// Етап навчання й що ще потрібно для диплома: семінари, години, іспити, захист (відповідь директора 31.12.2026).
+class _Diploma extends StatelessWidget {
+  const _Diploma(this.program);
+  final Map program;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final stage = switch (program['stage']) {
+      'seminars_done' => l.diplomaStageSeminarsDone,
+      'admitted' => l.diplomaStageAdmitted,
+      'graduated' => l.diplomaStageGraduate,
+      _ => l.diplomaStageStudent,
+    };
+    final names = {
+      'seminars': l.diplomaSeminars,
+      'hours_total': l.diplomaHoursTotal,
+      'practice': l.hoursPractice,
+      'supervision': l.hoursSupervision,
+      'self_practice': l.hoursSelfPractice,
+      'diploma': l.hoursDiploma,
+      'exams': l.diplomaExams,
+      'defense': l.diplomaDefense,
+    };
+    return Card(
+      key: const Key('study-diploma'),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+            child: Text(stage, key: const Key('study-stage'), style: Theme.of(context).textTheme.titleMedium),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
+            child: Text(l.diplomaTitle, style: Theme.of(context).textTheme.bodySmall),
+          ),
+          for (final i in (program['diploma'] as List).cast<Map>())
+            ListTile(
+              key: Key('diploma:${i['key']}'),
+              dense: true,
+              leading: Icon(i['ok'] == true ? Icons.check_circle : Icons.radio_button_unchecked),
+              title: Text('${names[i['key']] ?? i['key']}'),
+              trailing: i['need'] == null
+                  ? null
+                  : Text(
+                      i['key'] == 'seminars'
+                          ? '${fmtHours(i['have'] as num)} / ${fmtHours(i['need'] as num)}'
+                          : l.studyHoursOf(fmtHours(i['have'] as num), fmtHours(i['need'] as num)),
+                    ),
+            ),
+        ]),
+      ),
+    );
+  }
 }
 
 /// Семінари наступного рівня програми: пройдено / заплановано / не розпочато (M5-1).

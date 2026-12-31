@@ -760,5 +760,14 @@
   "remindWeek": "За неделю до семинара",
   "remindDay": "За сутки до семинара",
   "videoPlay": "Воспроизвести",
-  "videoPause": "Пауза"
+  "videoPause": "Пауза",
+  "diplomaStageStudent": "Студент",
+  "diplomaStageSeminarsDone": "Семинарская программа завершена",
+  "diplomaStageAdmitted": "Допущен к защите дипломной работы",
+  "diplomaStageGraduate": "Выпускник колледжа",
+  "diplomaTitle": "Что нужно для диплома",
+  "diplomaSeminars": "Обязательные семинары",
+  "diplomaHoursTotal": "Всего часов",
+  "diplomaExams": "Экзамены",
+  "diplomaDefense": "Защита дипломной работы"
 }

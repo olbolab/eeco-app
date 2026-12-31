@@ -760,5 +760,14 @@
   "remindWeek": "Седмица преди семинара",
   "remindDay": "Ден преди семинара",
   "videoPlay": "Пусни",
-  "videoPause": "Пауза"
+  "videoPause": "Пауза",
+  "diplomaStageStudent": "Студент",
+  "diplomaStageSeminarsDone": "Семинарната програма е завършена",
+  "diplomaStageAdmitted": "Допуснат до защита на дипломната работа",
+  "diplomaStageGraduate": "Випускник на колежа",
+  "diplomaTitle": "Какво е нужно за диплома",
+  "diplomaSeminars": "Задължителни семинари",
+  "diplomaHoursTotal": "Общо часове",
+  "diplomaExams": "Изпити",
+  "diplomaDefense": "Защита на дипломната работа"
 }

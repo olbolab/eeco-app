@@ -760,5 +760,14 @@
   "remindWeek": "Tydzień przed seminarium",
   "remindDay": "Dzień przed seminarium",
   "videoPlay": "Odtwórz",
-  "videoPause": "Pauza"
+  "videoPause": "Pauza",
+  "diplomaStageStudent": "Student",
+  "diplomaStageSeminarsDone": "Program seminariów ukończony",
+  "diplomaStageAdmitted": "Dopuszczony do obrony pracy dyplomowej",
+  "diplomaStageGraduate": "Absolwent kolegium",
+  "diplomaTitle": "Co jest potrzebne do dyplomu",
+  "diplomaSeminars": "Obowiązkowe seminaria",
+  "diplomaHoursTotal": "Łączna liczba godzin",
+  "diplomaExams": "Egzaminy",
+  "diplomaDefense": "Obrona pracy dyplomowej"
 }

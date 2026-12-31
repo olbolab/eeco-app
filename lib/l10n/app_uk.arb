@@ -768,5 +768,14 @@
   "remindWeek": "За тиждень до семінару",
   "remindDay": "За добу до семінару",
   "videoPlay": "Відтворити",
-  "videoPause": "Пауза"
+  "videoPause": "Пауза",
+  "diplomaStageStudent": "Студент",
+  "diplomaStageSeminarsDone": "Семінарська програма завершена",
+  "diplomaStageAdmitted": "Допущено до захисту дипломної роботи",
+  "diplomaStageGraduate": "Випускник коледжу",
+  "diplomaTitle": "Що потрібно для диплома",
+  "diplomaSeminars": "Обов'язкові семінари",
+  "diplomaHoursTotal": "Усього годин",
+  "diplomaExams": "Іспити",
+  "diplomaDefense": "Захист дипломної роботи"
 }
