@@ -262,6 +262,7 @@
   "studyProgress": "Ogólny postęp",
   "studyHoursOf": "{done} z {norm} godz.",
   "studyHoursDone": "{done} godz.",
+  "studyAdditionalHours": "Seminaria dodatkowe (poza programem): {hours} godz.",
   "examPassed": "Zaliczony",
   "examFailed": "Niezaliczony",
   "examPending": "Oczekuje",
@@ -314,6 +315,13 @@
   "@studyHoursDone": {
     "placeholders": {
       "done": {
+        "type": "String"
+      }
+    }
+  },
+  "@studyAdditionalHours": {
+    "placeholders": {
+      "hours": {
         "type": "String"
       }
     }

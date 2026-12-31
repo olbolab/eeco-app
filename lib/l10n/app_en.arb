@@ -279,6 +279,7 @@
   "studyProgress": "Overall progress",
   "studyHoursOf": "{done} of {norm} h",
   "studyHoursDone": "{done} h",
+  "studyAdditionalHours": "Additional seminars (separate from the programme): {hours} h",
   "examPassed": "Passed",
   "examFailed": "Not passed",
   "examPending": "Pending",
@@ -331,6 +332,13 @@
   "@studyHoursDone": {
     "placeholders": {
       "done": {
+        "type": "String"
+      }
+    }
+  },
+  "@studyAdditionalHours": {
+    "placeholders": {
+      "hours": {
         "type": "String"
       }
     }

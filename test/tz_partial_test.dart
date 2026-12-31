@@ -169,6 +169,34 @@ void main() {
     expect(find.byKey(const Key('hours-dir:osteopathy')), findsOneWidget);
   });
 
+  testWidgets('additional seminar hours are shown separately and only when present', (t) async {
+    Future<void> open(Map<String, dynamic> hours) async {
+      final a = FakeAdapter({
+        'GET /me': (200, user),
+        'GET /me/study': (200, {
+          'level': 1,
+          'hours_total': 14,
+          'hours_counting_from': null,
+          'items': <Object>[],
+          'program': null,
+          'card': {'hours': hours, 'exams': <Object>[]},
+        }),
+      });
+      await t.pumpWidget(appWith(a, token: 'tok', initial: '/study'));
+      await t.pumpAndSettle();
+    }
+
+    final base = {
+      'total_done': 14.0,
+      'percent': null,
+      'categories': {'theory': {'done': 14.0, 'norm': null, 'percent': null}},
+    };
+    await open({...base, 'additional_hours': 10.0});
+    expect(find.byKey(const Key('edu-additional-hours')), findsOneWidget);
+    await open(base); // старий сервер поля не віддає
+    expect(find.byKey(const Key('edu-additional-hours')), findsNothing);
+  });
+
   test('Б7: a tap on the dial maps to a time in 5-minute steps, 00:00 on top, clockwise', () {
     const size = Size(260, 260);
     expect(dialTimeAt(const Offset(130, 0), size), '00:00');
