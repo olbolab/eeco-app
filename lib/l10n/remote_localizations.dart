@@ -998,6 +998,15 @@ class RemoteLocalizations extends AppLocalizations {
   String get certificateTitle => strings['certificateTitle'] ?? base.certificateTitle;
 
   @override
+  String get certificateSave => strings['certificateSave'] ?? base.certificateSave;
+
+  @override
+  String get certificateSaved => strings['certificateSaved'] ?? base.certificateSaved;
+
+  @override
+  String get certificateSaveFailed => strings['certificateSaveFailed'] ?? base.certificateSaveFailed;
+
+  @override
   String get attendanceFailed => strings['attendanceFailed'] ?? base.attendanceFailed;
 
   @override
