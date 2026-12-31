@@ -30,6 +30,7 @@ import '../features/profile/my_data_screen.dart';
 import '../features/profile/notification_settings_screen.dart';
 import '../features/profile/devices_screen.dart';
 import '../features/profile/about_screen.dart';
+import '../features/seminars/branch_contacts.dart' show BranchContactsScreen;
 import '../features/certificates/certificate_screen.dart';
 import '../features/study/study_screen.dart';
 import '../features/assignments/assignments_screen.dart';
@@ -93,6 +94,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/settings/notifications', builder: (_, _) => const NotificationSettingsScreen()),
       GoRoute(path: '/about', builder: (_, _) => const AboutScreen()),
       GoRoute(path: '/pages/:slug', builder: (_, st) => StaticPageScreen(slug: st.pathParameters['slug']!)),
+      GoRoute(path: '/about/branch-contacts', builder: (_, _) => const BranchContactsScreen()),
       GoRoute(path: '/about/privacy', builder: (_, _) => const LegalScreen(kind: 'privacy')),
       GoRoute(path: '/about/terms', builder: (_, _) => const LegalScreen(kind: 'terms')),
       GoRoute(path: '/devices', builder: (_, _) => const DevicesScreen()),

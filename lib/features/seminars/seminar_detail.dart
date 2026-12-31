@@ -7,6 +7,7 @@ import '../../core/mini_markdown.dart';
 import '../../core/api.dart';
 import '../../core/session.dart';
 import '../../l10n/app_localizations.dart';
+import 'branch_contacts.dart';
 import 'seminar_filters.dart';
 import 'seminars.dart';
 import '../../core/skeleton.dart';
@@ -86,6 +87,10 @@ class _Body extends ConsumerWidget {
             label: Text(l.openMap),
           ),
         ),
+      if (s.contact case final c?) ...[
+        _Row(icon: Icons.support_agent_outlined, text: [l.branchContact, c.name].whereType<String>().join(': '), k: 'seminar-contact'),
+        Align(alignment: AlignmentDirectional.centerStart, child: KeyedSubtree(key: const Key('seminar-contact-call'), child: CallButton(c))),
+      ],
       if (s.teacher != null && (s.teacherBio != null || s.teacherPhotoUrl != null))
         Padding(
           key: const Key('seminar-teacher'),

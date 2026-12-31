@@ -760,5 +760,8 @@
   "remindWeek": "За неделю до семинара",
   "remindDay": "За сутки до семинара",
   "videoPlay": "Воспроизвести",
-  "videoPause": "Пауза"
+  "videoPause": "Пауза",
+  "branchContact": "Контакт на месте",
+  "branchContactsTitle": "Контакты филиалов",
+  "branchContactsEmpty": "Контакты филиалов ещё не добавлены"
 }

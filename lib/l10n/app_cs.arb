@@ -760,5 +760,8 @@
   "remindWeek": "Týden před seminářem",
   "remindDay": "Den před seminářem",
   "videoPlay": "Přehrát",
-  "videoPause": "Pozastavit"
+  "videoPause": "Pozastavit",
+  "branchContact": "Kontakt na místě",
+  "branchContactsTitle": "Kontakty poboček",
+  "branchContactsEmpty": "Kontakty poboček zatím nejsou přidány"
 }
