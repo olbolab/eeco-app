@@ -58,6 +58,9 @@ final routerProvider = Provider<GoRouter>((ref) {
     redirect: (context, state) {
       // Внешняя ссылка eeco://… (из браузера, письма, другого приложения) → экран приложения.
       if (state.uri.scheme == 'eeco') return locationForDeeplink(state.uri.toString());
+      // Android App Link https://<хост>/open/seminar/7 приходить у застосунок як шлях /open/seminar/7.
+      final fromAppLink = locationForAppLinkPath(state.uri.path);
+      if (fromAppLink != null) return fromAppLink;
       final s = ref.read(sessionProvider);
       if (s.loading) return null;
       final at = state.matchedLocation;

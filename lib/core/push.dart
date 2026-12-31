@@ -168,6 +168,12 @@ String locationForDeeplink(String? link) {
   return '/notifications';
 }
 
+/// Шлях Android App Link `/open/seminar/7` (https://app.osteoeast.eu/open/seminar/7) → екран; для інших шляхів `null`.
+String? locationForAppLinkPath(String path) {
+  if (!path.startsWith('/open/')) return null;
+  return locationForDeeplink('eeco://${path.substring('/open/'.length)}');
+}
+
 /// Відкриває посилання зі сповіщення: https — у браузері, eeco:// — відповідний екран. [push] зберігає «Назад».
 Future<void> openDeeplink(GoRouter router, Future<bool> Function(Uri) openUrl, String? link, {bool push = false}) async {
   if (link != null && link.startsWith('https://')) {
