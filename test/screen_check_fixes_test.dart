@@ -1,6 +1,6 @@
+import 'dart:typed_data';
 import 'helpers.dart';
 import 'package:eeco_app/core/api.dart';
-import 'dart:typed_data';
 import 'package:eeco_app/core/file_pick.dart';
 import 'package:eeco_app/core/retry_view.dart';
 import 'package:eeco_app/features/library/library_screen.dart' show pdfViewBuilderProvider;
@@ -66,7 +66,7 @@ void main() {
 
   testWidgets('a student can save their own certificate PDF to the device', (t) async {
     final a = FakeAdapter({})..raw['GET /me/certificates/5/pdf'] = [37, 80, 68, 70];
-    final saved = <(String, List<int>, String)>[];
+    final saved = <(String, Uint8List, String)>[];
     await t.pumpWidget(appWith(a, token: 'tok', initial: '/certificate/5', extra: [
       pdfViewBuilderProvider.overrideWithValue((bytes, name) => const SizedBox()),
       fileSaveProvider.overrideWithValue((name, bytes, mime) async {
@@ -77,7 +77,10 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.byKey(const Key('certificate:save')));
     await t.pumpAndSettle();
-    expect(saved, [('certificate-5.pdf', Uint8List.fromList([37, 80, 68, 70]), 'application/pdf')]);
+    expect(saved, hasLength(1));
+    expect(saved.single.$1, 'certificate-5.pdf');
+    expect(saved.single.$2, [37, 80, 68, 70]);
+    expect(saved.single.$3, 'application/pdf');
     expect(find.text('Сертифікат збережено'), findsOneWidget);
   });
 
