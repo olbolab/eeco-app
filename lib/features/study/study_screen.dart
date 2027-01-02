@@ -298,7 +298,8 @@ class _Diploma extends StatelessWidget {
   }
 }
 
-/// Семінари наступного рівня програми: пройдено / заплановано / не розпочато (M5-1).
+/// Семінари програми за рівнями: пройдено / заплановано / не розпочато (M5-1). Сервер віддає всі рівні (`levels`),
+/// старіша відповідь містить лише наступний рівень.
 class _Plan extends StatelessWidget {
   const _Plan(this.plan);
   final Map plan;
@@ -306,20 +307,23 @@ class _Plan extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    final levels = plan['levels'] is List && (plan['levels'] as List).isNotEmpty ? (plan['levels'] as List).cast<Map>() : [plan];
     return Card(
       key: const Key('study-plan'),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 8),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Padding(padding: const EdgeInsets.fromLTRB(16, 8, 16, 0), child: Text(l.studyPlanTitle('${plan['level_display'] ?? plan['level']}'), style: Theme.of(context).textTheme.titleSmall)),
-          for (final i in (plan['items'] as List).cast<Map>())
-            ListTile(
-              key: Key('plan:${i['title'] ?? i['type']}'),
-              dense: true,
-              leading: Icon(switch (i['state']) { 'done' => Icons.check_circle, 'planned' => Icons.event, _ => Icons.radio_button_unchecked }),
-              title: Text(i['title'] != null ? '${i['title']}' : seminarTypeLabel(l, '${i['type']}')),
-              subtitle: Text(switch (i['state']) { 'done' => l.planDone, 'planned' => l.planPlanned, _ => l.planNotStarted }),
-            ),
+          for (final lv in levels) ...[
+            Padding(padding: const EdgeInsets.fromLTRB(16, 8, 16, 0), child: Text(l.studyPlanTitle('${lv['level_display'] ?? lv['level']}'), style: Theme.of(context).textTheme.titleSmall)),
+            for (final i in (lv['items'] as List).cast<Map>())
+              ListTile(
+                key: Key(levels.length > 1 ? 'plan:${lv['level']}:${i['title'] ?? i['type']}' : 'plan:${i['title'] ?? i['type']}'),
+                dense: true,
+                leading: Icon(switch (i['state']) { 'done' => Icons.check_circle, 'planned' => Icons.event, _ => Icons.radio_button_unchecked }),
+                title: Text(i['title'] != null ? '${i['title']}' : seminarTypeLabel(l, '${i['type']}')),
+                subtitle: Text(switch (i['state']) { 'done' => l.planDone, 'planned' => l.planPlanned, _ => l.planNotStarted }),
+              ),
+          ],
         ]),
       ),
     );

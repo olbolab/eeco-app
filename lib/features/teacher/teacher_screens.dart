@@ -195,11 +195,13 @@ class _TeacherRosterState extends ConsumerState<TeacherRosterScreen> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final assistant = isAssistantOnly(ref);
+    // Завдання й оголошення викладача вимкнено за рішенням директора (26.12.2026); код лишається, сервер вмикає прапорцем.
+    final participantTools = !assistant && (ref.watch(bootstrapProvider).asData?.value.teacherParticipantTools ?? false);
     return Scaffold(
       appBar: AppBar(title: Text(l.teacherTitle), actions: [
         if (ref.watch(sessionProvider).user?['roles'] case final List r when r.contains('assistant')) IconButton(key: const Key('t-code'), tooltip: l.attendanceCodeTitle, icon: const Icon(Icons.pin_outlined), onPressed: () => context.push('/teacher/seminar/${widget.id}/code')),
-        if (!assistant) IconButton(key: const Key('t-assignments'), tooltip: l.assignmentsTitle, icon: const Icon(Icons.assignment_outlined), onPressed: () => context.push('/teacher/seminar/${widget.id}/assignments')),
-        if (!assistant) IconButton(key: const Key('t-announce'), tooltip: l.teacherAnnounce, icon: const Icon(Icons.campaign_outlined), onPressed: _announce),
+        if (participantTools) IconButton(key: const Key('t-assignments'), tooltip: l.assignmentsTitle, icon: const Icon(Icons.assignment_outlined), onPressed: () => context.push('/teacher/seminar/${widget.id}/assignments')),
+        if (participantTools) IconButton(key: const Key('t-announce'), tooltip: l.teacherAnnounce, icon: const Icon(Icons.campaign_outlined), onPressed: _announce),
       ]),
       body: ref
           .watch(_rosterProvider(widget.id))
