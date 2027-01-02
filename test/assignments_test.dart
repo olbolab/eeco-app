@@ -21,6 +21,7 @@ Map<String, (int, Object?)> studentRoutes({List<Object?> items = const [_assignm
     };
 
 Map<String, (int, Object?)> teacherRoutes() => {
+      'GET /app/bootstrap': (200, {'teacher': {'participant_tools': true}}), // кнопки завдань вмикає сервер
       'GET /me': (200, {'id': 1, 'first_name': 'Т', 'last_name': 'В', 'phone': '+380670000001', 'roles': ['teacher']}),
       'GET /notifications/unread-count': (200, {'count': 0}),
       'GET /teacher/seminars': (200, {'data': [{'id': 5, 'title': 'Тестовий семінар', 'starts_at': '2026-12-10T10:00:00+02:00', 'city': 'Київ', 'registered': 2, 'visited': 0, 'can_mark': true}]}),
