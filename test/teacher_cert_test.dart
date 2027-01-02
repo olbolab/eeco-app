@@ -88,7 +88,7 @@ void main() {
 
   testWidgets('teacher sends an announcement to seminar participants', (t) async {
     phone(t);
-    final a = FakeAdapter({...base(), 'POST /teacher/seminars/5/announcements': (201, {'recipients': 2, 'delivered': 2})});
+    final a = FakeAdapter({...base(), 'GET /app/bootstrap': (200, {'teacher': {'participant_tools': true}}), 'POST /teacher/seminars/5/announcements': (201, {'recipients': 2, 'delivered': 2})});
     await t.pumpWidget(appWith(a, token: 'tok'));
     await t.pumpAndSettle();
     await t.tap(find.byKey(const Key('tile:/teacher')));

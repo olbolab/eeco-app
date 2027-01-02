@@ -9,7 +9,7 @@ import 'theme.dart';
 
 /// Відповідь `GET /app/bootstrap`: мінімальна версія, стани модулів, склад головного екрана.
 class Bootstrap {
-  const Bootstrap({this.minVersion = const {}, this.modules = const {}, this.tiles = const [], this.blocks = const [], this.banners = const [], this.emailLogin = false, this.directionsEnabled = false, this.directionSections = const {}, this.onboarding = true, this.languages = const []});
+  const Bootstrap({this.minVersion = const {}, this.modules = const {}, this.tiles = const [], this.blocks = const [], this.banners = const [], this.emailLogin = false, this.directionsEnabled = false, this.teacherParticipantTools = false, this.directionSections = const {}, this.onboarding = true, this.languages = const []});
   final Map<String, String> minVersion;
 
   /// Мови інтерфейсу, додані в адмінці без випуску застосунку.
@@ -34,6 +34,9 @@ class Bootstrap {
   /// розділ «Остеопатія» на головній. Вимкнено — поведінка як раніше.
   final bool directionsEnabled;
 
+  /// Завдання з відгуками й оголошення викладача (`teacher.participant_tools`): за рішенням директора 26.12.2026 вимкнено, доки сервер не ввімкне.
+  final bool teacherParticipantTools;
+
   /// Розділи напряму з сервера: код напряму → [{id, kind: atlas_maps|library|quizzes, category?}].
   final Map<String, List<Map<String, dynamic>>> directionSections;
 
@@ -50,6 +53,7 @@ class Bootstrap {
       banners: [for (final b in (home['banners'] as List?) ?? const []) if (b is Map) ?HomeBanner.parse(b)],
       emailLogin: ((j['auth'] as Map?)?['email_login']) == true,
       directionsEnabled: ((j['directions'] as Map?)?['enabled']) == true,
+      teacherParticipantTools: ((j['teacher'] as Map?)?['participant_tools']) == true,
       onboarding: j['onboarding'] != false,
       languages: [for (final x in (j['languages'] as List?) ?? const []) (code: '${x['code']}', name: '${x['name']}')],
       directionSections: {
